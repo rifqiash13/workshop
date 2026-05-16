@@ -1,0 +1,376 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Booking;
+use App\Models\BookingTracking;
+use App\Models\BookingMessage;
+use App\Models\Mechanic;
+use App\Models\Sparepart;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+
+class BookingController extends Controller
+{
+    /**
+     * Display listing of all bookings.
+     */
+    public function index(Request $request)
+    {
+        $query = Booking::with(['user', 'mechanic', 'services'])
+            ->latest();
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('booking_code', 'like', "%$search%")
+                  ->orWhere('vehicle_brand', 'like', "%$search%")
+                  ->orWhere('vehicle_type', 'like', "%$search%")
+                  ->orWhere('license_plate', 'like', "%$search%")
+                  ->orWhereHas('user', fn($u) => $u->where('name', 'like', "%$search%"));
+            });
+        }
+
+        if ($request->filled('date')) {
+            $query->whereDate('booking_date', $request->date);
+        }
+
+        $bookings   = $query->paginate(15)->withQueryString();
+        $mechanics  = Mechanic::active()->orderBy('name')->get();
+        $statusCounts = $this->getStatusCounts();
+
+        return $this->renderAdminPage('bookings', compact('bookings', 'mechanics', 'statusCounts'));
+    }
+
+    /**
+     * Show detail of a single booking.
+     */
+    public function show(Booking $booking)
+    {
+        $booking->load([
+            'user',
+            'mechanic',
+            'services',
+            'spareparts',
+            'trackingHistory',
+            'messages.sender',
+        ]);
+
+        $mechanics  = Mechanic::active()->orderBy('name')->get();
+        $spareparts = Sparepart::where('is_active', true)->where('stock', '>', 0)->orderBy('name')->get();
+
+        return $this->renderAdminPage('booking-detail', compact('booking', 'mechanics', 'spareparts'));
+    }
+
+    /**
+     * Confirm a pending booking.
+     */
+    public function confirm(Booking $booking)
+    {
+        $booking->update([
+            'status'       => 'confirmed',
+            'confirmed_at' => now(),
+        ]);
+
+        BookingTracking::create([
+            'booking_id' => $booking->id,
+            'status'     => 'confirmed',
+            'description' => 'Booking telah dikonfirmasi oleh admin.',
+            'updated_by'  => Auth::user()->name,
+        ]);
+
+        return back()->with('success', "Booking {$booking->booking_code} telah dikonfirmasi.");
+    }
+
+    /**
+     * Assign mechanic to a booking.
+     */
+    public function assignMechanic(Request $request, Booking $booking)
+    {
+        $request->validate([
+            'mechanic_id' => 'required|exists:mechanics,id',
+        ]);
+
+        $mechanic = Mechanic::findOrFail($request->mechanic_id);
+
+        $booking->update([
+            'mechanic_id'   => $mechanic->id,
+            'mechanic_name' => $mechanic->name,
+        ]);
+
+        BookingTracking::create([
+            'booking_id'  => $booking->id,
+            'status'      => $booking->status,
+            'description' => "Motor ditugaskan kepada montir: {$mechanic->name}.",
+            'updated_by'  => Auth::user()->name,
+        ]);
+
+        return back()->with('success', "Montir {$mechanic->name} berhasil ditugaskan.");
+    }
+
+    /**
+     * Update booking status.
+     */
+    public function updateStatus(Request $request, Booking $booking)
+    {
+        $request->validate([
+            'status'      => 'required|string',
+            'description' => 'nullable|string|max:1000',
+            'photos'      => 'nullable|array',
+            'photos.*'    => 'image|max:5120',
+        ]);
+
+        $photoPaths = [];
+        if ($request->hasFile('photos')) {
+            foreach ($request->file('photos') as $photo) {
+                $photoPaths[] = $photo->store('bookings/tracking', 'public');
+            }
+        }
+
+        $statusOrder = [
+            'pending' => 1,
+            'confirmed' => 2,
+            'pickup_on_the_way' => 3,
+            'vehicle_picked_up' => 4,
+            'checking' => 5,
+            'waiting_sparepart' => 6,
+            'in_progress' => 7,
+            'almost_done' => 8,
+            'completed' => 9,
+            'delivery_on_the_way' => 10,
+            'delivered' => 11,
+            'cancelled' => 99,
+        ];
+
+        $oldStatus = $booking->status;
+        $newStatus = $request->status;
+
+        $oldStatusIdx = $statusOrder[$oldStatus] ?? 0;
+        $newStatusIdx = $statusOrder[$newStatus] ?? 0;
+
+        $data = ['status' => $newStatus];
+
+        if ($newStatus === 'completed') {
+            $data['completed_at'] = now();
+        }
+
+        $booking->update($data);
+
+        // Insert new status
+        BookingTracking::create([
+            'booking_id'  => $booking->id,
+            'status'      => $newStatus,
+            'description' => $request->description,
+            'photos'      => count($photoPaths) ? $photoPaths : null,
+            'updated_by'  => Auth::user()->name,
+        ]);
+
+        // Handle intermediate missing statuses if moving forward
+        if ($newStatus !== 'cancelled' && $oldStatus !== 'cancelled') {
+            if ($newStatusIdx > $oldStatusIdx) {
+                foreach ($statusOrder as $stat => $idx) {
+                    if ($idx > $oldStatusIdx && $idx < $newStatusIdx) {
+                        if (!BookingTracking::where('booking_id', $booking->id)->where('status', $stat)->exists()) {
+                            BookingTracking::create([
+                                'booking_id'  => $booking->id,
+                                'status'      => $stat,
+                                'description' => 'Status otomatis terlewati.',
+                                'updated_by'  => 'System',
+                            ]);
+                        }
+                    }
+                }
+            } elseif ($newStatusIdx < $oldStatusIdx) {
+                // Moving backward: delete future intermediate statuses
+                foreach ($statusOrder as $stat => $idx) {
+                    if ($idx > $newStatusIdx && $idx != 99) {
+                        BookingTracking::where('booking_id', $booking->id)->where('status', $stat)->delete();
+                    }
+                }
+            }
+        }
+
+        return back()->with('success', 'Status booking berhasil diperbarui.');
+    }
+
+    /**
+     * Add additional sparepart to a booking.
+     */
+    public function addSparepart(Request $request, Booking $booking)
+    {
+        $request->validate([
+            'sparepart_id' => 'required|exists:spareparts,id',
+            'quantity'     => 'required|integer|min:1',
+            'photos'       => 'nullable|array',
+            'photos.*'     => 'image|max:5120',
+            'work_notes'   => 'nullable|string|max:1000',
+        ]);
+
+        $sparepart = Sparepart::findOrFail($request->sparepart_id);
+        $quantity  = $request->quantity;
+        $subtotal  = $sparepart->price * $quantity;
+
+        // Attach to pivot
+        $booking->spareparts()->attach($sparepart->id, [
+            'quantity' => $quantity,
+            'price'    => $sparepart->price,
+            'subtotal' => $subtotal,
+        ]);
+
+        // Decrement stock
+        $sparepart->decrement('stock', $quantity);
+
+        // Recalculate totals
+        $booking->load('services', 'spareparts');
+        $booking->sparepart_total = $booking->spareparts->sum('pivot.subtotal');
+        $booking->grand_total     = $booking->service_total + $booking->sparepart_total + ($booking->pickup_total_cost ?? 0);
+        $booking->save();
+
+        $photoPaths = [];
+        if ($request->hasFile('photos')) {
+            foreach ($request->file('photos') as $photo) {
+                $photoPaths[] = $photo->store('bookings/tracking', 'public');
+            }
+        }
+
+        $desc = "Sparepart ditambahkan: {$sparepart->name} (x{$quantity}) — Rp " . number_format($subtotal, 0, ',', '.');
+        if ($request->work_notes) {
+            $desc .= "\nCatatan Pekerjaan: " . $request->work_notes;
+        }
+
+        BookingTracking::create([
+            'booking_id'  => $booking->id,
+            'status'      => $booking->status,
+            'description' => $desc,
+            'photos'      => count($photoPaths) ? $photoPaths : null,
+            'updated_by'  => Auth::user()->name,
+        ]);
+
+        return back()->with('success', "Sparepart {$sparepart->name} berhasil ditambahkan.");
+    }
+
+    /**
+     * Mark booking as completed (triggers financial record).
+     */
+    public function complete(Booking $booking)
+    {
+        $booking->update([
+            'status'       => 'completed',
+            'completed_at' => now(),
+        ]);
+
+        BookingTracking::create([
+            'booking_id'  => $booking->id,
+            'status'      => 'completed',
+            'description' => 'Service kendaraan telah selesai. Silakan ambil kendaraan Anda.',
+            'updated_by'  => Auth::user()->name,
+        ]);
+
+        return back()->with('success', "Booking {$booking->booking_code} ditandai selesai. Data otomatis masuk ke laporan keuangan.");
+    }
+
+    /**
+     * Cancel a booking.
+     */
+    public function cancel(Request $request, Booking $booking)
+    {
+        $request->validate([
+            'reason' => 'nullable|string|max:500',
+        ]);
+
+        $booking->update(['status' => 'cancelled']);
+
+        BookingTracking::create([
+            'booking_id'  => $booking->id,
+            'status'      => 'cancelled',
+            'description' => $request->reason ?? 'Booking dibatalkan oleh admin.',
+            'updated_by'  => Auth::user()->name,
+        ]);
+
+        return back()->with('success', "Booking {$booking->booking_code} telah dibatalkan.");
+    }
+
+    /**
+     * Send a chat message to customer.
+     */
+    public function sendMessage(Request $request, Booking $booking)
+    {
+        $request->validate([
+            'message' => 'required|string|max:1000',
+        ]);
+
+        BookingMessage::create([
+            'booking_id'  => $booking->id,
+            'sender_type' => 'admin',
+            'sender_id'   => Auth::id(),
+            'message'     => $request->message,
+        ]);
+
+        // Mark all customer messages as read
+        $booking->messages()->where('sender_type', 'user')->whereNull('read_at')->update(['read_at' => now()]);
+
+        return back()->with('success', 'Pesan terkirim.');
+    }
+
+    /**
+     * Polling endpoint: return latest messages as JSON.
+     */
+    public function getMessages(Booking $booking)
+    {
+        $messages = $booking->messages()
+            ->with('sender')
+            ->orderBy('created_at', 'asc')
+            ->get()
+            ->map(fn($m) => [
+                'id'          => $m->id,
+                'sender_type' => $m->sender_type,
+                'sender_name' => $m->sender?->name ?? 'Admin',
+                'message'     => $m->message,
+                'time'        => $m->created_at->format('H:i'),
+                'date'        => $m->created_at->diffForHumans(),
+            ]);
+
+        // Mark admin messages as read by user (admin is reading now)
+        $booking->messages()->where('sender_type', 'user')->whereNull('read_at')->update(['read_at' => now()]);
+
+        return response()->json($messages);
+    }
+
+    // ─────────────────────────────────────────────────────────
+    // Private helpers
+    // ─────────────────────────────────────────────────────────
+
+    private function getStatusCounts(): array
+    {
+        return Booking::selectRaw('status, COUNT(*) as count')
+            ->groupBy('status')
+            ->pluck('count', 'status')
+            ->toArray();
+    }
+
+    private function renderAdminPage(string $page, array $data = [])
+    {
+        $dashController = app(\App\Http\Controllers\Admin\DashboardController::class);
+        $reflection     = new \ReflectionClass($dashController);
+
+        $menuMethod = $reflection->getMethod('getAdminMenuConfig');
+        $menuMethod->setAccessible(true);
+
+        $metaMethod = $reflection->getMethod('getPageMeta');
+        $metaMethod->setAccessible(true);
+
+        return view('dashboard.admin.layout', array_merge($data, [
+            'current'     => $page === 'booking-detail' ? 'bookings' : $page,
+            'currentView' => "dashboard.admin.pages.$page",
+            'menuConfig'  => $menuMethod->invoke($dashController),
+            'pageMeta'    => $metaMethod->invoke($dashController),
+            'statCards'   => [],
+        ]));
+    }
+}

@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind variants;
+@import "../../../../vendor/filament/filament/resources/css/base.css";
+
+@config 'tailwind.config.js';
+
+/* Sidebar Dark Theme Overrides */
+.fi-sidebar {
+    @apply bg-slate-900 border-none !important;
+}
+
+.fi-sidebar-header {
+    @apply bg-slate-900 border-b border-slate-800 !important;
+}
+
+.fi-sidebar-nav {
+    @apply bg-slate-900 !important;
+}
+
+.fi-sidebar-item-button {
+    @apply text-slate-300 hover:bg-slate-800 hover:text-white transition-colors duration-200 !important;
+}
+
+.fi-sidebar-item-active > .fi-sidebar-item-button {
+    @apply bg-primary-600/10 text-primary-500 hover:bg-primary-600/20 !important;
+}
+
+.fi-sidebar-item-icon {
+    @apply text-slate-400 group-hover:text-white !important;
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-icon {
+    @apply text-primary-500 !important;
+}
+
+.fi-sidebar-group-label {
+    @apply text-slate-500 font-semibold !important;
+}
+
+.fi-sidebar-group-icon {
+    @apply text-slate-500 !important;
+}
