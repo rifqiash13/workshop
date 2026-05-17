@@ -7,135 +7,181 @@
     <title>{{ $title ?? 'Ari Motor - Bengkel Motor Terpercaya Sejak 2006' }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', sans-serif; }
+        /* === BASE RESET === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Syne', 'Manrope', sans-serif; }
+        img { max-width: 100%; }
+
+        /* === CSS VARIABLES — AriMotor Color Palette === */
         :root {
-            --primary: #f97316;
-            --primary-dark: #ea580c;
-            --primary-light: #fff7ed;
-            --black: #0b0f19;
-            --black-soft: #111827;
-            --dark-surface: #161f2d;
-            --text-dark: #0f172a;
-            --text-body: #475569;
-            --text-muted: #94a3b8;
-            --border: #e2e8f0;
-            --bg-light: #f8fafc;
-            --bg-white: #ffffff;
-            --bg-orange: #fff7ed;
-            --container: 1200px;
-            --radius-md: 16px;
-            --radius-lg: 24px;
-            --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
-            --shadow-md: 0 18px 48px rgba(15, 23, 42, 0.10);
-            --shadow-lg: 0 24px 70px rgba(2, 6, 23, 0.20);
+            /* Accent / Brand */
+            --orange:     #FF5C1A;
+            --orange-glow:#FF7A3D;
+            --orange-dim: rgba(255, 92, 26, 0.15);
+            --orange-mid: rgba(255, 92, 26, 0.35);
+
+            /* Backgrounds */
+            --bg:         #080A0F;
+            --bg2:        #0D1018;
+            --bg3:        #111520;
+            --surface:    rgba(255, 255, 255, 0.04);
+
+            /* Typography */
+            --text:       #F0F2F7;
+            --text-muted: #7A8099;
+            --text-dim:   #4A5068;
+
+            /* Semantic */
+            --green:      #4ade80;
+            --whatsapp:   #25D366;
+
+            /* Borders */
+            --border:     rgba(255, 255, 255, 0.07);
+            --border2:    rgba(255, 92, 26, 0.25);
+
+            /* Aliases for backwards compat */
+            --primary:     var(--orange);
+            --primary-dark: var(--orange-glow);
+            --container:  1200px;
         }
 
-        body { background: var(--bg-white); color: var(--text-dark); line-height: 1.6; font-family: 'Inter', sans-serif !important; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', sans-serif !important; }
+        /* === NAVBAR === */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(10, 12, 16, 0.92);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .nav-logo {
+            text-decoration: none;
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-links > li > a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            transition: all .2s ease;
+            white-space: nowrap;
+        }
+        .nav-links > li > a:hover { color: white; background: rgba(255,255,255,0.06); }
+        .nav-links > li > a.active { color: #f97316; background: rgba(249,115,22,0.1); }
 
-        .lp-container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
-        .lp-section { padding: 100px 0; }
-        .lp-hero { 
-            background: linear-gradient(135deg, #0b1120 0%, #0f172a 45%, #111827 100%);
+        /* === NAV BUTTONS === */
+        .nav-outline {
+            border: 1px solid rgba(255,255,255,0.15);
             color: white;
-            padding: 120px 0 80px;
-            position: relative;
-            overflow: hidden;
+            padding: 9px 20px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .25s;
+            white-space: nowrap;
         }
-        .lp-hero::after {
-            content: ''; position: absolute; top: -50%; right: -20%; width: 60%; height: 150%;
-            background: radial-gradient(circle, rgba(249, 115, 22, 0.12) 0%, transparent 70%);
-            pointer-events: none;
+        .nav-outline:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.25); }
+        .nav-cta {
+            background: var(--primary);
+            color: white;
+            padding: 9px 20px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(249,115,22,0.3);
+            transition: .25s;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
+        .nav-cta:hover { background: #fb923c; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(249,115,22,0.4); }
 
-        .lp-badge {
-            display: inline-block; padding: 8px 20px; background: rgba(249, 115, 22, 0.12);
-            color: var(--primary); border-radius: 99px; font-weight: 700; font-size: 13px;
-            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px;
+        /* Profile dropdown */
+        .nav-dropdown-item:hover { background: rgba(255,255,255,0.06) !important; color: #fff !important; }
+        .nav-logout-btn {
+            background: none; border: none; color: #f87171; font-size: 14px;
+            font-weight: 600; padding: 8px 16px; cursor: pointer; border-radius: 999px;
+            transition: background 0.2s; width: 100%; text-align: left;
         }
-        .lp-hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.1; margin-bottom: 32px; letter-spacing: -0.04em; }
+        .nav-logout-btn:hover { background: rgba(239,68,68,0.08); }
 
-        /* Navbar */
-        .site-header { position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(14px); background: rgba(11, 15, 25, 0.88); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-        .navbar { max-width: var(--container); margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-        .nav-logo { text-decoration: none; font-size: 20px; font-weight: 700; color: #ffffff; font-family: 'Manrope', sans-serif !important; }
-        .nav-links { list-style: none; display: flex; align-items: center; gap: 8px; }
-        .nav-links > li > a { text-decoration: none; color: #cbd5e1; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: all .25s ease; white-space: nowrap; }
-        .nav-links > li > a:hover, .nav-links > li > a.active { color: white; background: rgba(255, 255, 255, 0.06); }
-
-        /* Buttons */
-        .btn-primary, .lp-btn-primary { 
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;
-            padding: 12px 28px; border-radius: 999px; font-weight: 600; transition: all .25s ease;
-            display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: none; font-size: 14px;
-            box-shadow: 0 12px 32px rgba(249, 115, 22, 0.28); cursor: pointer;
+        /* === SHARED UTILITIES === */
+        .lp-container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+        .lp-section { padding: 96px 0; }
+        .btn-primary, .lp-btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 12px 28px;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: all .25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            border: none;
+            font-size: 14px;
+            box-shadow: 0 12px 32px rgba(249,115,22,0.28);
+            cursor: pointer;
         }
-        .btn-primary:hover, .lp-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(249, 115, 22, 0.32); }
-        .nav-outline { border: 1px solid rgba(255,255,255,0.12); color: white; padding: 7px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; transition: .25s; }
-        .nav-outline:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); }
-        .nav-cta { background: var(--primary); color: white; padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 6px 18px rgba(249,115,22,0.22); transition: .25s; }
-        .nav-cta:hover { background: var(--primary-dark); transform: scale(1.02); }
-        .nav-logout-btn { background: none; border: none; color: #ef4444; font-size: 14px; font-weight: 600; padding: 10px 14px; cursor: pointer; border-radius: 999px; }
-        .nav-logout-btn:hover { background: rgba(239, 68, 68, 0.08); }
+        .btn-primary:hover, .lp-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(249,115,22,0.35); }
 
-        /* Cards */
-        .lp-card { background: white; border-radius: 24px; padding: 32px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: .3s ease; height: 100%; }
-        .lp-card:hover { transform: translateY(-8px); border-color: var(--primary-light); box-shadow: var(--shadow-md); }
+        /* === ALERTS === */
+        .alert-success { background: rgba(34,197,94,0.1); border-left: 3px solid #22c55e; color: #86efac; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+        .alert-error { background: rgba(239,68,68,0.1); border-left: 3px solid #ef4444; color: #fca5a5; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; }
 
-        /* Alerts */
-        .alert-success { background: #f0fdf4; border-left: 4px solid #22c55e; color: #166534; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; }
-        .alert-error { background: #fef2f2; border-left: 4px solid #ef4444; color: #991b1b; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+        /* === FOOTER === */
+        .footer { background: #090b0e; color: #64748b; padding: 72px 0 32px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer a { color: #64748b; text-decoration: none; transition: color .2s; }
+        .footer a:hover { color: #f1f5f9; }
 
-        /* Footer */
-        .footer { background: #0f172a; color: #94a3b8; padding: 80px 0 40px; border-top: 1px solid rgba(255,255,255,0.06); }
-        .footer a { color: #94a3b8; text-decoration: none; transition: .2s; }
-        .footer a:hover { color: white; }
-
-        /* Mobile Menu */
-        .nav-menu-btn { display: none; background: none; border: none; color: white; font-size: 28px; cursor: pointer; }
-        .mobile-menu { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0b1120; z-index: 2000; padding: 80px 24px; }
-        .mobile-menu.active { display: block; }
-        .mobile-menu-inner { display: flex; flex-direction: column; gap: 24px; align-items: center; }
-        .mobile-menu a { color: white; font-size: 20px; text-decoration: none; font-weight: 600; width: 100%; text-align: center; padding: 15px; border-radius: 12px; }
-        .mobile-menu a.active { background: rgba(249, 115, 22, 0.1); color: var(--primary); }
-        .mobile-cta { background: var(--primary); color: white !important; font-weight: 700; box-shadow: 0 10px 25px rgba(249,115,22,0.3); }
+        /* === MOBILE MENU BUTTON === */
+        .nav-menu-btn { display: none; background: none; border: none; color: white; cursor: pointer; padding: 8px; border-radius: 10px; transition: background 0.2s; }
+        .nav-menu-btn:hover { background: rgba(255,255,255,0.08); }
 
         @media (max-width: 900px) {
             .nav-links { display: none; }
-            .nav-menu-btn { display: block; }
+            .nav-menu-btn { display: flex; align-items: center; justify-content: center; }
         }
-
-        /* Mobile font normalization */
-        @media (max-width: 640px) {
-            .lp-hero { padding: 80px 0 60px; }
-            .lp-badge { font-size: 11px; padding: 6px 14px; }
-            .lp-section { padding: 60px 0; }
-            .mobile-menu a { font-size: 16px; padding: 12px; }
-            footer h3 { font-size: 18px !important; }
-            footer h4 { font-size: 13px !important; }
-            footer p  { font-size: 13px !important; }
+        @media (max-width: 768px) {
+            .lp-section { padding: 64px 0; }
         }
-
-        /* Profile Dropdown Item Hover */
-        .nav-dropdown-item:hover {
-            background: rgba(255, 255, 255, 0.06) !important;
-            color: #ffffff !important;
-        }
-        .nav-dropdown-item:hover span:first-child {
-            opacity: 0.9;
-        }
-
     </style>
     @stack('styles')
 </head>
-<body>
-    <header class="site-header">
+<body class="antialiased" style="background: #0a0c10; color: #f1f5f9;" x-data="{ mobileMenuOpen: false }">
+    <header class="site-header relative z-[1000]">
         <nav class="navbar">
             <a href="{{ route('home') }}" class="nav-logo">
                 <span style="color:var(--primary)">Ari</span>Motor
@@ -278,33 +324,48 @@
                 @endauth
             </ul>
 
-            <button class="nav-menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+            <button class="nav-menu-btn" @click="mobileMenuOpen = !mobileMenuOpen">
+                <svg x-show="!mobileMenuOpen" class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg x-show="mobileMenuOpen" style="display: none;" class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
         </nav>
 
-        <div class="mobile-menu" id="mobileMenu">
-            <div class="mobile-menu-inner">
-                <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
-                <a href="{{ route('services') }}" class="{{ request()->routeIs('services') ? 'active' : '' }}">Layanan</a>
-                <a href="{{ route('booking.track.search') }}" class="{{ request()->routeIs('booking.track.*') ? 'active' : '' }}">Tracking</a>
-                <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Kontak</a>
-                @auth
-                    @if(auth()->user()->isAdmin())
-                        <a href="{{ route('admin.dashboard') }}" class="mobile-cta">Dashboard Admin</a>
+        <!-- Mobile Menu Dropdown Panel -->
+        <div x-show="mobileMenuOpen"
+             x-collapse
+             class="lg:hidden px-4 pb-4 absolute left-0 right-0 top-[100%] shadow-lg shadow-black/10 z-[1010]"
+             style="display: none;">
+            
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden flex flex-col p-2 space-y-1">
+                <a href="{{ route('home') }}" class="block px-4 py-3 text-sm font-semibold text-slate-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl transition-colors {{ request()->routeIs('home') ? 'bg-orange-50 text-orange-500' : '' }} no-underline" @click="mobileMenuOpen = false">Beranda</a>
+                <a href="{{ route('services') }}" class="block px-4 py-3 text-sm font-semibold text-slate-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl transition-colors {{ request()->routeIs('services') ? 'bg-orange-50 text-orange-500' : '' }} no-underline" @click="mobileMenuOpen = false">Layanan</a>
+                <a href="{{ route('booking.track.search') }}" class="block px-4 py-3 text-sm font-semibold text-slate-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl transition-colors {{ request()->routeIs('booking.track.*') ? 'bg-orange-50 text-orange-500' : '' }} no-underline" @click="mobileMenuOpen = false">Tracking</a>
+                <a href="{{ route('contact') }}" class="block px-4 py-3 text-sm font-semibold text-slate-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl transition-colors {{ request()->routeIs('contact') ? 'bg-orange-50 text-orange-500' : '' }} no-underline" @click="mobileMenuOpen = false">Kontak</a>
+                
+                <div class="pt-2 mt-1 border-t border-slate-100 space-y-2">
+                    @auth
+                        @if(auth()->user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" class="block w-full rounded-xl bg-orange-500 px-4 py-3 text-center text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-orange-600 no-underline">Dashboard Admin</a>
+                        @else
+                            <a href="{{ route('user.dashboard') }}" class="block w-full rounded-xl bg-orange-500 px-4 py-3 text-center text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-orange-600 no-underline">Dashboard Saya</a>
+                        @endif
+                        <form method="POST" action="{{ route('logout') }}" class="w-full m-0">
+                            @csrf
+                            <button type="submit" class="w-full rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-center text-sm font-bold text-red-500 transition-all hover:bg-red-100 cursor-pointer">Logout</button>
+                        </form>
                     @else
-                        <a href="{{ route('user.dashboard') }}" class="mobile-cta">Dashboard Saya</a>
-                    @endif
-                    <form method="POST" action="{{ route('logout') }}" style="width:100%;">
-                        @csrf
-                        <button type="submit" class="mobile-menu" style="background:none; border:1px solid #ef4444; color:#ef4444; display:block; width:100%; padding:15px; border-radius:12px; font-weight:600; cursor:pointer;">Logout</button>
-                    </form>
-                @else
-                    <a href="{{ route('login') }}">Masuk</a>
-                    <a href="{{ route('register') }}" class="mobile-cta">Daftar</a>
-                @endauth
-                <button onclick="toggleMobileMenu()" style="margin-top:20px; color:#64748b; background:none; border:none; font-size:16px; font-weight:600;">Tutup Menu</button>
+                        <a href="{{ route('login') }}" class="block px-4 py-3 text-sm font-semibold text-slate-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl transition-colors text-center no-underline">Masuk</a>
+                        <a href="{{ route('register') }}" class="block w-full rounded-xl bg-orange-500 px-4 py-3 text-center text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-orange-600 no-underline">Daftar</a>
+                    @endauth
+                </div>
             </div>
         </div>
     </header>
+
 
     <main>
         @if(session('success'))
@@ -346,10 +407,39 @@
     </footer>
 
     <script>
-        function toggleMobileMenu() {
-            document.getElementById('mobileMenu').classList.toggle('active');
-        }
+        // Scroll Reveal Animation — fires immediately for in-viewport elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const revealEls = document.querySelectorAll('.reveal');
+
+            const observer = new IntersectionObserver(
+                function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            // Use delay if set via inline style transition-delay
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+            );
+
+            revealEls.forEach(function(el) {
+                observer.observe(el);
+            });
+
+            // Immediate check for anything already in viewport
+            setTimeout(function() {
+                revealEls.forEach(function(el) {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        el.classList.add('visible');
+                    }
+                });
+            }, 50);
+        });
     </script>
     @stack('scripts')
 </body>
 </html>
+

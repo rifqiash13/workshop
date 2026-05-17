@@ -1,74 +1,40 @@
-<!-- FAQ -->
-<section class="lp-section" style="background: #ffffff;">
+<!-- FAQ Dark Theme -->
+<section class="lp-section" style="background: var(--bg-base, #0f1117);">
     <div class="lp-container">
-        <div class="section-header">
-            <div class="label">FAQ</div>
-            <h2>Pertanyaan yang Sering Ditanyakan</h2>
-            <p>
-                Informasi singkat yang membantu pelanggan memahami proses service, estimasi waktu, dan layanan yang tersedia.
-            </p>
+        <div class="section-header-centered reveal" style="margin-bottom: 48px;">
+            <div class="section-label">FAQ</div>
+            <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
+            <p class="section-desc" style="margin: 0 auto;">Informasi singkat yang membantu pelanggan memahami proses service, estimasi waktu, dan layanan yang tersedia.</p>
         </div>
 
-        <div class="faq-wrap" x-data="{ open: 1 }" style="display: flex; flex-direction: column; gap: 14px;">
-            <div class="lp-card faq-item" @click="open = open === 1 ? null : 1">
-                <div class="faq-question">
-                    <span>Apakah harus booking dulu sebelum datang?</span>
-                    <div class="faq-icon" :style="open === 1 ? 'transform: rotate(45deg); background:#f97316; color:white;' : ''">+</div>
-                </div>
-                <div class="faq-answer" x-show="open === 1" x-collapse>
-                    <p>
-                        Tidak wajib. Anda tetap bisa datang langsung ke bengkel. Namun, booking online membantu Anda mendapatkan slot waktu yang lebih pasti dan mengurangi waktu tunggu.
-                    </p>
-                </div>
-            </div>
+        <div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;" x-data="{ open: 1 }">
 
-            <div class="lp-card faq-item" @click="open = open === 2 ? null : 2">
-                <div class="faq-question">
-                    <span>Berapa lama waktu pengerjaan service?</span>
-                    <div class="faq-icon" :style="open === 2 ? 'transform: rotate(45deg); background:#f97316; color:white;' : ''">+</div>
-                </div>
-                <div class="faq-answer" x-show="open === 2" x-collapse>
-                    <p>
-                        Waktu pengerjaan tergantung jenis service. Service ringan biasanya sekitar 15–30 menit, service besar 1–2 jam, sedangkan overhaul dapat memakan waktu 1–3 hari kerja.
-                    </p>
-                </div>
-            </div>
+            @php
+            $faqs = [
+                [1, 'Apakah harus booking dulu sebelum datang?', 'Tidak wajib. Anda tetap bisa datang langsung ke bengkel. Namun, booking online membantu Anda mendapatkan slot waktu yang lebih pasti dan mengurangi waktu tunggu.'],
+                [2, 'Berapa lama waktu pengerjaan service?', 'Waktu pengerjaan tergantung jenis service. Service ringan biasanya sekitar 15–30 menit, service besar 1–2 jam, sedangkan overhaul dapat memakan waktu 1–3 hari kerja.'],
+                [3, 'Apakah ada garansi service?', 'Ya, semua service di Ari Motor bergaransi. Jika setelah service masih ada kendala yang terkait dengan pengerjaan, silakan kembali dan tim kami akan menanganinya tanpa biaya tambahan.'],
+                [4, 'Apakah bisa antar jemput motor?', 'Bisa. Kami menyediakan layanan antar jemput motor di area Jakarta Barat. Cukup informasikan kebutuhan tersebut saat booking dan tim kami akan mengatur penjemputannya.'],
+                [5, 'Merek motor apa saja yang bisa diservis?', 'Kami melayani berbagai merek motor seperti Honda, Yamaha, Suzuki, Kawasaki, dan lainnya. Dengan pengalaman panjang, kami siap menangani beragam kebutuhan service motor harian.'],
+            ];
+            @endphp
 
-            <div class="lp-card faq-item" @click="open = open === 3 ? null : 3">
-                <div class="faq-question">
-                    <span>Apakah ada garansi service?</span>
-                    <div class="faq-icon" :style="open === 3 ? 'transform: rotate(45deg); background:#f97316; color:white;' : ''">+</div>
+            @foreach($faqs as [$idx, $q, $a])
+            <div class="reveal" style="border-radius: 16px; background: #161b26; border: 1px solid rgba(255,255,255,0.07); overflow: hidden; cursor: pointer; transition: border-color 0.25s ease;"
+                 @click="open = open === {{ $idx }} ? null : {{ $idx }}"
+                 :style="open === {{ $idx }} ? 'border-color: rgba(249,115,22,0.25);' : ''">
+                <div style="padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+                    <span style="font-size: 15px; font-weight: 600; color: #f1f5f9; line-height: 1.5;">{{ $q }}</span>
+                    <div style="width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 300; flex-shrink: 0; transition: all 0.25s ease; color: #f97316; border: 1px solid rgba(249,115,22,0.2); background: rgba(249,115,22,0.08);"
+                         :style="open === {{ $idx }} ? 'transform: rotate(45deg); background: #f97316; color: white; border-color: #f97316;' : ''">+</div>
                 </div>
-                <div class="faq-answer" x-show="open === 3" x-collapse>
-                    <p>
-                        Ya, semua service di Ari Motor bergaransi. Jika setelah service masih ada kendala yang terkait dengan pengerjaan, silakan kembali dan tim kami akan menanganinya.
-                    </p>
-                </div>
-            </div>
-
-            <div class="lp-card faq-item" @click="open = open === 4 ? null : 4">
-                <div class="faq-question">
-                    <span>Apakah bisa antar jemput motor?</span>
-                    <div class="faq-icon" :style="open === 4 ? 'transform: rotate(45deg); background:#f97316; color:white;' : ''">+</div>
-                </div>
-                <div class="faq-answer" x-show="open === 4" x-collapse>
-                    <p>
-                        Bisa. Kami menyediakan layanan antar jemput motor. Anda cukup menginformasikan kebutuhan tersebut saat booking dan tim kami akan mengatur penjemputannya.
-                    </p>
+                <div x-show="open === {{ $idx }}" x-collapse>
+                    <div style="padding: 0 24px 20px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 16px;">
+                        <p style="margin: 0; font-size: 14px; color: #94a3b8; line-height: 1.8;">{{ $a }}</p>
+                    </div>
                 </div>
             </div>
-
-            <div class="lp-card faq-item" @click="open = open === 5 ? null : 5">
-                <div class="faq-question">
-                    <span>Merek motor apa saja yang bisa diservis?</span>
-                    <div class="faq-icon" :style="open === 5 ? 'transform: rotate(45deg); background:#f97316; color:white;' : ''">+</div>
-                </div>
-                <div class="faq-answer" x-show="open === 5" x-collapse>
-                    <p>
-                        Kami melayani berbagai merek motor seperti Honda, Yamaha, Suzuki, Kawasaki, dan lainnya. Dengan pengalaman panjang, kami siap menangani beragam kebutuhan service motor harian.
-                    </p>
-                </div>
-            </div>
+            @endforeach
         </div>
     </div>
 </section>

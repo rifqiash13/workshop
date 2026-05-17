@@ -1,77 +1,68 @@
-<!-- Testimonials -->
-<section class="lp-section" style="background: #f8fafc;">
+<!-- Testimonials Section -->
+<section class="lp-section testimonials-section">
     <div class="lp-container">
-        <div class="section-header">
-            <div class="label">Testimoni</div>
-            <h2>Kepercayaan Pelanggan adalah Prioritas Kami</h2>
-            <p>
-                Pengalaman pelanggan menjadi bukti bahwa pelayanan yang cepat, jujur, dan berkualitas selalu memberikan hasil terbaik.
-            </p>
-        </div>
+        <div class="testimonials-layout">
+            <!-- Left: Stats -->
+            <div class="reveal">
+                <div class="section-label">Dipercaya Ribuan Pelanggan</div>
+                <h2 class="section-title">Kualitas yang Sudah Teruji Sejak 2006</h2>
+                <p class="section-desc">Ari Motor telah melayani ratusan pelanggan setia di Jakarta Barat. Kepercayaan Anda adalah prioritas utama kami dalam setiap pekerjaan yang kami lakukan.</p>
 
-        <div class="testimonial-grid">
-            <div class="lp-card testimonial-card">
-                <div class="testimonial-stars">
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                </div>
-
-                <p class="testimonial-text">
-                    "Service cepat dan hasilnya memuaskan. Motor saya jadi lebih enak dipakai lagi. Sudah langganan dari tahun 2015 dan selalu puas dengan hasil pengerjaannya."
-                </p>
-
-                <div class="testimonial-user">
-                    <div class="testimonial-avatar" style="background: #0f172a;">BR</div>
-                    <div>
-                        <div class="testimonial-name">Budi Raharjo</div>
-                        <div class="testimonial-role">Pelanggan Setia</div>
+                <div class="stats-grid-2x2">
+                    <div class="stat-big-card">
+                        <div class="val">500+</div>
+                        <div class="lbl">Pelanggan aktif</div>
+                    </div>
+                    <div class="stat-big-card">
+                        <div class="val">20+</div>
+                        <div class="lbl">Tahun berpengalaman</div>
+                    </div>
+                    <div class="stat-big-card">
+                        <div class="val">100%</div>
+                        <div class="lbl">Garansi pekerjaan</div>
+                    </div>
+                    <div class="stat-big-card">
+                        <div class="val">4.9★</div>
+                        <div class="lbl">Rating pelanggan</div>
                     </div>
                 </div>
             </div>
 
-            <div class="lp-card testimonial-card">
-                <div class="testimonial-stars">
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                </div>
-
-                <p class="testimonial-text">
-                    "Harga sangat bersahabat and transparan. Teknisi juga ramah dan menjelaskan kondisi motor dengan detail. Pelayanannya terasa profesional."
-                </p>
-
-                <div class="testimonial-user">
-                    <div class="testimonial-avatar" style="background: #f97316;">AS</div>
-                    <div>
-                        <div class="testimonial-name">Andi Saputra</div>
-                        <div class="testimonial-role">Pelanggan Baru</div>
+            <!-- Right: Reviews -->
+            <div class="review-stack">
+                <div class="dark-card review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Sudah 3 tahun servis di Ari Motor, pelayanan selalu konsisten bagus. Teknisinya jujur dan transparan soal kondisi motor. Tidak pernah ada biaya tak terduga."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar" style="background: linear-gradient(135deg, #f97316, #c2410c);">RH</div>
+                        <div>
+                            <div class="reviewer-name">Rudi Hartono</div>
+                            <div class="reviewer-vehicle">Honda PCX 160 — Pelanggan 3 tahun</div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="lp-card testimonial-card">
-                <div class="testimonial-stars">
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
-                    <span>&#9733;</span>
+                <div class="dark-card review-card reveal" style="transition-delay: 0.1s;">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Layanan antar jemput sangat membantu karena saya kerja dari pagi. Motor dijemput pagi, sore sudah diantar balik dalam kondisi prima. Sangat recommended!"</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">SA</div>
+                        <div>
+                            <div class="reviewer-name">Siti Aisyah</div>
+                            <div class="reviewer-vehicle">Yamaha NMAX — Pelanggan 2 tahun</div>
+                        </div>
+                    </div>
                 </div>
 
-                <p class="testimonial-text">
-                    "Fitur booking online dan tracking sangat membantu. Saya tidak perlu menunggu lama di bengkel dan bisa memantau kapan motor selesai langsung dari HP."
-                </p>
-
-                <div class="testimonial-user">
-                    <div class="testimonial-avatar" style="background: #0f172a;">DW</div>
-                    <div>
-                        <div class="testimonial-name">Dewi Wulandari</div>
-                        <div class="testimonial-role">Pelanggan Setia</div>
+                <div class="dark-card review-card reveal" style="transition-delay: 0.2s;">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Harga sangat reasonable, spare part jelas merk dan harganya. Tidak ada mark-up tersembunyi. Live tracking-nya juga mantap, bisa pantau dari kantor."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar" style="background: linear-gradient(135deg, #22c55e, #15803d);">BP</div>
+                        <div>
+                            <div class="reviewer-name">Budi Prasetyo</div>
+                            <div class="reviewer-vehicle">Kawasaki KLX 150 — Pelanggan 1 tahun</div>
+                        </div>
                     </div>
                 </div>
             </div>
