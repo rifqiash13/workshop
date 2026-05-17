@@ -16,7 +16,7 @@
                 </h1>
 
                 <p class="hero-desc">
-                    {{ $settings['workshop_description'] ?? 'Dengan pengalaman lebih dari 20 tahun, Ari Motor melayani berbagai jenis perbaikan dan perawatan motor. Teknisi bersertifikat, spare part OEM, dan layanan antar jemput untuk kenyamanan Anda.' }}
+                    {{ $settings['workshop_description'] ?? 'Dengan pengalaman lebih dari 20 tahun, Ari Motor melayani berbagai jenis perbaikan dan perawatan motor. Teknisi Berpengalama, spare part OEM, dan layanan antar jemput untuk kenyamanan Anda.' }}
                 </p>
 
                 <div class="hero-actions">
@@ -31,7 +31,7 @@
                 </div>
 
                 <div class="hero-points">
-                    <span class="hero-point">Teknisi Bersertifikat</span>
+                    <span class="hero-point">Teknisi Berpengalaman</span>
                     <span class="hero-point">Spare Part OEM</span>
                     <span class="hero-point">Antar Jemput</span>
                 </div>

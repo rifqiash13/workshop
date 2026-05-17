@@ -14,7 +14,8 @@
     <style>
         /* === BASE RESET === */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'DM Sans', 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        body { font-family: 'DM Sans', 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        html { overflow-x: hidden; }
         h1, h2, h3, h4, h5, h6 { font-family: 'Syne', 'Manrope', sans-serif; }
         img { max-width: 100%; }
 
@@ -337,34 +338,83 @@
         <!-- Mobile Menu Dropdown Panel -->
         <div x-show="mobileMenuOpen"
              x-collapse
-             class="lg:hidden px-4 pb-4 absolute left-0 right-0 top-[100%] shadow-lg shadow-black/10 z-[1010]"
+             class="lg:hidden absolute left-0 right-0 top-[100%] z-[1010]"
              style="display: none;">
-            
-            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden flex flex-col p-2 space-y-1">
-                <a href="{{ route('home') }}" class="block px-4 py-3 text-sm font-semibold text-slate-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl transition-colors {{ request()->routeIs('home') ? 'bg-orange-50 text-orange-500' : '' }} no-underline" @click="mobileMenuOpen = false">Beranda</a>
-                <a href="{{ route('services') }}" class="block px-4 py-3 text-sm font-semibold text-slate-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl transition-colors {{ request()->routeIs('services') ? 'bg-orange-50 text-orange-500' : '' }} no-underline" @click="mobileMenuOpen = false">Layanan</a>
-                <a href="{{ route('booking.track.search') }}" class="block px-4 py-3 text-sm font-semibold text-slate-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl transition-colors {{ request()->routeIs('booking.track.*') ? 'bg-orange-50 text-orange-500' : '' }} no-underline" @click="mobileMenuOpen = false">Tracking</a>
-                <a href="{{ route('contact') }}" class="block px-4 py-3 text-sm font-semibold text-slate-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl transition-colors {{ request()->routeIs('contact') ? 'bg-orange-50 text-orange-500' : '' }} no-underline" @click="mobileMenuOpen = false">Kontak</a>
-                
-                <div class="pt-2 mt-1 border-t border-slate-100 space-y-2">
+            <div style="
+                background: #0D1018;
+                border-top: 1px solid rgba(255,255,255,0.06);
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+                padding: 16px 20px 20px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            ">
+                <!-- Nav Links -->
+                <nav style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px;">
+                    <a href="{{ route('home') }}"
+                       @click="mobileMenuOpen = false"
+                       style="display: block; padding: 12px 16px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.2s;
+                              {{ request()->routeIs('home') ? 'background: rgba(255,92,26,0.12); color: #FF5C1A;' : 'color: #F0F2F7;' }}"
+                       onmouseover="if(!this.style.background.includes('FF5C1A')) { this.style.background='rgba(255,255,255,0.05)'; }"
+                       onmouseout="if(!this.style.background.includes('FF5C1A')) { this.style.background=''; }">
+                        Beranda
+                    </a>
+                    <a href="{{ route('services') }}"
+                       @click="mobileMenuOpen = false"
+                       style="display: block; padding: 12px 16px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.2s;
+                              {{ request()->routeIs('services') ? 'background: rgba(255,92,26,0.12); color: #FF5C1A;' : 'color: #F0F2F7;' }}">
+                        Layanan
+                    </a>
+                    <a href="{{ route('booking.track.search') }}"
+                       @click="mobileMenuOpen = false"
+                       style="display: block; padding: 12px 16px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.2s;
+                              {{ request()->routeIs('booking.track.*') ? 'background: rgba(255,92,26,0.12); color: #FF5C1A;' : 'color: #F0F2F7;' }}">
+                        Tracking
+                    </a>
+                    <a href="{{ route('contact') }}"
+                       @click="mobileMenuOpen = false"
+                       style="display: block; padding: 12px 16px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.2s;
+                              {{ request()->routeIs('contact') ? 'background: rgba(255,92,26,0.12); color: #FF5C1A;' : 'color: #F0F2F7;' }}">
+                        Kontak
+                    </a>
+                </nav>
+
+                <!-- Divider -->
+                <div style="height: 1px; background: rgba(255,255,255,0.07); margin-bottom: 16px;"></div>
+
+                <!-- Auth Actions -->
+                <div style="display: flex; flex-direction: column; gap: 10px;">
                     @auth
                         @if(auth()->user()->isAdmin())
-                            <a href="{{ route('admin.dashboard') }}" class="block w-full rounded-xl bg-orange-500 px-4 py-3 text-center text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-orange-600 no-underline">Dashboard Admin</a>
+                            <a href="{{ route('admin.dashboard') }}"
+                               style="display: block; width: 100%; padding: 13px 16px; border-radius: 12px; background: #FF5C1A; color: white; font-size: 15px; font-weight: 700; text-decoration: none; text-align: center; box-shadow: 0 6px 20px rgba(255,92,26,0.3);">
+                                Dashboard Admin
+                            </a>
                         @else
-                            <a href="{{ route('user.dashboard') }}" class="block w-full rounded-xl bg-orange-500 px-4 py-3 text-center text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-orange-600 no-underline">Dashboard Saya</a>
+                            <a href="{{ route('user.dashboard') }}"
+                               style="display: block; width: 100%; padding: 13px 16px; border-radius: 12px; background: #FF5C1A; color: white; font-size: 15px; font-weight: 700; text-decoration: none; text-align: center; box-shadow: 0 6px 20px rgba(255,92,26,0.3);">
+                                Dashboard Saya
+                            </a>
                         @endif
-                        <form method="POST" action="{{ route('logout') }}" class="w-full m-0">
+                        <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
                             @csrf
-                            <button type="submit" class="w-full rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-center text-sm font-bold text-red-500 transition-all hover:bg-red-100 cursor-pointer">Logout</button>
+                            <button type="submit" style="width: 100%; padding: 13px 16px; border-radius: 12px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); color: #f87171; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s;">
+                                Logout
+                            </button>
                         </form>
                     @else
-                        <a href="{{ route('login') }}" class="block px-4 py-3 text-sm font-semibold text-slate-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl transition-colors text-center no-underline">Masuk</a>
-                        <a href="{{ route('register') }}" class="block w-full rounded-xl bg-orange-500 px-4 py-3 text-center text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-orange-600 no-underline">Daftar</a>
+                        <a href="{{ route('login') }}"
+                           style="display: block; width: 100%; padding: 13px 16px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #F0F2F7; font-size: 15px; font-weight: 600; text-decoration: none; text-align: center;">
+                            Masuk
+                        </a>
+                        <a href="{{ route('register') }}"
+                           style="display: block; width: 100%; padding: 13px 16px; border-radius: 12px; background: #FF5C1A; color: white; font-size: 15px; font-weight: 700; text-decoration: none; text-align: center; box-shadow: 0 6px 20px rgba(255,92,26,0.3);">
+                            Daftar Sekarang
+                        </a>
                     @endauth
                 </div>
             </div>
         </div>
     </header>
+
 
 
     <main>
@@ -379,7 +429,7 @@
 
     <footer class="footer">
         <div class="lp-container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 60px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 48px;">
                 <div>
                     <h3 style="color:white; font-size: 24px; font-weight: 800; margin-bottom: 24px;"><span style="color:var(--primary)">Ari</span>Motor</h3>
                     <p style="line-height: 1.8; margin-bottom: 24px;">Bengkel spesialis motor terpercaya sejak 2006. Kami berikan layanan servis terbaik untuk menjaga performa kendaraan Anda tetap prima.</p>

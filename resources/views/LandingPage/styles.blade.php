@@ -57,6 +57,12 @@
         background-color: var(--bg);
         color: var(--text);
         -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    html {
+        overflow-x: hidden;
     }
 
     h1, h2, h3, h4, h5, h6 {
@@ -98,6 +104,8 @@
     .lp-container {
         max-width: var(--container);
         margin: 0 auto;
+        padding: 0 24px;
+        width: 100%;
     }
 
     .section-label {
@@ -857,8 +865,10 @@
     }
 
     /* ================================================================
-       RESPONSIVE
+       RESPONSIVE — COMPREHENSIVE MOBILE FIXES
        ================================================================ */
+
+    /* === Tablet (≤ 1100px) === */
     @media (max-width: 1100px) {
         .feature-grid { grid-template-columns: repeat(2, 1fr); }
         .process-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 0; }
@@ -866,27 +876,101 @@
         .testimonials-layout { grid-template-columns: 1fr; }
         .service-grid { grid-template-columns: repeat(2, 1fr); }
         .contact-3col { grid-template-columns: repeat(2, 1fr); }
+        .hero-panel { padding: 24px; }
     }
 
+    /* === Mobile (≤ 768px) === */
     @media (max-width: 768px) {
-        .lp-hero { padding: 100px 20px 60px; min-height: auto; }
-        .lp-hero-grid { grid-template-columns: 1fr; gap: 48px; }
-        .lp-section { padding: 64px 20px; }
-        .hero-h1 { font-size: 60px; }
-        .hero-actions { flex-direction: column; }
-        .hero-actions a { width: 100%; justify-content: center; }
-        .feature-grid { grid-template-columns: 1fr; }
-        .service-grid { grid-template-columns: 1fr; }
-        .process-grid { grid-template-columns: 1fr; gap: 32px; }
-        .services-header { flex-direction: column; align-items: flex-start; }
-        .contact-3col { grid-template-columns: 1fr !important; }
-        .contact-2col { grid-template-columns: 1fr !important; }
+        /* Base */
+        .lp-section    { padding: 64px 0; }
+        .lp-container  { padding: 0 20px; }
+
+        /* Hero */
+        .lp-hero       { padding: 96px 0 56px; min-height: auto; }
+        .lp-hero > .lp-container { padding: 0 20px; }
+        .lp-hero-grid  { grid-template-columns: 1fr; gap: 40px; }
+        .hero-h1       { font-size: 56px; }
+        .hero-desc     { font-size: 15px; }
+        .hero-actions  { flex-direction: column; gap: 10px; }
+        .hero-actions a, .hero-actions button {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-points   { gap: 14px; flex-wrap: wrap; }
+        .hero-point    { font-size: 12px; }
+
+        /* Hero Panel */
+        .hero-panel    { padding: 22px 18px; border-radius: 20px; }
+        .hero-panel-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+        .hero-panel-title { font-size: 16px; }
+        .hero-status   { align-self: flex-start; font-size: 11px; padding: 6px 12px; }
+        .hero-stats    { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .hero-stat-card { padding: 16px 12px; }
+        .hero-stat-card .num { font-size: 28px; }
+        .hero-stat-card .label { font-size: 11px; }
+
+        /* Sections */
+        .section-title { font-size: clamp(26px, 7vw, 38px); }
+        .feature-grid  { grid-template-columns: 1fr; gap: 14px; }
+        .service-grid  { grid-template-columns: 1fr; }
+        .services-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+        .services-header .btn-ghost-dark { width: 100%; justify-content: center; }
+
+        /* Process */
+        .process-grid  { grid-template-columns: repeat(2, 1fr); gap: 36px 20px; }
+        .step-number   { width: 64px; height: 64px; font-size: 22px; }
+
+        /* Testimonials */
+        .testimonials-layout { grid-template-columns: 1fr; gap: 40px; }
+        .stats-grid-2x2 { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 28px; }
+        .stat-big-card .val { font-size: 30px; }
+
+        /* CTA */
+        .cta-section   { padding: 80px 0; }
+        .cta-section h2 { font-size: clamp(28px, 6vw, 42px); }
+        .cta-buttons   { flex-direction: column; align-items: center; }
+        .cta-buttons a, .cta-buttons button {
+            width: 100%;
+            max-width: 340px;
+            justify-content: center;
+        }
+
+        /* Contact */
+        .contact-3col  { grid-template-columns: 1fr !important; }
+        .contact-2col  { grid-template-columns: 1fr !important; }
     }
 
+    /* === Small Phone (≤ 480px) === */
     @media (max-width: 480px) {
-        .hero-h1 { font-size: 48px; }
-        .hero-stats { grid-template-columns: 1fr 1fr; }
-        .stats-grid-2x2 { grid-template-columns: 1fr; }
+        .lp-container  { padding: 0 16px; }
+        .lp-section    { padding: 56px 0; }
+        .lp-hero       { padding: 90px 0 52px; }
+        .lp-hero > .lp-container { padding: 0 16px; }
+        .hero-h1       { font-size: 48px; }
+        .hero-panel    { padding: 18px 14px; border-radius: 16px; }
+        .hero-stats    { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .hero-stat-card .num { font-size: 24px; }
+        .process-grid  { grid-template-columns: 1fr; }
+        .stats-grid-2x2 { grid-template-columns: repeat(2, 1fr); }
+        .stat-big-card .val { font-size: 28px; }
+        .feature-card, .service-card { padding: 22px 18px; }
+        .review-card   { padding: 20px 18px; }
+        .section-title { font-size: clamp(24px, 8vw, 34px); }
     }
+
+    /* === Fix: prevent images and elements from breaking layout === */
+    img, video, iframe, svg {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* === Fix: text overflow on all screens === */
+    p, h1, h2, h3, h4, h5, h6, span, a, div {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
 </style>
 @endpush
+
