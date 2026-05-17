@@ -69,6 +69,6 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     Route::post('/bookings/{booking}/messages',        [BookingController::class, 'sendMessage'])->name('bookings.send_message');
     Route::get('/bookings/{booking}/messages',         [BookingController::class, 'getMessages'])->name('bookings.get_messages');
 
-    Route::get('/messages',                  [MessageController::class, 'index'])->name('messages');
-    Route::post('/messages/{booking}/reply', [MessageController::class, 'reply'])->name('messages.reply');
+    Route::get('/messages',          [MessageController::class, 'index'])->name('messages');
+    Route::post('/messages/reply',   [MessageController::class, 'reply'])->name('messages.reply');
 });

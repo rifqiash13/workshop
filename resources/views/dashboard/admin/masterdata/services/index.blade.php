@@ -77,8 +77,8 @@
 
         <!-- Table Container -->
         <div class="overflow-hidden rounded-[32px] border border-zinc-100 dark:border-zinc-800">
-            <table class="w-full text-left text-sm">
-                <thead>
+            <table class="w-full text-left text-sm block md:table">
+                <thead class="hidden md:table-header-group">
                     <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 dark:bg-zinc-800/50">
                         <th class="px-8 py-5">Info Layanan</th>
                         <th class="px-8 py-5 text-center">Estimasi</th>
@@ -87,18 +87,18 @@
                         <th class="px-8 py-5 text-right">Kelola</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                <tbody class="block md:table-row-group divide-y divide-zinc-100 dark:divide-zinc-800">
                     @foreach($services as $service)
                         <tr x-show="(categoryFilter === 'all' || categoryFilter === '{{ $service->category }}') && ('{{ strtolower($service->name) }}'.includes(searchQuery.toLowerCase()))" 
-                            class="group transition-all hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40">
-                            <td class="px-8 py-6">
+                            class="flex flex-col md:table-row group transition-all hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 p-4 md:p-0 relative">
+                            <td class="block md:table-cell px-2 py-3 md:px-8 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
                                 <div class="flex items-center gap-4">
-                                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-600 transition-colors group-hover:bg-orange-100 group-hover:text-orange-600 dark:bg-zinc-800 dark:text-zinc-400">
+                                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-600 transition-colors group-hover:bg-orange-100 group-hover:text-orange-600 dark:bg-zinc-800 dark:text-zinc-400 shrink-0">
                                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                     </div>
                                     <div>
                                         <div class="font-black text-zinc-900 dark:text-white">{{ $service->name }}</div>
-                                        <div class="mt-1 flex items-center gap-2">
+                                        <div class="mt-1 flex items-center gap-2 flex-wrap">
                                             <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{{ \App\Models\ServiceCategory::where('slug', $service->category)->value('name') ?? $service->category }}</span>
                                             <span class="h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
                                             <span class="text-[10px] font-bold text-zinc-400 italic">Order #{{ $service->sort_order }}</span>
@@ -106,18 +106,23 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-8 py-6 text-center">
+                            <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-8 md:py-6 text-left md:text-center border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                                <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Estimasi:</span>
                                 <span class="rounded-full bg-zinc-100 px-3 py-1 text-[11px] font-black tracking-tight text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
                                     {{ $service->estimated_duration ?? '-' }}
                                 </span>
                             </td>
-                            <td class="px-8 py-6">
+                            <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-8 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                                <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Harga Jasa:</span>
                                 <div class="font-mono text-lg font-black text-orange-600">
                                     Rp {{ number_format($service->price, 0, ',', '.') }}
                                 </div>
                             </td>
-                            <td class="px-8 py-6">
-                                <div class="flex flex-col gap-1.5">
+                            <td class="flex flex-col md:table-cell px-2 py-3 md:px-8 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50 gap-2 md:gap-0">
+                                <div class="flex items-center justify-between md:hidden">
+                                    <span class="text-xs font-bold text-zinc-500 uppercase tracking-widest">Visibilitas:</span>
+                                </div>
+                                <div class="flex flex-row md:flex-col gap-3 md:gap-1.5 flex-wrap">
                                     @if($service->is_active)
                                         <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-600">
                                             <div class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></div> Booking Aktif
@@ -135,8 +140,8 @@
                                     @endif
                                 </div>
                             </td>
-                            <td class="px-8 py-6 text-right">
-                                <div class="flex items-center justify-end gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+                            <td class="flex justify-end items-center md:table-cell px-2 py-3 md:px-8 md:py-6 text-right mt-2 md:mt-0">
+                                <div class="flex items-center justify-end gap-2 md:opacity-0 transition-opacity group-hover:opacity-100">
                                     <a href="{{ route('admin.services.edit', $service->id) }}" class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors hover:bg-blue-600 hover:text-white dark:bg-blue-900/20 dark:text-blue-400 no-underline">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                                     </a>

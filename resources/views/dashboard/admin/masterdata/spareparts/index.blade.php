@@ -100,8 +100,8 @@
 
         {{-- Table --}}
         <div class="overflow-hidden rounded-[40px] border border-zinc-100 dark:border-zinc-800">
-            <table class="w-full text-left text-sm">
-                <thead>
+            <table class="w-full text-left text-sm block md:table">
+                <thead class="hidden md:table-header-group">
                     <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 dark:bg-zinc-800/50">
                         <th class="px-8 py-5">Item & SKU</th>
                         <th class="px-8 py-5">Brand</th>
@@ -111,7 +111,7 @@
                         <th class="px-8 py-5 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800"
+                <tbody class="block md:table-row-group divide-y divide-zinc-100 dark:divide-zinc-800"
                     x-sort-price="sortPrice"
                     x-bind:data-sort="sortPrice">
 
@@ -123,17 +123,19 @@
                     <tr
                         x-show="matchesSearch('{{ strtolower($item->name) }}', '{{ strtolower($item->sku) }}', '{{ strtolower($item->brand) }}')"
                         data-price="{{ $item->price }}"
-                        class="sp-row group transition-all hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40">
-                        <td class="px-8 py-6">
+                        class="sp-row flex flex-col md:table-row group transition-all hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 p-4 md:p-0 relative">
+                        <td class="block md:table-cell px-2 py-3 md:px-8 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
                             <div class="font-black text-zinc-900 dark:text-white">{{ $item->name }}</div>
                             <div class="mt-1 flex items-center gap-2">
                                 <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[9px] font-black tracking-widest text-zinc-500 dark:bg-zinc-800">SKU: {{ $item->sku }}</span>
                             </div>
                         </td>
-                        <td class="px-8 py-6">
+                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-8 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Brand:</span>
                             <span class="font-bold text-zinc-600 dark:text-zinc-400">{{ $item->brand ?? '-' }}</span>
                         </td>
-                        <td class="px-6 py-6">
+                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-6 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Rak:</span>
                             @if($item->rack)
                                 <div class="flex flex-col gap-0.5">
                                     <span class="rounded-lg bg-orange-50 px-2.5 py-1 text-[10px] font-black text-orange-600 dark:bg-orange-900/20 dark:text-orange-400">
@@ -144,15 +146,19 @@
                                 <span class="text-[10px] text-zinc-300 dark:text-zinc-600">—</span>
                             @endif
                         </td>
-                        <td class="px-8 py-6">
+                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-8 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Harga:</span>
                             <div class="font-mono font-black text-zinc-900 dark:text-white">Rp {{ number_format($item->price, 0, ',', '.') }}</div>
                         </td>
-                        <td class="px-8 py-6 text-center">
-                            <div class="text-xl font-black {{ $item->stock < 10 ? 'text-red-500' : 'text-emerald-500' }}">{{ $item->stock }}</div>
-                            <span class="text-[9px] font-black uppercase tracking-widest text-zinc-400">Tersedia</span>
+                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-8 md:py-6 md:text-center border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Stok:</span>
+                            <div class="flex flex-col md:items-center items-end">
+                                <div class="text-xl font-black {{ $item->stock < 10 ? 'text-red-500' : 'text-emerald-500' }}">{{ $item->stock }}</div>
+                                <span class="text-[9px] font-black uppercase tracking-widest text-zinc-400">Tersedia</span>
+                            </div>
                         </td>
-                        <td class="px-8 py-6 text-right">
-                            <div class="flex items-center justify-end gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+                        <td class="flex justify-end items-center md:table-cell px-2 py-3 md:px-8 md:py-6 text-right mt-2 md:mt-0">
+                            <div class="flex items-center justify-end gap-2 md:opacity-0 transition-opacity group-hover:opacity-100">
                                 <a href="{{ route('admin.spareparts.edit', $item->id) }}" class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition hover:bg-blue-600 hover:text-white dark:bg-blue-900/20 dark:text-blue-400 no-underline">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </a>

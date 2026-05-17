@@ -169,9 +169,54 @@
         }
         .btn-primary:hover, .lp-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(249,115,22,0.35); }
 
-        /* === ALERTS === */
-        .alert-success { background: rgba(34,197,94,0.1); border-left: 3px solid #22c55e; color: #86efac; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; }
-        .alert-error { background: rgba(239,68,68,0.1); border-left: 3px solid #ef4444; color: #fca5a5; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+        /* === ALERTS (MAC-STYLE TOAST) === */
+        .toast-container {
+            position: fixed;
+            top: 96px; /* Just below the navbar */
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+        .mac-toast {
+            pointer-events: auto;
+            background: rgba(30, 30, 30, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            min-width: 300px;
+            max-width: 400px;
+            color: #f1f5f9;
+            animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .mac-toast.success .toast-icon { color: #4ade80; }
+        .mac-toast.error .toast-icon { color: #f87171; }
+        .toast-icon { flex-shrink: 0; margin-top: 1px; }
+        .toast-content { font-size: 14px; line-height: 1.5; flex: 1; font-weight: 500; }
+        .toast-close {
+            background: none; border: none; color: #94a3b8; font-size: 20px; cursor: pointer; padding: 0; line-height: 1; margin-top: -2px; transition: color 0.2s;
+        }
+        .toast-close:hover { color: #fff; }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Optional fade-out animation triggered by Alpine */
+        .toast-leave {
+            transition: all 0.3s ease-in;
+            opacity: 0;
+            transform: translateY(-10px);
+        }
 
         /* === FOOTER === */
         .footer { background: #090b0e; color: #64748b; padding: 72px 0 32px; border-top: 1px solid rgba(255,255,255,0.05); }
@@ -197,12 +242,27 @@
     <x-landingpage.navbar />
 
     <main>
-        @if(session('success'))
-            <div class="lp-container" style="margin-top: 24px;"><div class="alert-success">{{ session('success') }}</div></div>
-        @endif
-        @if(session('error'))
-            <div class="lp-container" style="margin-top: 24px;"><div class="alert-error">{{ session('error') }}</div></div>
-        @endif
+        <!-- MAC-STYLE TOAST CONTAINER -->
+        <div class="toast-container">
+            @if(session('success'))
+                <div class="mac-toast success" x-data="{ show: true }" x-show="show" x-transition:leave="toast-leave" x-init="setTimeout(() => show = false, 5000)">
+                    <div class="toast-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div class="toast-content">{{ session('success') }}</div>
+                    <button @click="show = false" class="toast-close">&times;</button>
+                </div>
+            @endif
+            @if(session('error'))
+                <div class="mac-toast error" x-data="{ show: true }" x-show="show" x-transition:leave="toast-leave" x-init="setTimeout(() => show = false, 5000)">
+                    <div class="toast-icon">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </div>
+                    <div class="toast-content">{{ session('error') }}</div>
+                    <button @click="show = false" class="toast-close">&times;</button>
+                </div>
+            @endif
+        </div>
         {{ $slot }}
     </main>
 

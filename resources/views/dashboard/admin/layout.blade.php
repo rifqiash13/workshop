@@ -59,8 +59,8 @@
         }
     </style>
 </head>
-<body class="h-screen overflow-hidden text-[#F0F2F7]" style="background-color: #080A0F;" x-data="{ mobileOpen: false }">
-<div class="flex h-screen overflow-hidden">
+<body class="h-[100dvh] overflow-hidden text-[#F0F2F7]" style="background-color: #080A0F;" x-data="{ mobileOpen: false }">
+<div class="flex h-[100dvh] overflow-hidden">
 
     {{-- Mobile overlay --}}
     <div x-show="mobileOpen" x-transition.opacity class="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden" @click="mobileOpen = false" style="display:none;"></div>
@@ -69,11 +69,11 @@
     @include('dashboard.components.sidebar', ['menuConfig' => $menuConfig, 'current' => $current, 'role' => 'admin'])
 
     {{-- Main --}}
-    <main class="flex h-screen min-w-0 flex-1 flex-col overflow-hidden">
+    <main class="flex h-[100dvh] min-w-0 flex-1 flex-col overflow-hidden">
 
         @include('dashboard.components.topbar')
 
-        <div class="flex-1 overflow-y-auto px-4 py-4 md:px-6 md:py-8 lg:px-8 lg:py-8 custom-scrollbar">
+        <div class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-4 pb-24 md:px-6 md:py-8 lg:px-8 lg:py-8 custom-scrollbar">
             @php $metaKey = $current === 'bookings' && isset($booking) ? 'booking-detail' : $current; @endphp
             @if(isset($pageMeta[$metaKey]))
                 <div class="mb-8">

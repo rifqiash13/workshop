@@ -57,9 +57,9 @@
                 <p class="text-sm text-zinc-500 mt-1">Coba ubah filter atau kata kunci pencarian</p>
             </div>
         @else
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm text-zinc-600 dark:text-zinc-400">
-                <thead class="bg-zinc-50 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:bg-zinc-800/50 dark:text-zinc-500">
+        <div class="overflow-hidden">
+            <table class="w-full text-left text-sm text-zinc-600 dark:text-zinc-400 block md:table">
+                <thead class="hidden md:table-header-group bg-zinc-50 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:bg-zinc-800/50 dark:text-zinc-500">
                     <tr>
                         <th class="px-6 py-4">Booking</th>
                         <th class="px-6 py-4">Pelanggan</th>
@@ -71,7 +71,7 @@
                         <th class="px-6 py-4 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                <tbody class="block md:table-row-group divide-y divide-zinc-100 dark:divide-zinc-800">
                     @foreach($bookings as $booking)
                     @php
                         $statusConfig = [
@@ -90,24 +90,34 @@
                         ];
                         $conf = $statusConfig[$booking->status] ?? $statusConfig['pending'];
                     @endphp
-                    <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
-                        <td class="px-6 py-4">
+                    <tr class="flex flex-col md:table-row hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors p-4 md:p-0 relative">
+                        <td class="block md:table-cell px-2 py-3 md:px-6 md:py-4 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
                             <div class="font-bold text-zinc-900 dark:text-white font-mono text-xs">{{ $booking->booking_code }}</div>
                             <div class="text-xs text-zinc-400 mt-0.5">{{ $booking->created_at->diffForHumans() }}</div>
                         </td>
-                        <td class="px-6 py-4">
-                            <div class="font-medium text-zinc-900 dark:text-white">{{ $booking->user->name }}</div>
-                            <div class="text-xs text-zinc-400">{{ $booking->user->phone ?? $booking->user->email }}</div>
+                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-6 md:py-4 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Pelanggan:</span>
+                            <div class="text-right md:text-left">
+                                <div class="font-medium text-zinc-900 dark:text-white">{{ $booking->user->name }}</div>
+                                <div class="text-xs text-zinc-400">{{ $booking->user->phone ?? $booking->user->email }}</div>
+                            </div>
                         </td>
-                        <td class="px-6 py-4">
-                            <div class="font-medium text-zinc-900 dark:text-white">{{ $booking->vehicle_brand }} {{ $booking->vehicle_type }}</div>
-                            <div class="text-xs uppercase text-zinc-400">{{ $booking->license_plate }}</div>
+                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-6 md:py-4 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Kendaraan:</span>
+                            <div class="text-right md:text-left">
+                                <div class="font-medium text-zinc-900 dark:text-white">{{ $booking->vehicle_brand }} {{ $booking->vehicle_type }}</div>
+                                <div class="text-xs uppercase text-zinc-400">{{ $booking->license_plate }}</div>
+                            </div>
                         </td>
-                        <td class="px-6 py-4">
-                            <div class="font-medium text-zinc-900 dark:text-white">{{ \Carbon\Carbon::parse($booking->booking_date)->format('d M Y') }}</div>
-                            <div class="text-xs text-zinc-400">{{ \Carbon\Carbon::parse($booking->booking_time)->format('H:i') }} WIB</div>
+                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-6 md:py-4 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Jadwal:</span>
+                            <div class="text-right md:text-left">
+                                <div class="font-medium text-zinc-900 dark:text-white">{{ \Carbon\Carbon::parse($booking->booking_date)->format('d M Y') }}</div>
+                                <div class="text-xs text-zinc-400">{{ \Carbon\Carbon::parse($booking->booking_time)->format('H:i') }} WIB</div>
+                            </div>
                         </td>
-                        <td class="px-6 py-4">
+                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-6 md:py-4 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Montir:</span>
                             @if($booking->mechanic)
                                 <div class="inline-flex items-center gap-1.5">
                                     <div class="w-6 h-6 rounded-full bg-orange-500 flex items-center justify-center text-white text-xs font-bold">
@@ -119,15 +129,19 @@
                                 <span class="text-xs text-zinc-400 italic">Belum ditugaskan</span>
                             @endif
                         </td>
-                        <td class="px-6 py-4 font-bold text-orange-500">
-                            Rp {{ number_format($booking->grand_total, 0, ',', '.') }}
+                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-6 md:py-4 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Total:</span>
+                            <div class="font-bold text-orange-500">
+                                Rp {{ number_format($booking->grand_total, 0, ',', '.') }}
+                            </div>
                         </td>
-                        <td class="px-6 py-4 text-center">
+                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-6 md:py-4 md:text-center border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Status:</span>
                             <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold {{ $conf['bg'] }} {{ $conf['text'] }}">
                                 {{ $conf['label'] }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-right">
+                        <td class="flex justify-end items-center md:table-cell px-2 py-3 md:px-6 md:py-4 text-right mt-2 md:mt-0">
                             <a href="{{ route('admin.bookings.show', $booking) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-orange-500 hover:bg-orange-600 rounded-lg transition-colors">
                                 Detail
                                 <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>

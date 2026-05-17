@@ -10,7 +10,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
 @endphp
 
 <aside
-    class="fixed inset-y-0 left-0 z-40 flex w-[260px] shrink-0 flex-col border-r border-[rgba(255,255,255,0.07)] bg-[#0D1018] text-[#F0F2F7] transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
+    class="fixed inset-y-0 left-0 z-40 flex w-[260px] shrink-0 flex-col border-r border-[rgba(255,255,255,0.07)] bg-[#0D1018] text-[#F0F2F7] transition-transform lg:sticky lg:top-0 lg:h-[100dvh] lg:translate-x-0"
     :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
 >
     {{-- Header --}}

@@ -1,37 +1,41 @@
-<div class="h-[calc(100vh-120px)] flex bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm">
+<div class="h-[calc(100dvh-120px)] flex bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm">
     
     {{-- Left Sidebar: List of Chats --}}
-    <div class="w-full sm:w-1/3 border-r border-zinc-200 dark:border-zinc-800 flex flex-col {{ $activeBooking && request()->has('booking') ? 'hidden sm:flex' : 'flex' }}">
+    <div x-data="{ filter: 'all' }" class="w-full sm:w-1/3 border-r border-zinc-200 dark:border-zinc-800 flex-col {{ (request()->has('booking') || request()->has('contact')) ? 'hidden sm:flex' : 'flex' }}">
         <div class="p-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
             <h2 class="font-bold text-zinc-900 dark:text-white">Pesan Pelanggan</h2>
-            <p class="text-xs text-zinc-500 mt-1">Chat seputar service kendaraan</p>
+            <p class="text-xs text-zinc-500 mt-1 mb-3">Chat seputar service kendaraan dan pertanyaan</p>
+            
+            <div class="flex items-center gap-1 bg-zinc-200/50 dark:bg-zinc-950/50 p-1 rounded-lg">
+                <button @click="filter = 'all'" :class="filter === 'all' ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'" class="flex-1 text-xs font-semibold py-1.5 px-2 rounded-md transition-all">Semua</button>
+                <button @click="filter = 'booking'" :class="filter === 'booking' ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'" class="flex-1 text-xs font-semibold py-1.5 px-2 rounded-md transition-all">Booking</button>
+                <button @click="filter = 'contact'" :class="filter === 'contact' ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'" class="flex-1 text-xs font-semibold py-1.5 px-2 rounded-md transition-all">Website</button>
+            </div>
         </div>
         
         <div class="flex-1 overflow-y-auto custom-scrollbar">
-            @if($bookings->isEmpty())
+            @if($chats->isEmpty())
                 <div class="p-8 text-center text-zinc-400 text-sm">
-                    Belum ada chat.
+                    Belum ada pesan.
                 </div>
             @else
-                @foreach($bookings as $b)
+                @foreach($chats as $chat)
                     @php 
-                        $isActive = $activeBooking && $activeBooking->id === $b->id; 
-                        $lastMessage = $b->messages->first();
-                        $hasUnread = $b->messages->where('sender_type', 'user')->whereNull('read_at')->count() > 0;
+                        $isActive = ($activeType === $chat->type && $activeItem && $activeItem->id === $chat->id); 
                     @endphp
-                    <a href="{{ route('admin.messages', ['booking' => $b->id]) }}" class="block p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
+                    <a x-show="filter === 'all' || filter === '{{ $chat->type }}'" href="{{ route('admin.messages', [$chat->type => $chat->id]) }}" class="block p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
                         <div class="flex items-start justify-between mb-1">
-                            <span class="font-bold text-sm text-zinc-900 dark:text-white line-clamp-1">{{ $b->user->name }}</span>
-                            <span class="text-xs text-zinc-400 whitespace-nowrap ml-2">{{ $lastMessage ? $lastMessage->created_at->format('H:i') : '' }}</span>
+                            <span class="font-bold text-sm text-zinc-900 dark:text-white line-clamp-1">{{ $chat->name }}</span>
+                            <span class="text-xs text-zinc-400 whitespace-nowrap ml-2">{{ $chat->time ? $chat->time->format('H:i') : '' }}</span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">#{{ $b->booking_code }}</span>
-                            @if($hasUnread)
+                            <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">{{ $chat->subtitle }}</span>
+                            @if($chat->has_unread)
                                 <span class="w-2.5 h-2.5 bg-orange-500 rounded-full"></span>
                             @endif
                         </div>
-                        <p class="text-xs text-zinc-500 mt-2 line-clamp-1 {{ $hasUnread ? 'font-semibold text-zinc-800 dark:text-zinc-200' : '' }}">
-                            {{ $lastMessage ? ($lastMessage->sender_type==='admin'?'Anda: ':'') . $lastMessage->message : 'Mulai percakapan' }}
+                        <p class="text-xs text-zinc-500 mt-2 line-clamp-1 {{ $chat->has_unread ? 'font-semibold text-zinc-800 dark:text-zinc-200' : '' }}">
+                            {{ $chat->last_message ?: 'Mulai percakapan' }}
                         </p>
                     </a>
                 @endforeach
@@ -40,38 +44,69 @@
     </div>
 
     {{-- Right Panel: Chat Room --}}
-    <div class="flex-1 flex flex-col {{ !$activeBooking || !request()->has('booking') ? 'hidden sm:flex' : 'flex' }}">
-        @if($activeBooking)
+    <div class="flex-1 flex-col {{ (request()->has('booking') || request()->has('contact')) ? 'flex' : 'hidden sm:flex' }}">
+        @if($activeItem)
             {{-- Chat Header --}}
             <div class="p-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center gap-4">
                 <a href="{{ route('admin.messages') }}" class="sm:hidden text-zinc-400 hover:text-zinc-600">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </a>
                 <div class="flex-1">
-                    <h3 class="font-bold text-zinc-900 dark:text-white">{{ $activeBooking->user->name }}</h3>
-                    <div class="flex items-center gap-2 mt-1">
-                        <span class="text-xs px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500">Booking: <a href="{{ route('admin.bookings.show', $activeBooking) }}" class="text-orange-500 hover:underline">{{ $activeBooking->booking_code }}</a></span>
-                        <span class="text-xs px-2 py-0.5 rounded text-white" style="background: {{ $activeBooking->status_color }}">{{ $activeBooking->status_label }}</span>
-                    </div>
+                    @if($activeType === 'booking')
+                        <h3 class="font-bold text-zinc-900 dark:text-white">{{ $activeItem->user->name }}</h3>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-xs px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500">Booking: <a href="{{ route('admin.bookings.show', $activeItem) }}" class="text-orange-500 hover:underline">{{ $activeItem->booking_code }}</a></span>
+                            <span class="text-xs px-2 py-0.5 rounded text-white" style="background: {{ $activeItem->status_color }}">{{ $activeItem->status_label }}</span>
+                        </div>
+                    @else
+                        <h3 class="font-bold text-zinc-900 dark:text-white">{{ $activeItem->name }}</h3>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-xs px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500">{{ $activeItem->subject }}</span>
+                            @if($activeItem->email) <span class="text-xs px-2 py-0.5 rounded text-zinc-500 border border-zinc-200 dark:border-zinc-700">{{ $activeItem->email }}</span> @endif
+                            @if($activeItem->phone) <span class="text-xs px-2 py-0.5 rounded text-zinc-500 border border-zinc-200 dark:border-zinc-700">{{ $activeItem->phone }}</span> @endif
+                        </div>
+                    @endif
                 </div>
             </div>
 
             {{-- Messages Area --}}
             <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-zinc-50 dark:bg-zinc-950" id="chatMessages">
-                @foreach($activeBooking->messages as $msg)
-                    <div class="flex {{ $msg->isFromAdmin() ? 'justify-end' : 'justify-start' }}">
-                        <div class="max-w-[80%] {{ $msg->isFromAdmin() ? 'bg-orange-500 text-white' : 'bg-white dark:bg-zinc-800 text-zinc-800 dark:text-white border border-zinc-200 dark:border-zinc-700' }} rounded-2xl px-4 py-2.5 text-sm shadow-sm">
-                            <p>{{ $msg->message }}</p>
-                            <p class="text-xs mt-1 {{ $msg->isFromAdmin() ? 'text-orange-200' : 'text-zinc-400' }}">{{ $msg->created_at->format('H:i') }}</p>
+                @if($activeType === 'booking')
+                    @foreach($activeItem->messages as $msg)
+                        <div class="flex {{ $msg->isFromAdmin() ? 'justify-end' : 'justify-start' }}">
+                            <div class="max-w-[80%] {{ $msg->isFromAdmin() ? 'bg-orange-500 text-white' : 'bg-white dark:bg-zinc-800 text-zinc-800 dark:text-white border border-zinc-200 dark:border-zinc-700' }} rounded-2xl px-4 py-2.5 text-sm shadow-sm">
+                                <p>{{ $msg->message }}</p>
+                                <p class="text-xs mt-1 {{ $msg->isFromAdmin() ? 'text-orange-200' : 'text-zinc-400' }}">{{ $msg->created_at->format('H:i') }}</p>
+                            </div>
+                        </div>
+                    @endforeach
+                @else
+                    <div class="flex justify-start">
+                        <div class="max-w-[80%] bg-white dark:bg-zinc-800 text-zinc-800 dark:text-white border border-zinc-200 dark:border-zinc-700 rounded-2xl px-4 py-2.5 text-sm shadow-sm">
+                            <p>{{ $activeItem->message }}</p>
+                            <p class="text-xs mt-1 text-zinc-400">{{ $activeItem->created_at->format('H:i') }}</p>
                         </div>
                     </div>
-                @endforeach
+                    @if($activeItem->admin_reply)
+                    <div class="flex justify-end">
+                        <div class="max-w-[80%] bg-orange-500 text-white rounded-2xl px-4 py-2.5 text-sm shadow-sm">
+                            <p>{{ $activeItem->admin_reply }}</p>
+                            <p class="text-xs mt-1 text-orange-200">{{ $activeItem->updated_at->format('H:i') }}</p>
+                        </div>
+                    </div>
+                    @endif
+                @endif
             </div>
 
             {{-- Reply Form --}}
             <div class="p-4 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-                <form id="chatForm" method="POST" action="{{ route('admin.messages.reply', $activeBooking) }}" class="flex gap-2">
+                <form id="chatForm" method="POST" action="{{ route('admin.messages.reply') }}" class="flex gap-2">
                     @csrf
+                    @if($activeType === 'booking')
+                        <input type="hidden" name="booking_id" value="{{ $activeItem->id }}">
+                    @else
+                        <input type="hidden" name="contact_id" value="{{ $activeItem->id }}">
+                    @endif
                     <input type="text" name="message" id="messageInput" required placeholder="Tulis balasan pesan..." class="flex-1 px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white" autocomplete="off">
                     <button type="submit" id="submitBtn" class="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-sm font-bold transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>

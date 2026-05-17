@@ -17,13 +17,19 @@ class ContactController extends Controller
     {
         $validated = $request->validate([
             'name'    => 'required|string|max:255',
-            'email'   => 'required|email|max:255',
-            'phone'   => 'nullable|string|max:20',
-            'subject' => 'required|string|max:255',
+            'contact' => 'required|string|max:255',
             'message' => 'required|string',
         ]);
 
-        ContactMessage::create($validated);
+        $isEmail = filter_var($validated['contact'], FILTER_VALIDATE_EMAIL);
+
+        ContactMessage::create([
+            'name' => $validated['name'],
+            'email' => $isEmail ? $validated['contact'] : null,
+            'phone' => !$isEmail ? $validated['contact'] : null,
+            'subject' => 'Pesan dari Form Kontak',
+            'message' => $validated['message'],
+        ]);
 
         return back()->with('success', 'Pesan Anda telah berhasil dikirim! Kami akan segera menghubungi Anda.');
     }

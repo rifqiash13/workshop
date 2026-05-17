@@ -1,17 +1,17 @@
-<div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+<div class="grid grid-cols-2 gap-3 md:gap-5 md:grid-cols-2 xl:grid-cols-4">
     @foreach($statCards as $stat)
-        <div class="rounded-[28px] border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:p-6">
-            <div class="mb-5 flex items-start justify-between gap-4">
+        <div class="rounded-2xl md:rounded-[28px] border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:p-6">
+            <div class="mb-3 md:mb-5 flex items-start justify-between gap-2 md:gap-4">
                 <div>
-                    <h2 class="text-lg font-extrabold tracking-tight text-zinc-950 dark:text-white md:text-xl">{{ $stat['label'] }}</h2>
+                    <h2 class="text-xs md:text-lg font-bold md:font-extrabold tracking-tight text-zinc-950 dark:text-white">{{ $stat['label'] }}</h2>
                 </div>
-                <div class="flex items-center justify-center rounded-2xl bg-zinc-100 p-3 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+                <div class="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-xl md:rounded-2xl bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 md:w-5 md:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
                 </div>
             </div>
-            <div class="text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white">{{ $stat['value'] }}</div>
-            <div class="mt-4">
-                <span class="{{ toneClass($stat['tone']) }} inline-flex items-center rounded-2xl border px-3 py-1.5 text-xs font-bold">
+            <div class="text-2xl md:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">{{ $stat['value'] }}</div>
+            <div class="mt-2 md:mt-4">
+                <span class="{{ toneClass($stat['tone']) }} inline-flex items-center rounded-lg md:rounded-2xl border px-2 md:px-3 py-1 md:py-1.5 text-[10px] md:text-xs font-bold">
                     {{ $stat['sub'] }}
                 </span>
             </div>
@@ -30,7 +30,7 @@
         </div>
 
         <div class="h-72 rounded-[24px] border border-dashed border-zinc-300 bg-gradient-to-b from-orange-50 to-white p-4 dark:border-zinc-700 dark:from-orange-500/5 dark:to-zinc-900 md:p-6">
-            <div class="flex h-full items-end gap-3">
+            <div class="flex h-full items-end gap-1 md:gap-3">
                 @php
                     $heights = [36, 52, 44, 60, 55, 72, 68, 78, 82, 74, 88, 96];
                     $months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];

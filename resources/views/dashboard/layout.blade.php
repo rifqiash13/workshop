@@ -32,8 +32,8 @@
         }
     </style>
 </head>
-<body class="h-screen overflow-hidden bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-<div class="flex h-screen overflow-hidden">
+<body class="h-[100dvh] overflow-hidden bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+<div class="flex h-[100dvh] overflow-hidden">
 
     {{-- Mobile overlay --}}
     <div
@@ -48,13 +48,13 @@
     @include('dashboard.components.sidebar')
 
     {{-- Main Area --}}
-    <main class="flex h-screen min-w-0 flex-1 flex-col overflow-hidden">
+    <main class="flex h-[100dvh] min-w-0 flex-1 flex-col overflow-hidden">
 
         {{-- Topbar --}}
         @include('dashboard.components.topbar')
 
         {{-- Page Content --}}
-        <div class="flex-1 overflow-y-auto px-4 py-4 md:px-6 md:py-6 lg:px-8 lg:py-8 custom-scrollbar">
+        <div class="flex-1 overflow-y-auto px-4 pb-24 py-4 md:px-6 md:py-6 lg:px-8 lg:py-8 custom-scrollbar">
 
             {{-- Page header --}}
             @if(isset($pageMeta[$current]))

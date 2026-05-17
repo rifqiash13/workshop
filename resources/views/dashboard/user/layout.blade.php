@@ -32,8 +32,8 @@
         }
     </style>
 </head>
-<body class="h-screen overflow-hidden bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-<div class="flex h-screen overflow-hidden">
+<body class="h-[100dvh] overflow-hidden bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+<div class="flex h-[100dvh] overflow-hidden">
 
     {{-- Mobile overlay --}}
     <div x-show="mobileOpen" x-transition class="fixed inset-0 z-30 bg-black/40 backdrop-blur-sm lg:hidden" @click="mobileOpen = false" style="display:none;"></div>
@@ -42,11 +42,11 @@
     @include('dashboard.components.sidebar', ['menuConfig' => $menuConfig, 'current' => $current, 'role' => 'user'])
 
     {{-- Main --}}
-    <main class="flex h-screen min-w-0 flex-1 flex-col overflow-hidden">
+    <main class="flex h-[100dvh] min-w-0 flex-1 flex-col overflow-hidden">
 
         @include('dashboard.components.topbar')
 
-        <div class="flex-1 overflow-y-auto px-4 py-4 md:px-6 md:py-6 lg:px-8 lg:py-8 custom-scrollbar">
+        <div class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-4 pb-24 md:px-6 md:py-8 lg:px-8 lg:py-8 custom-scrollbar">
             @if(isset($pageMeta[$current]))
                 <div class="mb-6">
                     <h1 class="dash-page-title text-xl font-bold tracking-tight text-zinc-900 dark:text-white md:text-2xl">

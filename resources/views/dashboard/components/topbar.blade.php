@@ -1,8 +1,27 @@
 @php
-    $newBookings = \App\Models\Booking::where('status', 'pending')->latest()->take(5)->get();
-    $newMessages = \App\Models\ContactMessage::where('status', 'unread')->latest()->take(5)->get();
-    $totalNotif = clone $newBookings;
-    $totalNotifCount = $newBookings->count() + $newMessages->count();
+    $isAdmin = auth()->check() && auth()->user()->role === 'admin';
+    
+    if ($isAdmin) {
+        $newBookings = \App\Models\Booking::where('status', 'pending')->latest()->take(5)->get();
+        $newMessages = \App\Models\ContactMessage::where('status', 'unread')->latest()->take(5)->get();
+        $totalNotifCount = $newBookings->count() + $newMessages->count();
+    } else {
+        // Regular user: unread messages from admin on their bookings
+        $newMessages = \App\Models\BookingMessage::where('sender_type', 'admin')
+            ->whereNull('read_at')
+            ->whereHas('booking', function($q) {
+                $q->where('user_id', auth()->id());
+            })->with('booking')->latest()->take(5)->get();
+            
+        // Status changes on their bookings in the last 3 days
+        $statusChanges = \App\Models\Booking::where('user_id', auth()->id())
+            ->where('status', '!=', 'pending')
+            ->where('updated_at', '>=', now()->subDays(3))
+            ->latest()->take(5)->get();
+            
+        $newBookings = collect();
+        $totalNotifCount = $newMessages->count() + $statusChanges->count();
+    }
 @endphp
 <header class="sticky top-0 z-20 border-b border-[rgba(255,255,255,0.07)] bg-[#0D1018]/90 backdrop-blur-xl">
     <div class="flex h-20 items-center justify-between gap-4 px-6 lg:px-8">
@@ -56,61 +75,111 @@
                     @endif
                 </button>
 
-                {{-- Notification Dropdown --}}
-                <div
-                    x-show="notifOpen"
-                    x-transition:enter="transition ease-out duration-150"
-                    x-transition:enter-start="opacity-0 translate-y-2"
-                    x-transition:enter-end="opacity-100 translate-y-0"
-                    x-transition:leave="transition ease-in duration-100"
-                    x-transition:leave-start="opacity-100 translate-y-0"
-                    x-transition:leave-end="opacity-0 translate-y-2"
-                    class="absolute right-0 mt-3 w-80 overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.07)] bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
-                    style="display:none;"
-                >
-                    <div class="border-b border-[rgba(255,255,255,0.07)] px-5 py-4 bg-[#111520] flex items-center justify-between">
-                        <div class="text-[14px] font-bold text-[#F0F2F7]">Notifikasi</div>
-                        <div class="text-[11px] font-bold text-[#FF5C1A] bg-[rgba(255,92,26,0.12)] px-2 py-0.5 rounded-full">{{ $totalNotifCount }} Baru</div>
-                    </div>
-
-                    <div class="max-h-80 overflow-y-auto custom-scrollbar">
-                        @if($totalNotifCount == 0)
-                            <div class="px-5 py-6 text-center text-[13px] text-[#7A8099]">
-                                Tidak ada notifikasi baru.
-                            </div>
-                        @else
-                            @foreach($newBookings as $booking)
-                                <a href="{{ route('admin.bookings.show', $booking->id) }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
-                                    <div class="flex items-start gap-3">
-                                        <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(255,92,26,0.1)] text-[#FF5C1A]">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-                                        </div>
-                                        <div>
-                                            <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Booking Baru Masuk</div>
-                                            <div class="text-[12px] text-[#7A8099] mt-0.5">{{ $booking->vehicle_brand }} ({{ $booking->license_plate }})</div>
-                                            <div class="text-[11px] font-semibold text-[#FF5C1A] mt-1">{{ $booking->created_at->diffForHumans() }}</div>
-                                        </div>
-                                    </div>
-                                </a>
-                            @endforeach
-
-                            @foreach($newMessages as $msg)
-                                <a href="{{ route('admin.messages.show', $msg->id ?? $msg->id ?? 1) }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
-                                    <div class="flex items-start gap-3">
-                                        <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(74,222,128,0.1)] text-[#4ade80]">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                                        </div>
-                                        <div>
-                                            <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Pesan Baru Masuk</div>
-                                            <div class="text-[12px] text-[#7A8099] mt-0.5">Dari: {{ $msg->name }}</div>
-                                            <div class="text-[11px] font-semibold text-[#4ade80] mt-1">{{ $msg->created_at->diffForHumans() }}</div>
-                                        </div>
-                                    </div>
-                                </a>
-                            @endforeach
-                        @endif
-                    </div>
-                </div>
+                 {{-- Notification Dropdown --}}
+                 <div
+                     x-show="notifOpen"
+                     x-transition:enter="transition ease-out duration-150"
+                     x-transition:enter-start="opacity-0 translate-y-2"
+                     x-transition:enter-end="opacity-100 translate-y-0"
+                     x-transition:leave="transition ease-in duration-100"
+                     x-transition:leave-start="opacity-100 translate-y-0"
+                     x-transition:leave-end="opacity-0 translate-y-2"
+                     class="fixed left-4 right-4 sm:absolute sm:left-auto sm:right-0 mt-3 sm:w-80 z-50 overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.07)] bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+                     style="display:none;"
+                 >
+                     <div class="border-b border-[rgba(255,255,255,0.07)] px-5 py-4 bg-[#111520] flex items-center justify-between">
+                         <div class="text-[14px] font-bold text-[#F0F2F7]">Notifikasi</div>
+                         <div class="text-[11px] font-bold text-[#FF5C1A] bg-[rgba(255,92,26,0.12)] px-2 py-0.5 rounded-full">{{ $totalNotifCount }} Baru</div>
+                     </div>
+ 
+                     <div class="max-h-80 overflow-y-auto custom-scrollbar">
+                         @if($totalNotifCount == 0)
+                             <div class="px-5 py-6 text-center text-[13px] text-[#7A8099]">
+                                 Tidak ada notifikasi baru.
+                             </div>
+                         @else
+                             @if($isAdmin)
+                                 @foreach($newBookings as $booking)
+                                     <a href="{{ route('admin.bookings.show', $booking->id) }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                         <div class="flex items-start gap-3">
+                                             <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(255,92,26,0.1)] text-[#FF5C1A]">
+                                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                                             </div>
+                                             <div>
+                                                 <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Booking Baru Masuk</div>
+                                                 <div class="text-[12px] text-[#7A8099] mt-0.5">{{ $booking->vehicle_brand }} ({{ $booking->license_plate }})</div>
+                                                 <div class="text-[11px] font-semibold text-[#FF5C1A] mt-1">{{ $booking->created_at->diffForHumans() }}</div>
+                                             </div>
+                                         </div>
+                                     </a>
+                                 @endforeach
+ 
+                                 @foreach($newMessages as $msg)
+                                     <a href="{{ route('admin.messages', ['contact' => $msg->id]) }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                         <div class="flex items-start gap-3">
+                                             <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(74,222,128,0.1)] text-[#4ade80]">
+                                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                             </div>
+                                             <div>
+                                                 <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Pesan Baru Masuk</div>
+                                                 <div class="text-[12px] text-[#7A8099] mt-0.5">Dari: {{ $msg->name }}</div>
+                                                 <div class="text-[11px] font-semibold text-[#4ade80] mt-1">{{ $msg->created_at->diffForHumans() }}</div>
+                                             </div>
+                                         </div>
+                                     </a>
+                                 @endforeach
+                             @else
+                                 {{-- User Notifications --}}
+                                 @foreach($newMessages as $msg)
+                                     <a href="{{ route('user.booking.track', $msg->booking->booking_code) }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                         <div class="flex items-start gap-3">
+                                             <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(74,222,128,0.1)] text-[#4ade80]">
+                                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                             </div>
+                                             <div>
+                                                 <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Pesan Baru dari Bengkel</div>
+                                                 <div class="text-[12px] text-[#7A8099] mt-0.5">{{ \Illuminate\Support\Str::limit($msg->message, 50) }}</div>
+                                                 <div class="text-[11px] font-semibold text-[#4ade80] mt-1">{{ $msg->created_at->diffForHumans() }}</div>
+                                             </div>
+                                         </div>
+                                     </a>
+                                 @endforeach
+ 
+                                 @foreach($statusChanges as $booking)
+                                     @php
+                                         $statusConfig = [
+                                             'confirmed'        => ['text' => 'Dikonfirmasi', 'color' => 'text-[#4ade80]'],
+                                             'pickup_on_the_way'=> ['text' => 'Penjemputan Motor', 'color' => 'text-[#FF9F1C]'],
+                                             'vehicle_picked_up'=> ['text' => 'Motor Telah Dijemput', 'color' => 'text-[#FF9F1C]'],
+                                             'checking'         => ['text' => 'Pengecekan Kendaraan', 'color' => 'text-[#3A86FF]'],
+                                             'in_progress'      => ['text' => 'Pekerjaan Dimulai', 'color' => 'text-[#FF9F1C]'],
+                                             'waiting_sparepart'=> ['text' => 'Menunggu Sparepart', 'color' => 'text-[#e63946]'],
+                                             'almost_done'      => ['text' => 'Hampir Selesai', 'color' => 'text-[#4ade80]'],
+                                             'completed'        => ['text' => 'Selesai & Siap Diambil', 'color' => 'text-[#4ade80]'],
+                                             'delivery_on_the_way' => ['text' => 'Motor Sedang Diantar', 'color' => 'text-[#3A86FF]'],
+                                             'delivered'        => ['text' => 'Motor Selesai Diantar', 'color' => 'text-[#4ade80]'],
+                                             'cancelled'        => ['text' => 'Booking Dibatalkan', 'color' => 'text-[#e63946]'],
+                                         ];
+                                         $st = $statusConfig[$booking->status] ?? ['text' => 'Status Diperbarui', 'color' => 'text-[#FF9F1C]'];
+                                     @endphp
+                                     <a href="{{ route('user.booking.track', $booking->booking_code) }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                         <div class="flex items-start gap-3">
+                                             <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(255,92,26,0.1)] text-[#FF5C1A]">
+                                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                             </div>
+                                             <div>
+                                                 <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Status Booking Diperbarui</div>
+                                                 <div class="text-[12px] text-[#7A8099] mt-0.5">Motor: {{ $booking->vehicle_brand }} ({{ $booking->license_plate }})</div>
+                                                 <div class="text-[12px] font-semibold {{ $st['color'] }} mt-0.5">Sekarang: {{ $st['text'] }}</div>
+                                                 <div class="text-[11px] font-semibold text-[#FF5C1A] mt-1">{{ $booking->updated_at->diffForHumans() }}</div>
+                                             </div>
+                                         </div>
+                                     </a>
+                                 @endforeach
+                             @endif
+                         @endif
+                     </div>
+                 </div>
             </div>
 
             {{-- Profile Dropdown --}}
