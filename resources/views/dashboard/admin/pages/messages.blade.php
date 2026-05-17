@@ -1,4 +1,15 @@
-<div class="h-[calc(100dvh-120px)] flex bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm">
+<style>
+    .chat-container-height {
+        height: calc(100dvh - 200px) !important;
+    }
+    @media (min-width: 1024px) {
+        .chat-container-height {
+            height: calc(100dvh - 280px) !important;
+            min-height: 520px !important;
+        }
+    }
+</style>
+<div class="chat-container-height flex bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm">
     
     {{-- Left Sidebar: List of Chats --}}
     <div x-data="{ filter: 'all' }" class="w-full sm:w-1/3 border-r border-zinc-200 dark:border-zinc-800 flex-col {{ (request()->has('booking') || request()->has('contact')) ? 'hidden sm:flex' : 'flex' }}">

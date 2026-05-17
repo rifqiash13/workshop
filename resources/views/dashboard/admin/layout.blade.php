@@ -59,8 +59,8 @@
         }
     </style>
 </head>
-<body class="h-[100dvh] overflow-hidden text-[#F0F2F7]" style="background-color: #080A0F;" x-data="{ mobileOpen: false }">
-<div class="flex h-[100dvh] overflow-hidden">
+<body class="overflow-hidden text-[#F0F2F7]" style="background-color: #080A0F; height: 100vh; height: 100dvh;" x-data="{ mobileOpen: false }">
+<div class="flex overflow-hidden" style="height: 100vh; height: 100dvh;">
 
     {{-- Mobile overlay --}}
     <div x-show="mobileOpen" x-transition.opacity class="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden" @click="mobileOpen = false" style="display:none;"></div>
@@ -69,7 +69,7 @@
     @include('dashboard.components.sidebar', ['menuConfig' => $menuConfig, 'current' => $current, 'role' => 'admin'])
 
     {{-- Main --}}
-    <main class="flex h-[100dvh] min-w-0 flex-1 flex-col overflow-hidden">
+    <main class="flex min-w-0 flex-1 flex-col overflow-hidden" style="height: 100vh; height: 100dvh;">
 
         @include('dashboard.components.topbar')
 
