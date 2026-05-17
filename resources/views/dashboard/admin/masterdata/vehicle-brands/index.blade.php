@@ -7,12 +7,7 @@
     }
 }" class="space-y-8 animate-in fade-in duration-700">
 
-    @if(session('success'))
-        <div class="flex items-center gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-5 py-4 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-            <svg class="h-5 w-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            {{ session('success') }}
-        </div>
-    @endif
+
 
     <div class="flex items-center justify-between">
         <h3 class="text-xl font-black text-zinc-900 dark:text-white">Daftar Merek Motor</h3>

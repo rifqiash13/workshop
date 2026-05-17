@@ -1,4 +1,4 @@
-<header class="site-header relative z-[1000]">
+<header class="site-header z-[1000]" :class="{ 'scrolled': scrolled }">
     <nav class="navbar">
         <a href="{{ route('home') }}" class="nav-logo">
             <span style="color:var(--primary)">Ari</span>Motor

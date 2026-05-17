@@ -54,22 +54,33 @@
 
         /* === NAVBAR === */
         .site-header {
-            position: sticky;
+            position: fixed;
             top: 0;
+            width: 100%;
             z-index: 1000;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            background: rgba(10, 12, 16, 0.92);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+            border-bottom: 1px solid transparent;
+        }
+        .site-header.scrolled {
+            background: rgba(10, 12, 16, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
         }
         .navbar {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 16px 24px;
+            padding: 24px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 24px;
+            transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .site-header.scrolled .navbar {
+            padding: 16px 24px;
         }
         .nav-logo {
             text-decoration: none;
@@ -181,7 +192,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="antialiased" style="background: #0a0c10; color: #f1f5f9;" x-data="{ mobileMenuOpen: false }">
+<body class="antialiased" style="background: #0a0c10; color: #f1f5f9;" x-data="{ mobileMenuOpen: false, scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 20)">
     
     <x-landingpage.navbar />
 
