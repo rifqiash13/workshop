@@ -93,8 +93,8 @@
                     <!-- Map -->
                     <div style="border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.07); margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
                         @php
-                            $lat = $settings['workshop_latitude'] ?? '-6.1687';
-                            $lng = $settings['workshop_longitude'] ?? '106.7450';
+                            $lat = \App\Models\Setting::get('workshop_latitude') ?: '-6.1687';
+                            $lng = \App\Models\Setting::get('workshop_longitude') ?: '106.7450';
                         @endphp
                         <iframe
                             src="https://maps.google.com/maps?q={{ $lat }},{{ $lng }}&z=16&output=embed"

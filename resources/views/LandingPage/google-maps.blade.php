@@ -2,8 +2,8 @@
 <section class="lp-section" style="background: #0a0c10; padding-top: 0;">
     <div class="lp-container">
         @php
-            $lat = $settings['workshop_latitude'] ?? '-6.1687';
-            $lng = $settings['workshop_longitude'] ?? '106.7450';
+            $lat = \App\Models\Setting::get('workshop_latitude') ?: '-6.1687';
+            $lng = \App\Models\Setting::get('workshop_longitude') ?: '106.7450';
         @endphp
         <div style="border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.07); box-shadow: 0 24px 64px rgba(0,0,0,0.5);">
             <iframe
