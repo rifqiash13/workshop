@@ -99,8 +99,8 @@
         </div>
 
         {{-- Table --}}
-        <div class="overflow-hidden rounded-[40px] border border-zinc-100 dark:border-zinc-800">
-            <table class="w-full text-left text-sm block md:table">
+        <div class="overflow-x-auto rounded-[40px] border border-zinc-100 dark:border-zinc-800">
+            <table class="w-full text-left text-sm block md:table md:min-w-[1000px]">
                 <thead class="hidden md:table-header-group">
                     <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 dark:bg-zinc-800/50">
                         <th class="px-8 py-5">Item & SKU</th>

@@ -57,27 +57,27 @@
     <div class="rounded-[40px] border border-zinc-200 bg-white p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
         
         <!-- Filter Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-4 p-6">
-            <div class="flex items-center gap-4">
-                <h2 class="text-xl font-black text-zinc-900 dark:text-white">Semua Layanan</h2>
-                <div class="h-6 w-px bg-zinc-200 dark:bg-zinc-800"></div>
-                <div class="flex gap-2">
-                    <button @click="categoryFilter = 'all'" :class="categoryFilter === 'all' ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'" class="rounded-full px-4 py-1.5 text-xs font-bold transition">Semua</button>
-                    @foreach(\App\Models\ServiceCategory::orderBy('name')->get() as $cat)
-                        <button @click="categoryFilter = '{{ $cat->slug }}'" :class="categoryFilter === '{{ $cat->slug }}' ? 'bg-orange-600 text-white' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'" class="rounded-full px-4 py-1.5 text-xs font-bold transition">{{ $cat->name }}</button>
-                    @endforeach
+        <div class="p-6 border-b border-zinc-100 dark:border-zinc-800">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+                <h2 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">Semua Layanan</h2>
+                
+                <div class="relative w-full max-w-xs md:w-72">
+                    <svg class="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" x-model="searchQuery" placeholder="Cari layanan..." class="w-full rounded-2xl border border-zinc-100 bg-zinc-50 py-2.5 pl-11 pr-4 text-sm font-medium outline-none focus:border-orange-500 dark:border-zinc-800 dark:bg-zinc-800/50">
                 </div>
             </div>
             
-            <div class="relative w-full max-w-xs md:w-72">
-                <svg class="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <input type="text" x-model="searchQuery" placeholder="Cari layanan..." class="w-full rounded-2xl border border-zinc-100 bg-zinc-50 py-2.5 pl-11 pr-4 text-sm font-medium outline-none focus:border-orange-500 dark:border-zinc-800 dark:bg-zinc-800/50">
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800/40">
+                <button @click="categoryFilter = 'all'" :class="categoryFilter === 'all' ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-sm' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 bg-zinc-50 dark:bg-zinc-900/50'" class="rounded-xl px-4 py-1.5 text-xs font-semibold transition">Semua</button>
+                @foreach(\App\Models\ServiceCategory::orderBy('name')->get() as $cat)
+                    <button @click="categoryFilter = '{{ $cat->slug }}'" :class="categoryFilter === '{{ $cat->slug }}' ? 'bg-orange-600 text-white shadow-sm' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 bg-zinc-50 dark:bg-zinc-900/50'" class="rounded-xl px-4 py-1.5 text-xs font-semibold transition">{{ $cat->name }}</button>
+                @endforeach
             </div>
         </div>
 
         <!-- Table Container -->
-        <div class="overflow-hidden rounded-[32px] border border-zinc-100 dark:border-zinc-800">
-            <table class="w-full text-left text-sm block md:table">
+        <div class="overflow-x-auto rounded-[32px] border border-zinc-100 dark:border-zinc-800">
+            <table class="w-full text-left text-sm block md:table md:min-w-[900px]">
                 <thead class="hidden md:table-header-group">
                     <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 dark:bg-zinc-800/50">
                         <th class="px-8 py-5">Info Layanan</th>

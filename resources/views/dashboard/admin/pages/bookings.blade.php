@@ -57,8 +57,8 @@
                 <p class="text-sm text-zinc-500 mt-1">Coba ubah filter atau kata kunci pencarian</p>
             </div>
         @else
-        <div class="overflow-hidden">
-            <table class="w-full text-left text-sm text-zinc-600 dark:text-zinc-400 block md:table">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-zinc-600 dark:text-zinc-400 block md:table md:min-w-[1100px]">
                 <thead class="hidden md:table-header-group bg-zinc-50 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:bg-zinc-800/50 dark:text-zinc-500">
                     <tr>
                         <th class="px-6 py-4">Booking</th>
