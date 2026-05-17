@@ -68,7 +68,7 @@ class ServiceController extends DashboardController
             'show_on_homepage' => $request->has('show_on_homepage'),
         ]));
 
-        return redirect()->route('admin.services')->with('success', 'Layanan berhasil ditambahkan!');
+        return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil ditambahkan!');
     }
 
     public function update(Request $request, Service $service)
@@ -90,7 +90,7 @@ class ServiceController extends DashboardController
             'show_on_homepage' => $request->has('show_on_homepage'),
         ]));
 
-        return redirect()->route('admin.services')->with('success', 'Layanan berhasil diperbarui!');
+        return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil diperbarui!');
     }
 
     public function destroy(Service $service)
