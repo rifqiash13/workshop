@@ -61,7 +61,7 @@
         <div class="lp-container">
             @foreach($categories as $categoryKey => $items)
                 @php
-                    $categoryLabel = App\Models\Service::CATEGORIES[$categoryKey] ?? $categoryKey;
+                    $categoryLabel = \App\Models\ServiceCategory::where('slug', $categoryKey)->value('name') ?? $categoryKey;
                 @endphp
                 <div style="margin-bottom: 72px;">
                     <div class="category-header">
@@ -81,7 +81,7 @@
                             </div>
 
                             <h3>{{ $service->name }}</h3>
-                            <p>{{ $service->description }}</p>
+                            <p>{{ $service->short_description ?: Str::limit(strip_tags($service->description), 100) }}</p>
 
                             @if($service->estimated_duration)
                             <div style="margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: #94a3b8; font-weight: 600;">

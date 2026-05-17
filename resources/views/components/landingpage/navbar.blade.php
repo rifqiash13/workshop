@@ -19,11 +19,23 @@
                         :style="open ? 'background: rgba(249,115,22,0.12); border-color: rgba(249,115,22,0.3);' : ''"
                     >
                         {{-- Avatar --}}
-                        <div class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-semibold text-sm text-white shadow-sm"
-                             style="background: linear-gradient(135deg, #f97316, #ea580c);">
-                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                            <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2" style="ring-color: #0b1120;"></span>
-                        </div>
+                        @if(auth()->user()->avatar)
+                            @php
+                                $navAvatarUrl = Str::startsWith(auth()->user()->avatar, ['http://', 'https://']) 
+                                    ? auth()->user()->avatar 
+                                    : Storage::url(auth()->user()->avatar);
+                            @endphp
+                            <div class="relative">
+                                <img src="{{ $navAvatarUrl }}" alt="{{ auth()->user()->name }}" class="h-8 w-8 shrink-0 rounded-lg object-cover shadow-sm border border-[rgba(255,255,255,0.07)]">
+                                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2" style="ring-color: #0b1120;"></span>
+                            </div>
+                        @else
+                            <div class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-semibold text-sm text-white shadow-sm"
+                                 style="background: linear-gradient(135deg, #f97316, #ea580c);">
+                                {{ auth()->user()->initials() ?? '?' }}
+                                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2" style="ring-color: #0b1120;"></span>
+                            </div>
+                        @endif
                         {{-- Name + role --}}
                         <div class="hidden sm:block text-left leading-tight">
                             <div class="text-sm font-medium text-white max-w-[100px] truncate">{{ auth()->user()->name }}</div>
@@ -47,88 +59,68 @@
                         x-transition:leave="transition ease-in duration-100"
                         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                         x-transition:leave-end="opacity-0 translate-y-1 scale-95"
-                        class="absolute right-0 z-50 mt-2.5 w-64 origin-top-right overflow-hidden rounded-2xl shadow-2xl"
-                        style="background: #0f172a; border: 1px solid rgba(255,255,255,0.08); display: none;"
+                        class="absolute right-0 z-50 mt-3 w-72 origin-top-right overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.07)] bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+                        style="display: none;"
                     >
                         {{-- User identity header --}}
-                        <div class="flex items-center gap-3 px-4 py-4" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-base font-bold text-white shadow-md"
-                                 style="background: linear-gradient(135deg, #f97316, #ea580c);">
-                                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                            </div>
-                            <div class="min-w-0">
-                                <div class="truncate text-sm font-semibold text-white">{{ auth()->user()->name }}</div>
-                                <div class="truncate text-xs mt-0.5" style="color: #64748b;">{{ auth()->user()->email }}</div>
-                                <span class="mt-1.5 inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
-                                      style="{{ auth()->user()->isAdmin() ? 'background:rgba(249,115,22,0.15);color:#f97316;' : 'background:rgba(99,102,241,0.15);color:#818cf8;' }}">
-                                    {{ auth()->user()->isAdmin() ? 'Admin' : 'Member' }}
-                                </span>
+                        <div class="border-b border-[rgba(255,255,255,0.07)] px-5 py-5 bg-[#111520] flex items-center gap-4">
+                            @if(auth()->user()->avatar)
+                                <img src="{{ $navAvatarUrl }}" alt="{{ auth()->user()->name }}" class="h-12 w-12 shrink-0 rounded-xl object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]">
+                            @else
+                                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-[16px] font-bold text-white shadow-[0_2px_8px_rgba(255,92,26,0.3)]">
+                                    {{ auth()->user()->initials() ?? '?' }}
+                                </div>
+                            @endif
+                            <div class="overflow-hidden">
+                                <div class="truncate text-[15px] font-bold text-[#F0F2F7] leading-tight">{{ auth()->user()->name }}</div>
+                                <div class="truncate text-[13px] text-[#7A8099] mt-1">{{ auth()->user()->email }}</div>
                             </div>
                         </div>
 
                         {{-- Menu items --}}
-                        <div class="p-1.5">
+                        <div class="p-2.5">
                             @if(auth()->user()->isAdmin())
                                 <a href="{{ route('admin.dashboard') }}"
-                                   class="nav-dropdown-item flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium no-underline transition-all duration-150"
-                                   style="color: #cbd5e1;">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style="background:rgba(249,115,22,0.12); color:#f97316;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                                    </span>
-                                    <span>Dashboard Admin</span>
-                                    <svg class="ml-auto h-3.5 w-3.5 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-[14px] font-semibold text-[#7A8099] hover:bg-[rgba(255,255,255,0.03)] hover:text-[#F0F2F7] transition-colors no-underline">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                                    <span>Dashboard Utama</span>
                                 </a>
-                                <a href="{{ route('admin.page', 'profile') }}"
-                                   class="nav-dropdown-item flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium no-underline transition-all duration-150"
-                                   style="color: #cbd5e1;">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style="background:rgba(255,255,255,0.05); color:#94a3b8;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                                    </span>
+                                <a href="{{ route('admin.settings') }}"
+                                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-[14px] font-semibold text-[#7A8099] hover:bg-[rgba(255,255,255,0.03)] hover:text-[#F0F2F7] transition-colors no-underline">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                     <span>Profil Saya</span>
-                                    <svg class="ml-auto h-3.5 w-3.5 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </a>
                             @else
                                 <a href="{{ route('user.dashboard') }}"
-                                   class="nav-dropdown-item flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium no-underline transition-all duration-150"
-                                   style="color: #cbd5e1;">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style="background:rgba(249,115,22,0.12); color:#f97316;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                                    </span>
+                                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-[14px] font-semibold text-[#7A8099] hover:bg-[rgba(255,255,255,0.03)] hover:text-[#F0F2F7] transition-colors no-underline">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                                     <span>Dashboard Saya</span>
-                                    <svg class="ml-auto h-3.5 w-3.5 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                </a>
+                                <a href="{{ route('user.page', 'settings') }}"
+                                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-[14px] font-semibold text-[#7A8099] hover:bg-[rgba(255,255,255,0.03)] hover:text-[#F0F2F7] transition-colors no-underline">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                    <span>Profil Saya</span>
                                 </a>
                                 <a href="{{ route('user.booking.create') }}"
-                                   class="nav-dropdown-item flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium no-underline transition-all duration-150"
-                                   style="color: #cbd5e1;">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style="background:rgba(255,255,255,0.05); color:#94a3b8;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                    </span>
+                                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-[14px] font-semibold text-[#7A8099] hover:bg-[rgba(255,255,255,0.03)] hover:text-[#F0F2F7] transition-colors no-underline">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                                     <span>Booking Service</span>
-                                    <svg class="ml-auto h-3.5 w-3.5 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </a>
                                 <a href="{{ route('booking.track.search') }}"
-                                   class="nav-dropdown-item flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium no-underline transition-all duration-150"
-                                   style="color: #cbd5e1;">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style="background:rgba(255,255,255,0.05); color:#94a3b8;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                    </span>
+                                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-[14px] font-semibold text-[#7A8099] hover:bg-[rgba(255,255,255,0.03)] hover:text-[#F0F2F7] transition-colors no-underline">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                                     <span>Lacak Booking</span>
-                                    <svg class="ml-auto h-3.5 w-3.5 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </a>
                             @endif
 
-                            {{-- Divider --}}
-                            <div class="my-1.5 mx-1" style="border-top: 1px solid rgba(255,255,255,0.06);"></div>
+                            <div class="my-2 border-t border-[rgba(255,255,255,0.05)] mx-2"></div>
 
                             {{-- Logout --}}
                             <form method="POST" action="{{ route('logout') }}" class="m-0">
                                 @csrf
                                 <button type="submit"
-                                        class="nav-dropdown-item w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium border-none cursor-pointer transition-all duration-150"
-                                        style="background:transparent; color:#f87171;">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style="background:rgba(239,68,68,0.12); color:#f87171;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                                    </span>
+                                    class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-[14px] font-semibold text-[#f87171] hover:bg-[rgba(239,68,68,0.08)] transition-colors border-none cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                                     <span>Logout</span>
                                 </button>
                             </form>

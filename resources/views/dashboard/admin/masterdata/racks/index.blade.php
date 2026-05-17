@@ -1,19 +1,6 @@
 <div x-data="{
-    editMode: false,
-    deleteTarget: null,
     searchQuery: '',
-    priceDisplay: '',
-    formData: { id:'', name:'', column:'', level:1, description:'', is_active:true },
-    openCreate() {
-        this.editMode = false;
-        this.formData = { id:'', name:'', column:'', level:1, description:'', is_active:true };
-        this.$dispatch('open-modal','rack-modal');
-    },
-    openEdit(rack) {
-        this.editMode = true;
-        this.formData = { ...rack };
-        this.$dispatch('open-modal','rack-modal');
-    },
+    deleteTarget: null,
     confirmDelete(id, name) {
         this.deleteTarget = { id, name };
         this.$dispatch('open-modal','rack-delete-confirm');
@@ -27,17 +14,12 @@
         </div>
     @endif
 
-    @if($errors->any())
+    @if(session('error'))
         <div class="flex flex-col gap-1 rounded-2xl border border-red-500/20 bg-red-500/10 px-5 py-4 text-sm font-semibold text-red-700 dark:text-red-400">
             <div class="flex items-center gap-3">
                 <svg class="h-5 w-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                <span>Terdapat kesalahan pengisian form:</span>
+                <span>{{ session('error') }}</span>
             </div>
-            <ul class="ml-8 list-disc text-xs mt-1 font-medium">
-                @foreach($errors->all() as $err)
-                    <li>{{ $err }}</li>
-                @endforeach
-            </ul>
         </div>
     @endif
 
@@ -59,10 +41,10 @@
             <div class="mt-3 text-xs font-bold text-orange-600">Jenis Sparepart</div>
         </div>
         <div class="flex flex-col justify-center">
-            <button @click="openCreate()" class="group flex h-full items-center justify-center gap-3 overflow-hidden rounded-[28px] bg-zinc-900 p-6 transition hover:bg-orange-600 active:scale-95 dark:bg-white">
+            <a href="{{ route('admin.racks.create') }}" class="group flex h-full items-center justify-center gap-3 overflow-hidden rounded-[28px] bg-zinc-900 p-6 transition hover:bg-orange-600 active:scale-95 dark:bg-white no-underline">
                 <svg class="h-7 w-7 text-white dark:text-zinc-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 <span class="text-sm font-black uppercase tracking-widest text-white dark:text-zinc-900">Tambah Rak</span>
-            </button>
+            </a>
         </div>
     </div>
 
@@ -83,7 +65,7 @@
             </div>
             <h3 class="mt-4 text-lg font-bold text-zinc-700 dark:text-zinc-300">Belum ada rak terdaftar</h3>
             <p class="mt-1 text-sm text-zinc-400">Tambahkan rak pertama untuk mulai mengorganisir sparepart.</p>
-            <button @click="openCreate()" class="mt-6 rounded-2xl bg-orange-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-700">Tambah Rak Pertama</button>
+            <a href="{{ route('admin.racks.create') }}" class="mt-6 inline-flex rounded-2xl bg-orange-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-700 no-underline">Tambah Rak Pertama</a>
         </div>
     @else
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -107,9 +89,9 @@
                                 </div>
                             </div>
                             <div class="flex gap-1.5">
-                                <button @click="openEdit({{ json_encode($rack) }})" class="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition hover:bg-blue-600 hover:text-white dark:bg-blue-900/20 dark:text-blue-400">
+                                <a href="{{ route('admin.racks.edit', $rack->id) }}" class="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition hover:bg-blue-600 hover:text-white dark:bg-blue-900/20 dark:text-blue-400 no-underline">
                                     <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-                                </button>
+                                </a>
                                 <button @click="confirmDelete({{ $rack->id }}, '{{ addslashes($rack->name) }}')" class="flex h-8 w-8 items-center justify-center rounded-xl bg-red-50 text-red-600 transition hover:bg-red-600 hover:text-white dark:bg-red-900/20 dark:text-red-400">
                                     <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                 </button>
@@ -137,7 +119,7 @@
                         </div>
 
                         <div class="mt-6">
-                            <a href="{{ route('admin.racks.show', $rack->id) }}" class="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white py-2.5 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700">
+                            <a href="{{ route('admin.racks.show', $rack->id) }}" class="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white py-2.5 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 no-underline">
                                 <span>Lihat Detail</span>
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                             </a>
@@ -148,60 +130,11 @@
         </div>
     @endif
 
-    {{-- Form Modal --}}
-    <x-ui.modal name="rack-modal" icon="archive" accent="orange" maxWidth="lg">
-        <x-slot:body>
-            <div class="mb-5">
-                <h3 class="text-lg font-bold text-zinc-900 dark:text-white" x-text="editMode ? 'Edit Rak' : 'Tambah Rak Baru'"></h3>
-                <p class="mt-0.5 text-sm text-zinc-500">Definisikan posisi rak di gudang sparepart.</p>
-            </div>
-            <form id="rack-form" :action="editMode ? `/admin/racks/${formData.id}` : '/admin/racks'" method="POST">
-                @csrf
-                <template x-if="editMode"><input type="hidden" name="_method" value="PUT"></template>
-                <div class="grid gap-4 sm:grid-cols-2">
-                    <div class="sm:col-span-2">
-                        <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Nama Rak</label>
-                        <input type="text" name="name" x-model="formData.name" required placeholder="Contoh: Rak Oli & Filter"
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
-                    </div>
-                    <div>
-                        <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Kolom (Column)</label>
-                        <input type="text" name="column" x-model="formData.column" required placeholder="1, 2, 3..."
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-bold outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
-                    </div>
-                    <div>
-                        <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Tingkat (Level)</label>
-                        <input type="number" name="level" x-model="formData.level" required min="1" max="20" placeholder="1"
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-bold outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Keterangan</label>
-                        <textarea name="description" x-model="formData.description" rows="2" placeholder="Catatan tambahan tentang rak ini..."
-                            class="w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"></textarea>
-                    </div>
-                    <div class="sm:col-span-2 flex items-center gap-3">
-                        <div class="relative flex h-6 w-11 flex-shrink-0 cursor-pointer items-center rounded-full transition-colors" :class="formData.is_active ? 'bg-emerald-500' : 'bg-zinc-200 dark:bg-zinc-700'" @click="formData.is_active = !formData.is_active">
-                            <input type="checkbox" name="is_active" value="1" class="hidden" x-model="formData.is_active">
-                            <div class="h-4 w-4 transform rounded-full bg-white shadow transition-transform" :class="formData.is_active ? 'translate-x-6' : 'translate-x-1'"></div>
-                        </div>
-                        <span class="text-sm font-medium text-zinc-600 dark:text-zinc-400">Rak Aktif</span>
-                    </div>
-                </div>
-            </form>
-        </x-slot:body>
-        <x-slot:footer>
-            <button type="button" @click="$dispatch('close-modal','rack-modal')" class="rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-600 transition hover:bg-zinc-50 active:scale-95 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">Batal</button>
-            <button type="submit" form="rack-form" class="flex items-center gap-2 rounded-xl bg-zinc-900 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600 active:scale-95 dark:bg-white dark:text-zinc-900 dark:hover:bg-orange-600 dark:hover:text-white">
-                <span x-text="editMode ? 'Simpan Perubahan' : 'Tambahkan Rak'"></span>
-            </button>
-        </x-slot:footer>
-    </x-ui.modal>
-
     {{-- Delete Modal --}}
     <x-ui.modal name="rack-delete-confirm" icon="trash" accent="red" maxWidth="sm">
         <x-slot:body>
             <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Hapus Rak?</h3>
-            <p class="mt-1 text-sm text-zinc-500">Rak <strong x-text="deleteTarget?.name" class="text-zinc-800 dark:text-zinc-200"></strong> akan dihapus. Sparepart yang tersimpan di rak ini akan dilepaskan (tidak dihapus).</p>
+            <p class="mt-1 text-sm text-zinc-500">Rak <strong x-text="deleteTarget?.name" class="text-zinc-800 dark:text-zinc-200"></strong> akan dihapus. Perhatian: Anda hanya bisa menghapus rak jika kosong.</p>
         </x-slot:body>
         <x-slot:footer>
             <button type="button" @click="$dispatch('close-modal','rack-delete-confirm')" class="rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">Batal</button>

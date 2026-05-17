@@ -1,38 +1,7 @@
 <div x-data="{ 
-    editMode: false,
     searchQuery: '',
     categoryFilter: 'all',
     deleteTarget: null,
-    priceDisplay: '',
-    formData: {
-        id: '',
-        name: '',
-        category: '',
-        price: '',
-        estimated_duration: '',
-        description: '',
-        is_active: true,
-        show_on_homepage: true,
-        sort_order: 0
-    },
-    openCreate() {
-        this.editMode = false;
-        this.priceDisplay = '';
-        this.formData = { id: '', name: '', category: '', price: '', estimated_duration: '', description: '', is_active: true, show_on_homepage: true, sort_order: 0 };
-        this.$dispatch('open-modal', 'service-modal');
-    },
-    openEdit(service) {
-        this.editMode = true;
-        this.formData = { ...service };
-        this.priceDisplay = service.price ? new Intl.NumberFormat('id-ID').format(service.price) : '';
-        this.$dispatch('open-modal', 'service-modal');
-    },
-    formatPrice(e) {
-        const raw = e.target.value.replace(/\D/g, '');
-        this.formData.price = raw;
-        this.priceDisplay = raw ? new Intl.NumberFormat('id-ID').format(raw) : '';
-        this.$nextTick(() => { e.target.value = this.priceDisplay; });
-    },
     confirmDelete(id, name) {
         this.deleteTarget = { id, name };
         this.$dispatch('open-modal', 'service-delete-confirm');
@@ -75,12 +44,12 @@
         </div>
 
         <div class="flex flex-col justify-center">
-            <button @click="openCreate()" class="group relative flex h-full items-center justify-center overflow-hidden rounded-[32px] bg-zinc-900 p-6 transition-all hover:bg-orange-600 active:scale-95 dark:bg-white">
+            <a href="{{ route('admin.services.create') }}" class="group relative flex h-full items-center justify-center overflow-hidden rounded-[32px] bg-zinc-900 p-6 transition-all hover:bg-orange-600 active:scale-95 dark:bg-white no-underline">
                 <div class="relative z-10 flex flex-col items-center gap-2 text-white transition-colors group-hover:text-white dark:text-zinc-900">
                     <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
                     <span class="text-sm font-black uppercase tracking-widest">Tambah Layanan</span>
                 </div>
-            </button>
+            </a>
         </div>
     </div>
 
@@ -94,8 +63,8 @@
                 <div class="h-6 w-px bg-zinc-200 dark:bg-zinc-800"></div>
                 <div class="flex gap-2">
                     <button @click="categoryFilter = 'all'" :class="categoryFilter === 'all' ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'" class="rounded-full px-4 py-1.5 text-xs font-bold transition">Semua</button>
-                    @foreach(App\Models\Service::CATEGORIES as $key => $label)
-                        <button @click="categoryFilter = '{{ $key }}'" :class="categoryFilter === '{{ $key }}' ? 'bg-orange-600 text-white' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'" class="rounded-full px-4 py-1.5 text-xs font-bold transition">{{ $label }}</button>
+                    @foreach(\App\Models\ServiceCategory::orderBy('name')->get() as $cat)
+                        <button @click="categoryFilter = '{{ $cat->slug }}'" :class="categoryFilter === '{{ $cat->slug }}' ? 'bg-orange-600 text-white' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'" class="rounded-full px-4 py-1.5 text-xs font-bold transition">{{ $cat->name }}</button>
                     @endforeach
                 </div>
             </div>
@@ -130,7 +99,7 @@
                                     <div>
                                         <div class="font-black text-zinc-900 dark:text-white">{{ $service->name }}</div>
                                         <div class="mt-1 flex items-center gap-2">
-                                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{{ App\Models\Service::CATEGORIES[$service->category] ?? $service->category }}</span>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{{ \App\Models\ServiceCategory::where('slug', $service->category)->value('name') ?? $service->category }}</span>
                                             <span class="h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
                                             <span class="text-[10px] font-bold text-zinc-400 italic">Order #{{ $service->sort_order }}</span>
                                         </div>
@@ -168,9 +137,9 @@
                             </td>
                             <td class="px-8 py-6 text-right">
                                 <div class="flex items-center justify-end gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-                                    <button @click="openEdit({{ json_encode($service) }})" class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors hover:bg-blue-600 hover:text-white dark:bg-blue-900/20 dark:text-blue-400">
+                                    <a href="{{ route('admin.services.edit', $service->id) }}" class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors hover:bg-blue-600 hover:text-white dark:bg-blue-900/20 dark:text-blue-400 no-underline">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-                                    </button>
+                                    </a>
                                     <button @click="confirmDelete({{ $service->id }}, '{{ addslashes($service->name) }}')" class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-50 text-red-600 transition-colors hover:bg-red-600 hover:text-white dark:bg-red-900/20 dark:text-red-400">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                     </button>
@@ -183,97 +152,6 @@
         </div>
     </div>
 
-    <!-- Form Modal -->
-    <x-ui.modal name="service-modal" icon="wrench" accent="orange" maxWidth="xl">
-        <x-slot:body>
-            <div class="mb-5">
-                <h3 class="text-lg font-bold tracking-tight text-zinc-900 dark:text-white" x-text="editMode ? 'Edit Layanan' : 'Tambah Layanan Baru'"></h3>
-                <p class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">Lengkapi detail penawaran jasa bengkel Anda.</p>
-            </div>
-
-            <form id="service-form" :action="editMode ? `/admin/services/${formData.id}` : '/admin/services'" method="POST">
-                @csrf
-                <template x-if="editMode"><input type="hidden" name="_method" value="PUT"></template>
-
-                <div class="grid gap-5 md:grid-cols-2">
-                    <div class="md:col-span-2">
-                        <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Nama Layanan / Paket</label>
-                        <input type="text" name="name" x-model="formData.name" required placeholder="Contoh: Paket Servis CVT Pro" 
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 dark:focus:bg-zinc-800">
-                    </div>
-
-                    <div>
-                        <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Kategori</label>
-                        <select name="category" x-model="formData.category" required 
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
-                            <option value="">Pilih Kategori</option>
-                            @foreach(App\Models\Service::CATEGORIES as $key => $label)
-                                <option value="{{ $key }}">{{ $label }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Biaya Jasa (Rp)</label>
-                        <div class="relative">
-                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-400">Rp</span>
-                            <input type="text" inputmode="numeric" :value="priceDisplay" @input="formatPrice($event)" @focus="$event.target.select()" required placeholder="0" autocomplete="off"
-                                class="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-3 pl-11 pr-4 text-sm font-bold text-orange-600 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:focus:border-orange-500">
-                            <input type="hidden" name="price" :value="formData.price">
-                        </div>
-                    </div>
-
-                    <div class="md:col-span-2">
-                        <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Deskripsi Pengerjaan</label>
-                        <textarea name="description" x-model="formData.description" rows="3" required placeholder="Jelaskan apa saja yang dikerjakan dalam layanan ini..." 
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-700 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:focus:border-orange-500 resize-none"></textarea>
-                    </div>
-
-                    <div>
-                        <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Estimasi Durasi</label>
-                        <input type="text" name="estimated_duration" x-model="formData.estimated_duration" placeholder="Contoh: 1 Jam 30 Menit" 
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500">
-                    </div>
-
-                    <div>
-                        <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Urutan Tampil</label>
-                        <input type="number" name="sort_order" x-model="formData.sort_order" 
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500">
-                    </div>
-
-                    <div class="flex items-center gap-6 md:col-span-2">
-                        <label class="group flex cursor-pointer items-center gap-3">
-                            <div class="relative flex h-6 w-11 flex-shrink-0 items-center rounded-full transition-colors" :class="formData.is_active ? 'bg-emerald-500' : 'bg-zinc-200 dark:bg-zinc-700'">
-                                <input type="checkbox" name="is_active" value="1" class="hidden" x-model="formData.is_active">
-                                <div class="h-4 w-4 transform rounded-full bg-white shadow transition-transform" :class="formData.is_active ? 'translate-x-6' : 'translate-x-1'"></div>
-                            </div>
-                            <span class="text-sm font-medium text-zinc-600 dark:text-zinc-400">Layanan Aktif</span>
-                        </label>
-
-                        <label class="group flex cursor-pointer items-center gap-3">
-                            <div class="relative flex h-6 w-11 flex-shrink-0 items-center rounded-full transition-colors" :class="formData.show_on_homepage ? 'bg-orange-500' : 'bg-zinc-200 dark:bg-zinc-700'">
-                                <input type="checkbox" name="show_on_homepage" value="1" class="hidden" x-model="formData.show_on_homepage">
-                                <div class="h-4 w-4 transform rounded-full bg-white shadow transition-transform" :class="formData.show_on_homepage ? 'translate-x-6' : 'translate-x-1'"></div>
-                            </div>
-                            <span class="text-sm font-medium text-zinc-600 dark:text-zinc-400">Tampil di Home</span>
-                        </label>
-                    </div>
-                </div>
-            </form>
-        </x-slot:body>
-
-        <x-slot:footer>
-            <button type="button" @click="$dispatch('close-modal', 'service-modal')"
-                class="rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-600 transition hover:bg-zinc-50 active:scale-95 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700">
-                Batal
-            </button>
-            <button type="submit" form="service-form"
-                class="flex items-center gap-2 rounded-xl bg-zinc-900 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600 active:scale-95 dark:bg-white dark:text-zinc-900 dark:hover:bg-orange-600 dark:hover:text-white">
-                <span x-text="editMode ? 'Simpan Perubahan' : 'Terbitkan Layanan'"></span>
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-        </x-slot:footer>
-    </x-ui.modal>
 
     <!-- Delete Confirm Modal -->
     <x-ui.modal name="service-delete-confirm" icon="trash" accent="red" maxWidth="sm">

@@ -23,6 +23,10 @@ class BookingController extends Controller
         $workshopLat     = Setting::get('workshop_latitude', '-6.1687');
         $workshopLng     = Setting::get('workshop_longitude', '106.7450');
 
+        $vehicleBrands = \App\Models\VehicleBrand::orderBy('name')->get();
+        $vehicleTypes  = \App\Models\VehicleType::orderBy('name')->get();
+        $vehicleModels = \App\Models\VehicleModel::orderBy('name')->get();
+
         // Standard dashboard variables
         $pageController = app(\App\Http\Controllers\User\DashboardController::class);
         $reflection = new \ReflectionClass($pageController);
@@ -48,6 +52,9 @@ class BookingController extends Controller
             'pickupCostPerKm' => $pickupCostPerKm,
             'workshopLat'     => $workshopLat,
             'workshopLng'     => $workshopLng,
+            'vehicleBrands'   => $vehicleBrands,
+            'vehicleTypes'    => $vehicleTypes,
+            'vehicleModels'   => $vehicleModels,
         ]);
     }
 

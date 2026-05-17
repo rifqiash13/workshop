@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Http\Controllers\Admin\MasterData;
+
+use App\Http\Controllers\Admin\DashboardController;
+use App\Models\VehicleType;
+use Illuminate\Http\Request;
+
+class VehicleTypeController extends DashboardController
+{
+    public function index(\Illuminate\Http\Request $request, $page = 'dashboard')
+    {
+        return view('dashboard.admin.layout', [
+            'current'       => 'vehicle-types',
+            'currentView'   => 'dashboard.admin.masterdata.vehicle-types.index',
+            'menuConfig'    => $this->getAdminMenuConfig(),
+            'pageMeta'      => $this->getPageMeta(),
+            'statCards'     => [],
+            'types'         => VehicleType::orderBy('name')->get(),
+        ]);
+    }
+
+    public function create()
+    {
+        return view('dashboard.admin.layout', [
+            'current'       => 'vehicle-types',
+            'currentView'   => 'dashboard.admin.masterdata.vehicle-types.create',
+            'menuConfig'    => $this->getAdminMenuConfig(),
+            'pageMeta'      => array_merge($this->getPageMeta(), [
+                'vehicle-types' => ['title' => 'Tambah Jenis Kendaraan', 'desc' => 'Tambahkan jenis/tipe motor baru.']
+            ]),
+            'statCards'     => [],
+        ]);
+    }
+
+    public function edit(VehicleType $type)
+    {
+        return view('dashboard.admin.layout', [
+            'current'       => 'vehicle-types',
+            'currentView'   => 'dashboard.admin.masterdata.vehicle-types.edit',
+            'menuConfig'    => $this->getAdminMenuConfig(),
+            'pageMeta'      => array_merge($this->getPageMeta(), [
+                'vehicle-types' => ['title' => 'Edit Jenis Kendaraan', 'desc' => 'Ubah detail jenis motor.']
+            ]),
+            'statCards'     => [],
+            'type'          => $type,
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $v = $request->validate(['name' => 'required|string|max:255']);
+        VehicleType::create($v);
+        return redirect()->route('admin.vehicle-types.index')->with('success', 'Jenis berhasil ditambahkan!');
+    }
+
+    public function update(Request $request, VehicleType $type)
+    {
+        $v = $request->validate(['name' => 'required|string|max:255']);
+        $type->update($v);
+        return redirect()->route('admin.vehicle-types.index')->with('success', 'Jenis berhasil diperbarui!');
+    }
+
+    public function destroy(VehicleType $type)
+    {
+        $type->delete();
+        return redirect()->route('admin.vehicle-types.index')->with('success', 'Jenis berhasil dihapus!');
+    }
+}

@@ -10,6 +10,7 @@ class Service extends Model
     use HasFactory;
     
     const CATEGORIES = [
+        'service_ringan' => 'Servis Ringan',
         'servis_rutin' => 'Servis Rutin',
         'perawatan_cvt' => 'Perawatan CVT',
         'pelumasan' => 'Pelumasan (Ganti Oli)',
@@ -21,6 +22,7 @@ class Service extends Model
 
     protected $fillable = [
         'name',
+        'short_description',
         'description',
         'price',
         'icon',

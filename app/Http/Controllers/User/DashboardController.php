@@ -70,8 +70,7 @@ class DashboardController extends Controller
             [
                 'title' => 'Akun',
                 'items' => [
-                    ['key' => 'profile',  'label' => 'Profil Saya',  'icon' => 'user'],
-                    ['key' => 'security', 'label' => 'Keamanan',     'icon' => 'shield'],
+                    ['key' => 'settings',  'label' => 'Pengaturan',  'icon' => 'user'],
                 ],
             ],
         ];
@@ -83,8 +82,60 @@ class DashboardController extends Controller
             'dashboard' => ['title' => 'Dashboard',    'desc' => 'Selamat datang kembali! Lihat ringkasan aktivitas dan booking Anda.'],
             'bookings'  => ['title' => 'Booking Saya', 'desc' => 'Daftar seluruh booking service motor Anda, termasuk status dan histori.'],
             'messages'  => ['title' => 'Pesan Saya',   'desc' => 'Kelola pesan dan notifikasi yang berkaitan dengan akun Anda.'],
-            'profile'   => ['title' => 'Profil Saya',  'desc' => 'Perbarui informasi pribadi dan detail akun Anda.'],
-            'security'  => ['title' => 'Keamanan',     'desc' => 'Atur kata sandi dan keamanan akun Anda.'],
+            'settings'  => ['title' => 'Pengaturan',   'desc' => 'Kelola informasi pribadi, ubah foto profil, dan atur kata sandi akun Anda.'],
         ];
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $user = auth()->user();
+
+        $rules = [
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|email|max:255|unique:users,email,' . $user->id,
+            'avatar'   => 'nullable|image|max:2048',
+        ];
+
+        // If user wants to change password
+        if ($request->filled('password')) {
+            $rules['password'] = 'required|min:8|confirmed';
+        }
+
+        $request->validate($rules);
+
+        $data = [
+            'name'  => $request->name,
+            'email' => $request->email,
+        ];
+
+        if ($request->filled('password')) {
+            $data['password'] = \Illuminate\Support\Facades\Hash::make($request->password);
+        }
+
+        if ($request->hasFile('avatar')) {
+            if ($user->avatar) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($user->avatar);
+            }
+            $data['avatar'] = $request->file('avatar')->store('avatars', 'public');
+        }
+
+        $user->update($data);
+
+        return back()->with('success', 'Profil berhasil diperbarui!');
+    }
+
+    public function deleteAvatar()
+    {
+        $user = auth()->user();
+
+        if ($user && $user->avatar) {
+            // Only delete if it's a local file
+            if (! \Illuminate\Support\Str::startsWith($user->avatar, ['http://', 'https://'])) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($user->avatar);
+            }
+            $user->update(['avatar' => null]);
+        }
+
+        return back()->with('success', 'Foto profil berhasil dihapus!');
     }
 }

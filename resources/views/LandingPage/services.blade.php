@@ -23,7 +23,7 @@
                     @endif
                 </div>
                 <h3>{{ $service->name }}</h3>
-                <p>{{ Str::limit($service->description, 100) }}</p>
+                <p>{{ $service->short_description ?: Str::limit(strip_tags($service->description), 100) }}</p>
                 <div class="service-price-row">
                     <div>
                         <div class="price-label">Mulai Dari</div>

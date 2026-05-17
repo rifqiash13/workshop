@@ -5,28 +5,25 @@
 {{-- Lucide SVG helpers (inline) --}}
 @php
 $svgArrowLeft = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';
-$svgSun  = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-$svgMoon = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-$svgMonitor = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
 $svgClose = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
 @endphp
 
 <aside
-    class="fixed inset-y-0 left-0 z-40 flex w-[260px] shrink-0 flex-col border-r border-zinc-200 bg-white text-zinc-900 transition-transform dark:border-white/10 dark:bg-[#0d1117] dark:text-white lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
+    class="fixed inset-y-0 left-0 z-40 flex w-[260px] shrink-0 flex-col border-r border-[rgba(255,255,255,0.07)] bg-[#0D1018] text-[#F0F2F7] transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
     :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
 >
     {{-- Header --}}
-    <div class="flex h-16 items-center justify-between border-b border-zinc-200 px-4 dark:border-white/10">
-        <div class="flex items-center gap-2.5">
-            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-md shadow-orange-500/20">
+    <div class="flex h-20 items-center justify-between border-b border-[rgba(255,255,255,0.07)] px-6">
+        <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
                 {!! $svgWrench !!}
             </div>
             <div>
-                <div class="text-base font-bold tracking-tight text-zinc-900 dark:text-white leading-tight">
-                    Ari<span class="text-orange-500">Motor</span>
+                <div class="font-syne text-lg font-bold tracking-tight text-[#F0F2F7] leading-tight">
+                    Ari<span class="text-[#FF5C1A]">Motor</span>
                 </div>
-                <div class="text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500 leading-tight">
+                <div class="text-[10px] font-bold uppercase tracking-[0.15em] text-[#7A8099] leading-tight mt-0.5">
                     {{ $role === 'admin' ? 'Workshop Admin' : 'Member Area' }}
                 </div>
             </div>
@@ -34,37 +31,50 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
         {{-- Close button (mobile) --}}
         <button
             type="button"
-            class="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 text-zinc-400 hover:text-zinc-700 dark:border-white/10 dark:text-zinc-400 dark:hover:text-zinc-200 lg:hidden"
+            class="flex h-8 w-8 items-center justify-center rounded-lg border border-[rgba(255,255,255,0.07)] text-[#7A8099] hover:bg-[#111520] hover:text-[#F0F2F7] lg:hidden"
             @click="mobileOpen = false"
         >{!! $svgClose !!}</button>
     </div>
 
+    {{-- System Status (Like the landing page badge) --}}
+    <div class="mx-6 mt-4 flex items-center gap-2 rounded-xl border border-[rgba(74,222,128,0.15)] bg-[rgba(74,222,128,0.06)] px-3 py-2 text-xs font-semibold text-[#4ade80]">
+        <span class="flex h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#4ade80]"></span>
+        Sistem Aktif
+    </div>
+
     {{-- Scrollable Nav --}}
     <div class="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
-        <div class="space-y-5 px-3 pb-4 pt-5">
+        <div class="space-y-6 px-4 pb-4 pt-6">
             @foreach($menuConfig as $group)
                 <div>
-                    <div class="mb-2 px-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+                    <div class="mb-3 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#7A8099]">
                         {{ $group['title'] }}
                     </div>
-                    <div class="space-y-0.5">
+                    <div class="space-y-1">
                         @foreach($group['items'] as $item)
                             @php
                                 $isActive = $current === $item['key'];
-                                if ($role === 'admin') {
-                                    $href = $item['key'] === 'dashboard'
-                                        ? route('admin.dashboard')
-                                        : route('admin.page', $item['key']);
+                                if (isset($item['route'])) {
+                                    $href = route($item['route']);
                                 } else {
-                                    $href = $item['key'] === 'dashboard'
-                                        ? route('user.dashboard')
-                                        : route('user.page', $item['key']);
+                                    if ($role === 'admin') {
+                                        $href = $item['key'] === 'dashboard'
+                                            ? route('admin.dashboard')
+                                            : route('admin.page', $item['key']);
+                                    } else {
+                                        $href = $item['key'] === 'dashboard'
+                                            ? route('user.dashboard')
+                                            : route('user.page', $item['key']);
+                                    }
                                 }
                             @endphp
                             <a
                                 href="{{ $href }}"
-                                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all {{ $isActive ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-sm shadow-orange-500/20' : 'text-zinc-600 hover:bg-zinc-100/80 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-white' }}"
+                                class="relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-semibold transition-all {{ $isActive ? 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border border-[rgba(255,92,26,0.25)]' : 'text-[#7A8099] border border-transparent hover:bg-[rgba(255,92,26,0.1)] hover:text-[#F0F2F7]' }}"
                             >
+                                @if($isActive)
+                                    <div class="absolute left-0 top-1/2 h-[60%] w-[3px] -translate-y-1/2 rounded-r bg-[#FF5C1A]"></div>
+                                @endif
                                 <span class="flex w-[18px] shrink-0 items-center justify-center">
                                     {!! iconSymbol($item['icon']) !!}
                                 </span>
@@ -77,38 +87,16 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
         </div>
     </div>
 
-    {{-- Footer: theme + back to home --}}
-    <div class="space-y-2 border-t border-zinc-200 p-3 dark:border-white/10">
-        {{-- Back to Home --}}
+    {{-- Footer: back to home --}}
+    <div class="border-t border-[rgba(255,255,255,0.07)] p-4">
         <a
             href="{{ route('home') }}"
-            class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-500 dark:hover:bg-white/[0.05] dark:hover:text-white"
+            class="flex items-center gap-3 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] px-4 py-3 text-[13px] font-semibold text-[#7A8099] transition-colors hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A]"
         >
             <span class="flex w-[18px] shrink-0 items-center justify-center">
                 {!! $svgArrowLeft !!}
             </span>
             <span>Kembali ke Website</span>
         </a>
-
-        {{-- Theme Switcher --}}
-        <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-1 dark:border-white/10 dark:bg-white/[0.03]">
-            <div class="grid grid-cols-3 gap-1">
-                <button @click="setTheme('light')"
-                    class="flex items-center justify-center rounded-lg py-1.5 transition"
-                    :class="theme === 'light' ? 'bg-white text-zinc-900 shadow-sm dark:bg-orange-500 dark:text-white' : 'text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-white/[0.05]'"
-                    title="Light mode"
-                >{!! $svgSun !!}</button>
-                <button @click="setTheme('dark')"
-                    class="flex items-center justify-center rounded-lg py-1.5 transition"
-                    :class="theme === 'dark' ? 'bg-white text-zinc-900 shadow-sm dark:bg-orange-500 dark:text-white' : 'text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-white/[0.05]'"
-                    title="Dark mode"
-                >{!! $svgMoon !!}</button>
-                <button @click="setTheme('system')"
-                    class="flex items-center justify-center rounded-lg py-1.5 transition"
-                    :class="theme === 'system' ? 'bg-white text-zinc-900 shadow-sm dark:bg-orange-500 dark:text-white' : 'text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-white/[0.05]'"
-                    title="System default"
-                >{!! $svgMonitor !!}</button>
-            </div>
-        </div>
     </div>
 </aside>

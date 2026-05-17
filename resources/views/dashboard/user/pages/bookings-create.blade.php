@@ -44,16 +44,21 @@
             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Merek Motor *</label>
-                    <select name="vehicle_brand" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
+                    <select name="vehicle_brand" x-model="selectedBrand" @change="selectedModel = ''" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
                         <option value="">— Pilih Merek —</option>
-                        @foreach(['Honda', 'Yamaha', 'Suzuki', 'Kawasaki', 'TVS', 'Lainnya'] as $brand)
-                            <option value="{{ $brand }}" {{ old('vehicle_brand') == $brand ? 'selected' : '' }}>{{ $brand }}</option>
+                        @foreach($vehicleBrands as $brand)
+                            <option value="{{ $brand->name }}">{{ $brand->name }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div>
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Tipe Motor *</label>
-                    <input type="text" name="vehicle_type" value="{{ old('vehicle_type') }}" placeholder="Contoh: Vario 125" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Model Motor *</label>
+                    <select name="vehicle_type" x-model="selectedModel" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
+                        <option value="">— Pilih Model —</option>
+                        <template x-for="model in filteredModels" :key="model.id">
+                            <option :value="model.name" x-text="model.name"></option>
+                        </template>
+                    </select>
                 </div>
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Tahun Kendaraan</label>
@@ -248,6 +253,15 @@
             map: null,
             userMarker: null,
             routeLine: null,
+            
+            selectedBrand: '{{ old('vehicle_brand') }}',
+            selectedModel: '{{ old('vehicle_type') }}',
+            allModels: @json($vehicleModels->map(function($m) { return ['id' => $m->id, 'name' => $m->name, 'brand_name' => $m->brand->name ?? '']; })),
+
+            get filteredModels() {
+                if(!this.selectedBrand) return this.allModels;
+                return this.allModels.filter(m => m.brand_name === this.selectedBrand);
+            },
 
             get serviceTotal() {
                 let total = 0;

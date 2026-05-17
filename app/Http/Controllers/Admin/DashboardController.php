@@ -30,47 +30,16 @@ class DashboardController extends Controller
             ? "dashboard.admin.pages.profile.$page"
             : "dashboard.admin.pages.$page";
 
-        $users         = [];
-        $services      = [];
-        $spareparts    = [];
-        $racks         = [];
-        $financialData = [];
-        $mechanics     = [];
-
-        if ($page === 'users') {
-            $users = User::all();
-        } elseif ($page === 'services') {
-            $services = Service::orderBy('sort_order')->get();
-        } elseif ($page === 'spareparts') {
-            $spareparts = Sparepart::with('rack')->orderBy('name')->get();
-            $racks      = Rack::active()->orderBy('name')->get();
-        } elseif ($page === 'racks') {
-            $racks = Rack::withCount('spareparts')
-                ->with(['spareparts' => fn($q) => $q->orderBy('name')])
-                ->orderBy('name')
-                ->get();
-        } elseif ($page === 'financials') {
-            $financialData = $this->getFinancialData();
-        } elseif ($page === 'mechanics') {
-            $mechanics = Mechanic::withCount('bookings')->orderBy('name')->get();
-        }
-
         return view('dashboard.admin.layout', [
             'current'       => $page,
             'currentView'   => $viewPath,
             'menuConfig'    => $menuConfig,
             'pageMeta'      => $pageMeta,
             'statCards'     => $statCards,
-            'users'         => $users,
-            'services'      => $services,
-            'spareparts'    => $spareparts,
-            'racks'         => $racks,
-            'financialData' => $financialData,
-            'mechanics'     => $mechanics,
         ]);
     }
 
-    private function getAdminMenuConfig(): array
+    protected function getAdminMenuConfig(): array
     {
         return [
             [
@@ -89,24 +58,29 @@ class DashboardController extends Controller
             [
                 'title' => 'Master Data',
                 'items' => [
-                    ['key' => 'services',   'label' => 'Layanan',        'icon' => 'wrench'],
-                    ['key' => 'spareparts', 'label' => 'Sparepart',      'icon' => 'package'],
-                    ['key' => 'racks',      'label' => 'Rak Gudang',     'icon' => 'archive'],
-                    ['key' => 'mechanics',  'label' => 'Daftar Montir',  'icon' => 'user-cog'],
+                    ['key' => 'services',   'label' => 'Layanan',        'icon' => 'wrench',   'route' => 'admin.services.index'],
+                    ['key' => 'service-categories', 'label' => 'Kategori Layanan', 'icon' => 'tag', 'route' => 'admin.service-categories.index'],
+                    ['key' => 'vehicle-brands', 'label' => 'Merek Motor',    'icon' => 'star',     'route' => 'admin.vehicle-brands.index'],
+                    ['key' => 'vehicle-types',  'label' => 'Jenis Motor',    'icon' => 'tag',      'route' => 'admin.vehicle-types.index'],
+                    ['key' => 'vehicle-models', 'label' => 'Model Motor',    'icon' => 'truck',    'route' => 'admin.vehicle-models.index'],
+                    ['key' => 'spareparts', 'label' => 'Sparepart',      'icon' => 'package',  'route' => 'admin.spareparts.index'],
+                    ['key' => 'racks',      'label' => 'Rak Gudang',     'icon' => 'archive',  'route' => 'admin.racks.index'],
+                    ['key' => 'mechanics',  'label' => 'Daftar Montir',  'icon' => 'user-cog', 'route' => 'admin.mechanics.index'],
                 ],
             ],
             [
                 'title' => 'Manajemen',
                 'items' => [
-                    ['key' => 'financials', 'label' => 'Keuangan',   'icon' => 'chart-bar'],
-                    ['key' => 'users',      'label' => 'Pengguna',   'icon' => 'users'],
-                    ['key' => 'settings',   'label' => 'Pengaturan', 'icon' => 'settings'],
+                    ['key' => 'financials', 'label' => 'Keuangan',       'icon' => 'chart-bar', 'route' => 'admin.financials.index'],
+                    ['key' => 'users',      'label' => 'Pengguna',       'icon' => 'users',     'route' => 'admin.users.index'],
+                    ['key' => 'workshop',   'label' => 'Profil Bengkel', 'icon' => 'building',  'route' => 'admin.workshop.index'],
+                    ['key' => 'settings',   'label' => 'Pengaturan',     'icon' => 'user',      'route' => 'admin.settings.index'],
                 ],
             ],
         ];
     }
 
-    private function getStatCards(): array
+    protected function getStatCards(): array
     {
         $totalBookings   = Booking::count();
         $activeBookings  = Booking::whereNotIn('status', ['completed', 'cancelled', 'delivered'])->count();
@@ -122,19 +96,24 @@ class DashboardController extends Controller
         ];
     }
 
-    private function getPageMeta(): array
+    protected function getPageMeta(): array
     {
         return [
             'dashboard'  => ['title' => 'Dashboard',       'desc' => 'Ringkasan operasional bengkel hari ini, performa booking, dan aktivitas terbaru.'],
             'bookings'   => ['title' => 'Booking',          'desc' => 'Kelola seluruh booking service, status pengerjaan, jadwal, dan detail pelanggan.'],
             'tracking'   => ['title' => 'Live Tracking',    'desc' => 'Pantau progres pengerjaan kendaraan secara real-time dan update status service.'],
             'messages'   => ['title' => 'Pesan Masuk',      'desc' => 'Lihat pertanyaan pelanggan, follow up leads, dan balas pesan yang belum ditangani.'],
-            'services'   => ['title' => 'Layanan',          'desc' => 'Atur daftar layanan bengkel, harga, durasi estimasi, dan status layanan aktif.'],
-            'spareparts' => ['title' => 'Sparepart',        'desc' => 'Kelola stok sparepart, lokasi rak gudang, dan peringatan stok menipis.'],
+            'services'   => ['title' => 'Layanan Bengkel', 'desc' => 'Kelola daftar layanan dan jasa yang ditawarkan bengkel.'],
+            'service-categories' => ['title' => 'Kategori Layanan', 'desc' => 'Kelola kategori layanan untuk mengelompokkan jasa bengkel.'],
+            'vehicle-brands' => ['title' => 'Merek Kendaraan', 'desc' => 'Kelola daftar merek motor yang didukung bengkel.'],
+            'vehicle-types'  => ['title' => 'Jenis Kendaraan', 'desc' => 'Kelola tipe atau jenis motor.'],
+            'vehicle-models' => ['title' => 'Model Kendaraan', 'desc' => 'Kelola varian spesifik dari tipe motor.'],
+            'spareparts' => ['title' => 'Inventory Sparepart', 'desc' => 'Pantau stok, tambah barang baru, dan atur posisi sparepart.'],
             'racks'      => ['title' => 'Rak Gudang',       'desc' => 'Kelola tata letak rak penyimpanan sparepart — baris, kolom, tingkat, dan zona gudang.'],
             'mechanics'  => ['title' => 'Daftar Montir',   'desc' => 'Kelola daftar teknisi/montir bengkel, spesialisasi, dan penugasan kendaraan.'],
             'users'      => ['title' => 'Pengguna',         'desc' => 'Manajemen akun admin, kasir, mekanik, dan pengaturan peran pengguna.'],
-            'settings'   => ['title' => 'Pengaturan',       'desc' => 'Atur profil bengkel, jam operasional, kontak, notifikasi, dan preferensi sistem.'],
+            'workshop'   => ['title' => 'Profil Bengkel',   'desc' => 'Atur profil bengkel, jam operasional, kontak, notifikasi, dan preferensi sistem.'],
+            'settings'   => ['title' => 'Pengaturan',       'desc' => 'Kelola informasi pribadi, ubah foto profil, dan atur kata sandi akun Anda.'],
             'financials' => ['title' => 'Laporan Keuangan', 'desc' => 'Monitor omzet, laba bersih, dan analisis performa bisnis bengkel Anda secara detail.'],
             'profile'    => ['title' => 'Profil Saya',      'desc' => 'Kelola informasi pribadi, foto profil, dan detail akun administrator Anda.'],
             'security'   => ['title' => 'Keamanan Akun',    'desc' => 'Perbarui kata sandi, aktifkan otentikasi dua faktor, dan pantau sesi aktif.'],
@@ -143,7 +122,7 @@ class DashboardController extends Controller
         ];
     }
 
-    private function getFinancialData(): array
+    protected function getFinancialData(): array
     {
         $now = \Carbon\Carbon::now();
 
@@ -198,194 +177,4 @@ class DashboardController extends Controller
         ];
     }
 
-    public function updateProfile(Request $request)
-    {
-        $request->validate(['name' => 'required|string|max:255']);
-        $user = auth()->user();
-        if ($user) {
-            $user->update(['name' => $request->name]);
-        }
-        return back()->with('success', 'Profil berhasil diperbarui!');
-    }
-
-    // ── Service CRUD ──────────────────────────────────────────
-    public function storeService(Request $request)
-    {
-        $validated = $request->validate([
-            'name'               => 'required|string|max:255',
-            'category'           => 'required|string|in:' . implode(',', array_keys(Service::CATEGORIES)),
-            'price'              => 'required|numeric|min:0',
-            'estimated_duration' => 'nullable|string|max:50',
-            'description'        => 'required|string',
-            'is_active'          => 'boolean',
-            'show_on_homepage'   => 'boolean',
-            'sort_order'         => 'integer',
-        ]);
-
-        Service::create(array_merge($validated, [
-            'is_active'        => $request->has('is_active'),
-            'show_on_homepage' => $request->has('show_on_homepage'),
-        ]));
-
-        return back()->with('success', 'Layanan berhasil ditambahkan!');
-    }
-
-    public function updateService(Request $request, Service $service)
-    {
-        $validated = $request->validate([
-            'name'               => 'required|string|max:255',
-            'category'           => 'required|string|in:' . implode(',', array_keys(Service::CATEGORIES)),
-            'price'              => 'required|numeric|min:0',
-            'estimated_duration' => 'nullable|string|max:50',
-            'description'        => 'required|string',
-            'is_active'          => 'boolean',
-            'show_on_homepage'   => 'boolean',
-            'sort_order'         => 'integer',
-        ]);
-
-        $service->update(array_merge($validated, [
-            'is_active'        => $request->has('is_active'),
-            'show_on_homepage' => $request->has('show_on_homepage'),
-        ]));
-
-        return back()->with('success', 'Layanan berhasil diperbarui!');
-    }
-
-    public function destroyService(Service $service)
-    {
-        $service->delete();
-        return back()->with('success', 'Layanan berhasil dihapus!');
-    }
-
-    // ── Sparepart CRUD ────────────────────────────────────────
-    public function storeSparepart(Request $request)
-    {
-        $validated = $request->validate([
-            'name'          => 'required|string|max:255',
-            'brand'         => 'required|string|max:255',
-            'part_number'   => 'required|string|max:255|unique:spareparts,part_number',
-            'price'         => 'required|numeric|min:0',
-            'stock'         => 'required|integer|min:0',
-            'description'   => 'nullable|string',
-            'is_active'     => 'boolean',
-            'rack_id'       => 'nullable|exists:racks,id',
-            'rack_position' => 'nullable|string|max:100',
-        ]);
-
-        Sparepart::create($validated);
-        return back()->with('success', 'Sparepart berhasil didaftarkan!');
-    }
-
-    public function updateSparepart(Request $request, Sparepart $sparepart)
-    {
-        $validated = $request->validate([
-            'name'          => 'required|string|max:255',
-            'brand'         => 'required|string|max:255',
-            'part_number'   => 'required|string|max:255|unique:spareparts,part_number,' . $sparepart->id,
-            'price'         => 'required|numeric|min:0',
-            'stock'         => 'required|integer|min:0',
-            'description'   => 'nullable|string',
-            'is_active'     => 'boolean',
-            'rack_id'       => 'nullable|exists:racks,id',
-            'rack_position' => 'nullable|string|max:100',
-        ]);
-
-        $sparepart->update(array_merge($validated, [
-            'is_active' => $request->has('is_active'),
-        ]));
-
-        return back()->with('success', 'Data sparepart berhasil diperbarui!');
-    }
-
-    public function destroySparepart(Sparepart $sparepart)
-    {
-        $sparepart->delete();
-        return back()->with('success', 'Sparepart berhasil dihapus!');
-    }
-
-    public function quickStockUpdate(Request $request)
-    {
-        $request->validate([
-            'part_number' => 'required|string',
-            'quantity'    => 'required|integer|min:1',
-        ]);
-
-        $sparepart = Sparepart::where('part_number', $request->part_number)->first();
-
-        if (! $sparepart) {
-            return back()->with('error', 'Barang dengan Barcode/Part Number ini tidak ditemukan!');
-        }
-
-        $sparepart->increment('stock', $request->quantity);
-        return back()->with('success', "Stok {$sparepart->name} berhasil ditambah {$request->quantity}!");
-    }
-
-    // ── Rack CRUD ─────────────────────────────────────────────
-    public function storeRack(Request $request)
-    {
-        $validated = $request->validate([
-            'name'        => 'required|string|max:255',
-            'column'      => 'required|string|max:10',
-            'level'       => 'required|integer|min:1|max:20',
-            'description' => 'nullable|string',
-            'is_active'   => 'boolean',
-        ]);
-
-        $code = Rack::generateCode($validated['name'], $validated['column'], $validated['level']);
-
-        // Ensure unique code
-        $baseCode = $code;
-        $i = 2;
-        while (Rack::where('code', $code)->exists()) {
-            $code = $baseCode . '-' . $i++;
-        }
-
-        Rack::create(array_merge($validated, [
-            'code'      => $code,
-            'is_active' => $request->has('is_active'),
-        ]));
-
-        return back()->with('success', 'Rak berhasil ditambahkan!');
-    }
-
-    public function updateRack(Request $request, Rack $rack)
-    {
-        $validated = $request->validate([
-            'name'        => 'required|string|max:255',
-            'column'      => 'required|string|max:10',
-            'level'       => 'required|integer|min:1|max:20',
-            'description' => 'nullable|string',
-            'is_active'   => 'boolean',
-        ]);
-
-        $code = Rack::generateCode($validated['name'], $validated['column'], $validated['level']);
-
-        // Ensure unique code (exclude current rack)
-        $baseCode = $code;
-        $i = 2;
-        while (Rack::where('code', $code)->where('id', '!=', $rack->id)->exists()) {
-            $code = $baseCode . '-' . $i++;
-        }
-
-        $rack->update(array_merge($validated, [
-            'code'      => $code,
-            'is_active' => $request->has('is_active'),
-        ]));
-
-        return back()->with('success', 'Rak berhasil diperbarui!');
-    }
-
-    public function showRack(Rack $rack)
-    {
-        $spareparts = $rack->spareparts()->latest()->get();
-        return view('dashboard.admin.pages.rack-detail', compact('rack', 'spareparts'));
-    }
-
-    public function destroyRack(Rack $rack)
-    {
-        // Detach spareparts from this rack
-        $rack->spareparts()->update(['rack_id' => null, 'rack_position' => null]);
-        $rack->delete();
-        return back()->with('success', 'Rak berhasil dihapus! Sparepart telah dilepas dari rak.');
-    }
 }

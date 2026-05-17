@@ -1,11 +1,8 @@
-@extends('components.layouts.admin')
-
-@section('content')
 <div class="space-y-8 animate-in fade-in duration-700">
 
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-4">
-            <a href="{{ route('admin.page', 'racks') }}" class="flex h-10 w-10 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800">
+            <a href="{{ route('admin.racks.index') }}" class="flex h-10 w-10 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 no-underline">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             </a>
             <div>
@@ -40,7 +37,7 @@
     <div class="overflow-hidden rounded-[32px] border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div class="border-b border-zinc-200 bg-zinc-50/50 px-6 py-5 dark:border-zinc-800 dark:bg-zinc-900/50">
             <h3 class="font-bold text-zinc-900 dark:text-white">Daftar Sparepart di Rak Ini</h3>
-            <p class="mt-1 text-xs text-zinc-500">Menampilkan {{ $spareparts->count() }} item yang tersimpan.</p>
+            <p class="mt-1 text-xs text-zinc-500">Menampilkan {{ $rack->spareparts->count() }} item yang tersimpan.</p>
         </div>
         
         <div class="overflow-x-auto">
@@ -55,7 +52,7 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
-                    @forelse($spareparts as $sp)
+                    @forelse($rack->spareparts as $sp)
                         <tr class="transition hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
                             <td class="px-6 py-4">
                                 <p class="font-bold text-zinc-900 dark:text-white">{{ $sp->name }}</p>
@@ -63,7 +60,7 @@
                             </td>
                             <td class="px-6 py-4">
                                 <code class="rounded-lg bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-600 dark:bg-orange-900/20 dark:text-orange-400">
-                                    {{ $sp->part_number }}
+                                    {{ $sp->sku ?? $sp->part_number }}
                                 </code>
                             </td>
                             <td class="px-6 py-4 text-center">
@@ -75,13 +72,13 @@
                                 {{ $sp->rack_position ?? '-' }}
                             </td>
                             <td class="px-6 py-4 text-right">
-                                <a href="{{ route('admin.page', 'spareparts') }}" class="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400">Edit Sparepart &rarr;</a>
+                                <a href="{{ route('admin.spareparts.edit', $sp->id) }}" class="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 no-underline">Edit Sparepart &rarr;</a>
                             </td>
                         </tr>
                     @empty
                         <tr>
                             <td colspan="5" class="py-12 text-center">
-                                <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 dark:bg-zinc-800">
+                                <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 dark:bg-zinc-800 mx-auto">
                                     <svg class="h-6 w-6 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
                                 </div>
                                 <p class="mt-4 font-bold text-zinc-900 dark:text-white">Rak masih kosong</p>
@@ -94,4 +91,3 @@
         </div>
     </div>
 </div>
-@endsection

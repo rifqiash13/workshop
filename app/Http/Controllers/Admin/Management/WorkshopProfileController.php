@@ -1,15 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Admin\Management;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Models\Setting;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
-class SettingsController extends Controller
+class WorkshopProfileController extends DashboardController
 {
-    public function index()
+    public function index(Request $request, $page = 'dashboard')
     {
         $settings = [
             // Workshop Profile
@@ -53,20 +52,11 @@ class SettingsController extends Controller
             'booking_slot_limit'   => Setting::get('booking_slot_limit', 10),
         ];
 
-        $dashController = app(\App\Http\Controllers\Admin\DashboardController::class);
-        $reflection     = new \ReflectionClass($dashController);
-
-        $menuMethod = $reflection->getMethod('getAdminMenuConfig');
-        $menuMethod->setAccessible(true);
-
-        $metaMethod = $reflection->getMethod('getPageMeta');
-        $metaMethod->setAccessible(true);
-
         return view('dashboard.admin.layout', [
-            'current'     => 'settings',
-            'currentView' => 'dashboard.admin.pages.settings',
-            'menuConfig'  => $menuMethod->invoke($dashController),
-            'pageMeta'    => $metaMethod->invoke($dashController),
+            'current'     => 'workshop',
+            'currentView' => 'dashboard.admin.management.profilbengkel.index',
+            'menuConfig'  => $this->getAdminMenuConfig(),
+            'pageMeta'    => $this->getPageMeta(),
             'statCards'   => [],
             'settings'    => $settings,
         ]);
@@ -112,6 +102,6 @@ class SettingsController extends Controller
         Setting::set('notif_booking_email', $request->boolean('notif_booking_email'));
         Setting::set('notif_booking_wa',    $request->boolean('notif_booking_wa'));
 
-        return back()->with('success', 'Pengaturan berhasil disimpan!');
+        return back()->with('success', 'Profil bengkel berhasil disimpan!');
     }
 }

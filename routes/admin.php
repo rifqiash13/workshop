@@ -4,9 +4,7 @@ use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\MechanicController;
 use App\Http\Controllers\Admin\MessageController;
-use App\Http\Controllers\Admin\SettingsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -39,30 +37,27 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     // Dashboard pages
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/{page}', [DashboardController::class, 'index'])
-        ->where('page', 'dashboard|users|profile|security|help')
+        ->where('page', 'dashboard|profile|security|help')
         ->name('page');
 
     // Profile
     Route::post('/profile/update', [DashboardController::class, 'updateProfile'])->name('profile.update');
 
-    // ── Services CRUD ──────────────────────────────────────────────
-    Route::post('/services',             [DashboardController::class, 'storeService'])->name('services.store');
-    Route::put('/services/{service}',    [DashboardController::class, 'updateService'])->name('services.update');
-    Route::delete('/services/{service}', [DashboardController::class, 'destroyService'])->name('services.destroy');
+    // ── Manajemen ──────────────────────────────────────────────────
+    require __DIR__ . '/admin/manajemen/keuangan.php';
+    require __DIR__ . '/admin/manajemen/pengguna.php';
+    require __DIR__ . '/admin/manajemen/profilbengkel.php';
+    require __DIR__ . '/admin/manajemen/pengaturan.php';
 
-    // ── Spareparts CRUD ────────────────────────────────────────────
-    Route::post('/spareparts',               [DashboardController::class, 'storeSparepart'])->name('spareparts.store');
-    Route::put('/spareparts/{sparepart}',    [DashboardController::class, 'updateSparepart'])->name('spareparts.update');
-    Route::delete('/spareparts/{sparepart}', [DashboardController::class, 'destroySparepart'])->name('spareparts.destroy');
-    Route::post('/spareparts/quick-update',  [DashboardController::class, 'quickStockUpdate'])->name('spareparts.quick_update');
+    // ── Master Data ────────────────────────────────────────────────
+    require __DIR__ . '/admin/masterdata/layanan.php';
+    require __DIR__ . '/admin/masterdata/kategorilayanan.php';
+    require __DIR__ . '/admin/masterdata/kendaraan.php';
+    require __DIR__ . '/admin/masterdata/sparepart.php';
+    require __DIR__ . '/admin/masterdata/rakgudang.php';
+    require __DIR__ . '/admin/masterdata/daftarmontir.php';
 
-    // ── Racks CRUD ─────────────────────────────────────────────────
-    Route::post('/racks',          [DashboardController::class, 'storeRack'])->name('racks.store');
-    Route::put('/racks/{rack}',    [DashboardController::class, 'updateRack'])->name('racks.update');
-    Route::get('/racks/{rack}',    [DashboardController::class, 'showRack'])->name('racks.show');
-    Route::delete('/racks/{rack}', [DashboardController::class, 'destroyRack'])->name('racks.destroy');
-
-    // ── Bookings ───────────────────────────────────────────────────
+    // ── Transaksi & Interaksi ──────────────────────────────────────
     Route::get('/bookings',                            [BookingController::class, 'index'])->name('bookings');
     Route::get('/bookings/{booking}',                  [BookingController::class, 'show'])->name('bookings.show');
     Route::post('/bookings/{booking}/confirm',         [BookingController::class, 'confirm'])->name('bookings.confirm');
@@ -74,24 +69,6 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     Route::post('/bookings/{booking}/messages',        [BookingController::class, 'sendMessage'])->name('bookings.send_message');
     Route::get('/bookings/{booking}/messages',         [BookingController::class, 'getMessages'])->name('bookings.get_messages');
 
-    // ── Mechanics CRUD ─────────────────────────────────────────────
-    Route::get('/mechanics',               [DashboardController::class, 'index'])->defaults('page', 'mechanics')->name('mechanics');
-    Route::post('/mechanics',              [MechanicController::class, 'store'])->name('mechanics.store');
-    Route::put('/mechanics/{mechanic}',    [MechanicController::class, 'update'])->name('mechanics.update');
-    Route::delete('/mechanics/{mechanic}', [MechanicController::class, 'destroy'])->name('mechanics.destroy');
-
-    // ── Messages ───────────────────────────────────────────────────
     Route::get('/messages',                  [MessageController::class, 'index'])->name('messages');
     Route::post('/messages/{booking}/reply', [MessageController::class, 'reply'])->name('messages.reply');
-
-    // ── Settings ───────────────────────────────────────────────────
-    Route::get('/settings',  [SettingsController::class, 'index'])->name('settings');
-    Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
-
-    // ── Financials & sub-pages ─────────────────────────────────────
-    Route::get('/financials', [DashboardController::class, 'index'])->defaults('page', 'financials')->name('financials');
-    Route::get('/services',   [DashboardController::class, 'index'])->defaults('page', 'services')->name('services');
-    Route::get('/spareparts', [DashboardController::class, 'index'])->defaults('page', 'spareparts')->name('spareparts');
-    Route::get('/racks',      [DashboardController::class, 'index'])->defaults('page', 'racks')->name('racks');
-    Route::get('/users',      [DashboardController::class, 'index'])->defaults('page', 'users')->name('users');
 });
