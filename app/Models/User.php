@@ -21,6 +21,8 @@ class User extends Authenticatable implements FilamentUser
         'phone',
         'address',
         'role',
+        'google_id',
+        'avatar',
     ];
 
     protected $hidden = [
@@ -28,13 +30,14 @@ class User extends Authenticatable implements FilamentUser
         'two_factor_secret',
         'two_factor_recovery_codes',
         'remember_token',
+        'google_id',
     ];
 
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password'          => 'hashed',
         ];
     }
 

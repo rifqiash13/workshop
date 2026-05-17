@@ -1,5 +1,9 @@
 {{-- Isi dari layout Landing Page --}}
-<x-layouts.guest-layout :title="'Ari Motor - Bengkel Motor Terpercaya Sejak 2006'">
+<x-layouts.landingpage :title="'Bengkel Motor Ari Motor - Terbaik Sejak 2006'">
+    @push('styles')
+    @include('LandingPage.styles')
+    @endpush
+
     @include('LandingPage.hero')
     @include('LandingPage.features')
     @include('LandingPage.services')
@@ -9,5 +13,4 @@
     @include('LandingPage.google-maps')
     @include('LandingPage.cta')
     @include('LandingPage.contact')
-    @include('LandingPage.styles')
-</x-layouts.guest-layout>
+</x-layouts.landingpage>

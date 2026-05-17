@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - {{ config('app.name', 'Ari Motor') }}</title>
+    {{-- Prevent indexing by search engines --}}
+    <meta name="robots" content="noindex, nofollow">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body { font-family: 'DM Sans', sans-serif; background-color: #060810; color: #F0F2F7; }
+        h1, h2, h3, h4, .brand-text { font-family: 'Syne', sans-serif; }
+
+        /* Slightly different tint from user login to distinguish admin panel */
+        .admin-card {
+            background: #0A0D16;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255, 92, 26, 0.05);
+        }
+        .form-input {
+            background: #0D1020;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            color: #F0F2F7;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .form-input:focus {
+            border-color: #FF5C1A;
+            box-shadow: 0 0 0 2px rgba(255, 92, 26, 0.2);
+            outline: none;
+        }
+        .form-input::placeholder { color: #3A4060; }
+        .btn-admin {
+            background: linear-gradient(135deg, #FF5C1A, #FF7A3D);
+            box-shadow: 0 6px 20px rgba(255, 92, 26, 0.35);
+            transition: all 0.25s;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-admin:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 28px rgba(255, 92, 26, 0.45);
+        }
+        .btn-admin:active { transform: translateY(0); }
+        .pattern-overlay {
+            background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        /* Admin shield badge */
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255,92,26,0.1);
+            border: 1px solid rgba(255,92,26,0.2);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #FF5C1A;
+        }
+        .security-note {
+            font-size: 12px;
+            color: #3A4060;
+            text-align: center;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden py-10 px-4 sm:px-6 flex flex-col">
+
+    {{-- Background --}}
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute inset-0 pattern-overlay"></div>
+        {{-- Subtle blue-ish tint to distinguish from user login --}}
+        <div class="absolute -top-[30%] -right-[10%] w-[800px] h-[800px] rounded-full"
+             style="background: radial-gradient(circle, rgba(79,70,229,0.08) 0%, transparent 60%);"></div>
+        <div class="absolute -bottom-[30%] -left-[10%] w-[800px] h-[800px] rounded-full"
+             style="background: radial-gradient(circle, rgba(255,92,26,0.06) 0%, transparent 60%);"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-sm mx-auto my-auto flex-shrink-0 py-6">
+
+        {{-- Brand --}}
+        <div class="text-center mb-6">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-2xl sm:text-3xl font-extrabold brand-text hover:opacity-80 transition-opacity">
+                <span style="color: #FF5C1A;">Ari</span>Motor
+            </a>
+            <div class="mt-3 flex justify-center">
+                <span class="admin-badge">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+                    </svg>
+                    Admin Panel
+                </span>
+            </div>
+        </div>
+
+        {{-- Form Card --}}
+        <div class="admin-card rounded-2xl p-6 sm:p-8">
+            <div class="mb-6 text-center">
+                <h1 class="text-xl sm:text-2xl font-bold mb-2">Akses Administrator</h1>
+                <p class="text-[13px] text-[#7A8099]">Masukkan kredensial admin Anda.</p>
+            </div>
+
+            {{-- Session Status --}}
+            @if (session('status'))
+                <div class="mb-4 p-3 rounded-xl text-sm font-medium"
+                     style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); color: #4ade80;">
+                    {{ session('status') }}
+                </div>
+            @endif
+
+            {{-- Errors --}}
+            @if ($errors->any())
+                <div class="mb-5 p-4 rounded-xl flex items-start gap-3"
+                     style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2);">
+                    <svg class="w-4 h-4 text-red-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                    <ul class="text-sm text-red-400 space-y-1 font-medium">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            {{-- Rate limit warning --}}
+            @if (session('lockout'))
+                <div class="mb-5 p-4 rounded-xl text-sm font-medium"
+                     style="background: rgba(234,179,8,0.1); border: 1px solid rgba(234,179,8,0.2); color: #fbbf24;">
+                    ⚠️ Terlalu banyak percobaan. Akun terkunci sementara.
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('admin.login.submit') }}" class="space-y-4">
+                @csrf
+
+                {{-- Email --}}
+                <div>
+                    <label for="email" class="block text-sm font-semibold mb-2" style="color: #CBD5E1;">
+                        Email Admin
+                    </label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}"
+                           required autofocus autocomplete="username"
+                           class="form-input"
+                           placeholder="admin@arimotor.com">
+                </div>
+
+                {{-- Password --}}
+                <div x-data="{ show: false }">
+                    <label for="password" class="block text-sm font-semibold mb-2" style="color: #CBD5E1;">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <input id="password" :type="show ? 'text' : 'password'" name="password"
+                               required autocomplete="current-password"
+                               class="form-input pr-12"
+                               placeholder="••••••••">
+                        <button type="button" @click="show = !show"
+                                class="absolute inset-y-0 right-0 flex items-center pr-4 text-[#7A8099] hover:text-[#FF5C1A] transition-colors focus:outline-none">
+                            <svg x-show="!show" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                            <svg x-show="show" style="display: none;" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                {{-- Submit --}}
+                <div class="pt-2">
+                    <button type="submit" class="btn-admin">
+                        Masuk ke Panel Admin
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        {{-- Security note --}}
+        <div class="mt-6 security-note">
+            <svg class="w-3 h-3 inline mr-1 text-[#3A4060]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+            </svg>
+            Halaman ini dimonitor. Akses tanpa izin akan dicatat.
+        </div>
+    </div>
+
+</body>
+</html>

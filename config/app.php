@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Obscured admin login path — configure via ADMIN_LOGIN_PATH in .env
+    'admin_login_path' => env('ADMIN_LOGIN_PATH', 'sys-entry'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
