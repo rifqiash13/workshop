@@ -304,15 +304,21 @@
                     }
                 }
 
-                // Highly compatible, non-restrictive configuration for mobile devices
+                // High-definition portrait-aware constraints for crystal-clear 1D barcode rendering on mobile
                 const config = { 
-                    fps: 20, 
+                    fps: 25, 
                     qrbox: (viewfinderWidth, viewfinderHeight) => {
-                        // Widescreen rectangle optimized for horizontal 1D barcodes
+                        // Slimmer, highly focused horizontal box for razor-sharp decoding
+                        const boxWidth = Math.floor(viewfinderWidth * 0.85);
+                        const boxHeight = Math.floor(viewfinderHeight * 0.35);
                         return {
-                            width: Math.floor(viewfinderWidth * 0.9),
-                            height: Math.floor(viewfinderHeight * 0.5)
+                            width: Math.max(boxWidth, 250),
+                            height: Math.max(boxHeight, 120)
                         };
+                    },
+                    videoConstraints: {
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 }
                     },
                     experimentalFeatures: {
                         useBarCodeDetectorIfSupported: true
