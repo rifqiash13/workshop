@@ -4,6 +4,14 @@
 <html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
+    <script>
+        // Suppress browser extension and external content.js errors from console
+        window.addEventListener('error', function(e) {
+            if (e.filename && (e.filename.includes('content.js') || e.filename.includes('chrome-extension:'))) {
+                e.preventDefault();
+            }
+        }, true);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="{{ asset('AM.png') }}">
     <link rel="shortcut icon" type="image/png" href="{{ asset('AM.png') }}">
