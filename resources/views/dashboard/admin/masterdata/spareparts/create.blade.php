@@ -188,8 +188,18 @@
     <x-ui.modal name="camera-scanner-modal" icon="camera" accent="orange" maxWidth="md">
         <x-slot:body>
             <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2">Scan Barcode / SKU</h3>
-            <p class="text-xs text-zinc-500 mb-4">Arahkan kamera HP Anda ke barcode produk secara horizontal.</p>
+            <p class="text-xs text-zinc-500 mb-4">Arahkan kamera HP Anda ke barcode produk atau tulisan SKU secara horizontal.</p>
             
+            {{-- Mode Switcher --}}
+            <div class="mb-4 flex p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl">
+                <button type="button" id="btn-mode-barcode" onclick="setScanMode('barcode')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white dark:bg-zinc-700 text-zinc-950 dark:text-white shadow-sm border-none cursor-pointer transition">
+                    📷 Pindai Barcode
+                </button>
+                <button type="button" id="btn-mode-sku" onclick="setScanMode('sku')" class="flex-1 py-2 text-xs font-bold rounded-lg text-zinc-500 dark:text-zinc-400 border-none cursor-pointer transition">
+                    📝 Pindai Teks SKU (OCR)
+                </button>
+            </div>
+
             {{-- Camera Switch Button (WhatsApp style) --}}
             <div class="mb-4 flex items-center justify-between bg-zinc-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-zinc-200/50 dark:border-zinc-700/50">
                 <span class="text-xs font-bold text-zinc-500 dark:text-zinc-400">Arahkan ke Barcode / SKU</span>
@@ -198,6 +208,9 @@
                     Balik Kamera
                 </button>
             </div>
+
+            {{-- OCR Loading / Live Status Indicator --}}
+            <div id="ocr-loading-indicator" class="mb-4 hidden p-2.5 bg-orange-500/10 border border-orange-500/20 text-orange-500 dark:text-orange-400 text-xs font-bold rounded-xl text-center"></div>
 
             {{-- Camera Viewport --}}
             <div class="relative w-full overflow-hidden rounded-2xl bg-black aspect-video border border-zinc-200 dark:border-zinc-800">
@@ -219,12 +232,19 @@
     </x-ui.modal>
 
     @push('scripts')
+    @php
+        $validSKUs = \App\Models\Sparepart::pluck('part_number')->filter()->unique()->values();
+    @endphp
     <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
     <script>
+        const validSKUs = @json($validSKUs);
         let html5QrcodeScanner = null;
         let lastScannedCode = null;
         let lastScanTime = 0;
         let currentFacingMode = "environment";
+        let ocrInterval = null;
+        let isProcessingOCR = false;
+        let scanMode = "barcode";
 
         function startScanner() {
             // Reset state
@@ -337,6 +357,114 @@
             }
         }
 
+        function setScanMode(mode) {
+            scanMode = mode;
+            const btnBarcode = document.getElementById('btn-mode-barcode');
+            const btnSku = document.getElementById('btn-mode-sku');
+            const ocrIndicator = document.getElementById('ocr-loading-indicator');
+
+            if (mode === 'barcode') {
+                btnBarcode.className = "flex-1 py-2 text-xs font-bold rounded-lg bg-white dark:bg-zinc-700 text-zinc-950 dark:text-white shadow-sm border-none cursor-pointer transition";
+                btnSku.className = "flex-1 py-2 text-xs font-bold rounded-lg text-zinc-500 dark:text-zinc-400 border-none cursor-pointer transition";
+                if (ocrIndicator) ocrIndicator.classList.add('hidden');
+                stopOCR();
+            } else {
+                btnSku.className = "flex-1 py-2 text-xs font-bold rounded-lg bg-white dark:bg-zinc-700 text-zinc-950 dark:text-white shadow-sm border-none cursor-pointer transition";
+                btnBarcode.className = "flex-1 py-2 text-xs font-bold rounded-lg text-zinc-500 dark:text-zinc-400 border-none cursor-pointer transition";
+                startOCR();
+            }
+        }
+
+        function startOCR() {
+            if (ocrInterval) clearInterval(ocrInterval);
+            
+            const ocrIndicator = document.getElementById('ocr-loading-indicator');
+            if (ocrIndicator) {
+                ocrIndicator.classList.remove('hidden');
+                ocrIndicator.innerText = "Menyiapkan sensor teks SKU...";
+            }
+
+            // Dynamically load Tesseract if not present
+            if (typeof Tesseract === 'undefined') {
+                const script = document.createElement('script');
+                script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+                script.onload = () => {
+                    runOCRInterval();
+                };
+                document.head.appendChild(script);
+            } else {
+                runOCRInterval();
+            }
+        }
+
+        function stopOCR() {
+            if (ocrInterval) {
+                clearInterval(ocrInterval);
+                ocrInterval = null;
+            }
+            isProcessingOCR = false;
+        }
+
+        function runOCRInterval() {
+            const ocrIndicator = document.getElementById('ocr-loading-indicator');
+            if (ocrIndicator) {
+                ocrIndicator.innerText = "📷 Arahkan kamera ke teks SKU (Sensor Teks Aktif)";
+            }
+
+            ocrInterval = setInterval(async () => {
+                if (isProcessingOCR || scanMode !== "sku") return;
+                
+                const videoEl = document.querySelector('#scanner-reader video');
+                if (!videoEl || videoEl.paused || videoEl.ended) return;
+
+                isProcessingOCR = true;
+                if (ocrIndicator) {
+                    ocrIndicator.innerHTML = '<span class="inline-block animate-spin mr-1.5 h-3 w-3 rounded-full border-2 border-orange-500 border-t-transparent"></span> Membaca teks SKU...';
+                }
+
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = videoEl.videoWidth || 640;
+                    canvas.height = videoEl.videoHeight || 480;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+
+                    // Run Web OCR with Tesseract
+                    const result = await Tesseract.recognize(canvas, 'eng');
+                    const text = result.data.text || "";
+                    console.log("OCR Text Detected:", text);
+
+                    // Cross-reference OCR text with database spare part SKUs
+                    let matchedSKU = null;
+                    const normalizedText = text.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+
+                    if (normalizedText.length > 0) {
+                        for (const rawSku of validSKUs) {
+                            const normalizedSku = rawSku.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+                            if (normalizedSku.length >= 4 && normalizedText.includes(normalizedSku)) {
+                                matchedSKU = rawSku;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (matchedSKU) {
+                        successCallback(matchedSKU);
+                        // Automagically return to barcode mode on success
+                        setScanMode('barcode');
+                    } else {
+                        if (ocrIndicator) {
+                            ocrIndicator.innerText = "📷 Arahkan kamera ke teks SKU (Sensor Teks Aktif)";
+                        }
+                    }
+                } catch (err) {
+                    console.error("OCR recognition error:", err);
+                } finally {
+                    isProcessingOCR = false;
+                }
+            }, 1800);
+        }
+
         const successCallback = (decodedText, decodedResult) => {
             const now = Date.now();
             if (decodedText === lastScannedCode && (now - lastScanTime < 2000)) {
@@ -376,6 +504,7 @@
         };
 
         function stopScanner() {
+            stopOCR();
             if (html5QrcodeScanner) {
                 html5QrcodeScanner.stop().then(() => {
                     html5QrcodeScanner = null;
@@ -400,6 +529,7 @@
 
         window.addEventListener('close-modal', (event) => {
             if (event.detail === 'camera-scanner-modal') {
+                stopOCR();
                 if (html5QrcodeScanner) {
                     html5QrcodeScanner.stop().then(() => { html5QrcodeScanner = null; }).catch(() => {});
                 }
