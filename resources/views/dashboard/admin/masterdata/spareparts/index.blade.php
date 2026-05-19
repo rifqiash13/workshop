@@ -350,12 +350,7 @@
                 videoConstraints: {
                     facingMode: facingMode,
                     width: { ideal: 1920 },
-                    height: { ideal: 1080 },
-                    focusMode: "continuous",
-                    advanced: [
-                        { focusMode: "continuous" },
-                        { resizeMode: "none" }
-                    ]
+                    height: { ideal: 1080 }
                 },
                 experimentalFeatures: {
                     useBarCodeDetectorIfSupported: true
