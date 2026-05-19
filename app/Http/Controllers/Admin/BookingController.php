@@ -162,6 +162,10 @@ class BookingController extends Controller
 
         $booking->update($data);
 
+        if ($newStatus === 'completed') {
+            $booking->awardPoints();
+        }
+
         // Insert new status
         BookingTracking::create([
             'booking_id'  => $booking->id,
@@ -176,6 +180,17 @@ class BookingController extends Controller
             if ($newStatusIdx > $oldStatusIdx) {
                 foreach ($statusOrder as $stat => $idx) {
                     if ($idx > $oldStatusIdx && $idx < $newStatusIdx) {
+                        if (!$booking->pickup_delivery && in_array($stat, [
+                            'pickup_on_the_way', 
+                            'vehicle_picked_up', 
+                            'delivery_on_the_way', 
+                            'delivered', 
+                            'checking', 
+                            'waiting_sparepart', 
+                            'almost_done'
+                        ])) {
+                            continue;
+                        }
                         if (!BookingTracking::where('booking_id', $booking->id)->where('status', $stat)->exists()) {
                             BookingTracking::create([
                                 'booking_id'  => $booking->id,
@@ -265,6 +280,8 @@ class BookingController extends Controller
             'completed_at' => now(),
         ]);
 
+        $booking->awardPoints();
+
         BookingTracking::create([
             'booking_id'  => $booking->id,
             'status'      => 'completed',
@@ -340,6 +357,102 @@ class BookingController extends Controller
         $booking->messages()->where('sender_type', 'user')->whereNull('read_at')->update(['read_at' => now()]);
 
         return response()->json($messages);
+    }
+
+    /**
+     * Display point reward redemptions list.
+     */
+    public function rewardsIndex(Request $request)
+    {
+        $query = \DB::table('point_redemptions')
+            ->join('users', 'point_redemptions.user_id', '=', 'users.id')
+            ->select('point_redemptions.*', 'users.name as user_name', 'users.email as user_email')
+            ->orderBy('point_redemptions.created_at', 'desc');
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('point_redemptions.claim_code', 'like', "%$search%")
+                  ->orWhere('users.name', 'like', "%$search%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('point_redemptions.status', $request->status);
+        }
+
+        $claims = $query->paginate(15)->withQueryString();
+        $catalogRewards = \App\Models\Reward::orderBy('points_required', 'asc')->get();
+
+        return $this->renderAdminPage('rewards', compact('claims', 'catalogRewards'));
+    }
+
+    public function storeRewardCatalog(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'points_required' => 'required|integer|min:1',
+            'description' => 'nullable|string|max:1000',
+        ]);
+
+        \App\Models\Reward::create([
+            'name' => $validated['name'],
+            'points_required' => $validated['points_required'],
+            'description' => $validated['description'],
+            'is_active' => $request->has('is_active') ? true : false,
+        ]);
+
+        return back()->with('success', 'Hadiah reward baru berhasil didaftarkan ke katalog!');
+    }
+
+    public function updateRewardCatalog(Request $request, $id)
+    {
+        $reward = \App\Models\Reward::findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'points_required' => 'required|integer|min:1',
+            'description' => 'nullable|string|max:1000',
+        ]);
+
+        $reward->update([
+            'name' => $validated['name'],
+            'points_required' => $validated['points_required'],
+            'description' => $validated['description'],
+            'is_active' => $request->has('is_active') ? true : false,
+        ]);
+
+        return back()->with('success', 'Hadiah reward berhasil diperbarui!');
+    }
+
+    public function destroyRewardCatalog($id)
+    {
+        $reward = \App\Models\Reward::findOrFail($id);
+        $reward->delete();
+
+        return back()->with('success', 'Hadiah reward berhasil dihapus dari katalog!');
+    }
+
+    /**
+     * Complete and mark point redemption as claimed.
+     */
+    public function claimReward($id)
+    {
+        $redemption = \DB::table('point_redemptions')->where('id', $id)->first();
+        if (!$redemption) {
+            return back()->with('error', 'Data penukaran reward tidak ditemukan.');
+        }
+
+        if ($redemption->status === 'claimed') {
+            return back()->with('error', 'Voucher reward ini sudah pernah ditukarkan sebelumnya.');
+        }
+
+        \DB::table('point_redemptions')->where('id', $id)->update([
+            'status' => 'claimed',
+            'updated_at' => now(),
+        ]);
+
+        return back()->with('success', "Voucher {$redemption->claim_code} berhasil ditukarkan/diselesaikan!");
     }
 
     // ─────────────────────────────────────────────────────────

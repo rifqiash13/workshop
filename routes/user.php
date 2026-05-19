@@ -15,8 +15,11 @@ Route::middleware(['auth', 'verified'])->name('user.')->group(function () {
     // User Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/{page}', [DashboardController::class, 'index'])
-        ->where('page', 'dashboard|bookings|messages|settings')
+        ->where('page', 'dashboard|bookings|messages|settings|rewards')
         ->name('page');
+
+    // Reward Point Redemptions
+    Route::post('/dashboard/rewards/redeem', [DashboardController::class, 'redeemReward'])->name('rewards.redeem');
         
     // Settings
     Route::post('/dashboard/settings/profile', [DashboardController::class, 'updateProfile'])->name('settings.profile.update');

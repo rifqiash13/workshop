@@ -36,6 +36,7 @@ class Booking extends Model
         'damage_photos',
         'confirmed_at',
         'completed_at',
+        'is_points_awarded',
     ];
 
     protected function casts(): array
@@ -52,7 +53,22 @@ class Booking extends Model
             'confirmed_at' => 'datetime',
             'completed_at' => 'datetime',
             'damage_photos' => 'array',
+            'is_points_awarded' => 'boolean',
         ];
+    }
+
+    public function awardPoints(): void
+    {
+        if ($this->status === 'completed' && !$this->is_points_awarded) {
+            $servicePoints = floor(($this->service_total ?? 0) / 1000);
+            $sparepartPoints = floor(($this->sparepart_total ?? 0) / 2000);
+            $pointsToAward = $servicePoints + $sparepartPoints;
+
+            if ($pointsToAward > 0 && $this->user) {
+                $this->user->increment('points', $pointsToAward);
+            }
+            $this->update(['is_points_awarded' => true]);
+        }
     }
 
     public static function generateBookingCode(): string
@@ -102,16 +118,17 @@ class Booking extends Model
         return match ($this->status) {
             'pending' => 'Menunggu Konfirmasi',
             'confirmed' => 'Dikonfirmasi',
+            'vehicle_picked_up' => 'motor sudah di jemput',
+            'in_progress' => 'sedang dikerjakan',
+            'delivery_on_the_way' => 'Dalam Pengantaran',
+            'completed' => 'Selesai',
+            'cancelled' => 'Dibatalkan',
+            // Fallback for legacy status rows
             'pickup_on_the_way' => 'Penjemputan Sedang Dalam Perjalanan',
-            'vehicle_picked_up' => 'Kendaraan Sudah Dijemput',
             'checking' => 'Sedang Dicek',
-            'in_progress' => 'Sedang Dikerjakan',
             'waiting_sparepart' => 'Menunggu Sparepart',
             'almost_done' => 'Hampir Selesai',
-            'completed' => 'Selesai',
-            'delivery_on_the_way' => 'Kendaraan Sedang Diantar',
             'delivered' => 'Kendaraan Sudah Diantar',
-            'cancelled' => 'Dibatalkan',
             default => $this->status,
         };
     }
@@ -121,16 +138,17 @@ class Booking extends Model
         return match ($this->status) {
             'pending' => '#eab308',
             'confirmed' => '#3b82f6',
-            'pickup_on_the_way' => '#8b5cf6',
             'vehicle_picked_up' => '#6366f1',
-            'checking' => '#06b6d4',
             'in_progress' => '#f97316',
+            'delivery_on_the_way' => '#8b5cf6',
+            'completed' => '#22c55e',
+            'cancelled' => '#6b7280',
+            // Fallback for legacy status rows
+            'pickup_on_the_way' => '#8b5cf6',
+            'checking' => '#06b6d4',
             'waiting_sparepart' => '#ef4444',
             'almost_done' => '#14b8a6',
-            'completed' => '#22c55e',
-            'delivery_on_the_way' => '#8b5cf6',
             'delivered' => '#22c55e',
-            'cancelled' => '#6b7280',
             default => '#6b7280',
         };
     }
@@ -138,18 +156,19 @@ class Booking extends Model
     public function getStatusPercentageAttribute(): int
     {
         return match ($this->status) {
-            'pending' => 5,
-            'confirmed' => 15,
+            'pending' => 10,
+            'confirmed' => 30,
+            'vehicle_picked_up' => 50,
+            'in_progress' => 70,
+            'delivery_on_the_way' => 90,
+            'completed' => 100,
+            'cancelled' => 0,
+            // Fallback for legacy status rows
             'pickup_on_the_way' => 20,
-            'vehicle_picked_up' => 25,
             'checking' => 35,
-            'in_progress' => 55,
             'waiting_sparepart' => 60,
             'almost_done' => 80,
-            'completed' => 100,
-            'delivery_on_the_way' => 90,
             'delivered' => 100,
-            'cancelled' => 0,
             default => 0,
         };
     }

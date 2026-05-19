@@ -1,4 +1,4 @@
-<div class="space-y-6 sm:space-y-8 animate-in fade-in duration-700 w-full max-w-2xl overflow-hidden">
+<div x-data="{ mode: 'single' }" class="space-y-6 sm:space-y-8 animate-in fade-in duration-700 w-full max-w-2xl overflow-hidden">
 
     <div class="flex items-center gap-3 sm:gap-4 w-full">
         <a href="{{ route('admin.vehicle-brands.index') }}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-white no-underline">
@@ -21,14 +21,36 @@
         </div>
     @endif
 
+    {{-- Mode Switcher --}}
+    <div class="flex p-1 bg-zinc-150 dark:bg-zinc-800 rounded-xl max-w-sm border border-zinc-200/55 dark:border-zinc-700/50">
+        <button type="button" @click="mode = 'single'" :class="mode === 'single' ? 'bg-white text-zinc-950 shadow-sm dark:bg-zinc-700 dark:text-white' : 'text-zinc-500'" class="flex-1 py-2 text-xs font-bold rounded-lg transition border-none cursor-pointer">
+            Single Entry
+        </button>
+        <button type="button" @click="mode = 'bulk'" :class="mode === 'bulk' ? 'bg-white text-zinc-950 shadow-sm dark:bg-zinc-700 dark:text-white' : 'text-zinc-500'" class="flex-1 py-2 text-xs font-bold rounded-lg transition border-none cursor-pointer">
+            Bulk
+        </button>
+    </div>
+
     <div class="rounded-2xl md:rounded-[32px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 w-full max-w-full box-border overflow-hidden">
         <form action="{{ route('admin.vehicle-brands.store') }}" method="POST" class="w-full max-w-full box-border">
             @csrf
+            
             <div class="space-y-6">
-                <div>
+                {{-- Single Mode --}}
+                <div x-show="mode === 'single'">
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Nama Merek *</label>
-                    <input type="text" name="name" value="{{ old('name') }}" required placeholder="Contoh: Honda"
+                    <input type="text" name="name" :required="mode === 'single'" value="{{ old('name') }}" placeholder="Contoh: Honda"
                         class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 box-border">
+                </div>
+
+                {{-- Bulk Mode --}}
+                <div x-show="mode === 'bulk'" style="display: none;">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Daftar Merek (Bulk) *</label>
+                    <textarea name="names_bulk" :required="mode === 'bulk'" rows="6" placeholder="Contoh:&#10;Honda&#10;Kawasaki&#10;Suzuki&#10;Vespa&#10;Yamaha"
+                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 box-border font-mono"></textarea>
+                    <p class="mt-2 text-[11px] font-bold text-zinc-400 dark:text-zinc-500 leading-normal">
+                        * Masukkan beberapa merek sekaligus. Anda dapat memisahkan setiap merek dengan <strong>baris baru (Enter)</strong> atau <strong>tanda koma (,)</strong>. Duplikat yang sudah terdaftar akan otomatis dilewati.
+                    </p>
                 </div>
             </div>
 

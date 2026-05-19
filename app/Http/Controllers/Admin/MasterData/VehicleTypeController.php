@@ -49,9 +49,38 @@ class VehicleTypeController extends DashboardController
 
     public function store(Request $request)
     {
+        if ($request->filled('names_bulk')) {
+            $rawNames = $request->input('names_bulk');
+            // Split by newlines or commas
+            $names = preg_split('/[\n,]+/', $rawNames);
+            
+            $createdCount = 0;
+            foreach ($names as $name) {
+                $trimmed = trim($name);
+                if ($trimmed !== '') {
+                    $exists = VehicleType::where('name', $trimmed)->exists();
+                    if (!$exists) {
+                        VehicleType::create(['name' => $trimmed]);
+                        $createdCount++;
+                    }
+                }
+            }
+            
+            if ($createdCount > 0) {
+                return redirect()->route('admin.vehicle-types.index')
+                    ->with('success', "Berhasil menambahkan {$createdCount} jenis kendaraan baru!");
+            }
+            return redirect()->route('admin.vehicle-types.index')
+                ->with('success', 'Tidak ada jenis baru yang ditambahkan (jenis sudah terdaftar).');
+        }
+
         $v = $request->validate(['name' => 'required|string|max:255']);
-        VehicleType::create($v);
-        return redirect()->route('admin.vehicle-types.index')->with('success', 'Jenis berhasil ditambahkan!');
+        $exists = VehicleType::where('name', $v['name'])->exists();
+        if (!$exists) {
+            VehicleType::create($v);
+            return redirect()->route('admin.vehicle-types.index')->with('success', 'Jenis berhasil ditambahkan!');
+        }
+        return redirect()->route('admin.vehicle-types.index')->with('success', 'Jenis tersebut sudah terdaftar!');
     }
 
     public function update(Request $request, VehicleType $type)

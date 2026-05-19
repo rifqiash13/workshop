@@ -11,10 +11,10 @@
             <p class="text-sm text-zinc-500 ml-8">Kode Booking: <strong class="text-orange-500">{{ $booking->booking_code }}</strong></p>
         </div>
         <div class="flex flex-wrap gap-2 mt-4 sm:mt-0">
-            <a href="{{ route('user.page', ['page' => 'messages', 'booking' => $booking->id]) }}" class="px-4 py-2 text-sm font-bold text-orange-600 border border-orange-200 bg-orange-50 hover:bg-orange-100 rounded-xl transition-colors">💬 Pesan</a>
+            <a href="{{ route('user.page', ['page' => 'messages', 'booking' => $booking->id]) }}" class="px-4 py-2 text-sm font-bold text-orange-600 border border-orange-200 bg-orange-50 hover:bg-orange-100 rounded-xl transition-colors">Pesan</a>
             @if($booking->status === 'pending')
                 <button type="button" @click="actionUrl = '{{ route('user.booking.cancel', $booking->id) }}'; showCancelModal = true" class="px-4 py-2 text-sm font-bold text-white bg-red-600 hover:bg-red-500 rounded-xl transition-colors border-none cursor-pointer">
-                    ❌ Batalkan Booking
+                    Batalkan Booking
                 </button>
             @endif
         </div>
@@ -53,7 +53,7 @@
                 </div>
                 <div class="flex justify-between items-center">
                     <span class="text-zinc-500 dark:text-zinc-400">Jadwal</span>
-                    <span class="font-semibold text-zinc-900 dark:text-white">{{ $booking->booking_date->format('d M Y') }} - {{ \Carbon\Carbon::parse($booking->booking_time)->format('H:i') }}</span>
+                    <span class="font-semibold text-zinc-900 dark:text-white">{{ $booking->booking_date->locale('id')->translatedFormat('d M Y') }} - {{ \Carbon\Carbon::parse($booking->booking_time)->format('H:i') }}</span>
                 </div>
             </div>
         </div>
@@ -79,6 +79,24 @@
                 <div class="flex justify-between items-center pt-1">
                     <span class="font-bold text-zinc-900 dark:text-white">Total Keseluruhan</span>
                     <span class="font-black text-lg text-orange-500">Rp {{ number_format($booking->grand_total, 0, ',', '.') }}</span>
+                </div>
+                @php
+                    $servicePoints = floor(($booking->service_total ?? 0) / 1000);
+                    $sparepartPoints = floor(($booking->sparepart_total ?? 0) / 2000);
+                    $totalAwardedPoints = $servicePoints + $sparepartPoints;
+                @endphp
+                <div class="flex justify-between items-center pt-2.5 border-t border-dashed border-zinc-150 dark:border-zinc-800 text-xs">
+                    <span class="text-zinc-500 dark:text-zinc-400">Poin Reward yang Diperoleh</span>
+                    <span class="font-bold text-[#FF5C1A] flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        @if($booking->status === 'completed')
+                            +{{ number_format($totalAwardedPoints, 0, ',', '.') }} Poin (Telah Ditambahkan)
+                        @else
+                            +{{ number_format($totalAwardedPoints, 0, ',', '.') }} Poin (Estimasi)
+                        @endif
+                    </span>
                 </div>
             </div>
         </div>
@@ -121,9 +139,25 @@
         <h3 class="font-bold text-orange-500 mb-6">Riwayat Status</h3>
         
         <div class="relative pl-3 sm:pl-4">
-            @foreach($booking->trackingHistory as $index => $track)
+            @php
+                $filteredTracking = $booking->trackingHistory->filter(function($track) use ($booking) {
+                    if (!$booking->pickup_delivery) {
+                        return !in_array($track->status, [
+                            'pickup_on_the_way', 
+                            'vehicle_picked_up', 
+                            'delivery_on_the_way', 
+                            'delivered', 
+                            'checking', 
+                            'waiting_sparepart', 
+                            'almost_done'
+                        ]);
+                    }
+                    return true;
+                });
+            @endphp
+            @foreach($filteredTracking->values() as $index => $track)
             <div class="relative pb-8 last:pb-0">
-                @if($index !== $booking->trackingHistory->count() - 1)
+                @if($index !== $filteredTracking->count() - 1)
                     <div class="absolute left-[-11px] top-6 bottom-[-8px] w-0.5 bg-zinc-200 dark:bg-zinc-700"></div>
                 @endif
                 
@@ -147,7 +181,7 @@
                         <div class="text-xs text-zinc-400 mt-2 font-medium">Diperbarui oleh: {{ $track->updated_by }}</div>
                     </div>
                     <div class="text-xs font-semibold text-zinc-400 bg-zinc-50 dark:bg-zinc-800/50 px-2.5 py-1 rounded-md self-start">
-                        {{ $track->created_at->format('d M Y, H:i') }}
+                        {{ $track->created_at->locale('id')->translatedFormat('d M Y, H:i') }}
                     </div>
                 </div>
             </div>

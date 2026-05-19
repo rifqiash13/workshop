@@ -79,6 +79,13 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     Route::get('/messages',          [MessageController::class, 'index'])->name('messages');
     Route::post('/messages/reply',   [MessageController::class, 'reply'])->name('messages.reply');
 
+    // ── Reward & Point Redemptions ──────────────────────────────────
+    Route::get('/rewards',                  [BookingController::class, 'rewardsIndex'])->name('rewards');
+    Route::post('/rewards/{id}/claim',      [BookingController::class, 'claimReward'])->name('rewards.claim');
+    Route::post('/rewards/catalog',         [BookingController::class, 'storeRewardCatalog'])->name('rewards.catalog.store');
+    Route::post('/rewards/catalog/{id}',    [BookingController::class, 'updateRewardCatalog'])->name('rewards.catalog.update');
+    Route::delete('/rewards/catalog/{id}',  [BookingController::class, 'destroyRewardCatalog'])->name('rewards.catalog.destroy');
+
     Route::post('/notifications/mark-booking-read/{id}', [DashboardController::class, 'markBookingRead'])->name('notifications.mark_booking_read');
     Route::post('/notifications/mark-message-read/{id}', [DashboardController::class, 'markMessageRead'])->name('notifications.mark_message_read');
     Route::post('/notifications/mark-booking-chat-read/{id}', [DashboardController::class, 'markBookingChatRead'])->name('notifications.mark_booking_chat_read');

@@ -39,6 +39,16 @@ class DashboardController extends Controller
             }
         }
 
+        $redemptions = [];
+        $catalogRewards = [];
+        if ($page === 'rewards') {
+            $redemptions = \DB::table('point_redemptions')
+                ->where('user_id', Auth::id())
+                ->orderBy('created_at', 'desc')
+                ->get();
+            $catalogRewards = \App\Models\Reward::active()->orderBy('points_required', 'asc')->get();
+        }
+
         $viewPath = "dashboard.user.pages.$page";
 
         return view('dashboard.user.layout', [
@@ -48,6 +58,8 @@ class DashboardController extends Controller
             'pageMeta'      => $pageMeta,
             'myBookings'    => $myBookings,
             'activeBooking' => $activeBooking,
+            'redemptions'   => $redemptions,
+            'catalogRewards'=> $catalogRewards,
         ]);
     }
 
@@ -65,6 +77,7 @@ class DashboardController extends Controller
                 'items' => [
                     ['key' => 'bookings', 'label' => 'Booking Saya', 'icon' => 'calendar'],
                     ['key' => 'messages', 'label' => 'Pesan Saya',   'icon' => 'mail'],
+                    ['key' => 'rewards',  'label' => 'Poin Reward',  'icon' => 'gift'],
                 ],
             ],
             [
@@ -82,8 +95,51 @@ class DashboardController extends Controller
             'dashboard' => ['title' => 'Dashboard',    'desc' => 'Selamat datang kembali! Lihat ringkasan aktivitas dan booking Anda.'],
             'bookings'  => ['title' => 'Booking Saya', 'desc' => 'Daftar seluruh booking service motor Anda, termasuk status dan histori.'],
             'messages'  => ['title' => 'Pesan Saya',   'desc' => 'Kelola pesan dan notifikasi yang berkaitan dengan akun Anda.'],
+            'rewards'   => ['title' => 'Poin Reward',  'desc' => 'Tukarkan poin reward Anda dengan layanan service gratis atau ganti oli gratis.'],
             'settings'  => ['title' => 'Pengaturan',   'desc' => 'Kelola informasi pribadi, ubah foto profil, dan atur kata sandi akun Anda.'],
         ];
+    }
+
+    public function redeemReward(Request $request)
+    {
+        $request->validate([
+            'reward_id' => 'required|exists:rewards,id',
+        ]);
+
+        $user = auth()->user();
+        $reward = \App\Models\Reward::findOrFail($request->reward_id);
+
+        if (!$reward->is_active) {
+            return back()->with('error', 'Hadiah reward ini sedang tidak aktif dan tidak dapat ditukarkan.');
+        }
+
+        $pointsCost = $reward->points_required;
+        $rewardLabel = $reward->name;
+
+        if ($user->points < $pointsCost) {
+            return back()->with('error', "Poin Anda tidak mencukupi untuk menukar dengan {$rewardLabel}. Anda butuh {$pointsCost} poin.");
+        }
+
+        // Deduct points
+        $user->decrement('points', $pointsCost);
+
+        // Generate unique claim code
+        $prefix = 'RWD-' . strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $reward->name), 0, 3));
+        $code = $prefix . '-' . strtoupper(substr(uniqid(), -5));
+
+        // Create point redemption record
+        \DB::table('point_redemptions')->insert([
+            'user_id' => $user->id,
+            'reward_id' => $reward->id,
+            'reward_type' => $reward->name,
+            'points_redeemed' => $pointsCost,
+            'claim_code' => $code,
+            'status' => 'pending',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return back()->with('success', "Selamat! Anda berhasil menukarkan {$pointsCost} poin dengan {$rewardLabel}. Tunjukkan kode klaim {$code} ke admin saat berkunjung.");
     }
 
     public function updateProfile(Request $request)

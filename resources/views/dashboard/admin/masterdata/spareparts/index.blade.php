@@ -153,6 +153,12 @@
                         </td>
                         <td class="px-8 py-6">
                             <div class="font-mono font-black text-zinc-900 dark:text-white">Rp {{ number_format($item->price, 0, ',', '.') }}</div>
+                            <div class="text-[10px] font-extrabold text-[#FF5C1A] mt-0.5 flex items-center gap-0.5">
+                                <svg class="w-3.5 h-3.5 text-[#FF5C1A]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                </svg>
+                                +{{ number_format(floor($item->price / 2000), 0, ',', '.') }} Poin
+                            </div>
                         </td>
                         <td class="px-8 py-6 text-center">
                             <div class="flex flex-col items-center">
@@ -213,6 +219,12 @@
                                         {{ $item->stock }} <span class="text-[9px] font-normal text-zinc-400 uppercase tracking-wider">stok</span>
                                     </div>
                                 </div>
+                                <div class="text-[9px] font-bold text-[#FF5C1A] mt-0.5 flex items-center gap-0.5">
+                                    <svg class="w-3.5 h-3.5 text-[#FF5C1A]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                    </svg>
+                                    +{{ number_format(floor($item->price / 2000), 0, ',', '.') }} Poin
+                                </div>
                             </div>
                             
                             <div class="flex items-center gap-1.5 ml-1">
@@ -228,8 +240,6 @@
                     </div>
                 @endforeach
             </div>
-        </div>
-    </div>e>
         </div>
     </div>
 

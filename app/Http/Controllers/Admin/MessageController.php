@@ -100,23 +100,65 @@ class MessageController extends Controller
     public function reply(Request $request)
     {
         $request->validate([
-            'message' => 'required|string|max:2000',
+            'message'     => 'nullable|string|max:2000',
+            'attachment'  => 'nullable|file|max:20480', // up to 20MB
+            'reply_to_id' => 'nullable|exists:booking_messages,id',
         ]);
 
         if ($request->has('booking_id')) {
             $booking = Booking::findOrFail($request->booking_id);
+            
+            $attachmentPath = null;
+            $attachmentName = null;
+            $attachmentType = null;
+            
+            if ($request->hasFile('attachment')) {
+                $file = $request->file('attachment');
+                $attachmentPath = $file->store('messages/attachments', 'public');
+                $attachmentName = $file->getClientOriginalName();
+                
+                $mime = $file->getMimeType();
+                if (str_contains($mime, 'image/')) {
+                    $attachmentType = 'image';
+                } elseif (str_contains($mime, 'video/')) {
+                    $attachmentType = 'video';
+                } else {
+                    $attachmentType = 'file';
+                }
+            }
+
+            if (!$request->message && !$attachmentPath) {
+                return response()->json(['error' => 'Pesan atau lampiran harus diisi.'], 422);
+            }
+
             $message = \App\Models\BookingMessage::create([
-                'booking_id'  => $booking->id,
-                'sender_type' => 'admin',
-                'sender_id'   => Auth::id(),
-                'message'     => $request->message,
+                'booking_id'      => $booking->id,
+                'reply_to_id'     => $request->reply_to_id,
+                'sender_type'     => 'admin',
+                'sender_id'       => Auth::id(),
+                'message'         => $request->message ?? '',
+                'attachment_path' => $attachmentPath,
+                'attachment_name' => $attachmentName,
+                'attachment_type' => $attachmentType,
             ]);
+
+            $message->load('replyTo');
 
             if ($request->wantsJson()) {
                 return response()->json([
-                    'success' => true,
-                    'message' => $message->message,
-                    'time'    => $message->created_at->format('H:i')
+                    'success'         => true,
+                    'message'         => $message->message,
+                    'attachment_path' => $message->attachment_path ? \Illuminate\Support\Facades\Storage::url($message->attachment_path) : null,
+                    'attachment_name' => $message->attachment_name,
+                    'attachment_type' => $message->attachment_type,
+                    'time'            => $message->created_at->format('H:i'),
+                    'reply_to'        => $message->replyTo ? [
+                        'id'              => $message->replyTo->id,
+                        'message'         => $message->replyTo->message,
+                        'sender_name'     => $message->replyTo->isFromAdmin() ? 'Admin' : ($booking->user->name ?? 'Pelanggan'),
+                        'attachment_type' => $message->replyTo->attachment_type,
+                        'attachment_name' => $message->replyTo->attachment_name,
+                    ] : null,
                 ]);
             }
             return redirect()->route('admin.messages', ['booking' => $booking->id]);

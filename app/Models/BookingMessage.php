@@ -8,9 +8,13 @@ class BookingMessage extends Model
 {
     protected $fillable = [
         'booking_id',
+        'reply_to_id',
         'sender_type',
         'sender_id',
         'message',
+        'attachment_path',
+        'attachment_name',
+        'attachment_type',
         'read_at',
     ];
 
@@ -19,6 +23,16 @@ class BookingMessage extends Model
         return [
             'read_at' => 'datetime',
         ];
+    }
+
+    public function replyTo()
+    {
+        return $this->belongsTo(BookingMessage::class, 'reply_to_id');
+    }
+
+    public function replies()
+    {
+        return $this->hasMany(BookingMessage::class, 'reply_to_id');
     }
 
     public function booking()

@@ -97,7 +97,12 @@
                         <div class="ml-3 text-xs sm:text-sm">
                             <span class="font-bold text-zinc-900 dark:text-white">{{ $service->name }}</span>
                             <p class="mt-0.5 text-[10px] sm:text-xs text-zinc-500 leading-tight">{{ $service->estimated_duration }}</p>
-                            <p class="mt-1 font-bold text-orange-500">Rp {{ number_format($service->price, 0, ',', '.') }}</p>
+                            <div class="flex items-center gap-2 mt-1 flex-wrap">
+                                <span class="font-bold text-orange-500">Rp {{ number_format($service->price, 0, ',', '.') }}</span>
+                                <span class="inline-flex items-center gap-0.5 rounded-full bg-orange-100 dark:bg-orange-500/10 px-1.5 py-0.5 text-[9px] font-bold text-[#FF5C1A] whitespace-nowrap">
+                                    +{{ number_format(floor($service->price / 1000), 0, ',', '.') }} Poin
+                                </span>
+                            </div>
                         </div>
                     </label>
                 @endforeach
@@ -233,7 +238,19 @@
                         <span class="font-black text-xs sm:text-sm text-zinc-900 dark:text-white">Estimasi Total:</span>
                         <span class="text-xl sm:text-2xl font-black text-orange-500" x-text="formatRupiah(grandTotal)">Rp 0</span>
                     </div>
-                    <p class="mt-1.5 text-[10px] sm:text-xs text-zinc-500 leading-normal">* Biaya sparepart akan ditambahkan setelah pengecekan mekanik di lokasi.</p>
+
+                    {{-- Dynamic Reward Points Estimation --}}
+                    <div class="flex items-center justify-between mt-2.5 bg-orange-500/10 border border-orange-500/20 rounded-xl px-3 py-2 text-xs text-[#FF5C1A] font-bold">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-[#FF5C1A]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+                            Estimasi Poin Diperoleh:
+                        </span>
+                        <span class="font-mono text-sm" x-text="'+' + new Intl.NumberFormat('id-ID').format(Math.floor(serviceTotal / 1000)) + ' Poin'">+0 Poin</span>
+                    </div>
+
+                    <p class="mt-2.5 text-[10px] sm:text-xs text-zinc-500 leading-normal">* Poin dihitung 1 Poin per Rp 1.000 untuk jasa servis, dan 1 Poin per Rp 2.000 untuk ganti sparepart. Biaya tambahan sparepart setelah pengecekan mekanik juga akan menambah poin reward Anda secara otomatis.</p>
                 </div>
             </div>
         </div>

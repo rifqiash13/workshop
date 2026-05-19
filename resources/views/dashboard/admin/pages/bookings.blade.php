@@ -74,23 +74,6 @@
                 </thead>
                 <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
                     @foreach($bookings as $booking)
-                    @php
-                        $statusConfig = [
-                            'pending'          => ['bg' => 'bg-amber-500/10', 'text' => 'text-amber-500', 'label' => 'Menunggu'],
-                            'confirmed'        => ['bg' => 'bg-blue-500/10',   'text' => 'text-blue-500',   'label' => 'Dikonfirmasi'],
-                            'pickup_on_the_way'=> ['bg' => 'bg-violet-500/10', 'text' => 'text-violet-500', 'label' => 'Penjemputan'],
-                            'vehicle_picked_up'=> ['bg' => 'bg-indigo-500/10', 'text' => 'text-indigo-500', 'label' => 'Motor Dijemput'],
-                            'checking'         => ['bg' => 'bg-cyan-500/10',   'text' => 'text-cyan-500',   'label' => 'Pengecekan'],
-                            'in_progress'      => ['bg' => 'bg-orange-500/10', 'text' => 'text-orange-500', 'label' => 'Dikerjakan'],
-                            'waiting_sparepart'=> ['bg' => 'bg-red-500/10',    'text' => 'text-red-500',    'label' => 'Tung. Sparepart'],
-                            'almost_done'      => ['bg' => 'bg-teal-500/10',   'text' => 'text-teal-500',   'label' => 'Hampir Selesai'],
-                            'completed'        => ['bg' => 'bg-emerald-500/10','text' => 'text-emerald-500','label' => 'Selesai'],
-                            'delivery_on_the_way' => ['bg' => 'bg-purple-500/10','text' => 'text-purple-500','label' => 'Diantar'],
-                            'delivered'        => ['bg' => 'bg-emerald-500/10','text' => 'text-emerald-500','label' => 'Terkirim'],
-                            'cancelled'        => ['bg' => 'bg-zinc-500/10',   'text' => 'text-zinc-400',   'label' => 'Dibatalkan'],
-                        ];
-                        $conf = $statusConfig[$booking->status] ?? $statusConfig['pending'];
-                    @endphp
                     <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
                         <td class="px-6 py-4">
                             <div class="font-bold text-zinc-900 dark:text-white font-mono text-xs">{{ $booking->booking_code }}</div>
@@ -125,9 +108,9 @@
                                 Rp {{ number_format($booking->grand_total, 0, ',', '.') }}
                             </div>
                         </td>
-                        <td class="px-6 py-4 text-center">
-                            <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold {{ $conf['bg'] }} {{ $conf['text'] }}">
-                                {{ $conf['label'] }}
+                        <td class="px-6 py-4 text-center whitespace-nowrap">
+                            <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold text-white shadow-sm" style="background: {{ $booking->status_color }}">
+                                {{ $booking->status_label }}
                             </span>
                         </td>
                         <td class="px-6 py-4 text-right">
@@ -145,23 +128,6 @@
         {{-- Mobile Beautiful List Card View --}}
         <div class="block md:hidden divide-y divide-zinc-100 dark:divide-zinc-800/60">
             @foreach($bookings as $booking)
-            @php
-                $statusConfig = [
-                    'pending'          => ['bg' => 'bg-amber-500/10', 'text' => 'text-amber-500', 'label' => 'Menunggu'],
-                    'confirmed'        => ['bg' => 'bg-blue-500/10',   'text' => 'text-blue-500',   'label' => 'Dikonfirmasi'],
-                    'pickup_on_the_way'=> ['bg' => 'bg-violet-500/10', 'text' => 'text-violet-500', 'label' => 'Penjemputan'],
-                    'vehicle_picked_up'=> ['bg' => 'bg-indigo-500/10', 'text' => 'text-indigo-500', 'label' => 'Motor Dijemput'],
-                    'checking'         => ['bg' => 'bg-cyan-500/10',   'text' => 'text-cyan-500',   'label' => 'Pengecekan'],
-                    'in_progress'      => ['bg' => 'bg-orange-500/10', 'text' => 'text-orange-500', 'label' => 'Dikerjakan'],
-                    'waiting_sparepart'=> ['bg' => 'bg-red-500/10',    'text' => 'text-red-500',    'label' => 'Tung. Sparepart'],
-                    'almost_done'      => ['bg' => 'bg-teal-500/10',   'text' => 'text-teal-500',   'label' => 'Hampir Selesai'],
-                    'completed'        => ['bg' => 'bg-emerald-500/10','text' => 'text-emerald-500','label' => 'Selesai'],
-                    'delivery_on_the_way' => ['bg' => 'bg-purple-500/10','text' => 'text-purple-500','label' => 'Diantar'],
-                    'delivered'        => ['bg' => 'bg-emerald-500/10','text' => 'text-emerald-500','label' => 'Terkirim'],
-                    'cancelled'        => ['bg' => 'bg-zinc-500/10',   'text' => 'text-zinc-400',   'label' => 'Dibatalkan'],
-                ];
-                $conf = $statusConfig[$booking->status] ?? $statusConfig['pending'];
-            @endphp
             <a href="{{ route('admin.bookings.show', $booking) }}" class="block p-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/10 transition-colors relative">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
@@ -172,8 +138,8 @@
                             {{ $booking->created_at->diffForHumans() }}
                         </span>
                     </div>
-                    <span class="inline-flex items-center rounded-lg px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ $conf['bg'] }} {{ $conf['text'] }}">
-                        {{ $conf['label'] }}
+                    <span class="inline-flex items-center rounded-lg px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm" style="background: {{ $booking->status_color }}">
+                        {{ $booking->status_label }}
                     </span>
                 </div>
                 

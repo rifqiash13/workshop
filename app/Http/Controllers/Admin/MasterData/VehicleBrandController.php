@@ -49,9 +49,38 @@ class VehicleBrandController extends DashboardController
 
     public function store(Request $request)
     {
+        if ($request->filled('names_bulk')) {
+            $rawNames = $request->input('names_bulk');
+            // Split by newlines or commas
+            $names = preg_split('/[\n,]+/', $rawNames);
+            
+            $createdCount = 0;
+            foreach ($names as $name) {
+                $trimmed = trim($name);
+                if ($trimmed !== '') {
+                    $exists = VehicleBrand::where('name', $trimmed)->exists();
+                    if (!$exists) {
+                        VehicleBrand::create(['name' => $trimmed]);
+                        $createdCount++;
+                    }
+                }
+            }
+            
+            if ($createdCount > 0) {
+                return redirect()->route('admin.vehicle-brands.index')
+                    ->with('success', "Berhasil menambahkan {$createdCount} merek kendaraan baru!");
+            }
+            return redirect()->route('admin.vehicle-brands.index')
+                ->with('success', 'Tidak ada merek baru yang ditambahkan (merek sudah terdaftar).');
+        }
+
         $v = $request->validate(['name' => 'required|string|max:255']);
-        VehicleBrand::create($v);
-        return redirect()->route('admin.vehicle-brands.index')->with('success', 'Merek berhasil ditambahkan!');
+        $exists = VehicleBrand::where('name', $v['name'])->exists();
+        if (!$exists) {
+            VehicleBrand::create($v);
+            return redirect()->route('admin.vehicle-brands.index')->with('success', 'Merek berhasil ditambahkan!');
+        }
+        return redirect()->route('admin.vehicle-brands.index')->with('success', 'Merek tersebut sudah terdaftar!');
     }
 
     public function update(Request $request, VehicleBrand $brand)

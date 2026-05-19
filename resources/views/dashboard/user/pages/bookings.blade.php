@@ -51,22 +51,27 @@
                                     <div class="font-medium text-zinc-900 dark:text-white">{{ $booking->vehicle_brand }} {{ $booking->vehicle_type }}</div>
                                     <div class="text-xs uppercase text-zinc-500">{{ $booking->license_plate }}</div>
                                 </td>
-                                <td class="px-6 py-4 font-bold text-orange-500">
-                                    Rp {{ number_format($booking->grand_total, 0, ',', '.') }}
-                                </td>
-                                <td class="px-6 py-4 text-center">
+                                <td class="px-6 py-4">
+                                    <div class="font-bold text-orange-500">Rp {{ number_format($booking->grand_total, 0, ',', '.') }}</div>
                                     @php
-                                        $statusConfig = [
-                                            'pending'    => ['bg' => 'bg-amber-50 dark:bg-amber-900/20', 'text' => 'text-amber-600 dark:text-amber-400', 'label' => 'Menunggu'],
-                                            'confirmed'  => ['bg' => 'bg-blue-50 dark:bg-blue-900/20', 'text' => 'text-blue-600 dark:text-blue-400', 'label' => 'Dikonfirmasi'],
-                                            'processing' => ['bg' => 'bg-indigo-50 dark:bg-indigo-900/20', 'text' => 'text-indigo-600 dark:text-indigo-400', 'label' => 'Dikerjakan'],
-                                            'completed'  => ['bg' => 'bg-emerald-50 dark:bg-emerald-900/20', 'text' => 'text-emerald-600 dark:text-emerald-400', 'label' => 'Selesai'],
-                                            'cancelled'  => ['bg' => 'bg-red-50 dark:bg-red-900/20', 'text' => 'text-red-600 dark:text-red-400', 'label' => 'Dibatalkan'],
-                                        ];
-                                        $conf = $statusConfig[$booking->status] ?? $statusConfig['pending'];
+                                        $servicePoints = floor(($booking->service_total ?? 0) / 1000);
+                                        $sparepartPoints = floor(($booking->sparepart_total ?? 0) / 2000);
+                                        $totalAwardedPoints = $servicePoints + $sparepartPoints;
                                     @endphp
-                                    <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold {{ $conf['bg'] }} {{ $conf['text'] }}">
-                                        {{ $conf['label'] }}
+                                    <div class="text-[10px] font-bold text-[#FF5C1A] mt-0.5 flex items-center gap-1">
+                                        <svg class="w-3 h-3 text-[#FF5C1A]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                        </svg>
+                                        @if($booking->status === 'completed')
+                                            +{{ number_format($totalAwardedPoints, 0, ',', '.') }} Poin (Didapat)
+                                        @else
+                                            +{{ number_format($totalAwardedPoints, 0, ',', '.') }} Poin (Estimasi)
+                                        @endif
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center whitespace-nowrap">
+                                    <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold text-white shadow-sm" style="background: {{ $booking->status_color }}">
+                                        {{ $booking->status_label }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-right">

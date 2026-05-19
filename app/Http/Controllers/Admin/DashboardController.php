@@ -55,6 +55,7 @@ class DashboardController extends Controller
                 'items' => [
                     ['key' => 'bookings',  'label' => 'Booking',       'icon' => 'calendar'],
                     ['key' => 'messages',  'label' => 'Pesan Masuk',    'icon' => 'mail'],
+                    ['key' => 'rewards',   'label' => 'Klaim Reward',   'icon' => 'gift', 'route' => 'admin.rewards'],
                 ],
             ],
             [
@@ -91,6 +92,10 @@ class DashboardController extends Controller
             $filteredItems = [];
             foreach ($group['items'] as $item) {
                 $permKey = $item['key'];
+                if ($permKey === 'rewards') {
+                    $filteredItems[] = $item;
+                    continue;
+                }
                 if (in_array($permKey, ['service-categories'])) {
                     $permKey = 'services';
                 }
@@ -136,6 +141,7 @@ class DashboardController extends Controller
             'bookings'   => ['title' => 'Booking',          'desc' => 'Kelola seluruh booking service, status pengerjaan, jadwal, dan detail pelanggan.'],
             'tracking'   => ['title' => 'Live Tracking',    'desc' => 'Pantau progres pengerjaan kendaraan secara real-time dan update status service.'],
             'messages'   => ['title' => 'Pesan Masuk',      'desc' => 'Lihat pertanyaan pelanggan, follow up leads, dan balas pesan yang belum ditangani.'],
+            'rewards'    => ['title' => 'Klaim Reward',    'desc' => 'Kelola penukaran poin reward pelanggan dengan ganti oli gratis atau service gratis.'],
             'services'   => ['title' => 'Layanan Bengkel', 'desc' => 'Kelola daftar layanan dan jasa yang ditawarkan bengkel.'],
             'service-categories' => ['title' => 'Kategori Layanan', 'desc' => 'Kelola kategori layanan untuk mengelompokkan jasa bengkel.'],
             'vehicle-brands' => ['title' => 'Merek Kendaraan', 'desc' => 'Kelola daftar merek motor yang didukung bengkel.'],
