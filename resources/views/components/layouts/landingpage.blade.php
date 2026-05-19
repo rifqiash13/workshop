@@ -4,6 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Ari Motor - Bengkel motor terpercaya sejak 2006 di Jakarta Barat. Melayani semua jenis perbaikan motor.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('AM.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('AM.png') }}">
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request()->url() }}">
+    <meta property="og:title" content="{{ $title ?? 'Ari Motor - Bengkel Motor Terpercaya Sejak 2006' }}">
+    <meta property="og:description" content="Ari Motor - Bengkel motor terpercaya sejak 2006 di Jakarta Barat. Melayani semua jenis perbaikan motor.">
+    <meta property="og:image" content="{{ asset('AM.png') }}">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ request()->url() }}">
+    <meta name="twitter:title" content="{{ $title ?? 'Ari Motor - Bengkel Motor Terpercaya Sejak 2006' }}">
+    <meta name="twitter:description" content="Ari Motor - Bengkel motor terpercaya sejak 2006 di Jakarta Barat. Melayani semua jenis perbaikan motor.">
+    <meta name="twitter:image" content="{{ asset('AM.png') }}">
+
     <title>{{ $title ?? 'Ari Motor - Bengkel Motor Terpercaya Sejak 2006' }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
