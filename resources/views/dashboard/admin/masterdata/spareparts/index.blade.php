@@ -246,15 +246,13 @@
             <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2">Scan Barcode / SKU</h3>
             <p class="text-xs text-zinc-500 mb-4">Arahkan kamera HP Anda ke barcode produk secara horizontal.</p>
             
-            {{-- Camera Switcher --}}
-            <div class="mb-4 flex items-center gap-3 bg-zinc-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-zinc-200/50 dark:border-zinc-700/50">
-                <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 shrink-0">
-                    <svg class="h-4 w-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    Pilih Kamera:
-                </span>
-                <select id="camera-selector" onchange="switchCamera(this.value)" class="flex-1 rounded-lg border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-800 px-3 py-2 text-xs font-bold text-zinc-700 dark:text-zinc-200 outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500">
-                    <option value="">Memuat daftar kamera...</option>
-                </select>
+            {{-- Camera Switch Button (WhatsApp style) --}}
+            <div class="mb-4 flex items-center justify-between bg-zinc-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-zinc-200/50 dark:border-zinc-700/50">
+                <span class="text-xs font-bold text-zinc-500 dark:text-zinc-400">Arahkan ke Barcode / SKU</span>
+                <button type="button" id="camera-switch-btn" onclick="toggleCamera()" class="flex items-center gap-2 rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-orange-700 active:scale-95 cursor-pointer border-none">
+                    <svg class="h-3.5 w-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3-3 3 3m-3-3v12"/></svg>
+                    Balik Kamera
+                </button>
             </div>
 
             {{-- Camera Viewport --}}
@@ -282,15 +280,12 @@
         let html5QrcodeScanner = null;
         let lastScannedCode = null;
         let lastScanTime = 0;
-        let currentCameraId = null;
-        let availableCameras = [];
+        let currentFacingMode = "environment";
 
         function startScanner() {
             // Reset state
             lastScannedCode = null;
             lastScanTime = 0;
-            currentCameraId = null;
-            availableCameras = [];
             
             const errorDiv = document.getElementById('scanner-error');
             if (errorDiv) {
@@ -317,112 +312,54 @@
                 ]
             });
 
-            // Get cameras list
-            Html5Qrcode.getCameras().then(devices => {
-                availableCameras = devices || [];
-                populateCameraSelector();
+            // Start scanner with active facing mode
+            startScannerWithFacingMode(currentFacingMode);
+        }
 
-                // Select the best camera (prioritizing back camera)
-                let selectedId = null;
-                if (devices && devices.length > 0) {
-                    // Try to find a back/rear camera
-                    const backCamera = devices.find(device => {
-                        const label = device.label.toLowerCase();
-                        return label.includes('back') || label.includes('rear') || label.includes('environment') || label.includes('direction/0');
-                    });
-                    if (backCamera) {
-                        selectedId = backCamera.id;
-                    } else {
-                        // Fallback: usually the last camera in the list on Android/iOS is the back camera
-                        selectedId = devices[devices.length - 1].id;
-                    }
+        function startScannerWithFacingMode(facingMode) {
+            const config = { 
+                fps: 30, 
+                qrbox: (viewfinderWidth, viewfinderHeight) => {
+                    const boxWidth = Math.floor(viewfinderWidth * 0.95);
+                    const boxHeight = Math.floor(viewfinderHeight * 0.85);
+                    return {
+                        width: Math.max(boxWidth, 260),
+                        height: Math.max(boxHeight, 180)
+                    };
+                },
+                videoConstraints: {
+                    facingMode: facingMode,
+                    width: { ideal: 1920 },
+                    height: { ideal: 1080 },
+                    focusMode: "continuous",
+                    advanced: [
+                        { focusMode: "continuous" },
+                        { resizeMode: "none" }
+                    ]
+                },
+                experimentalFeatures: {
+                    useBarCodeDetectorIfSupported: true
                 }
+            };
 
-                // If we couldn't find a device or list is empty, default to constraint
-                if (!selectedId) {
-                    startScannerWithConstraint({ facingMode: "environment" });
-                } else {
-                    currentCameraId = selectedId;
-                    const selector = document.getElementById('camera-selector');
-                    if (selector) selector.value = selectedId;
-                    
-                    startScannerWithDevice(selectedId);
-                }
-            }).catch(err => {
-                console.warn("Failed to get cameras, using constraint", err);
-                startScannerWithConstraint({ facingMode: "environment" });
-            });
-        }
-
-        function populateCameraSelector() {
-            const selector = document.getElementById('camera-selector');
-            if (!selector) return;
-
-            selector.innerHTML = '';
-            
-            if (availableCameras.length === 0) {
-                const opt = document.createElement('option');
-                opt.value = "";
-                opt.innerText = "Kamera Default (Belakang)";
-                selector.appendChild(opt);
-                return;
-            }
-
-            availableCameras.forEach((camera, index) => {
-                const opt = document.createElement('option');
-                opt.value = camera.id;
-                opt.innerText = camera.label || `Kamera ${index + 1} (${index === availableCameras.length - 1 ? 'Belakang' : 'Depan/Lainnya'})`;
-                selector.appendChild(opt);
-            });
-        }
-
-        function switchCamera(cameraId) {
-            if (!cameraId || cameraId === currentCameraId) return;
-            currentCameraId = cameraId;
-
-            if (html5QrcodeScanner) {
-                html5QrcodeScanner.stop().then(() => {
-                    startScannerWithDevice(cameraId);
-                }).catch(err => {
-                    console.error("Failed to stop scanner during switch", err);
-                    startScannerWithDevice(cameraId);
-                });
-            } else {
-                startScannerWithDevice(cameraId);
-            }
-        }
-
-        function startScannerWithDevice(cameraId) {
-            const config = getScannerConfig();
-            
             html5QrcodeScanner.start(
-                cameraId,
-                config,
-                successCallback,
-                errorCallback
-            ).then(() => {
-                // Once running, re-query cameras to fetch actual labels (permission is now granted)
-                Html5Qrcode.getCameras().then(devices => {
-                    availableCameras = devices || [];
-                    populateCameraSelector();
-                    const selector = document.getElementById('camera-selector');
-                    if (selector) selector.value = cameraId;
-                }).catch(e => console.log(e));
-            }).catch(err => {
-                console.warn("Failed to start with camera ID, trying constraints fallback", err);
-                startScannerWithConstraint({ facingMode: "environment" });
-            });
-        }
-
-        function startScannerWithConstraint(constraint) {
-            const config = getScannerConfig();
-            html5QrcodeScanner.start(
-                constraint,
+                { facingMode: facingMode },
                 config,
                 successCallback,
                 errorCallback
             ).catch(err => {
-                console.error("Scanner failed with constraint", err);
+                console.warn(`Failed HD start for ${facingMode}, retrying with basic constraints`, err);
+                return html5QrcodeScanner.start(
+                    { facingMode: facingMode },
+                    { 
+                        fps: 25, 
+                        qrbox: { width: 320, height: 240 }
+                    },
+                    successCallback,
+                    errorCallback
+                );
+            }).catch(err => {
+                console.error("Scanner failed completely", err);
                 const errorDiv = document.getElementById('scanner-error');
                 if (errorDiv) {
                     errorDiv.classList.remove('hidden');
@@ -431,25 +368,29 @@
             });
         }
 
-        function getScannerConfig() {
-            return { 
-                fps: 25, 
-                qrbox: (viewfinderWidth, viewfinderHeight) => {
-                    const boxWidth = Math.floor(viewfinderWidth * 0.85);
-                    const boxHeight = Math.floor(viewfinderHeight * 0.35);
-                    return {
-                        width: Math.max(boxWidth, 250),
-                        height: Math.max(boxHeight, 120)
-                    };
-                },
-                videoConstraints: {
-                    width: { ideal: 1920 },
-                    height: { ideal: 1080 }
-                },
-                experimentalFeatures: {
-                    useBarCodeDetectorIfSupported: true
+        function toggleCamera() {
+            currentFacingMode = currentFacingMode === "environment" ? "user" : "environment";
+            
+            // Spin animation for switch button
+            const btn = document.getElementById('camera-switch-btn');
+            if (btn) {
+                const svg = btn.querySelector('svg');
+                if (svg) {
+                    svg.classList.add('rotate-180');
+                    setTimeout(() => svg.classList.remove('rotate-180'), 300);
                 }
-            };
+            }
+
+            if (html5QrcodeScanner) {
+                html5QrcodeScanner.stop().then(() => {
+                    startScannerWithFacingMode(currentFacingMode);
+                }).catch(err => {
+                    console.error("Failed to stop scanner for toggle", err);
+                    startScannerWithFacingMode(currentFacingMode);
+                });
+            } else {
+                startScannerWithFacingMode(currentFacingMode);
+            }
         }
 
         const successCallback = (decodedText, decodedResult) => {
