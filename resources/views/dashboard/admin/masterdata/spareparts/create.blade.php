@@ -76,7 +76,7 @@
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Part Number / SKU (Unik) *</label>
                     <div class="relative">
                         <input type="text" id="part_number_input" name="sku" value="{{ old('sku') }}" required placeholder="Contoh: 06455-KVB-T01"
-                            class="w-full rounded-xl border border-orange-200 bg-orange-50/50 pl-4 pr-12 py-3 text-sm font-bold text-orange-600 outline-none transition focus:border-orange-500 focus:bg-white dark:border-orange-800/40 dark:bg-orange-500/5">
+                            class="w-full rounded-xl border border-orange-200 bg-orange-50/50 pl-4 pr-12 py-3 text-sm font-bold text-orange-600 outline-none transition focus:border-orange-500 focus:bg-white dark:border-orange-800/40 dark:bg-orange-500/5 dark:focus:bg-zinc-900">
                         {{-- Scan Button (Mobile Camera) --}}
                         <button type="button" @click="$dispatch('open-modal', 'camera-scanner-modal')" class="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600 transition hover:bg-orange-600 hover:text-white dark:bg-orange-950/40 dark:text-orange-400">
                             <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">

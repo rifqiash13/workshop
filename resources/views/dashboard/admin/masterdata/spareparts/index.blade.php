@@ -36,7 +36,7 @@
                 <form action="{{ route('admin.spareparts.quick_update') }}" method="POST" class="mt-6 flex gap-3">
                     @csrf
                     <div class="relative flex-1">
-                        <input type="text" id="part_number_input" name="part_number" placeholder="Scan Barcode / SKU..." class="w-full rounded-2xl border border-zinc-100 bg-zinc-50 pl-5 pr-14 py-4 text-sm font-bold outline-none transition-all focus:border-orange-500 focus:bg-white focus:ring-4 dark:border-zinc-800 dark:bg-zinc-800/50">
+                        <input type="text" id="part_number_input" name="part_number" placeholder="Scan Barcode / SKU..." class="w-full rounded-2xl border border-zinc-100 bg-zinc-50 pl-5 pr-14 py-4 text-sm font-bold text-zinc-900 outline-none transition-all focus:border-orange-500 focus:bg-white focus:ring-4 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-white dark:focus:bg-zinc-900">
                         {{-- Scan Button (Mobile Camera) --}}
                         <button type="button" @click="$dispatch('open-modal', 'camera-scanner-modal')" class="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-orange-600 transition hover:bg-orange-600 hover:text-white dark:bg-orange-950/40 dark:text-orange-400">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
