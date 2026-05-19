@@ -12,9 +12,6 @@
             <input type="email" value="{{ auth()->user()->email }}" disabled
                 class="w-full rounded-xl border border-zinc-200 bg-zinc-100 px-4 py-2.5 text-sm text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800/50">
         </div>
-        @if(session('success'))
-            <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-400">{{ session('success') }}</div>
-        @endif
         <button type="submit" class="rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-600 transition">
             Simpan Perubahan
         </button>

@@ -60,6 +60,8 @@ class WorkshopProfileController extends DashboardController
             'tax_percentage'       => Setting::get('tax_percentage', 0),
             'currency_symbol'      => Setting::get('currency_symbol', 'Rp'),
             'booking_slot_limit'   => Setting::get('booking_slot_limit', 10),
+            'feature_services'     => Setting::get('feature_services', true),
+            'feature_pickup_dropoff' => Setting::get('feature_pickup_dropoff', true),
         ];
 
         return view('dashboard.admin.layout', [
@@ -103,6 +105,8 @@ class WorkshopProfileController extends DashboardController
             'currency_symbol'      => 'nullable|string|max:10',
             'booking_slot_limit'   => 'nullable|integer|min:1',
             'operational_hours'    => 'nullable|array',
+            'feature_services'     => 'boolean',
+            'feature_pickup_dropoff' => 'boolean',
         ]);
 
         if ($request->hasFile('workshop_logo')) {
@@ -138,9 +142,11 @@ class WorkshopProfileController extends DashboardController
         }
 
         // Booleans need explicit handling
-        Setting::set('is_open_sunday',      $request->boolean('is_open_sunday'));
-        Setting::set('notif_booking_email', $request->boolean('notif_booking_email'));
-        Setting::set('notif_booking_wa',    $request->boolean('notif_booking_wa'));
+        Setting::set('is_open_sunday',          $request->boolean('is_open_sunday'));
+        Setting::set('notif_booking_email',     $request->boolean('notif_booking_email'));
+        Setting::set('notif_booking_wa',        $request->boolean('notif_booking_wa'));
+        Setting::set('feature_services',        $request->boolean('feature_services'));
+        Setting::set('feature_pickup_dropoff',  $request->boolean('feature_pickup_dropoff'));
 
         return back()->with('success', 'Profil bengkel berhasil disimpan!');
     }

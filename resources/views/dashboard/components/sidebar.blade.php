@@ -66,7 +66,9 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                         @foreach($group['items'] as $item)
                             @php
                                 $isActive = $current === $item['key'];
-                                if (isset($item['route'])) {
+                                if (isset($item['url'])) {
+                                    $href = $item['url'];
+                                } elseif (isset($item['route'])) {
                                     $href = route($item['route']);
                                 } else {
                                     if ($role === 'admin') {
@@ -82,7 +84,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                             @endphp
                             <a
                                 href="{{ $href }}"
-                                wire:navigate
+                                @if(isset($item['url'])) target="_blank" @else wire:navigate @endif
                                 class="relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-semibold transition-all {{ $isActive ? 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border border-[rgba(255,92,26,0.25)]' : 'text-[#7A8099] border border-transparent hover:bg-[rgba(255,92,26,0.1)] hover:text-[#F0F2F7]' }}"
                             >
                                 @if($isActive)
@@ -92,6 +94,16 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                                     {!! iconSymbol($item['icon']) !!}
                                 </span>
                                 <span>{{ $item['label'] }}</span>
+                                @if ($item['key'] === 'bookings' && ($role === 'admin' || (auth()->check() && auth()->user()->isAdmin())))
+                                    @php
+                                        $pendingCount = \App\Models\Booking::where('status', 'pending')->count();
+                                    @endphp
+                                    @if ($pendingCount > 0)
+                                        <span class="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#FF5C1A] px-1.5 text-[10px] font-bold text-white ring-1 ring-[rgba(255,92,26,0.2)]">
+                                            {{ $pendingCount }}
+                                        </span>
+                                    @endif
+                                @endif
                             </a>
                         @endforeach
                     </div>

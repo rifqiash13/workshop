@@ -27,5 +27,9 @@ Route::middleware(['auth', 'verified'])->name('user.')->group(function () {
     Route::post('/dashboard/bookings',       [BookingController::class, 'store'])->name('booking.store');
     Route::get('/dashboard/bookings/{bookingCode}/track', [BookingController::class, 'track'])->name('booking.track');
     Route::post('/dashboard/bookings/{booking}/messages', [BookingController::class, 'sendMessage'])->name('booking.send_message');
+    Route::post('/dashboard/bookings/{booking}/cancel',   [BookingController::class, 'cancel'])->name('booking.cancel');
 
+    Route::post('/dashboard/notifications/mark-message-read/{id}', [DashboardController::class, 'markMessageRead'])->name('notifications.mark_message_read');
+    Route::post('/dashboard/notifications/mark-booking-read/{id}', [DashboardController::class, 'markBookingRead'])->name('notifications.mark_booking_read');
+    Route::post('/dashboard/notifications/mark-all-read', [DashboardController::class, 'markAllRead'])->name('notifications.mark_all_read');
 });

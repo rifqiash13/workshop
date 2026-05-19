@@ -1,4 +1,4 @@
-<div class="space-y-6">
+<div class="space-y-6" x-data="{ showCancelModal: false, actionUrl: '' }">
     <div class="flex items-center justify-between">
         <div>
             <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Daftar Booking</h2>
@@ -10,11 +10,7 @@
         </a>
     </div>
 
-    @if(session('success'))
-        <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-600 dark:text-emerald-400">
-            {{ session('success') }}
-        </div>
-    @endif
+
 
     @if($myBookings->isEmpty())
         <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
@@ -74,16 +70,83 @@
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-right">
-                                    <a href="{{ route('user.booking.track', $booking->booking_code) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-500 hover:text-orange-600">
-                                        Lacak Status
-                                        <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
-                                    </a>
+                                    <div class="flex items-center justify-end gap-4">
+                                        <a href="{{ route('user.booking.track', $booking->booking_code) }}" class="inline-flex items-center gap-1 text-xs font-bold text-orange-500 hover:text-orange-600 transition-colors">
+                                            Lacak Status
+                                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
+                                        </a>
+                                        @if($booking->status === 'pending')
+                                            <button type="button" @click="actionUrl = '{{ route('user.booking.cancel', $booking->id) }}'; showCancelModal = true" class="inline-flex items-center gap-1 text-xs font-bold text-red-500 hover:text-red-400 transition-colors bg-transparent border-none p-0 cursor-pointer">
+                                                Batalkan
+                                                <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                            </button>
+                                        @endif
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
-            </div>
         </div>
     @endif
+
+    <!-- GLASSMORPHIC CONFIRMATION MODAL -->
+    <div 
+        x-show="showCancelModal" 
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        style="display: none;"
+    >
+        <!-- Modal Content Box -->
+        <div 
+            @click.outside="showCancelModal = false"
+            class="w-full max-w-md rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0D1018]/90 backdrop-blur-2xl p-6 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7)] text-center transform transition-all"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+            x-transition:leave-end="opacity-0 scale-95 translate-y-4"
+        >
+            <!-- Warning Icon -->
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-500/10 text-red-500 border border-red-500/20 shadow-[0_0_20px_rgba(239,68,68,0.15)]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+            </div>
+
+            <!-- Header -->
+            <h3 class="text-lg font-extrabold text-[#F0F2F7] tracking-tight">Batalkan Booking?</h3>
+            <p class="mt-2 text-sm text-[#7A8099] leading-relaxed">
+                Apakah Anda yakin ingin membatalkan booking service ini? Tindakan ini tidak dapat dibatalkan kembali setelah dikonfirmasi.
+            </p>
+
+            <!-- Buttons -->
+            <div class="mt-6 flex items-center gap-3">
+                <button 
+                    @click="showCancelModal = false" 
+                    type="button" 
+                    class="flex-1 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] hover:bg-[#161a29] px-4 py-3.5 text-sm font-bold text-[#7A8099] hover:text-[#F0F2F7] transition-all cursor-pointer"
+                >
+                    Kembali
+                </button>
+                <form :action="actionUrl" method="POST" class="flex-1 m-0">
+                    @csrf
+                    <button 
+                        type="submit" 
+                        class="w-full rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 px-4 py-3.5 text-sm font-bold text-white shadow-[0_4px_16px_rgba(239,68,68,0.2)] transition-all cursor-pointer border-none"
+                    >
+                        Ya, Batalkan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>

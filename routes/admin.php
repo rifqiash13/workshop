@@ -71,4 +71,10 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
 
     Route::get('/messages',          [MessageController::class, 'index'])->name('messages');
     Route::post('/messages/reply',   [MessageController::class, 'reply'])->name('messages.reply');
+
+    Route::post('/notifications/mark-booking-read/{id}', [DashboardController::class, 'markBookingRead'])->name('notifications.mark_booking_read');
+    Route::post('/notifications/mark-message-read/{id}', [DashboardController::class, 'markMessageRead'])->name('notifications.mark_message_read');
+    Route::post('/notifications/mark-booking-chat-read/{id}', [DashboardController::class, 'markBookingChatRead'])->name('notifications.mark_booking_chat_read');
+    Route::post('/notifications/mark-user-read/{id}', [DashboardController::class, 'markUserRead'])->name('notifications.mark_user_read');
+    Route::post('/notifications/mark-all-read', [DashboardController::class, 'markAllRead'])->name('notifications.mark_all_read');
 });

@@ -9,13 +9,8 @@
                 </div>
                 <div class="p-6 text-center">
                     <div class="relative inline-block mb-4">
-                        @if(auth()->user()->avatar)
-                            @php
-                                $avatarUrl = Str::startsWith(auth()->user()->avatar, ['http://', 'https://']) 
-                                    ? auth()->user()->avatar 
-                                    : Storage::url(auth()->user()->avatar);
-                            @endphp
-                            <img src="{{ $avatarUrl }}" alt="{{ auth()->user()->name }}" class="w-32 h-32 rounded-2xl object-cover border border-[rgba(255,255,255,0.07)] shadow-lg mx-auto">
+                        @if(auth()->user()->avatar_url)
+                            <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="w-32 h-32 rounded-2xl object-cover border border-[rgba(255,255,255,0.07)] shadow-lg mx-auto">
                             
                             <form method="POST" action="{{ route('user.settings.avatar.delete') }}" class="absolute -bottom-2 -right-2">
                                 @csrf

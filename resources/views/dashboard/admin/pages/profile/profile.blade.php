@@ -1,10 +1,3 @@
-@if(session('success'))
-    <div class="mb-6 flex items-center gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm font-bold text-emerald-600 dark:text-emerald-400">
-        <span>✅</span>
-        <span>{{ session('success') }}</span>
-    </div>
-@endif
-
 <form action="{{ route('admin.profile.update') }}" method="POST" class="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:p-8">
     @csrf
     <div class="grid gap-8 lg:grid-cols-[1fr_2.5fr]">

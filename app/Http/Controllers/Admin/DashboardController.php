@@ -177,4 +177,52 @@ class DashboardController extends Controller
         ];
     }
 
+    public function markBookingRead($id)
+    {
+        $readBookings = session('admin_read_bookings', []);
+        if (!in_array($id, $readBookings)) {
+            $readBookings[] = (int) $id;
+            session(['admin_read_bookings' => $readBookings]);
+        }
+        return response()->json(['success' => true]);
+    }
+
+    public function markMessageRead($id)
+    {
+        $msg = \App\Models\ContactMessage::findOrFail($id);
+        $msg->update(['status' => 'read']);
+        return response()->json(['success' => true]);
+    }
+
+    public function markBookingChatRead($id)
+    {
+        $msg = \App\Models\BookingMessage::findOrFail($id);
+        $msg->update(['read_at' => now()]);
+        return response()->json(['success' => true]);
+    }
+
+    public function markUserRead($id)
+    {
+        $readUsers = session('admin_read_users', []);
+        if (!in_array($id, $readUsers)) {
+            $readUsers[] = (int) $id;
+            session(['admin_read_users' => $readUsers]);
+        }
+        return response()->json(['success' => true]);
+    }
+
+    public function markAllRead()
+    {
+        $pendingBookings = \App\Models\Booking::where('status', 'pending')->pluck('id')->toArray();
+        session(['admin_read_bookings' => $pendingBookings]);
+
+        \App\Models\ContactMessage::where('status', 'unread')->update(['status' => 'read']);
+
+        \App\Models\BookingMessage::where('sender_type', 'user')->whereNull('read_at')->update(['read_at' => now()]);
+
+        $newUsers = \App\Models\User::where('role', 'user')->where('created_at', '>=', now()->subDays(3))->pluck('id')->toArray();
+        session(['admin_read_users' => $newUsers]);
+
+        return response()->json(['success' => true]);
+    }
 }

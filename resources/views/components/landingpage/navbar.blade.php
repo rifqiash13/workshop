@@ -23,41 +23,38 @@
             <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Kontak</a></li>
             @auth
                 {{-- Profile Trigger --}}
-                <li class="relative ml-1" x-data="{ open: false }" @click.away="open = false">
+                <li class="relative ml-1" x-data="{ open: false }" @click.away="open = false" style="list-style: none;">
                     <button
                         @click="open = !open"
                         class="flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 transition-all duration-200 focus:outline-none cursor-pointer border-none"
-                        style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);"
+                        style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 6px 10px; cursor: pointer; outline: none;"
                         :style="open ? 'background: rgba(249,115,22,0.12); border-color: rgba(249,115,22,0.3);' : ''"
                     >
                         {{-- Avatar --}}
-                        @if(auth()->user()->avatar)
-                            @php
-                                $navAvatarUrl = Str::startsWith(auth()->user()->avatar, ['http://', 'https://']) 
-                                    ? auth()->user()->avatar 
-                                    : Storage::url(auth()->user()->avatar);
-                            @endphp
-                            <div class="relative">
-                                <img src="{{ $navAvatarUrl }}" alt="{{ auth()->user()->name }}" class="h-8 w-8 shrink-0 rounded-lg object-cover shadow-sm border border-[rgba(255,255,255,0.07)]">
-                                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2" style="ring-color: #0b1120;"></span>
+                        @if(auth()->user()->avatar_url)
+                            <div class="relative flex" style="width: 32px; height: 32px; flex-shrink: 0; position: relative;">
+                                <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="shadow-sm border border-[rgba(255,255,255,0.07)]" style="width: 32px; height: 32px; min-width: 32px; min-height: 32px; flex-shrink: 0; object-fit: cover; border-radius: 8px; display: block;">
+                                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2" style="ring-color: #0a0c10; width: 10px; height: 10px; border-radius: 50%; background-color: #10b981; position: absolute; bottom: -2px; right: -2px; border: 2px solid #0a0c10;"></span>
                             </div>
                         @else
-                            <div class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-semibold text-sm text-white shadow-sm"
-                                 style="background: linear-gradient(135deg, #f97316, #ea580c);">
-                                {{ auth()->user()->initials() ?? '?' }}
-                                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2" style="ring-color: #0b1120;"></span>
+                            <div class="relative flex" style="width: 32px; height: 32px; flex-shrink: 0; position: relative;">
+                                <div class="flex items-center justify-center font-semibold text-sm text-white shadow-sm"
+                                     style="background: linear-gradient(135deg, #f97316, #ea580c); width: 32px; height: 32px; min-width: 32px; min-height: 32px; flex-shrink: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                    {{ auth()->user()->initials() ?? '?' }}
+                                </div>
+                                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2" style="ring-color: #0a0c10; width: 10px; height: 10px; border-radius: 50%; background-color: #10b981; position: absolute; bottom: -2px; right: -2px; border: 2px solid #0a0c10;"></span>
                             </div>
                         @endif
                         {{-- Name + role --}}
-                        <div class="hidden sm:block text-left leading-tight">
-                            <div class="text-sm font-medium text-white max-w-[100px] truncate">{{ auth()->user()->name }}</div>
-                            <div class="text-[10px] font-medium" style="color: rgba(249,115,22,0.85);">
+                        <div class="hidden sm:block text-left" style="text-align: left; line-height: 1.25; display: flex; flex-direction: column;">
+                            <div class="text-sm font-medium text-white truncate" style="font-size: 14px; font-weight: 500; color: #ffffff; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ auth()->user()->name }}</div>
+                            <div class="text-[10px] font-medium" style="font-size: 10px; font-weight: 500; color: rgba(249,115,22,0.85);">
                                 {{ auth()->user()->isAdmin() ? 'Administrator' : 'Member' }}
                             </div>
                         </div>
                         {{-- Chevron --}}
                         <svg class="hidden sm:block h-3.5 w-3.5 transition-transform duration-200" :class="open ? 'rotate-180' : 'rotate-0'"
-                             style="color: #64748b;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             style="color: #64748b; width: 14px; height: 14px; transition: transform 0.2s;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
@@ -72,20 +69,20 @@
                         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                         x-transition:leave-end="opacity-0 translate-y-1 scale-95"
                         class="absolute right-0 z-50 mt-3 w-72 origin-top-right overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.07)] bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
-                        style="display: none;"
+                        style="display: none; position: absolute; right: 0; z-index: 50; margin-top: 12px; width: 288px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.07); background-color: #0D1018; box-shadow: 0 20px 40px rgba(0,0,0,0.5); overflow: hidden;"
                     >
                         {{-- User identity header --}}
-                        <div class="border-b border-[rgba(255,255,255,0.07)] px-5 py-5 bg-[#111520] flex items-center gap-4">
-                            @if(auth()->user()->avatar)
-                                <img src="{{ $navAvatarUrl }}" alt="{{ auth()->user()->name }}" class="h-12 w-12 shrink-0 rounded-xl object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]">
+                        <div class="border-b border-[rgba(255,255,255,0.07)] px-5 py-5 bg-[#111520] flex items-center gap-4" style="border-bottom: 1px solid rgba(255,255,255,0.07); padding: 20px; background-color: #111520; display: flex; align-items: center; gap: 16px;">
+                            @if(auth()->user()->avatar_url)
+                                <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]" style="width: 48px; height: 48px; min-width: 48px; min-height: 48px; flex-shrink: 0; object-fit: cover; border-radius: 12px; display: block;">
                             @else
-                                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-[16px] font-bold text-white shadow-[0_2px_8px_rgba(255,92,26,0.3)]">
+                                <div class="flex shrink-0 items-center justify-center text-[16px] font-bold text-white shadow-[0_2px_8px_rgba(255,92,26,0.3)]" style="background: linear-gradient(to bottom right, #FF5C1A, #FF7A3D); width: 48px; height: 48px; min-width: 48px; min-height: 48px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
                                     {{ auth()->user()->initials() ?? '?' }}
                                 </div>
                             @endif
-                            <div class="overflow-hidden">
-                                <div class="truncate text-[15px] font-bold text-[#F0F2F7] leading-tight">{{ auth()->user()->name }}</div>
-                                <div class="truncate text-[13px] text-[#7A8099] mt-1">{{ auth()->user()->email }}</div>
+                            <div class="overflow-hidden" style="overflow: hidden; display: flex; flex-direction: column;">
+                                <div class="truncate text-[15px] font-bold text-[#F0F2F7] leading-tight" style="font-size: 15px; font-weight: 700; color: #F0F2F7; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ auth()->user()->name }}</div>
+                                <div class="truncate text-[13px] text-[#7A8099] mt-1" style="font-size: 13px; color: #7A8099; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ auth()->user()->email }}</div>
                             </div>
                         </div>
 

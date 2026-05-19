@@ -36,10 +36,20 @@ class GoogleAuthController extends Controller
                 ->with('error', 'Email Google Anda tidak dapat diverifikasi.');
         }
 
-        // ── Find or create the user ────────────────────────────
-        $user = User::updateOrCreate(
-            ['google_id' => $googleUser->getId()],
-            [
+        // ── Find user by google_id OR by email ───────────────────
+        $user = User::where('google_id', $googleUser->getId())
+            ->orWhere('email', $googleUser->getEmail())
+            ->first();
+
+        if ($user) {
+            // If user already exists (e.g. manual registration), link Google ID
+            $user->update([
+                'google_id' => $googleUser->getId(),
+                'avatar'    => $user->avatar ?: $googleUser->getAvatar(),
+            ]);
+        } else {
+            // Create a brand new user
+            $user = User::create([
                 'name'              => $googleUser->getName(),
                 'email'             => $googleUser->getEmail(),
                 'email_verified_at' => now(),    // Google accounts are pre-verified
@@ -47,8 +57,8 @@ class GoogleAuthController extends Controller
                 'avatar'            => $googleUser->getAvatar(),
                 'role'              => 'user',   // Always assign 'user' — never promote via OAuth
                 'password'          => null,     // OAuth users don't have passwords
-            ]
-        );
+            ]);
+        }
 
         // Block if somehow an admin tries to use Google OAuth
         if ($user->isAdmin()) {

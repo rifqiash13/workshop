@@ -76,6 +76,7 @@
         </div>
 
         {{-- 2. Services --}}
+        @if($featureServices)
         <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <h3 class="mb-5 flex items-center gap-3 text-lg font-bold text-zinc-900 dark:text-white">
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-sm text-white">2</span>
@@ -102,6 +103,7 @@
                 @endforeach
             </div>
         </div>
+        @endif
 
         {{-- 3. Schedule --}}
         <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
@@ -123,6 +125,7 @@
         </div>
 
         {{-- 4. Pickup Delivery (Advanced) --}}
+        @if($featurePickup)
         <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <h3 class="mb-5 flex items-center gap-3 text-lg font-bold text-zinc-900 dark:text-white">
                 <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-sm text-white">4</span>
@@ -202,23 +205,28 @@
                 </div>
             </div>
         </div>
+        @endif
 
         {{-- 5. Summary & Submit --}}
         <div class="rounded-2xl border-2 border-orange-100 bg-orange-50/50 p-6 dark:border-orange-900/30 dark:bg-orange-500/5">
             <h3 class="mb-4 text-lg font-bold text-zinc-900 dark:text-white">Ringkasan Tagihan</h3>
             
             <div class="space-y-3">
+                @if($featureServices)
                 <div class="flex items-center justify-between text-sm">
                     <span class="text-zinc-600 dark:text-zinc-400">Biaya Layanan Servis:</span>
                     <span class="font-bold text-zinc-900 dark:text-white" x-text="formatRupiah(serviceTotal)">Rp 0</span>
                 </div>
+                @endif
                 
+                @if($featurePickup)
                 <div class="flex items-center justify-between text-sm" x-show="isPickup" style="display: none;">
                     <span class="text-zinc-600 dark:text-zinc-400">
                         Biaya <span x-text="pickupType === 'antar_jemput' ? 'Antar & Jemput' : (pickupType === 'antar_saja' ? 'Antar Saja' : 'Jemput Saja')"></span>:
                     </span>
                     <span class="font-bold text-zinc-900 dark:text-white" x-text="formatRupiah(pickupCost)">Rp 0</span>
                 </div>
+                @endif
                 
                 <div class="border-t border-orange-200 pt-4 dark:border-orange-900/30">
                     <div class="flex items-center justify-between">

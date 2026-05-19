@@ -138,4 +138,45 @@ class DashboardController extends Controller
 
         return back()->with('success', 'Foto profil berhasil dihapus!');
     }
+
+    public function markMessageRead($id)
+    {
+        $msg = \App\Models\BookingMessage::findOrFail($id);
+        if ($msg->booking->user_id === auth()->id()) {
+            $msg->update(['read_at' => now()]);
+        }
+        return response()->json(['success' => true]);
+    }
+
+    public function markBookingRead($id)
+    {
+        $readBookings = session('user_read_bookings', []);
+        if (!in_array($id, $readBookings)) {
+            $readBookings[] = (int) $id;
+            session(['user_read_bookings' => $readBookings]);
+        }
+        return response()->json(['success' => true]);
+    }
+
+    public function markAllRead()
+    {
+        $userId = auth()->id();
+
+        // BookingMessages from admin
+        \App\Models\BookingMessage::where('sender_type', 'admin')
+            ->whereNull('read_at')
+            ->whereHas('booking', function($q) use ($userId) {
+                $q->where('user_id', $userId);
+            })->update(['read_at' => now()]);
+
+        // Status Changes
+        $statusChangeIds = \App\Models\Booking::where('user_id', $userId)
+            ->where('status', '!=', 'pending')
+            ->where('updated_at', '>=', now()->subDays(3))
+            ->pluck('id')->toArray();
+            
+        session(['user_read_bookings' => $statusChangeIds]);
+
+        return response()->json(['success' => true]);
+    }
 }

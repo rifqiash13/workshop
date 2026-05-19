@@ -209,6 +209,38 @@
                         <input type="email" name="notif_email_address" value="{{ $settings['notif_email_address'] }}" placeholder="admin@bengkel.com" class="flex-1 px-4 py-2.5 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-[14px] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] text-[#F0F2F7] transition-all">
                     </div>
                 </div>
+                <div class="sm:col-span-3 border-t border-[rgba(255,255,255,0.07)] pt-6 mt-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-[#7A8099] mb-4">Fitur Aplikasi (Aktif / Nonaktif)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        
+                        {{-- Switch 1: Fitur Layanan --}}
+                        <div class="flex items-center justify-between p-4.5 rounded-xl border border-[rgba(255,255,255,0.05)] bg-[#111520]/40 transition-all hover:border-[rgba(255,92,26,0.15)] hover:bg-[#111520]/60">
+                            <div class="flex flex-col pr-4">
+                                <span class="text-[14px] font-bold text-[#F0F2F7]">Fitur Layanan</span>
+                                <span class="text-xs text-[#7A8099] mt-0.5">Aktifkan modul pemilihan jenis servis di form booking pelanggan</span>
+                            </div>
+                            <label class="relative inline-flex items-center shrink-0 cursor-pointer">
+                                <input type="hidden" name="feature_services" value="0">
+                                <input type="checkbox" name="feature_services" value="1" id="feature_services" {{ $settings['feature_services'] ? 'checked' : '' }} class="sr-only peer">
+                                <div class="w-11 h-6 bg-[#181d2c] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#7A8099] peer-checked:after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#FF5C1A]"></div>
+                            </label>
+                        </div>
+
+                        {{-- Switch 2: Layanan Antar Jemput --}}
+                        <div class="flex items-center justify-between p-4.5 rounded-xl border border-[rgba(255,255,255,0.05)] bg-[#111520]/40 transition-all hover:border-[rgba(255,92,26,0.15)] hover:bg-[#111520]/60">
+                            <div class="flex flex-col pr-4">
+                                <span class="text-[14px] font-bold text-[#F0F2F7]">Layanan Antar Jemput</span>
+                                <span class="text-xs text-[#7A8099] mt-0.5">Aktifkan modul pengantaran/penjemputan kendaraan dengan peta lokasi</span>
+                            </div>
+                            <label class="relative inline-flex items-center shrink-0 cursor-pointer">
+                                <input type="hidden" name="feature_pickup_dropoff" value="0">
+                                <input type="checkbox" name="feature_pickup_dropoff" value="1" id="feature_pickup_dropoff" {{ $settings['feature_pickup_dropoff'] ? 'checked' : '' }} class="sr-only peer">
+                                <div class="w-11 h-6 bg-[#181d2c] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#7A8099] peer-checked:after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#FF5C1A]"></div>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
             </div>
         </div>
 

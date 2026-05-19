@@ -98,6 +98,7 @@
 
 @push('scripts')
 <script>
+(() => {
     const chatMsgs = document.getElementById('chatMessages');
     if (chatMsgs) {
         chatMsgs.scrollTop = chatMsgs.scrollHeight;
@@ -158,5 +159,6 @@
             }
         });
     }
+})();
 </script>
 @endpush

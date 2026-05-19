@@ -65,6 +65,61 @@
             background: rgba(255,255,255,0.08);
             border-color: rgba(255,255,255,0.2);
         }
+
+        /* === ALERTS (MAC-STYLE TOAST) === */
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+        .mac-toast {
+            pointer-events: auto;
+            background: rgba(13, 16, 24, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            min-width: 320px;
+            max-width: 420px;
+            color: #f0f2f7;
+            animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: all 0.3s ease;
+        }
+        .mac-toast.success {
+            border-left: 4px solid #10b981;
+        }
+        .mac-toast.error {
+            border-left: 4px solid #ef4444;
+        }
+        .mac-toast.success .toast-icon { color: #10b981; }
+        .mac-toast.error .toast-icon { color: #ef4444; }
+        .toast-icon { flex-shrink: 0; margin-top: 2px; }
+        .toast-content { font-size: 13px; line-height: 1.5; flex: 1; font-weight: 600; font-family: 'DM Sans', sans-serif !important; }
+        .toast-close {
+            background: none; border: none; color: #7a8099; font-size: 18px; cursor: pointer; padding: 0; line-height: 1; margin-top: -1px; transition: color 0.2s;
+        }
+        .toast-close:hover { color: #fff; }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
     </style>
 </head>
 <body class="antialiased min-h-screen relative overflow-x-hidden py-10 px-4 sm:px-6 flex flex-col">
@@ -105,29 +160,38 @@
                 <p class="text-[13px] text-[#7A8099]">Masuk menggunakan akun Google Anda.</p>
             </div>
 
-            {{-- Errors --}}
-            @if ($errors->any())
-                <div class="mb-5 p-4 rounded-xl flex items-start gap-3"
-                     style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2);">
-                    <svg class="w-4 h-4 text-red-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                    </svg>
-                    <ul class="text-sm text-red-400 space-y-1 font-medium">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            {{-- Session messages --}}
-            @if (session('error'))
-                <div class="mb-5 p-4 rounded-xl text-sm font-medium"
-                     style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); color: #f87171;">
-                    {{ session('error') }}
-                </div>
-            @endif
+            <!-- MAC-STYLE TOAST CONTAINER -->
+            <div class="toast-container">
+                @if(session('success'))
+                    <div class="mac-toast success" x-data="{ show: true }" x-show="show" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" x-init="setTimeout(() => show = false, 5000)">
+                        <div class="toast-icon">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <div class="toast-content">{{ session('success') }}</div>
+                        <button @click="show = false" class="toast-close">&times;</button>
+                    </div>
+                @endif
+                @if(session('error'))
+                    <div class="mac-toast error" x-data="{ show: true }" x-show="show" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" x-init="setTimeout(() => show = false, 5000)">
+                        <div class="toast-icon">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        </div>
+                        <div class="toast-content">{{ session('error') }}</div>
+                        <button @click="show = false" class="toast-close">&times;</button>
+                    </div>
+                @endif
+                @if($errors->any())
+                    @foreach($errors->all() as $error)
+                        <div class="mac-toast error" x-data="{ show: true }" x-show="show" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" x-init="setTimeout(() => show = false, 6000)">
+                            <div class="toast-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            </div>
+                            <div class="toast-content">{{ $error }}</div>
+                            <button @click="show = false" class="toast-close">&times;</button>
+                        </div>
+                    @endforeach
+                @endif
+            </div>
 
             {{-- Google Login Button --}}
             <a href="{{ route('auth.google.redirect') }}" class="btn-google">
