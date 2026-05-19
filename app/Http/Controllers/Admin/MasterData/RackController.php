@@ -52,11 +52,19 @@ class RackController extends DashboardController
 
     public function store(Request $request)
     {
+        $request->merge([
+            'code' => Rack::generateCode($request->name ?? '', $request->column ?? '', intval($request->level ?? 1))
+        ]);
+
         $validated = $request->validate([
             'name'        => 'required|string|max:255|unique:racks,name',
-            'location'    => 'nullable|string|max:255',
+            'column'      => 'required|string|max:50',
+            'level'       => 'required|integer|min:1|max:20',
+            'code'        => 'required|string|unique:racks,code',
             'description' => 'nullable|string',
             'is_active'   => 'boolean',
+        ], [
+            'code.unique' => 'Kombinasi nama rak, kolom, dan tingkat menghasilkan kode rak yang sudah terdaftar!',
         ]);
 
         Rack::create(array_merge($validated, [
@@ -68,11 +76,19 @@ class RackController extends DashboardController
 
     public function update(Request $request, Rack $rack)
     {
+        $request->merge([
+            'code' => Rack::generateCode($request->name ?? '', $request->column ?? '', intval($request->level ?? 1))
+        ]);
+
         $validated = $request->validate([
             'name'        => 'required|string|max:255|unique:racks,name,' . $rack->id,
-            'location'    => 'nullable|string|max:255',
+            'column'      => 'required|string|max:50',
+            'level'       => 'required|integer|min:1|max:20',
+            'code'        => 'required|string|unique:racks,code,' . $rack->id,
             'description' => 'nullable|string',
             'is_active'   => 'boolean',
+        ], [
+            'code.unique' => 'Kombinasi nama rak, kolom, dan tingkat menghasilkan kode rak yang sudah terdaftar!',
         ]);
 
         $rack->update(array_merge($validated, [

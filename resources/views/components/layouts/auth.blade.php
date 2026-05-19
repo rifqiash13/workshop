@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="{{ asset('AM.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('AM.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('AM.png') }}?v=2">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('AM.png') }}?v=2">
     <title>{{ $title ?? 'Ari Motor' }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])

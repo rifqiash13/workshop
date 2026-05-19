@@ -23,6 +23,7 @@ class User extends Authenticatable implements FilamentUser
         'role',
         'google_id',
         'avatar',
+        'permissions',
     ];
 
     protected $hidden = [
@@ -38,12 +39,13 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'password'          => 'hashed',
+            'permissions'       => 'array',
         ];
     }
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return in_array($this->role, ['super_admin', 'admin']);
+        return in_array($this->role, ['super_admin', 'management']);
     }
 
     public function isSuperAdmin(): bool
@@ -53,7 +55,24 @@ class User extends Authenticatable implements FilamentUser
 
     public function isAdmin(): bool
     {
-        return in_array($this->role, ['super_admin', 'admin']);
+        return in_array($this->role, ['super_admin', 'management']);
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        if ($this->role === 'super_admin') {
+            return true;
+        }
+
+        if (! $this->permissions || ! is_array($this->permissions)) {
+            if ($this->role === 'management') {
+                $defaults = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'montir', 'profile_bengkel'];
+                return in_array($permission, $defaults);
+            }
+            return false;
+        }
+
+        return in_array($permission, $this->permissions);
     }
 
     public function isUser(): bool

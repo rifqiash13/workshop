@@ -29,6 +29,41 @@ class EnsureAdminRole
                 ->with('error', 'Anda tidak memiliki akses ke panel admin.');
         }
 
+        $user = Auth::user();
+
+        // Enforce route-level permission checks for non-super-admins!
+        if ($user->role !== 'super_admin') {
+            $route = $request->route()->getName();
+            
+            // Map routes to permission keys
+            $permissionsMap = [
+                'admin.financials' => 'financials',
+                'admin.users' => 'users',
+                'admin.permissions' => 'permissions',
+                'admin.workshop' => 'workshop',
+                'admin.settings' => 'settings',
+                'admin.services' => 'services',
+                'admin.service-categories' => 'services',
+                'admin.vehicle-brands' => 'vehicles',
+                'admin.vehicle-types' => 'vehicles',
+                'admin.vehicle-models' => 'vehicles',
+                'admin.spareparts' => 'spareparts',
+                'admin.racks' => 'spareparts',
+                'admin.mechanics' => 'montir',
+                'admin.bookings' => 'bookings',
+                'admin.messages' => 'messages',
+            ];
+
+            foreach ($permissionsMap as $routePrefix => $permKey) {
+                if (str_starts_with($route, $routePrefix)) {
+                    if (! $user->hasPermission($permKey)) {
+                        return redirect()->route('admin.dashboard')
+                            ->with('error', 'Anda tidak memiliki akses ke fitur tersebut.');
+                    }
+                }
+            }
+        }
+
         return $next($request);
     }
 }

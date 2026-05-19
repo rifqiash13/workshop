@@ -308,7 +308,7 @@
                     @endif
                     <div class="hidden text-left md:block">
                         <div class="text-[13px] font-bold text-[#F0F2F7] leading-tight">{{ auth()->user()?->name }}</div>
-                        <div class="text-[10px] font-bold text-[#FF5C1A] uppercase tracking-[0.1em] leading-tight mt-0.5">{{ auth()->user()?->role }}</div>
+                        <div class="text-[10px] font-bold text-[#FF5C1A] uppercase tracking-[0.1em] leading-tight mt-0.5">{{ str_replace('_', ' ', auth()->user()?->role) }}</div>
                     </div>
                     <svg class="h-4 w-4 text-[#7A8099] hidden md:block transition-transform duration-200" :class="{'rotate-180': profileOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>

@@ -6,8 +6,8 @@
     <meta name="description" content="Ari Motor - Bengkel motor terpercaya sejak 2006 di Jakarta Barat. Melayani semua jenis perbaikan motor.">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('AM.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('AM.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('AM.png') }}?v=2">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('AM.png') }}?v=2">
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website">

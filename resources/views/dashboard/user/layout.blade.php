@@ -13,8 +13,8 @@
         }, true);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="{{ asset('AM.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('AM.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('AM.png') }}?v=2">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('AM.png') }}?v=2">
     <title>{{ $pageMeta[$current]['title'] ?? 'Dashboard' }} — AriMotor</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,7 +73,7 @@
         /* === ALERTS (MAC-STYLE TOAST) === */
         .toast-container {
             position: fixed;
-            top: 24px;
+            top: 96px; /* Positioned perfectly below the 80px topbar */
             right: 24px;
             z-index: 9999;
             display: flex;

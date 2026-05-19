@@ -43,7 +43,7 @@
                     <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-zinc-800 text-sm font-bold text-white dark:bg-[#0d1117]">{{ auth()->user()?->initials() ?? '??' }}</div>
                     <div class="hidden text-left md:block">
                         <div class="text-sm font-bold text-zinc-900 dark:text-white leading-tight">{{ auth()->user()?->name ?? 'Guest' }}</div>
-                        <div class="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mt-0.5">{{ auth()->user()?->role ?? 'User' }}</div>
+                        <div class="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mt-0.5">{{ str_replace('_', ' ', auth()->user()?->role ?? 'User') }}</div>
                     </div>
                     <svg class="ml-1 h-3.5 w-3.5 text-zinc-400 transition-transform duration-200" :class="{'rotate-180': profileOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </button>
@@ -62,7 +62,7 @@
                 >
                     <div class="border-b border-zinc-200 px-3 py-3 dark:border-zinc-800">
                         <div class="text-sm font-bold text-zinc-900 dark:text-white">{{ auth()->user()->name }}</div>
-                        <div class="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mt-0.5">{{ auth()->user()->role }}</div>
+                        <div class="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mt-0.5">{{ str_replace('_', ' ', auth()->user()->role) }}</div>
                     </div>
 
                     <div class="py-2">

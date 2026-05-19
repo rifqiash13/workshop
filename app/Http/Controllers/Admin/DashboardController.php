@@ -41,7 +41,9 @@ class DashboardController extends Controller
 
     protected function getAdminMenuConfig(): array
     {
-        return [
+        $user = auth()->user();
+
+        $menu = [
             [
                 'title' => 'Overview',
                 'items' => [
@@ -73,11 +75,42 @@ class DashboardController extends Controller
                 'items' => [
                     ['key' => 'financials', 'label' => 'Keuangan',       'icon' => 'chart-bar', 'route' => 'admin.financials.index'],
                     ['key' => 'users',      'label' => 'Pengguna',       'icon' => 'users',     'route' => 'admin.users.index'],
+                    ['key' => 'permissions', 'label' => 'Hak Akses',     'icon' => 'lock',      'route' => 'admin.permissions.index'],
                     ['key' => 'workshop',   'label' => 'Profil Bengkel', 'icon' => 'building',  'route' => 'admin.workshop.index'],
                     ['key' => 'settings',   'label' => 'Pengaturan',     'icon' => 'user',      'route' => 'admin.settings.index'],
                 ],
             ],
         ];
+
+        if ($user && $user->role === 'super_admin') {
+            return $menu;
+        }
+
+        $filteredMenu = [];
+        foreach ($menu as $group) {
+            $filteredItems = [];
+            foreach ($group['items'] as $item) {
+                $permKey = $item['key'];
+                if (in_array($permKey, ['service-categories'])) {
+                    $permKey = 'services';
+                }
+                if (in_array($permKey, ['vehicle-brands', 'vehicle-types', 'vehicle-models'])) {
+                    $permKey = 'vehicles';
+                }
+                if (in_array($permKey, ['racks'])) {
+                    $permKey = 'spareparts';
+                }
+                if ($user && $user->hasPermission($permKey)) {
+                    $filteredItems[] = $item;
+                }
+            }
+            if (!empty($filteredItems)) {
+                $group['items'] = $filteredItems;
+                $filteredMenu[] = $group;
+            }
+        }
+
+        return $filteredMenu;
     }
 
     protected function getStatCards(): array
@@ -112,6 +145,7 @@ class DashboardController extends Controller
             'racks'      => ['title' => 'Rak Gudang',       'desc' => 'Kelola tata letak rak penyimpanan sparepart — baris, kolom, tingkat, dan zona gudang.'],
             'mechanics'  => ['title' => 'Daftar Montir',   'desc' => 'Kelola daftar teknisi/montir bengkel, spesialisasi, dan penugasan kendaraan.'],
             'users'      => ['title' => 'Pengguna',         'desc' => 'Manajemen akun admin, kasir, mekanik, dan pengaturan peran pengguna.'],
+            'permissions'=> ['title' => 'Hak Akses',        'desc' => 'Atur hak akses menu dan fitur untuk setiap peran manajemen.'],
             'workshop'   => ['title' => 'Profil Bengkel',   'desc' => 'Atur profil bengkel, jam operasional, kontak, notifikasi, dan preferensi sistem.'],
             'settings'   => ['title' => 'Pengaturan',       'desc' => 'Kelola informasi pribadi, ubah foto profil, dan atur kata sandi akun Anda.'],
             'financials' => ['title' => 'Laporan Keuangan', 'desc' => 'Monitor omzet, laba bersih, dan analisis performa bisnis bengkel Anda secara detail.'],

@@ -11,10 +11,11 @@ use Laravel\Socialite\Facades\Socialite;
 class GoogleAuthController extends Controller
 {
     /**
-     * Redirect to Google OAuth consent screen.
+     * Redirect to Google OAuth consent screen for customers.
      */
     public function redirect()
     {
+        session(['is_admin_login' => false]);
         return Socialite::driver('google')->redirect();
     }
 
@@ -23,20 +24,27 @@ class GoogleAuthController extends Controller
      */
     public function callback(Request $request)
     {
+        $isAdminLogin = session()->get('is_admin_login', false);
+
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (\Exception $e) {
-            return redirect()->route('login')
+            $fallbackRoute = $isAdminLogin ? 'admin.login' : 'login';
+            return redirect()->route($fallbackRoute)
                 ->with('error', 'Gagal masuk dengan Google. Silakan coba lagi.');
         }
 
         // Only allow users with verified Google emails
         if (! $googleUser->getEmail()) {
-            return redirect()->route('login')
+            $fallbackRoute = $isAdminLogin ? 'admin.login' : 'login';
+            return redirect()->route($fallbackRoute)
                 ->with('error', 'Email Google Anda tidak dapat diverifikasi.');
         }
 
-        // ── Find user by google_id OR by email ───────────────────
+        // Retrieve and clear flow type
+        $isAdminLogin = session()->pull('is_admin_login', false);
+
+        // Find user by google_id OR by email
         $user = User::where('google_id', $googleUser->getId())
             ->orWhere('email', $googleUser->getEmail())
             ->first();
@@ -60,15 +68,44 @@ class GoogleAuthController extends Controller
             ]);
         }
 
-        // Block if somehow an admin tries to use Google OAuth
+        // ── Admin Login Flow ──────────────────────────────────────
+        if ($isAdminLogin) {
+            if (! $user->isAdmin()) {
+                return redirect()->route('admin.login')
+                    ->with('error', 'Akun Google Anda tidak memiliki akses administrator.');
+            }
+
+            Auth::login($user);
+            $request->session()->regenerate();
+            return redirect()->intended(route('admin.dashboard'));
+        }
+
+        // ── Customer Login Flow ───────────────────────────────────
         if ($user->isAdmin()) {
             return redirect()->route('login')
-                ->with('error', 'Akun admin tidak dapat menggunakan login Google. Gunakan halaman admin.');
+                ->with('error', 'Akun Anda telah diubah menjadi Manajemen/Admin. Silakan masuk melalui portal masuk admin.');
         }
 
         Auth::login($user);
         $request->session()->regenerate();
 
         return redirect()->intended(route('home'));
+    }
+
+    /**
+     * Redirect to Google OAuth consent screen for admins.
+     */
+    public function adminRedirect()
+    {
+        session(['is_admin_login' => true]);
+        return Socialite::driver('google')->redirect();
+    }
+
+    /**
+     * Handle the Google callback for admins (kept for route compatibility).
+     */
+    public function adminCallback(Request $request)
+    {
+        return $this->callback($request);
     }
 }

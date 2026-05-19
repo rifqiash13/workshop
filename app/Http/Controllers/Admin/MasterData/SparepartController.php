@@ -55,7 +55,7 @@ class SparepartController extends DashboardController
     {
         $validated = $request->validate([
             'name'          => 'required|string|max:255',
-            'sku'           => 'required|string|max:50|unique:spareparts',
+            'sku'           => 'nullable|string|max:50|unique:spareparts',
             'rack_id'       => 'nullable|exists:racks,id',
             'price'         => 'required|numeric|min:0',
             'stock'         => 'required|integer|min:0',
@@ -76,7 +76,7 @@ class SparepartController extends DashboardController
     {
         $validated = $request->validate([
             'name'          => 'required|string|max:255',
-            'sku'           => 'required|string|max:50|unique:spareparts,sku,' . $sparepart->id,
+            'sku'           => 'nullable|string|max:50|unique:spareparts,sku,' . $sparepart->id,
             'rack_id'       => 'nullable|exists:racks,id',
             'price'         => 'required|numeric|min:0',
             'stock'         => 'required|integer|min:0',

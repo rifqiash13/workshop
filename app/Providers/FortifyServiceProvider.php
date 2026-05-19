@@ -29,6 +29,20 @@ class FortifyServiceProvider extends ServiceProvider
         $this->configureActions();
         $this->configureViews();
         $this->configureRateLimiting();
+
+        Fortify::authenticateUsing(function (Request $request) {
+            $user = \App\Models\User::where('email', $request->email)->first();
+
+            if ($user && \Illuminate\Support\Facades\Hash::check($request->password, $user->password)) {
+                // If they are an administrator (super_admin or management), block login here
+                if ($user->isAdmin()) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'email' => 'Akun Anda telah diubah menjadi Manajemen/Admin. Silakan masuk melalui portal masuk admin.',
+                    ]);
+                }
+                return $user;
+            }
+        });
     }
 
     /**

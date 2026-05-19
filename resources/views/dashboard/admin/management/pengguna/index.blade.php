@@ -1,74 +1,178 @@
-<div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900 overflow-hidden">
-    {{-- Desktop Table View --}}
-    <div class="hidden md:block overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="border-b border-zinc-100 dark:border-white/5 bg-zinc-50/50 dark:bg-white/[0.02]">
-                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Pengguna</th>
-                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Email</th>
-                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Role</th>
-                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 text-right">Aksi</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-zinc-100 dark:divide-white/5">
-                @foreach($users as $u)
-                    <tr class="hover:bg-zinc-50/50 dark:hover:bg-white/[0.01] transition-colors">
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-3">
-                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-zinc-100 text-xs font-bold text-zinc-700 dark:bg-zinc-800 dark:text-white">
-                                    {{ $u->initials() }}
-                                </div>
-                                <div>
-                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">{{ $u->name }}</div>
-                                    <div class="text-[10px] text-zinc-500">ID: #{{ $u->id }}</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="px-6 py-4 text-sm text-zinc-650 dark:text-zinc-400 font-medium">
-                            {{ $u->email }}
-                        </td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center rounded-xl border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $u->role === 'super_admin' ? 'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-400' : 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400' }}">
-                                {{ $u->role }}
-                            </span>
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <button class="text-xs font-bold text-orange-650 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">Edit</button>
-                        </td>
+<div x-data="{ 
+    editOpen: false, 
+    userId: null, 
+    userName: '', 
+    userRole: '', 
+    actionUrl: '',
+    openEdit(id, name, role, url) {
+        this.userId = id;
+        this.userName = name;
+        this.userRole = role;
+        this.actionUrl = url;
+        this.editOpen = true;
+    }
+}" class="w-full max-w-full box-border">
+
+    <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900 overflow-hidden">
+        {{-- Desktop Table View --}}
+        <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-zinc-100 dark:border-white/5 bg-zinc-50/50 dark:bg-white/[0.02]">
+                        <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Pengguna</th>
+                        <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Email</th>
+                        <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Role</th>
+                        <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 text-right">Aksi</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="divide-y divide-zinc-100 dark:divide-white/5">
+                    @foreach($users as $u)
+                        <tr class="hover:bg-zinc-50/50 dark:hover:bg-white/[0.01] transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-zinc-100 text-xs font-bold text-zinc-700 dark:bg-zinc-800 dark:text-white">
+                                        {{ $u->initials() }}
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-zinc-900 dark:text-white">{{ $u->name }}</div>
+                                        <div class="text-[10px] text-zinc-500">ID: #{{ $u->id }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-zinc-650 dark:text-zinc-400 font-medium">
+                                {{ $u->email }}
+                            </td>
+                            <td class="px-6 py-4">
+                                @php
+                                    $roleColorClass = 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400';
+                                    if ($u->role === 'super_admin') {
+                                        $roleColorClass = 'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-400';
+                                    } elseif ($u->role === 'management') {
+                                        $roleColorClass = 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400';
+                                    }
+                                @endphp
+                                <span class="inline-flex items-center rounded-xl border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider {{ $roleColorClass }}">
+                                    {{ str_replace('_', ' ', $u->role) }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="text-xs font-bold text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">Edit Peran</button>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+
+        {{-- Mobile High Density Cards List --}}
+        <div class="block md:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
+            @foreach($users as $u)
+                <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-850/10 transition-colors">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-xs font-black text-zinc-700 dark:bg-zinc-800 dark:text-white">
+                                {{ $u->initials() }}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $u->name }}</div>
+                                <div class="text-[10px] text-zinc-400 mt-0.5">ID: #{{ $u->id }}</div>
+                            </div>
+                        </div>
+                        @php
+                            $roleColorClass = 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400';
+                            if ($u->role === 'super_admin') {
+                                $roleColorClass = 'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-400';
+                            } elseif ($u->role === 'management') {
+                                $roleColorClass = 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400';
+                            }
+                        @endphp
+                        <span class="shrink-0 rounded-lg border px-2 py-0.5 text-[9px] font-black uppercase tracking-wider {{ $roleColorClass }}">
+                            {{ str_replace('_', ' ', $u->role) }}
+                        </span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-2.5 mt-0.5 gap-4">
+                        <div class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-450 truncate">
+                            {{ $u->email }}
+                        </div>
+                        <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
+                            Edit Peran
+                        </button>
+                    </div>
+                </div>
+            @endforeach
+        </div>
     </div>
 
-    {{-- Mobile High Density Cards List --}}
-    <div class="block md:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
-        @foreach($users as $u)
-            <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-850/10 transition-colors">
-                <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-xs font-black text-zinc-700 dark:bg-zinc-800 dark:text-white">
-                            {{ $u->initials() }}
-                        </div>
-                        <div class="min-w-0">
-                            <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $u->name }}</div>
-                            <div class="text-[10px] text-zinc-400 mt-0.5">ID: #{{ $u->id }}</div>
-                        </div>
-                    </div>
-                    <span class="shrink-0 rounded-lg border px-2 py-0.5 text-[9px] font-black uppercase tracking-wider {{ $u->role === 'super_admin' ? 'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-400' : 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400' }}">
-                        {{ str_replace('_', ' ', $u->role) }}
-                    </span>
-                </div>
+    {{-- Edit Role Modal --}}
+    <div 
+        x-show="editOpen" 
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" 
+        style="display: none;"
+    >
+        {{-- Backdrop --}}
+        <div 
+            x-show="editOpen"
+            x-transition:enter="ease-out duration-300"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="ease-in duration-200"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            class="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            @click="editOpen = false"
+        ></div>
+
+        {{-- Modal Content --}}
+        <div 
+            x-show="editOpen"
+            x-transition:enter="ease-out duration-300"
+            x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+            x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+            x-transition:leave="ease-in duration-200"
+            x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+            x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+            class="relative w-full max-w-md overflow-hidden rounded-[24px] border border-[rgba(255,255,255,0.07)] bg-[#0D1018] p-6 shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10"
+        >
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-bold text-[#F0F2F7]">Ubah Peran Pengguna</h3>
+                <button @click="editOpen = false" class="text-[#7A8099] hover:text-[#FF5C1A] transition-colors">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form :action="actionUrl" method="POST" class="space-y-4">
+                @csrf
+                @method('PUT')
                 
-                <div class="flex items-center justify-between border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-2.5 mt-0.5 gap-4">
-                    <div class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-450 truncate">
-                        {{ $u->email }}
+                <div>
+                    <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Nama Pengguna</label>
+                    <div class="px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm font-bold text-[#F0F2F7]" x-text="userName"></div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Pilih Peran (Role)</label>
+                    <div class="relative w-full">
+                        <select name="role" x-model="userRole" required class="w-full appearance-none px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] outline-none transition cursor-pointer pr-10">
+                            <option value="user" class="bg-[#111520] text-[#F0F2F7]">User Biasa</option>
+                            <option value="management" class="bg-[#111520] text-[#F0F2F7]">Manajemen</option>
+                            <option value="super_admin" class="bg-[#111520] text-[#F0F2F7]">Super Admin</option>
+                        </select>
+                        <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7A8099]">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </span>
                     </div>
-                    <button class="shrink-0 text-xs font-black text-orange-650 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
-                        Edit
+                </div>
+
+                <div class="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4 border-t border-[rgba(255,255,255,0.07)]">
+                    <button type="button" @click="editOpen = false" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] text-sm font-bold text-[#7A8099] hover:bg-[#151a28] transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FF5C1A] text-sm font-bold text-white hover:bg-[#FF7A3D] shadow-md transition">
+                        Simpan Perubahan
                     </button>
                 </div>
-            </div>
-        @endforeach
+            </form>
+        </div>
     </div>
 </div>

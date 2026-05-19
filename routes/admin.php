@@ -31,6 +31,12 @@ Route::prefix('auth/google')->name('auth.google.')->group(function () {
     Route::get('/callback', [GoogleAuthController::class, 'callback'])->name('callback');
 });
 
+// ── Google OAuth (for admins/management) ───────────────────────────
+Route::prefix('admin/auth/google')->name('admin.auth.google.')->group(function () {
+    Route::get('/redirect', [GoogleAuthController::class, 'adminRedirect'])->name('redirect');
+    Route::get('/callback', [GoogleAuthController::class, 'adminCallback'])->name('callback');
+});
+
 // ── Admin Protected Routes ─────────────────────────────────────────
 Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
 
@@ -46,6 +52,7 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     // ── Manajemen ──────────────────────────────────────────────────
     require __DIR__ . '/admin/manajemen/keuangan.php';
     require __DIR__ . '/admin/manajemen/pengguna.php';
+    require __DIR__ . '/admin/manajemen/permissions.php';
     require __DIR__ . '/admin/manajemen/profilbengkel.php';
     require __DIR__ . '/admin/manajemen/pengaturan.php';
 

@@ -284,7 +284,7 @@ class AdminDashboardController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'brand' => 'required|string|max:255',
-            'part_number' => 'required|string|max:255|unique:spareparts,part_number',
+            'part_number' => 'nullable|string|max:255|unique:spareparts,part_number',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'description' => 'nullable|string',
@@ -301,7 +301,7 @@ class AdminDashboardController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'brand' => 'required|string|max:255',
-            'part_number' => 'required|string|max:255|unique:spareparts,part_number,' . $sparepart->id,
+            'part_number' => 'nullable|string|max:255|unique:spareparts,part_number,' . $sparepart->id,
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'description' => 'nullable|string',

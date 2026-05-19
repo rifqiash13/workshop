@@ -19,4 +19,17 @@ class UserController extends DashboardController
             'users'         => User::all(),
         ]);
     }
+
+    public function updateRole(Request $request, User $user)
+    {
+        $validated = $request->validate([
+            'role' => 'required|in:super_admin,management,user',
+        ]);
+
+        $user->update([
+            'role' => $validated['role']
+        ]);
+
+        return back()->with('success', 'Peran pengguna berhasil diperbarui!');
+    }
 }
