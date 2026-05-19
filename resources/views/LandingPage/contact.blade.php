@@ -28,11 +28,31 @@
                 <div class="icon-wrap" style="margin: 0 auto 20px;">
                     <svg width="22" height="22" fill="none" stroke="var(--orange)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
-                <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px;">Jam Operasional</div>
-                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.8; margin: 0;">
-                    {{ \App\Models\Setting::get('open_days', 'Senin - Sabtu') }}: <span style="color: var(--green); font-weight: 600;">{{ \App\Models\Setting::get('open_time', '08:00') }} – {{ \App\Models\Setting::get('close_time', '17:00') }}</span><br>
-                    <span style="color: #f87171; font-size: 13px; font-weight: 500;">{{ \App\Models\Setting::get('is_open_sunday', '0') == '1' ? 'Minggu Buka' : 'Minggu Tutup' }}</span>
-                </p>
+                <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 16px;">Jam Operasional</div>
+                @php
+                    $opHours = json_decode(\App\Models\Setting::get('workshop_operational_hours'), true) ?: [
+                        'Senin'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                        'Selasa' => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                        'Rabu'   => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                        'Kamis'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                        'Jumat'  => ['is_closed' => true,  'open' => '08:00', 'close' => '17:00'],
+                        'Sabtu'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                        'Minggu' => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                    ];
+                @endphp
+                <div style="font-size: 13px; line-height: 1.7; text-align: left; max-width: 220px; margin: 0 auto;">
+                    @foreach(['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'] as $d)
+                        @php $dData = $opHours[$d] ?? ['is_closed' => false, 'open' => '08:00', 'close' => '17:00']; @endphp
+                        <div style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 4px;">
+                            <span style="font-weight: 600; color: var(--text-muted);">{{ $d }}</span>
+                            @if($dData['is_closed'])
+                                <span style="color: #f87171; font-weight: 500;">Tutup</span>
+                            @else
+                                <span style="color: var(--green); font-weight: 500;">{{ substr($dData['open'], 0, 5) }} – {{ substr($dData['close'], 0, 5) }}</span>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>

@@ -72,27 +72,47 @@
         </div>
 
         {{-- Section: Jam Operasional --}}
+        @php
+            $opHours = json_decode($settings['workshop_operational_hours'] ?? '{}', true) ?: [
+                'Senin'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                'Selasa' => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                'Rabu'   => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                'Kamis'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                'Jumat'  => ['is_closed' => true,  'open' => '08:00', 'close' => '17:00'],
+                'Sabtu'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                'Minggu' => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+            ];
+        @endphp
         <div class="rounded-2xl border border-[rgba(255,255,255,0.07)] bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
             <div class="px-6 py-4 bg-[#111520] border-b border-[rgba(255,255,255,0.07)]">
-                <h3 class="font-bold text-[#F0F2F7]">Jam Operasional</h3>
+                <h3 class="font-bold text-[#F0F2F7]">Jam Operasional Harian</h3>
+                <p class="text-xs text-[#7A8099] mt-0.5">Tentukan jam buka, jam tutup, dan hari libur untuk setiap harinya</p>
             </div>
-            <div class="p-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div>
-                    <label class="block text-xs font-semibold text-[#7A8099] mb-1.5">Hari Operasional</label>
-                    <input type="text" name="open_days" value="{{ $settings['open_days'] }}" placeholder="Senin - Sabtu" class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-[14px] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] text-[#F0F2F7] transition-all">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-[#7A8099] mb-1.5">Jam Buka</label>
-                    <input type="time" name="open_time" value="{{ $settings['open_time'] }}" class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-[14px] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] text-[#F0F2F7] transition-all">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-[#7A8099] mb-1.5">Jam Tutup</label>
-                    <input type="time" name="close_time" value="{{ $settings['close_time'] }}" class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-[14px] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] text-[#F0F2F7] transition-all">
-                </div>
-                <div class="flex items-center gap-3 sm:col-span-3">
-                    <input type="hidden" name="is_open_sunday" value="0">
-                    <input type="checkbox" name="is_open_sunday" value="1" id="is_open_sunday" {{ $settings['is_open_sunday'] ? 'checked' : '' }} class="w-4 h-4 rounded text-[#FF5C1A] bg-[#111520] border-[rgba(255,255,255,0.07)] focus:ring-[#FF5C1A]">
-                    <label for="is_open_sunday" class="text-[14px] font-medium text-[#F0F2F7]">Buka di hari Minggu</label>
+            <div class="p-6 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    @foreach(['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'] as $day)
+                        @php
+                            $dayData = $opHours[$day] ?? ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'];
+                        @endphp
+                        <div class="p-4 rounded-xl border border-[rgba(255,255,255,0.05)] bg-[#111520]/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all hover:border-[rgba(255,92,26,0.15)]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2.5 h-2.5 rounded-full {{ $dayData['is_closed'] ? 'bg-red-500' : 'bg-green-500' }}"></div>
+                                <span class="font-bold text-[#F0F2F7] text-[14px] w-16">{{ $day }}</span>
+                            </div>
+                            <div class="flex items-center gap-4 flex-wrap sm:flex-nowrap w-full sm:w-auto">
+                                <div class="flex items-center gap-2">
+                                    <input type="hidden" name="operational_hours[{{ $day }}][is_closed]" value="0">
+                                    <input type="checkbox" name="operational_hours[{{ $day }}][is_closed]" value="1" id="is_closed_{{ $day }}" {{ $dayData['is_closed'] ? 'checked' : '' }} onchange="toggleDay('{{ $day }}')" class="w-4 h-4 rounded text-red-500 bg-[#111520] border-[rgba(255,255,255,0.07)] focus:ring-red-500">
+                                    <label for="is_closed_{{ $day }}" class="text-[13px] font-semibold text-red-400 select-none">Tutup / Libur</label>
+                                </div>
+                                <div class="flex items-center gap-2" id="time_inputs_{{ $day }}" style="{{ $dayData['is_closed'] ? 'display: none;' : '' }}">
+                                    <input type="time" name="operational_hours[{{ $day }}][open]" value="{{ substr($dayData['open'], 0, 5) }}" class="px-2 py-1.5 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-lg text-[13px] focus:ring-1 focus:ring-[#FF5C1A] text-[#F0F2F7]">
+                                    <span class="text-[#7A8099] text-xs">s/d</span>
+                                    <input type="time" name="operational_hours[{{ $day }}][close]" value="{{ substr($dayData['close'], 0, 5) }}" class="px-2 py-1.5 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-lg text-[13px] focus:ring-1 focus:ring-[#FF5C1A] text-[#F0F2F7]">
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -218,6 +238,15 @@
                 if (placeholder) placeholder.classList.add('hidden');
             }
             reader.readAsDataURL(input.files[0]);
+        }
+    }
+    function toggleDay(day) {
+        var checkbox = document.getElementById('is_closed_' + day);
+        var timeInputs = document.getElementById('time_inputs_' + day);
+        if (checkbox.checked) {
+            timeInputs.style.display = 'none';
+        } else {
+            timeInputs.style.display = 'flex';
         }
     }
 </script>

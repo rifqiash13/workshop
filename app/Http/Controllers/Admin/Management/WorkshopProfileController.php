@@ -26,6 +26,15 @@ class WorkshopProfileController extends DashboardController
             'open_time'            => Setting::get('open_time', '08:00'),
             'close_time'           => Setting::get('close_time', '17:00'),
             'is_open_sunday'       => Setting::get('is_open_sunday', false),
+            'workshop_operational_hours' => Setting::get('workshop_operational_hours', json_encode([
+                'Senin'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                'Selasa' => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                'Rabu'   => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                'Kamis'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                'Jumat'  => ['is_closed' => true,  'open' => '08:00', 'close' => '17:00'],
+                'Sabtu'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+                'Minggu' => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+            ])),
 
             // Maps
             'workshop_latitude'    => Setting::get('workshop_latitude', '-6.1687'),
@@ -93,6 +102,7 @@ class WorkshopProfileController extends DashboardController
             'tax_percentage'       => 'nullable|integer|min:0|max:100',
             'currency_symbol'      => 'nullable|string|max:10',
             'booking_slot_limit'   => 'nullable|integer|min:1',
+            'operational_hours'    => 'nullable|array',
         ]);
 
         if ($request->hasFile('workshop_logo')) {
@@ -104,8 +114,24 @@ class WorkshopProfileController extends DashboardController
             Setting::set('workshop_logo', $path);
         }
 
-        // Exclude logo from simple loop mapping since it's already stored
+        if ($request->has('operational_hours')) {
+            $hours = $request->input('operational_hours');
+            $formatted = [];
+            $daysOfWeek = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+            foreach ($daysOfWeek as $day) {
+                $isClosed = isset($hours[$day]['is_closed']) && $hours[$day]['is_closed'] == '1';
+                $formatted[$day] = [
+                    'is_closed' => $isClosed,
+                    'open'      => $hours[$day]['open'] ?? '08:00',
+                    'close'     => $hours[$day]['close'] ?? '17:00',
+                ];
+            }
+            Setting::set('workshop_operational_hours', json_encode($formatted));
+        }
+
+        // Exclude logo and operational hours from simple loop mapping since they are already stored
         unset($validated['workshop_logo']);
+        unset($validated['operational_hours']);
 
         foreach ($validated as $key => $value) {
             Setting::set($key, $value ?? '');
