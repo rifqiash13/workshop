@@ -27,14 +27,14 @@
                 <div class="md:col-span-2">
                     <label class="mb-2 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Nama Layanan / Paket</label>
                     <input type="text" name="name" value="{{ old('name', $service->name) }}" required placeholder="Contoh: Paket Servis CVT Pro" 
-                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 dark:focus:bg-zinc-800">
+                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 dark:focus:bg-zinc-800">
                     @error('name') <span class="mt-1 text-xs text-red-500">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
                     <label class="mb-2 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Kategori</label>
                     <select name="category" required 
-                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
+                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
                         <option value="">Pilih Kategori</option>
                         @foreach(\App\Models\ServiceCategory::orderBy('name')->get() as $cat)
                             <option value="{{ $cat->slug }}" {{ old('category', $service->category) == $cat->slug ? 'selected' : '' }}>{{ $cat->name }}</option>
@@ -48,7 +48,7 @@
                     <div class="relative">
                         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-400">Rp</span>
                         <input type="text" inputmode="numeric" :value="priceDisplay" @input="formatPrice($event)" @focus="$event.target.select()" required placeholder="0" autocomplete="off"
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-3 pl-11 pr-4 text-sm font-bold text-orange-600 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:focus:border-orange-500">
+                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-3 pl-11 pr-4 text-sm font-bold text-orange-600 outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:focus:border-orange-500">
                         <input type="hidden" name="price" :value="price">
                     </div>
                     @error('price') <span class="mt-1 text-xs text-red-500">{{ $message }}</span> @enderror
@@ -57,7 +57,7 @@
                 <div class="md:col-span-2">
                     <label class="mb-2 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Deskripsi Singkat (Untuk Card)</label>
                     <textarea name="short_description" rows="2" required maxlength="150" placeholder="Deskripsi singkat, ringkas dan jelas. (Maks 150 karakter)" 
-                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 dark:focus:bg-zinc-800 resize-none">{{ old('short_description', $service->short_description) }}</textarea>
+                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 dark:focus:bg-zinc-800 resize-none">{{ old('short_description', $service->short_description) }}</textarea>
                     <span class="mt-1 block text-[10px] text-zinc-400">Akan ditampilkan di halaman depan / card layanan.</span>
                     @error('short_description') <span class="mt-1 block text-xs text-red-500">{{ $message }}</span> @enderror
                 </div>
@@ -65,21 +65,21 @@
                 <div class="md:col-span-2">
                     <label class="mb-2 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Detail Pengerjaan (Lengkap)</label>
                     <textarea id="editor" name="description" rows="4" placeholder="Jelaskan apa saja yang dikerjakan dalam layanan ini..." 
-                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-700 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:focus:border-orange-500 dark:focus:bg-zinc-800 resize-none">{{ old('description', $service->description) }}</textarea>
+                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-700 outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:focus:border-orange-500 dark:focus:bg-zinc-800 resize-none">{{ old('description', $service->description) }}</textarea>
                     @error('description') <span class="mt-1 text-xs text-red-500">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
                     <label class="mb-2 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Estimasi Durasi</label>
                     <input type="text" name="estimated_duration" value="{{ old('estimated_duration', $service->estimated_duration) }}" placeholder="Contoh: 1 Jam 30 Menit" 
-                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500">
+                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500">
                     @error('estimated_duration') <span class="mt-1 text-xs text-red-500">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
                     <label class="mb-2 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Urutan Tampil</label>
                     <input type="number" name="sort_order" value="{{ old('sort_order', $service->sort_order) }}" 
-                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500">
+                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-900 outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500">
                     @error('sort_order') <span class="mt-1 text-xs text-red-500">{{ $message }}</span> @enderror
                 </div>
 

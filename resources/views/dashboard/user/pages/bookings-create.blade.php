@@ -44,7 +44,7 @@
             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Merek Motor *</label>
-                    <select name="vehicle_brand" x-model="selectedBrand" @change="selectedModel = ''" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
+                    <select name="vehicle_brand" x-model="selectedBrand" @change="selectedModel = ''" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
                         <option value="">— Pilih Merek —</option>
                         @foreach($vehicleBrands as $brand)
                             <option value="{{ $brand->name }}">{{ $brand->name }}</option>
@@ -53,7 +53,7 @@
                 </div>
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Model Motor *</label>
-                    <select name="vehicle_type" x-model="selectedModel" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
+                    <select name="vehicle_type" x-model="selectedModel" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
                         <option value="">— Pilih Model —</option>
                         <template x-for="model in filteredModels" :key="model.id">
                             <option :value="model.name" x-text="model.name"></option>
@@ -62,15 +62,15 @@
                 </div>
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Tahun Kendaraan</label>
-                    <input type="text" name="vehicle_year" value="{{ old('vehicle_year') }}" placeholder="Contoh: 2024" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
+                    <input type="text" name="vehicle_year" value="{{ old('vehicle_year') }}" placeholder="Contoh: 2024" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
                 </div>
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Plat Nomor *</label>
-                    <input type="text" name="license_plate" value="{{ old('license_plate') }}" placeholder="B 1234 ABC" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white uppercase">
+                    <input type="text" name="license_plate" value="{{ old('license_plate') }}" placeholder="B 1234 ABC" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white uppercase">
                 </div>
                 <div class="md:col-span-2">
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Keluhan / Masalah *</label>
-                    <textarea name="complaint" rows="3" required placeholder="Deskripsikan keluhan motor Anda..." class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">{{ old('complaint') }}</textarea>
+                    <textarea name="complaint" rows="3" required placeholder="Deskripsikan keluhan motor Anda..." class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">{{ old('complaint') }}</textarea>
                 </div>
             </div>
         </div>
@@ -113,11 +113,11 @@
             <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Tanggal Booking *</label>
-                    <input type="date" name="booking_date" min="{{ date('Y-m-d') }}" value="{{ old('booking_date') }}" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
+                    <input type="date" name="booking_date" min="{{ date('Y-m-d') }}" value="{{ old('booking_date') }}" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
                 </div>
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Jam Booking *</label>
-                    <input type="time" name="booking_time" value="{{ old('booking_time', '09:00') }}" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
+                    <input type="time" name="booking_time" value="{{ old('booking_time', '09:00') }}" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
                 </div>
             </div>
         </div>
@@ -174,7 +174,7 @@
                 {{-- Address Field --}}
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Alamat Lengkap *</label>
-                    <textarea name="pickup_address" rows="2" placeholder="Detail alamat, RT/RW, patokan rumah..." required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">{{ old('pickup_address') }}</textarea>
+                    <textarea name="pickup_address" rows="2" placeholder="Detail alamat, RT/RW, patokan rumah..." required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">{{ old('pickup_address') }}</textarea>
                 </div>
                 
                 {{-- Calculations display --}}
