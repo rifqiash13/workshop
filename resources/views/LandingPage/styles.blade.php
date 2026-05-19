@@ -886,22 +886,22 @@
         .lp-container  { padding: 0 20px; }
 
         /* Hero */
-        .lp-hero       { padding: 96px 0 56px; min-height: auto; }
+        .lp-hero       { padding: 96px 0 56px; min-height: auto; text-align: center; }
         .lp-hero > .lp-container { padding: 0 20px; }
         .lp-hero-grid  { grid-template-columns: 1fr; gap: 40px; }
-        .hero-h1       { font-size: 56px; }
-        .hero-desc     { font-size: 15px; }
-        .hero-actions  { flex-direction: column; gap: 10px; }
+        .hero-h1       { font-size: clamp(48px, 12vw, 80px); line-height: 1.05; }
+        .hero-desc     { font-size: 15px; margin-left: auto; margin-right: auto; }
+        .hero-actions  { flex-direction: column; gap: 10px; align-items: center; }
         .hero-actions a, .hero-actions button {
             width: 100%;
             justify-content: center;
             text-align: center;
         }
-        .hero-points   { gap: 14px; flex-wrap: wrap; }
-        .hero-point    { font-size: 12px; }
+        .hero-points   { gap: 10px 16px; flex-wrap: wrap; justify-content: center; }
+        .hero-point    { font-size: 12px; margin: 0; }
 
         /* Hero Panel */
-        .hero-panel    { padding: 22px 18px; border-radius: 20px; }
+        .hero-panel    { padding: 22px 18px; border-radius: 20px; text-align: left; }
         .hero-panel-head { flex-direction: column; align-items: flex-start; gap: 12px; }
         .hero-panel-title { font-size: 16px; }
         .hero-status   { align-self: flex-start; font-size: 11px; padding: 6px 12px; }
@@ -911,10 +911,10 @@
         .hero-stat-card .label { font-size: 11px; }
 
         /* Sections */
-        .section-title { font-size: clamp(26px, 7vw, 38px); }
+        .section-title { font-size: clamp(24px, 6vw, 34px); line-height: 1.25; }
         .feature-grid  { grid-template-columns: 1fr; gap: 14px; }
         .service-grid  { grid-template-columns: 1fr; }
-        .services-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+        .services-header { flex-direction: column; align-items: flex-start; gap: 16px; text-align: left; }
         .services-header .btn-ghost-dark { width: 100%; justify-content: center; }
 
         /* Process */

@@ -14,94 +14,101 @@
 }" class="space-y-8 animate-in fade-in duration-700">
 
     {{-- Stats --}}
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-4">
-        <div class="lg:col-span-2 relative overflow-hidden rounded-[40px] border border-zinc-200 bg-white p-8 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        <div class="col-span-2 relative overflow-hidden rounded-2xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
             <div class="relative z-10 flex h-full flex-col justify-between">
                 <div>
-                    <h3 class="flex items-center gap-2 text-xl font-black tracking-tight text-zinc-900 dark:text-white">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-900/30">
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1l-3 3h2v5h2V8h2l-3-3V4zM8 4h8a2 2 0 012 2v12a2 2 0 01-2 2H8a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+                    <h3 class="flex items-center gap-2 text-sm sm:text-base md:text-xl font-black tracking-tight text-zinc-900 dark:text-white">
+                        <span class="flex h-6.5 w-6.5 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-900/30">
+                            <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1l-3 3h2v5h2V8h2l-3-3V4zM8 4h8a2 2 0 012 2v12a2 2 0 01-2 2H8a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
                         </span>
                         Quick Stock Entry (Barcode)
                     </h3>
-                    <p class="mt-2 text-sm font-medium text-zinc-500">Scan barcode atau masukkan Part Number untuk menambah stok instan.</p>
+                    <p class="mt-1.5 text-xs sm:text-sm font-medium text-zinc-500">Scan barcode atau masukkan Part Number untuk menambah stok instan.</p>
                 </div>
-                <form action="{{ route('admin.spareparts.quick_update') }}" method="POST" class="mt-6 flex gap-3">
+                <form action="{{ route('admin.spareparts.quick_update') }}" method="POST" class="mt-4 sm:mt-6 flex gap-2.5">
                     @csrf
                     <div class="relative flex-1">
-                        <input type="text" id="part_number_input" name="part_number" placeholder="Scan Barcode / SKU..." class="w-full rounded-2xl border border-zinc-100 bg-zinc-50 pl-5 pr-14 py-4 text-sm font-bold text-zinc-900 outline-none transition-all focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-white dark:focus:bg-zinc-900">
+                        <input type="text" id="part_number_input" name="part_number" placeholder="Scan Barcode / SKU..." class="w-full rounded-xl border border-zinc-150 bg-zinc-50 pl-4 pr-12 py-3 text-xs sm:text-sm font-bold text-zinc-900 outline-none transition-all focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-white">
                         {{-- Scan Button (Mobile Camera) --}}
-                        <button type="button" @click="$dispatch('open-modal', 'camera-scanner-modal')" class="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-orange-600 transition hover:bg-orange-600 hover:text-white dark:bg-orange-950/40 dark:text-orange-400">
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <button type="button" @click="$dispatch('open-modal', 'camera-scanner-modal')" class="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600 transition hover:bg-orange-600 hover:text-white dark:bg-orange-950/40 dark:text-orange-400">
+                            <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
                             </svg>
                         </button>
                     </div>
                     <input type="hidden" name="quantity" value="1">
-                    <button type="submit" class="rounded-2xl bg-zinc-900 px-6 py-4 text-sm font-black text-white transition-all hover:bg-orange-600 active:scale-95 dark:bg-white dark:text-zinc-900">Tambah</button>
+                    <button type="submit" class="rounded-xl bg-zinc-900 px-5 py-3 text-xs sm:text-sm font-black text-white transition-all hover:bg-orange-600 active:scale-95 dark:bg-white dark:text-zinc-900">Tambah</button>
                 </form>
             </div>
         </div>
 
-        <div class="rounded-[40px] border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <p class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Total Item</p>
-            <h3 class="mt-2 text-4xl font-black text-zinc-900 dark:text-white">{{ count($spareparts) }}</h3>
-            <div class="mt-4 text-xs font-bold text-emerald-600">
+        <div class="col-span-1 rounded-2xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
+            <div>
+                <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-400">Total Item</p>
+                <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ count($spareparts) }}</h3>
+            </div>
+            <div class="mt-2.5 sm:mt-4 text-[9px] min-[360px]:text-[10px] sm:text-xs font-bold text-emerald-600 truncate">
                 Rp {{ number_format($spareparts->sum(fn($s) => $s->price * $s->stock), 0, ',', '.') }}
             </div>
         </div>
 
-        <div class="rounded-[40px] border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <p class="text-[10px] font-black uppercase tracking-[0.2em] text-red-500">Stok Menipis</p>
-            <h3 class="mt-2 text-4xl font-black text-zinc-900 dark:text-white">{{ $spareparts->where('stock', '<', 10)->count() }}</h3>
-            <div class="mt-4 flex items-center gap-2 text-xs font-bold text-red-500">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                Perlu Re-stock
+        <div class="col-span-1 rounded-2xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
+            <div>
+                <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-red-500">Stok Menipis</p>
+                <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ $spareparts->where('stock', '<', 10)->count() }}</h3>
+            </div>
+            <div class="mt-2.5 sm:mt-4 flex items-center gap-1 text-[9px] min-[360px]:text-[10px] sm:text-xs font-bold text-red-500 truncate">
+                <svg class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <span>Restock</span>
             </div>
         </div>
     </div>
 
     {{-- Table Section --}}
-    <div class="rounded-[48px] border border-zinc-200 bg-white p-2 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="rounded-3xl md:rounded-[48px] border border-zinc-200 bg-white p-1.5 sm:p-2 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
 
         {{-- Toolbar --}}
-        <div class="flex flex-wrap items-center justify-between gap-3 p-6">
-            <div class="flex items-center gap-3">
-                <h2 class="text-xl font-black tracking-tight text-zinc-900 dark:text-white">Inventory Sparepart</h2>
-                <div class="h-6 w-px bg-zinc-200 dark:bg-zinc-800"></div>
-                <a href="{{ route('admin.spareparts.create') }}" class="flex items-center gap-2 rounded-2xl bg-orange-600 px-4 py-2 text-xs font-black text-white transition hover:bg-orange-700 active:scale-95 no-underline">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                    Daftarkan Barang
-                </a>
+        <div class="p-4 sm:p-6 border-b border-zinc-150/70 dark:border-zinc-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 mb-4">
+                <div class="flex items-center justify-between w-full sm:w-auto gap-3">
+                    <h2 class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">Inventory Sparepart</h2>
+                    <a href="{{ route('admin.spareparts.create') }}" class="rounded-xl bg-orange-600 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-orange-750 active:scale-95 no-underline flex items-center gap-1">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                        <span>Daftar</span>
+                    </a>
+                </div>
             </div>
-
-            <div class="flex flex-wrap items-center gap-2">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800/40">
                 {{-- Price Filter --}}
-                <div class="flex rounded-2xl border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-700 dark:bg-zinc-800">
-                    <button @click="sortPrice = ''" :class="sortPrice === '' ? 'bg-white shadow-sm dark:bg-zinc-700 text-zinc-900 dark:text-white' : 'text-zinc-500'" class="rounded-xl px-3 py-1.5 text-xs font-bold transition">Semua</button>
-                    <button @click="sortPrice = 'asc'" :class="sortPrice === 'asc' ? 'bg-white shadow-sm dark:bg-zinc-700 text-emerald-600' : 'text-zinc-500'" class="flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition">
-                        <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
-                        Harga Rendah
-                    </button>
-                    <button @click="sortPrice = 'desc'" :class="sortPrice === 'desc' ? 'bg-white shadow-sm dark:bg-zinc-700 text-orange-600' : 'text-zinc-500'" class="flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition">
-                        <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-                        Harga Tinggi
-                    </button>
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+                    <div class="flex rounded-xl border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-700 dark:bg-zinc-800 shrink-0">
+                        <button @click="sortPrice = ''" :class="sortPrice === '' ? 'bg-white shadow-sm dark:bg-zinc-700 text-zinc-900 dark:text-white' : 'text-zinc-500'" class="rounded-lg px-3 py-1 text-[10px] sm:text-xs font-bold transition">Semua</button>
+                        <button @click="sortPrice = 'asc'" :class="sortPrice === 'asc' ? 'bg-white shadow-sm dark:bg-zinc-700 text-emerald-600' : 'text-zinc-500'" class="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[10px] sm:text-xs font-bold transition">
+                            <svg class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+                            <span class="truncate">Termurah</span>
+                        </button>
+                        <button @click="sortPrice = 'desc'" :class="sortPrice === 'desc' ? 'bg-white shadow-sm dark:bg-zinc-700 text-orange-600' : 'text-zinc-500'" class="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[10px] sm:text-xs font-bold transition">
+                            <svg class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                            <span class="truncate">Termahal</span>
+                        </button>
+                    </div>
                 </div>
 
                 {{-- Search --}}
-                <div class="relative">
-                    <svg class="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input type="text" x-model="searchQuery" placeholder="Cari nama, brand, SKU..." class="w-64 rounded-2xl border border-zinc-100 bg-zinc-50 py-2.5 pl-11 pr-4 text-sm font-bold outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 dark:border-zinc-800 dark:bg-zinc-800/50">
+                <div class="relative w-full sm:max-w-xs">
+                    <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" x-model="searchQuery" placeholder="Cari nama, brand, SKU..." class="w-full rounded-xl border border-zinc-150 bg-zinc-50 py-2 pl-9 pr-4 text-xs font-bold outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 dark:border-zinc-850 dark:bg-zinc-850">
                 </div>
             </div>
         </div>
 
         {{-- Table --}}
-        <div class="overflow-x-auto rounded-[40px] border border-zinc-100 dark:border-zinc-800">
-            <table class="w-full text-left text-sm block md:table md:min-w-[1000px]">
-                <thead class="hidden md:table-header-group">
+        <div class="overflow-hidden rounded-2xl sm:rounded-[32px] border border-zinc-100 dark:border-zinc-800">
+            <table class="hidden md:table w-full text-left text-sm min-w-[1000px]">
+                <thead>
                     <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 dark:bg-zinc-800/50">
                         <th class="px-8 py-5">Item & SKU</th>
                         <th class="px-8 py-5">Brand</th>
@@ -111,7 +118,7 @@
                         <th class="px-8 py-5 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="block md:table-row-group divide-y divide-zinc-100 dark:divide-zinc-800"
+                <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800"
                     x-sort-price="sortPrice"
                     x-bind:data-sort="sortPrice">
 
@@ -123,19 +130,17 @@
                     <tr
                         x-show="matchesSearch('{{ strtolower($item->name) }}', '{{ strtolower($item->sku) }}', '{{ strtolower($item->brand) }}')"
                         data-price="{{ $item->price }}"
-                        class="sp-row flex flex-col md:table-row group transition-all hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 p-4 md:p-0 relative">
-                        <td class="block md:table-cell px-2 py-3 md:px-8 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
+                        class="sp-row group transition-all hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40">
+                        <td class="px-8 py-6">
                             <div class="font-black text-zinc-900 dark:text-white">{{ $item->name }}</div>
                             <div class="mt-1 flex items-center gap-2">
                                 <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[9px] font-black tracking-widest text-zinc-500 dark:bg-zinc-800">SKU: {{ $item->sku }}</span>
                             </div>
                         </td>
-                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-8 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
-                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Brand:</span>
-                            <span class="font-bold text-zinc-600 dark:text-zinc-400">{{ $item->brand ?? '-' }}</span>
+                        <td class="px-8 py-6">
+                            <span class="font-bold text-zinc-650 dark:text-zinc-400">{{ $item->brand ?? '-' }}</span>
                         </td>
-                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-6 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
-                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Rak:</span>
+                        <td class="px-6 py-6">
                             @if($item->rack)
                                 <div class="flex flex-col gap-0.5">
                                     <span class="rounded-lg bg-orange-50 px-2.5 py-1 text-[10px] font-black text-orange-600 dark:bg-orange-900/20 dark:text-orange-400">
@@ -143,21 +148,19 @@
                                     </span>
                                 </div>
                             @else
-                                <span class="text-[10px] text-zinc-300 dark:text-zinc-600">—</span>
+                                <span class="text-[10px] text-zinc-300 dark:text-zinc-650">—</span>
                             @endif
                         </td>
-                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-8 md:py-6 border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
-                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Harga:</span>
+                        <td class="px-8 py-6">
                             <div class="font-mono font-black text-zinc-900 dark:text-white">Rp {{ number_format($item->price, 0, ',', '.') }}</div>
                         </td>
-                        <td class="flex justify-between items-center md:table-cell px-2 py-3 md:px-8 md:py-6 md:text-center border-b md:border-none border-zinc-100 dark:border-zinc-800/50">
-                            <span class="md:hidden text-xs font-bold text-zinc-500 uppercase tracking-widest">Stok:</span>
-                            <div class="flex flex-col md:items-center items-end">
+                        <td class="px-8 py-6 text-center">
+                            <div class="flex flex-col items-center">
                                 <div class="text-xl font-black {{ $item->stock < 10 ? 'text-red-500' : 'text-emerald-500' }}">{{ $item->stock }}</div>
                                 <span class="text-[9px] font-black uppercase tracking-widest text-zinc-400">Tersedia</span>
                             </div>
                         </td>
-                        <td class="flex justify-end items-center md:table-cell px-2 py-3 md:px-8 md:py-6 text-right mt-2 md:mt-0">
+                        <td class="px-8 py-6 text-right">
                             <div class="flex items-center justify-end gap-2 md:opacity-0 transition-opacity group-hover:opacity-100">
                                 <a href="{{ route('admin.spareparts.edit', $item->id) }}" class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition hover:bg-blue-600 hover:text-white dark:bg-blue-900/20 dark:text-blue-400 no-underline">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -171,6 +174,62 @@
                     @endforeach
                 </tbody>
             </table>
+
+            {{-- Mobile Beautiful Grid Cards --}}
+            <div class="block md:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60"
+                x-sort-price="sortPrice"
+                x-bind:data-sort="sortPrice">
+                @foreach($spareparts as $item)
+                    <div x-show="matchesSearch('{{ strtolower($item->name) }}', '{{ strtolower($item->sku) }}', '{{ strtolower($item->brand) }}')"
+                        data-price="{{ $item->price }}"
+                        class="sp-row p-4 flex flex-col justify-between gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-850/10 transition-colors">
+                        
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $item->name }}</div>
+                                <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+                                    <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-zinc-500 dark:bg-zinc-800">SKU: {{ $item->sku }}</span>
+                                    <span class="h-0.5 w-0.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                                    <span class="text-[10px] font-bold text-zinc-400">{{ $item->brand ?? '-' }}</span>
+                                </div>
+                            </div>
+                            
+                            @if($item->rack)
+                                <span class="shrink-0 rounded-lg bg-orange-50 px-2 py-0.5 text-[9px] font-extrabold tracking-tight text-orange-600 dark:bg-orange-950 dark:text-orange-400">
+                                    Rak {{ $item->rack->name }}
+                                </span>
+                            @endif
+                        </div>
+
+                        <div class="flex items-center justify-between border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-2.5 mt-0.5">
+                            <div>
+                                <div class="text-[9px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Harga & Stok</div>
+                                <div class="flex items-center gap-2 mt-0.5">
+                                    <div class="font-mono text-sm font-extrabold text-zinc-900 dark:text-white">
+                                        Rp {{ number_format($item->price, 0, ',', '.') }}
+                                    </div>
+                                    <span class="h-1.5 w-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                                    <div class="text-xs font-black {{ $item->stock < 10 ? 'text-red-500' : 'text-emerald-500' }}">
+                                        {{ $item->stock }} <span class="text-[9px] font-normal text-zinc-400 uppercase tracking-wider">stok</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-1.5 ml-1">
+                                <a href="{{ route('admin.spareparts.edit', $item->id) }}" class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition hover:bg-blue-600 hover:text-white dark:bg-blue-900/20 dark:text-blue-400">
+                                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </a>
+                                <button @click="confirmDelete({{ $item->id }}, '{{ addslashes($item->name) }}')" class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600 transition hover:bg-red-600 hover:text-white dark:bg-red-900/20 dark:text-red-400">
+                                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </div>e>
         </div>
     </div>
 

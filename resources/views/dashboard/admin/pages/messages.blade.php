@@ -13,14 +13,14 @@
     
     {{-- Left Sidebar: List of Chats --}}
     <div x-data="{ filter: 'all' }" class="w-full sm:w-1/3 border-r border-zinc-200 dark:border-zinc-800 flex-col {{ (request()->has('booking') || request()->has('contact')) ? 'hidden sm:flex' : 'flex' }}">
-        <div class="p-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
-            <h2 class="font-bold text-zinc-900 dark:text-white">Pesan Pelanggan</h2>
-            <p class="text-xs text-zinc-500 mt-1 mb-3">Chat seputar service kendaraan dan pertanyaan</p>
+        <div class="p-3.5 sm:p-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
+            <h2 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white">Pesan Pelanggan</h2>
+            <p class="text-[11px] sm:text-xs text-zinc-500 mt-0.5 mb-2.5">Chat seputar service kendaraan dan pertanyaan</p>
             
             <div class="flex items-center gap-1 bg-zinc-200/50 dark:bg-zinc-950/50 p-1 rounded-lg">
-                <button @click="filter = 'all'" :class="filter === 'all' ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'" class="flex-1 text-xs font-semibold py-1.5 px-2 rounded-md transition-all">Semua</button>
-                <button @click="filter = 'booking'" :class="filter === 'booking' ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'" class="flex-1 text-xs font-semibold py-1.5 px-2 rounded-md transition-all">Booking</button>
-                <button @click="filter = 'contact'" :class="filter === 'contact' ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'" class="flex-1 text-xs font-semibold py-1.5 px-2 rounded-md transition-all">Website</button>
+                <button @click="filter = 'all'" :class="filter === 'all' ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'" class="flex-1 text-[11px] sm:text-xs font-semibold py-1 sm:py-1.5 px-2 rounded-md transition-all">Semua</button>
+                <button @click="filter = 'booking'" :class="filter === 'booking' ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'" class="flex-1 text-[11px] sm:text-xs font-semibold py-1 sm:py-1.5 px-2 rounded-md transition-all">Booking</button>
+                <button @click="filter = 'contact'" :class="filter === 'contact' ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'" class="flex-1 text-[11px] sm:text-xs font-semibold py-1 sm:py-1.5 px-2 rounded-md transition-all">Website</button>
             </div>
         </div>
         
@@ -34,18 +34,18 @@
                     @php 
                         $isActive = ($activeType === $chat->type && $activeItem && $activeItem->id === $chat->id); 
                     @endphp
-                    <a x-show="filter === 'all' || filter === '{{ $chat->type }}'" href="{{ route('admin.messages', [$chat->type => $chat->id]) }}" class="block p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
-                        <div class="flex items-start justify-between mb-1">
-                            <span class="font-bold text-sm text-zinc-900 dark:text-white line-clamp-1">{{ $chat->name }}</span>
-                            <span class="text-xs text-zinc-400 whitespace-nowrap ml-2">{{ $chat->time ? $chat->time->format('H:i') : '' }}</span>
+                    <a x-show="filter === 'all' || filter === '{{ $chat->type }}'" href="{{ route('admin.messages', [$chat->type => $chat->id]) }}" class="block p-3.5 sm:p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
+                        <div class="flex items-start justify-between mb-0.5">
+                            <span class="font-bold text-xs sm:text-sm text-zinc-900 dark:text-white line-clamp-1">{{ $chat->name }}</span>
+                            <span class="text-[10px] sm:text-xs text-zinc-400 whitespace-nowrap ml-2">{{ $chat->time ? $chat->time->format('H:i') : '' }}</span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">{{ $chat->subtitle }}</span>
+                            <span class="text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400 font-medium">{{ $chat->subtitle }}</span>
                             @if($chat->has_unread)
-                                <span class="w-2.5 h-2.5 bg-orange-500 rounded-full"></span>
+                                <span class="w-2 h-2 bg-orange-500 rounded-full"></span>
                             @endif
                         </div>
-                        <p class="text-xs text-zinc-500 mt-2 line-clamp-1 {{ $chat->has_unread ? 'font-semibold text-zinc-800 dark:text-zinc-200' : '' }}">
+                        <p class="text-[11px] sm:text-xs text-zinc-500 mt-1.5 line-clamp-1 {{ $chat->has_unread ? 'font-bold text-zinc-800 dark:text-zinc-200' : '' }}">
                             {{ $chat->last_message ?: 'Mulai percakapan' }}
                         </p>
                     </a>
