@@ -68,7 +68,7 @@ $accentTitle = match($accent) {
     <template x-teleport="body">
         <div
             x-show="show"
-            class="fixed inset-0 z-[200] flex items-end justify-center sm:items-center sm:p-4"
+            class="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6"
             x-cloak
             role="dialog"
             aria-modal="true"
@@ -96,7 +96,7 @@ $accentTitle = match($accent) {
                 x-transition:leave="transition ease-in duration-200"
                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                class="relative w-full {{ $maxWidthClass }} overflow-hidden rounded-t-3xl sm:rounded-2xl bg-white shadow-[0_8px_32px_rgba(0,0,0,0.12),0_32px_80px_rgba(0,0,0,0.08)] dark:bg-zinc-900 dark:shadow-[0_8px_32px_rgba(0,0,0,0.4),0_32px_80px_rgba(0,0,0,0.3)]"
+                class="relative w-full {{ $maxWidthClass }} overflow-hidden rounded-3xl bg-white shadow-[0_8px_32px_rgba(0,0,0,0.12),0_32px_80px_rgba(0,0,0,0.08)] dark:bg-zinc-900 dark:shadow-[0_8px_32px_rgba(0,0,0,0.4),0_32px_80px_rgba(0,0,0,0.3)]"
             >
                 {{-- Accent bar --}}
                 <div class="h-1 w-full {{ $accentBar }}"></div>
