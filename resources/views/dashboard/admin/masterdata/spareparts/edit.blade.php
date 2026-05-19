@@ -75,8 +75,17 @@
                 
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Part Number / SKU (Unik) *</label>
-                    <input type="text" name="sku" value="{{ old('sku', $sparepart->sku) }}" required placeholder="Contoh: 06455-KVB-T01"
-                        class="w-full rounded-xl border border-orange-200 bg-orange-50/50 px-4 py-3 text-sm font-bold text-orange-600 outline-none transition focus:border-orange-500 focus:bg-white dark:border-orange-800/40 dark:bg-orange-500/5">
+                    <div class="relative">
+                        <input type="text" id="part_number_input" name="sku" value="{{ old('sku', $sparepart->sku) }}" required placeholder="Contoh: 06455-KVB-T01"
+                            class="w-full rounded-xl border border-orange-200 bg-orange-50/50 pl-4 pr-12 py-3 text-sm font-bold text-orange-600 outline-none transition focus:border-orange-500 focus:bg-white dark:border-orange-800/40 dark:bg-orange-500/5">
+                        {{-- Scan Button (Mobile Camera) --}}
+                        <button type="button" @click="$dispatch('open-modal', 'camera-scanner-modal')" class="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600 transition hover:bg-orange-600 hover:text-white dark:bg-orange-950/40 dark:text-orange-400">
+                            <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div>
@@ -175,4 +184,144 @@
             </div>
         </form>
     </div>
+
+    {{-- Barcode Scanner Modal --}}
+    <x-ui.modal name="camera-scanner-modal" icon="camera" accent="orange" maxWidth="md">
+        <x-slot:body>
+            <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2">Scan Barcode / SKU</h3>
+            <p class="text-xs text-zinc-500 mb-4">Arahkan kamera HP Anda ke barcode produk secara horizontal.</p>
+            
+            {{-- Camera Viewport --}}
+            <div class="relative w-full overflow-hidden rounded-2xl bg-black aspect-video border border-zinc-200 dark:border-zinc-800">
+                <div id="scanner-reader" class="w-full h-full"></div>
+                <div class="absolute inset-0 border-2 border-dashed border-orange-500/50 pointer-events-none rounded-xl m-8 flex items-center justify-center">
+                    <div class="w-full h-0.5 bg-red-500 animate-pulse"></div>
+                </div>
+            </div>
+            
+            <div id="scanner-success" class="mt-4 p-3.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-2xl text-center hidden">
+                ✓ SKU Terdeteksi: <span id="scanned-sku-val" class="font-bold text-white underline"></span>
+            </div>
+            
+            <div id="scanner-error" class="mt-2 text-xs text-red-500 hidden text-center"></div>
+        </x-slot:body>
+        <x-slot:footer>
+            <button type="button" onclick="stopScanner()" class="rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">Tutup</button>
+        </x-slot:footer>
+    </x-ui.modal>
+
+    @push('scripts')
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script>
+        let html5QrcodeScanner = null;
+        let lastScannedCode = null;
+        let lastScanTime = 0;
+
+        function startScanner() {
+            // Reset state
+            lastScannedCode = null;
+            lastScanTime = 0;
+            
+            const errorDiv = document.getElementById('scanner-error');
+            if (errorDiv) {
+                errorDiv.classList.add('hidden');
+                errorDiv.innerText = '';
+            }
+
+            const successDiv = document.getElementById('scanner-success');
+            if (successDiv) {
+                successDiv.classList.add('hidden');
+            }
+
+            // Initialize scanner
+            html5QrcodeScanner = new Html5Qrcode("scanner-reader");
+            
+            const config = { 
+                fps: 10, 
+                qrbox: { width: 250, height: 150 },
+                aspectRatio: 1.777778
+            };
+
+            // Start scanning
+            html5QrcodeScanner.start(
+                { facingMode: "environment" }, // Use back camera
+                config,
+                (decodedText, decodedResult) => {
+                    const now = Date.now();
+                    // Throttle identical scans within 2 seconds
+                    if (decodedText === lastScannedCode && (now - lastScanTime < 2000)) {
+                        return;
+                    }
+                    
+                    lastScannedCode = decodedText;
+                    lastScanTime = now;
+
+                    // Success callback: populate the outer page's input field
+                    document.getElementById('part_number_input').value = decodedText;
+                    
+                    // Audio feedback (beep)
+                    try {
+                        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                        const osc = audioCtx.createOscillator();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                        osc.connect(audioCtx.destination);
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + 0.12);
+                    } catch (e) {
+                        console.log('Beep audio not supported or blocked');
+                    }
+
+                    // Show success notification inside modal
+                    const successDiv = document.getElementById('scanner-success');
+                    const skuVal = document.getElementById('scanned-sku-val');
+                    if (successDiv && skuVal) {
+                        skuVal.innerText = decodedText;
+                        successDiv.classList.remove('hidden');
+                    }
+                },
+                (errorMessage) => {
+                    // Verbose errors can be ignored as they are triggered constantly while searching
+                }
+            ).catch(err => {
+                console.error("Scanner failed to start", err);
+                if (errorDiv) {
+                    errorDiv.classList.remove('hidden');
+                    errorDiv.innerText = "Gagal mengakses kamera. Pastikan izin kamera telah diberikan.";
+                }
+            });
+        }
+
+        function stopScanner() {
+            if (html5QrcodeScanner) {
+                html5QrcodeScanner.stop().then(() => {
+                    html5QrcodeScanner = null;
+                    // Close modal using dispatch
+                    window.dispatchEvent(new CustomEvent('close-modal', { detail: 'camera-scanner-modal' }));
+                }).catch(err => {
+                    console.error("Failed to stop scanner", err);
+                    html5QrcodeScanner = null;
+                    window.dispatchEvent(new CustomEvent('close-modal', { detail: 'camera-scanner-modal' }));
+                });
+            } else {
+                window.dispatchEvent(new CustomEvent('close-modal', { detail: 'camera-scanner-modal' }));
+            }
+        }
+
+        // Connect Alpine Modal Event
+        window.addEventListener('open-modal', (event) => {
+            if (event.detail === 'camera-scanner-modal') {
+                setTimeout(startScanner, 200);
+            }
+        });
+
+        window.addEventListener('close-modal', (event) => {
+            if (event.detail === 'camera-scanner-modal') {
+                if (html5QrcodeScanner) {
+                    html5QrcodeScanner.stop().then(() => { html5QrcodeScanner = null; }).catch(() => {});
+                }
+            }
+        });
+    </script>
+    @endpush
 </div>
