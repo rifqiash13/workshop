@@ -302,72 +302,102 @@
                 ]
             });
             
-            const config = { 
-                fps: 15, 
-                qrbox: (viewfinderWidth, viewfinderHeight) => {
-                    // Widescreen rectangle optimized for horizontal 1D barcodes
-                    return {
-                        width: Math.floor(viewfinderWidth * 0.85),
-                        height: Math.floor(viewfinderHeight * 0.45)
-                    };
-                },
-                aspectRatio: 1.777778,
-                videoConstraints: {
-                    width: { ideal: 1280 },
-                    height: { ideal: 720 },
-                    facingMode: "environment"
-                },
-                experimentalFeatures: {
-                    useBarCodeDetectorIfSupported: true
+            const successCallback = (decodedText, decodedResult) => {
+                const now = Date.now();
+                // Throttle identical scans within 2 seconds
+                if (decodedText === lastScannedCode && (now - lastScanTime < 2000)) {
+                    return;
+                }
+                
+                lastScannedCode = decodedText;
+                lastScanTime = now;
+
+                // Success callback: populate the outer page's input field
+                document.getElementById('part_number_input').value = decodedText;
+                
+                // Audio feedback (beep)
+                try {
+                    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = audioCtx.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                    osc.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.12);
+                } catch (e) {
+                    console.log('Beep audio not supported or blocked');
+                }
+
+                // Show success notification inside modal
+                const successDiv = document.getElementById('scanner-success');
+                const skuVal = document.getElementById('scanned-sku-val');
+                if (successDiv && skuVal) {
+                    skuVal.innerText = decodedText;
+                    successDiv.classList.remove('hidden');
                 }
             };
 
-            // Start scanning
-            html5QrcodeScanner.start(
-                { facingMode: "environment" }, // Use back camera
-                config,
-                (decodedText, decodedResult) => {
-                    const now = Date.now();
-                    // Throttle identical scans within 2 seconds
-                    if (decodedText === lastScannedCode && (now - lastScanTime < 2000)) {
-                        return;
-                    }
-                    
-                    lastScannedCode = decodedText;
-                    lastScanTime = now;
+            const errorCallback = (errorMessage) => {
+                // Verbose errors are ignored
+            };
 
-                    // Success callback: populate the outer page's input field
-                    document.getElementById('part_number_input').value = decodedText;
-                    
-                    // Audio feedback (beep)
-                    try {
-                        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                        const osc = audioCtx.createOscillator();
-                        osc.type = 'sine';
-                        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-                        osc.connect(audioCtx.destination);
-                        osc.start();
-                        osc.stop(audioCtx.currentTime + 0.12);
-                    } catch (e) {
-                        console.log('Beep audio not supported or blocked');
-                    }
+            // Query cameras to find the absolute back camera device ID
+            Html5Qrcode.getCameras().then(devices => {
+                let cameraDeviceOrConstraint = { facingMode: "environment" };
 
-                    // Show success notification inside modal
-                    const successDiv = document.getElementById('scanner-success');
-                    const skuVal = document.getElementById('scanned-sku-val');
-                    if (successDiv && skuVal) {
-                        skuVal.innerText = decodedText;
-                        successDiv.classList.remove('hidden');
+                if (devices && devices.length > 0) {
+                    // Try to find a back/rear camera
+                    const backCamera = devices.find(device => {
+                        const label = device.label.toLowerCase();
+                        return label.includes('back') || label.includes('rear') || label.includes('environment') || label.includes('direction/0');
+                    });
+                    if (backCamera) {
+                        cameraDeviceOrConstraint = backCamera.id;
+                    } else {
+                        // Fallback to the last camera in list (usually back camera on mobile devices)
+                        cameraDeviceOrConstraint = devices[devices.length - 1].id;
                     }
-                },
-                (errorMessage) => {
-                    // Verbose errors can be ignored as they are triggered constantly while searching
                 }
-            ).catch(err => {
-                console.error("Scanner failed to start", err);
+
+                // Highly compatible, non-restrictive configuration for mobile devices
+                const config = { 
+                    fps: 20, 
+                    qrbox: (viewfinderWidth, viewfinderHeight) => {
+                        // Widescreen rectangle optimized for horizontal 1D barcodes
+                        return {
+                            width: Math.floor(viewfinderWidth * 0.9),
+                            height: Math.floor(viewfinderHeight * 0.5)
+                        };
+                    },
+                    experimentalFeatures: {
+                        useBarCodeDetectorIfSupported: true
+                    }
+                };
+
+                return html5QrcodeScanner.start(
+                    cameraDeviceOrConstraint,
+                    config,
+                    successCallback,
+                    errorCallback
+                );
+            }).catch(err => {
+                console.warn("First scanner start attempt failed, retrying with fallback default configuration", err);
+                
+                // Fallback attempt: simplest constraints to ensure camera opens on all browsers
+                return html5QrcodeScanner.start(
+                    { facingMode: "environment" },
+                    { 
+                        fps: 15, 
+                        qrbox: { width: 260, height: 160 }
+                    },
+                    successCallback,
+                    errorCallback
+                );
+            }).catch(err => {
+                console.error("Scanner failed to start completely", err);
                 if (errorDiv) {
                     errorDiv.classList.remove('hidden');
-                    errorDiv.innerText = "Gagal mengakses kamera. Pastikan izin kamera telah diberikan.";
+                    errorDiv.innerText = "Gagal mengakses kamera. Pastikan izin kamera telah diberikan dan gunakan HTTPS.";
                 }
             });
         }
