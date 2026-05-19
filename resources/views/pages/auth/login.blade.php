@@ -80,10 +80,21 @@
 
     <div class="relative z-10 w-full max-w-sm mx-auto my-auto flex-shrink-0 py-6">
 
-        {{-- Brand --}}
+        @php
+            $wName = \App\Models\Setting::get('workshop_name', 'Ari Motor');
+            $wLogo = \App\Models\Setting::get('workshop_logo');
+            $parts = explode(' ', $wName, 2);
+            $first = $parts[0] ?? '';
+            $rest = $parts[1] ?? '';
+        @endphp
         <div class="text-center mb-6 sm:mb-8">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-2xl sm:text-3xl font-extrabold brand-text hover:opacity-80 transition-opacity">
-                <span style="color: #FF5C1A;">Ari</span>Motor
+            <a href="{{ route('home') }}" class="inline-flex items-center justify-center gap-2 text-2xl sm:text-3xl font-extrabold brand-text hover:opacity-80 transition-opacity" style="text-decoration: none; color: #F0F2F7;">
+                @if($wLogo)
+                    <img src="{{ Storage::url($wLogo) }}" alt="{{ $wName }}" style="height: 36px; width: auto; object-fit: contain;">
+                @endif
+                <span>
+                    <span style="color: #FF5C1A;">{{ $first }}</span>{{ $rest }}
+                </span>
             </a>
         </div>
 

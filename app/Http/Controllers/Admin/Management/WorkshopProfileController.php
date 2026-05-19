@@ -12,6 +12,7 @@ class WorkshopProfileController extends DashboardController
     {
         $settings = [
             // Workshop Profile
+            'workshop_logo'        => Setting::get('workshop_logo', ''),
             'workshop_name'        => Setting::get('workshop_name', 'Ari Motor'),
             'workshop_tagline'     => Setting::get('workshop_tagline', 'Bengkel Motor Terpercaya'),
             'workshop_description' => Setting::get('workshop_description', ''),
@@ -65,6 +66,7 @@ class WorkshopProfileController extends DashboardController
     public function update(Request $request)
     {
         $validated = $request->validate([
+            'workshop_logo'        => 'nullable|image|max:2048',
             'workshop_name'        => 'required|string|max:255',
             'workshop_tagline'     => 'nullable|string|max:255',
             'workshop_description' => 'nullable|string',
@@ -93,6 +95,18 @@ class WorkshopProfileController extends DashboardController
             'booking_slot_limit'   => 'nullable|integer|min:1',
         ]);
 
+        if ($request->hasFile('workshop_logo')) {
+            $oldLogo = Setting::get('workshop_logo');
+            if ($oldLogo) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($oldLogo);
+            }
+            $path = $request->file('workshop_logo')->store('workshop', 'public');
+            Setting::set('workshop_logo', $path);
+        }
+
+        // Exclude logo from simple loop mapping since it's already stored
+        unset($validated['workshop_logo']);
+
         foreach ($validated as $key => $value) {
             Setting::set($key, $value ?? '');
         }
@@ -103,5 +117,16 @@ class WorkshopProfileController extends DashboardController
         Setting::set('notif_booking_wa',    $request->boolean('notif_booking_wa'));
 
         return back()->with('success', 'Profil bengkel berhasil disimpan!');
+    }
+
+    public function deleteLogo()
+    {
+        $oldLogo = Setting::get('workshop_logo');
+        if ($oldLogo) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($oldLogo);
+            Setting::set('workshop_logo', '');
+        }
+
+        return back()->with('success', 'Logo bengkel berhasil dihapus!');
     }
 }

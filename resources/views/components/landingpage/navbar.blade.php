@@ -1,7 +1,19 @@
 <header class="site-header z-[1000]" :class="{ 'scrolled': scrolled }">
     <nav class="navbar">
-        <a href="{{ route('home') }}" class="nav-logo">
-            <span style="color:var(--primary)">Ari</span>Motor
+        @php
+            $workshopName = \App\Models\Setting::get('workshop_name', 'Ari Motor');
+            $workshopLogo = \App\Models\Setting::get('workshop_logo');
+            $nameParts = explode(' ', $workshopName, 2);
+            $firstName = $nameParts[0] ?? '';
+            $restName = $nameParts[1] ?? '';
+        @endphp
+        <a href="{{ route('home') }}" class="nav-logo" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+            @if($workshopLogo)
+                <img src="{{ Storage::url($workshopLogo) }}" alt="{{ $workshopName }}" style="height: 32px; width: auto; object-fit: contain;">
+            @endif
+            <span>
+                <span style="color:var(--primary)">{{ $firstName }}</span>{{ $restName }}
+            </span>
         </a>
 
         <ul class="nav-links">

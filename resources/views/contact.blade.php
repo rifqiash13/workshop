@@ -99,8 +99,7 @@
                         <iframe
                             src="https://maps.google.com/maps?q={{ $lat }},{{ $lng }}&z=16&output=embed"
                             width="100%"
-                            height="320"
-                            style="border:0; display: block;"
+                            style="border:0; display: block; height: 420px !important;"
                             allowfullscreen=""
                             loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade">

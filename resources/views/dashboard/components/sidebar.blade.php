@@ -16,12 +16,23 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
     {{-- Header --}}
     <div class="flex h-20 items-center justify-between border-b border-[rgba(255,255,255,0.07)] px-6">
         <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
-                {!! $svgWrench !!}
-            </div>
+            @php
+                $workshopName = \App\Models\Setting::get('workshop_name', 'Ari Motor');
+                $workshopLogo = \App\Models\Setting::get('workshop_logo');
+                $nameParts = explode(' ', $workshopName, 2);
+                $firstName = $nameParts[0] ?? '';
+                $restName = $nameParts[1] ?? '';
+            @endphp
+            @if($workshopLogo)
+                <img src="{{ Storage::url($workshopLogo) }}" alt="{{ $workshopName }}" class="h-10 w-auto shrink-0 rounded-xl object-contain border border-[rgba(255,255,255,0.07)] shadow-sm max-w-[48px]">
+            @else
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white shadow-[0_4px_16px_rgba(255,92,26,0.3)] shrink-0">
+                    {!! $svgWrench !!}
+                </div>
+            @endif
             <div>
                 <div class="font-syne text-lg font-bold tracking-tight text-[#F0F2F7] leading-tight">
-                    Ari<span class="text-[#FF5C1A]">Motor</span>
+                    {{ $firstName }}<span class="text-[#FF5C1A]">{{ $restName }}</span>
                 </div>
                 <div class="text-[10px] font-bold uppercase tracking-[0.15em] text-[#7A8099] leading-tight mt-0.5">
                     {{ $role === 'admin' ? 'Workshop Admin' : 'Member Area' }}

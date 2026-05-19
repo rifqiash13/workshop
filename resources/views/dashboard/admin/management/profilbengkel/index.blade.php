@@ -1,5 +1,5 @@
 <div class="space-y-8">
-    <form method="POST" action="{{ route('admin.workshop.update') }}" class="space-y-8">
+    <form method="POST" action="{{ route('admin.workshop.update') }}" enctype="multipart/form-data" class="space-y-8">
         @csrf
 
         {{-- Section: Profil Bengkel --}}
@@ -9,6 +9,37 @@
                 <p class="text-xs text-[#7A8099] mt-0.5">Informasi utama bengkel yang tampil di website</p>
             </div>
             <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-[#7A8099] mb-2.5">Logo Bengkel</label>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 p-5 rounded-2xl border border-[rgba(255,255,255,0.07)] bg-[#111520]/50 backdrop-blur-sm">
+                        <div class="relative group">
+                            @if($settings['workshop_logo'])
+                                <img id="logo-preview" src="{{ Storage::url($settings['workshop_logo']) }}" alt="Logo Bengkel" class="h-20 w-auto max-w-[120px] rounded-xl object-contain border border-[rgba(255,255,255,0.07)] shadow-[0_4px_12px_rgba(0,0,0,0.25)] transition-transform group-hover:scale-105 duration-300">
+                            @else
+                                <div id="logo-placeholder" class="h-20 w-20 rounded-xl border border-dashed border-[rgba(255,255,255,0.15)] bg-[#111520] flex items-center justify-center text-[#7A8099] group-hover:border-[#FF5C1A]/50 transition-colors duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                </div>
+                            @endif
+                            <img id="logo-preview-new" class="hidden h-20 w-auto max-w-[120px] rounded-xl object-contain border border-[rgba(255,255,255,0.07)] shadow-[0_4px_12px_rgba(0,0,0,0.25)] transition-transform group-hover:scale-105 duration-300">
+                        </div>
+                        <div class="flex-1 text-center sm:text-left">
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                                <label for="workshop_logo" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#181d2c] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,92,26,0.3)] hover:text-[#FF5C1A] text-white rounded-xl text-[13px] font-bold cursor-pointer transition-all duration-300 shadow-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    Pilih File Logo
+                                </label>
+                                @if($settings['workshop_logo'])
+                                    <button type="button" onclick="document.getElementById('delete-logo-form').submit();" class="inline-flex items-center gap-2 px-5 py-2.5 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 hover:border-red-500/30 text-red-400 rounded-xl text-[13px] font-bold cursor-pointer transition-all duration-300 shadow-sm">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                                        Hapus Logo
+                                    </button>
+                                @endif
+                            </div>
+                            <input type="file" name="workshop_logo" id="workshop_logo" accept="image/*" class="hidden" onchange="previewLogo(this)">
+                            <p class="text-[11px] text-[#7A8099] mt-2.5">Rekomendasi ukuran square/landscape, maksimal 2MB (Format: JPG, JPEG, PNG, WEBP)</p>
+                        </div>
+                    </div>
+                </div>
                 <div>
                     <label class="block text-xs font-semibold text-[#7A8099] mb-1.5">Nama Bengkel *</label>
                     <input type="text" name="workshop_name" value="{{ $settings['workshop_name'] }}" required class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-[14px] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] text-[#F0F2F7] transition-all">
@@ -170,3 +201,28 @@
 
     </form>
 </div>
+
+<script>
+    function previewLogo(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var preview = document.getElementById('logo-preview-new');
+                var oldPreview = document.getElementById('logo-preview');
+                var placeholder = document.getElementById('logo-placeholder');
+                
+                preview.src = e.target.result;
+                preview.classList.remove('hidden');
+                
+                if (oldPreview) oldPreview.classList.add('hidden');
+                if (placeholder) placeholder.classList.add('hidden');
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+
+<form id="delete-logo-form" action="{{ route('admin.workshop.delete-logo') }}" method="POST" class="hidden">
+    @csrf
+    @method('DELETE')
+</form>
