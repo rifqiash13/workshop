@@ -255,7 +255,15 @@
                         height: Math.floor(viewfinderHeight * 0.45)
                     };
                 },
-                aspectRatio: 1.777778
+                aspectRatio: 1.777778,
+                videoConstraints: {
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 },
+                    facingMode: "environment"
+                },
+                experimentalFeatures: {
+                    useBarCodeDetectorIfSupported: true
+                }
             };
 
             // Start scanning
