@@ -233,12 +233,29 @@
                 successDiv.classList.add('hidden');
             }
 
-            // Initialize scanner
-            html5QrcodeScanner = new Html5Qrcode("scanner-reader");
+            // Initialize scanner with prioritized 1D and 2D barcode formats
+            html5QrcodeScanner = new Html5Qrcode("scanner-reader", {
+                formatsToSupport: [
+                    Html5QrcodeSupportedFormats.CODE_128,
+                    Html5QrcodeSupportedFormats.CODE_39,
+                    Html5QrcodeSupportedFormats.EAN_13,
+                    Html5QrcodeSupportedFormats.EAN_8,
+                    Html5QrcodeSupportedFormats.UPC_A,
+                    Html5QrcodeSupportedFormats.UPC_E,
+                    Html5QrcodeSupportedFormats.ITF,
+                    Html5QrcodeSupportedFormats.QR_CODE
+                ]
+            });
             
             const config = { 
-                fps: 10, 
-                qrbox: { width: 250, height: 150 },
+                fps: 15, 
+                qrbox: (viewfinderWidth, viewfinderHeight) => {
+                    // Widescreen rectangle optimized for horizontal 1D barcodes
+                    return {
+                        width: Math.floor(viewfinderWidth * 0.85),
+                        height: Math.floor(viewfinderHeight * 0.45)
+                    };
+                },
                 aspectRatio: 1.777778
             };
 
