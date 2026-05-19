@@ -10,6 +10,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
 @endphp
 
 <aside
+    wire:persist="sidebar"
     class="fixed inset-y-0 left-0 z-40 flex w-[260px] shrink-0 flex-col border-r border-[rgba(255,255,255,0.07)] bg-[#0D1018] text-[#F0F2F7] transition-transform lg:sticky lg:top-0 lg:h-[100dvh] lg:translate-x-0"
     :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
 >
@@ -54,7 +55,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
     </div>
 
     {{-- Scrollable Nav --}}
-    <div class="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
+    <div id="sidebar-scroll-container" class="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
         <div class="space-y-6 px-4 pb-4 pt-6">
             @foreach($menuConfig as $group)
                 <div>
@@ -81,6 +82,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                             @endphp
                             <a
                                 href="{{ $href }}"
+                                wire:navigate
                                 class="relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-semibold transition-all {{ $isActive ? 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border border-[rgba(255,92,26,0.25)]' : 'text-[#7A8099] border border-transparent hover:bg-[rgba(255,92,26,0.1)] hover:text-[#F0F2F7]' }}"
                             >
                                 @if($isActive)
@@ -111,3 +113,32 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
         </a>
     </div>
 </aside>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('sidebar-scroll-container');
+        if (container) {
+            // Restore scroll position
+            const scrollPos = localStorage.getItem('sidebar-scroll-position');
+            if (scrollPos) {
+                container.scrollTop = parseInt(scrollPos, 10);
+            }
+
+            // Save scroll position on scroll
+            container.addEventListener('scroll', () => {
+                localStorage.setItem('sidebar-scroll-position', container.scrollTop);
+            });
+        }
+    });
+
+    // Support Livewire navigating / page swaps
+    document.addEventListener('livewire:navigated', () => {
+        const container = document.getElementById('sidebar-scroll-container');
+        if (container) {
+            const scrollPos = localStorage.getItem('sidebar-scroll-position');
+            if (scrollPos) {
+                container.scrollTop = parseInt(scrollPos, 10);
+            }
+        }
+    });
+</script>
