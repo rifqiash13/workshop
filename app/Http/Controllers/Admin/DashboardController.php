@@ -30,7 +30,7 @@ class DashboardController extends Controller
             ? "dashboard.admin.pages.profile.$page"
             : "dashboard.admin.pages.$page";
 
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => $page,
             'currentView'   => $viewPath,
             'menuConfig'    => $menuConfig,

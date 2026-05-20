@@ -42,7 +42,7 @@ class PermissionController extends DashboardController
             ],
         ];
 
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'              => 'permissions',
             'currentView'          => 'dashboard.admin.management.hakakses.index',
             'menuConfig'           => $this->getAdminMenuConfig(),

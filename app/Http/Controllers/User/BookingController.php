@@ -46,9 +46,9 @@ class BookingController extends Controller
         $featureServices = (bool) Setting::get('feature_services', true);
         $featurePickup   = (bool) Setting::get('feature_pickup_dropoff', true);
 
-        return view('dashboard.user.layout', [
+        return view('components.dashboard.layouts.user', [
             'current'         => 'bookings', // Keep active menu on bookings
-            'currentView'     => 'dashboard.user.pages.bookings-create',
+            'currentView'     => 'dashboard.user.aktivitassaya.bookings-create',
             'menuConfig'      => $menuConfig,
             'pageMeta'        => $pageMeta,
             'services'        => $services,
@@ -164,9 +164,9 @@ class BookingController extends Controller
             'desc'  => 'Detail dan riwayat status kendaraan Anda.'
         ];
 
-        return view('dashboard.user.layout', [
+        return view('components.dashboard.layouts.user', [
             'current'     => 'bookings',
-            'currentView' => 'dashboard.user.pages.bookings-track',
+            'currentView' => 'dashboard.user.aktivitassaya.bookings-track',
             'menuConfig'  => $menuConfig,
             'pageMeta'    => $pageMeta,
             'booking'     => $booking,

@@ -10,7 +10,7 @@ class MechanicController extends DashboardController
 {
     public function index(\Illuminate\Http\Request $request, $page = 'dashboard')
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'mechanics',
             'currentView'   => 'dashboard.admin.masterdata.mechanics.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -22,7 +22,7 @@ class MechanicController extends DashboardController
 
     public function create()
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'mechanics',
             'currentView'   => 'dashboard.admin.masterdata.mechanics.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -35,7 +35,7 @@ class MechanicController extends DashboardController
 
     public function edit(Mechanic $mechanic)
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'mechanics',
             'currentView'   => 'dashboard.admin.masterdata.mechanics.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),

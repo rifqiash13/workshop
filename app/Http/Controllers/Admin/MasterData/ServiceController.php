@@ -11,7 +11,7 @@ class ServiceController extends DashboardController
 {
     public function index(\Illuminate\Http\Request $request, $page = 'dashboard')
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'           => 'services',
             'currentView'       => 'dashboard.admin.masterdata.services.index',
             'menuConfig'        => $this->getAdminMenuConfig(),
@@ -24,7 +24,7 @@ class ServiceController extends DashboardController
 
     public function create()
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'services',
             'currentView'   => 'dashboard.admin.masterdata.services.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -37,7 +37,7 @@ class ServiceController extends DashboardController
 
     public function edit(Service $service)
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'services',
             'currentView'   => 'dashboard.admin.masterdata.services.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),

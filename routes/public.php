@@ -23,3 +23,7 @@ Route::get('/tracking/{bookingCode}', [BookingTrackController::class, 'show'])->
 // Contact Form
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+
+// Booking Invoice Print (public or shared)
+Route::get('/bookings/{bookingCode}/invoice', [BookingTrackController::class, 'printInvoice'])->name('bookings.invoice');
+

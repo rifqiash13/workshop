@@ -7,16 +7,21 @@
                 <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kode, pelanggan, plat nomor..." class="w-full pl-9 pr-4 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white transition-all">
             </div>
-            <select name="status" class="px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white transition-all">
-                <option value="">Semua Status</option>
-                <option value="pending"        {{ request('status') === 'pending'        ? 'selected' : '' }}>Menunggu</option>
-                <option value="confirmed"      {{ request('status') === 'confirmed'      ? 'selected' : '' }}>Dikonfirmasi</option>
-                <option value="in_progress"    {{ request('status') === 'in_progress'    ? 'selected' : '' }}>Dikerjakan</option>
-                <option value="waiting_sparepart" {{ request('status') === 'waiting_sparepart' ? 'selected' : '' }}>Menunggu Sparepart</option>
-                <option value="almost_done"    {{ request('status') === 'almost_done'    ? 'selected' : '' }}>Hampir Selesai</option>
-                <option value="completed"      {{ request('status') === 'completed'      ? 'selected' : '' }}>Selesai</option>
-                <option value="cancelled"      {{ request('status') === 'cancelled'      ? 'selected' : '' }}>Dibatalkan</option>
-            </select>
+            <div class="relative">
+                <select name="status" class="appearance-none pl-3 pr-8 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white transition-all">
+                    <option value="">Semua Status</option>
+                    <option value="pending"        {{ request('status') === 'pending'        ? 'selected' : '' }}>Menunggu Konfirmasi</option>
+                    <option value="confirmed"      {{ request('status') === 'confirmed'      ? 'selected' : '' }}>Dikonfirmasi</option>
+                    <option value="vehicle_picked_up" {{ request('status') === 'vehicle_picked_up' ? 'selected' : '' }}>Motor Sudah Dijemput</option>
+                    <option value="in_progress"    {{ request('status') === 'in_progress'    ? 'selected' : '' }}>Sedang Dikerjakan</option>
+                    <option value="delivery_on_the_way" {{ request('status') === 'delivery_on_the_way' ? 'selected' : '' }}>Dalam Pengantaran</option>
+                    <option value="completed"      {{ request('status') === 'completed'      ? 'selected' : '' }}>Selesai</option>
+                    <option value="cancelled"      {{ request('status') === 'cancelled'      ? 'selected' : '' }}>Dibatalkan</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-zinc-400">
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+            </div>
             <input type="date" name="date" value="{{ request('date') }}" class="px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white transition-all">
             <button type="submit" class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors shrink-0">Filter</button>
             @if(request()->hasAny(['search', 'status', 'date']))

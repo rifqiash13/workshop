@@ -10,7 +10,7 @@ class VehicleBrandController extends DashboardController
 {
     public function index(\Illuminate\Http\Request $request, $page = 'dashboard')
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'vehicle-brands',
             'currentView'   => 'dashboard.admin.masterdata.vehicle-brands.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -22,7 +22,7 @@ class VehicleBrandController extends DashboardController
 
     public function create()
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'vehicle-brands',
             'currentView'   => 'dashboard.admin.masterdata.vehicle-brands.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -35,7 +35,7 @@ class VehicleBrandController extends DashboardController
 
     public function edit(VehicleBrand $brand)
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'vehicle-brands',
             'currentView'   => 'dashboard.admin.masterdata.vehicle-brands.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),

@@ -2,9 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 
+// Admin controllers
+use App\Http\Controllers\Auth\AdminLoginController;
+use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 
-
-
+// User controllers
+use App\Http\Controllers\User\DashboardController as UserDashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -12,13 +16,77 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Routes are split across dedicated files by area of concern:
 |   routes/public.php  → Public / guest routes
-|   routes/user.php    → Authenticated user routes
-|   routes/admin.php   → Admin-only routes
 |   routes/settings.php→ Fortify / settings auth routes
 |--------------------------------------------------------------------------
 */
 
 require __DIR__ . '/public.php';
-require __DIR__ . '/user.php';
-require __DIR__ . '/admin.php';
+
+// ── Google OAuth (for customers only) ─────────────────────────────
+Route::prefix('auth/google')->name('auth.google.')->group(function () {
+    Route::get('/redirect', [GoogleAuthController::class, 'redirect'])->name('redirect');
+    Route::get('/callback', [GoogleAuthController::class, 'callback'])->name('callback');
+});
+
+// ── Google OAuth (for admins/management) ───────────────────────────
+Route::prefix('admin/auth/google')->name('admin.auth.google.')->group(function () {
+    Route::get('/redirect', [GoogleAuthController::class, 'adminRedirect'])->name('redirect');
+    Route::get('/callback', [GoogleAuthController::class, 'adminCallback'])->name('callback');
+});
+
+// ── Admin Auth (public, but path is obscured via env) ─────────────
+$adminLoginPath = config('app.admin_login_path', 'sys-entry');
+Route::prefix($adminLoginPath)->name('admin.')->group(function () {
+    Route::get('/login',  [AdminLoginController::class, 'show'])->name('login');
+    Route::post('/login', [AdminLoginController::class, 'login'])->name('login.submit');
+    Route::post('/logout', [AdminLoginController::class, 'logout'])->name('logout');
+});
+
+// ── Authenticated User/Customer Routes ─────────────────────────────
+Route::middleware(['auth', 'verified'])->name('user.')->group(function () {
+    // Menu Utama
+    require __DIR__ . '/user/menuutama.php';
+
+    // Aktivitas Saya
+    require __DIR__ . '/user/aktivitassaya/bookingsaya.php';
+    require __DIR__ . '/user/aktivitassaya/pesansaya.php';
+    require __DIR__ . '/user/aktivitassaya/poinreward.php';
+
+    // Akun
+    require __DIR__ . '/user/akun/pengaturan.php';
+});
+
+// ── Admin Protected Routes ─────────────────────────────────────────
+Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
+
+    // Dashboard pages
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/{page}', [AdminDashboardController::class, 'index'])
+        ->where('page', 'dashboard|profile|security|help')
+        ->name('page');
+
+    // Profile
+    Route::post('/profile/update', [AdminDashboardController::class, 'updateProfile'])->name('profile.update');
+
+    // ── Manajemen ──────────────────────────────────────────────────
+    require __DIR__ . '/admin/manajemen/keuangan.php';
+    require __DIR__ . '/admin/manajemen/pengguna.php';
+    require __DIR__ . '/admin/manajemen/permissions.php';
+    require __DIR__ . '/admin/manajemen/profilbengkel.php';
+    require __DIR__ . '/admin/manajemen/pengaturan.php';
+
+    // ── Master Data ────────────────────────────────────────────────
+    require __DIR__ . '/admin/masterdata/layanan.php';
+    require __DIR__ . '/admin/masterdata/kategorilayanan.php';
+    require __DIR__ . '/admin/masterdata/kendaraan.php';
+    require __DIR__ . '/admin/masterdata/sparepart.php';
+    require __DIR__ . '/admin/masterdata/rakgudang.php';
+    require __DIR__ . '/admin/masterdata/daftarmontir.php';
+
+    // ── Transaksi ──────────────────────────────────────────────────
+    require __DIR__ . '/admin/transaksi/booking.php';
+    require __DIR__ . '/admin/transaksi/pesanmasuk.php';
+    require __DIR__ . '/admin/transaksi/klaimreward.php';
+});
+
 require __DIR__ . '/settings.php';

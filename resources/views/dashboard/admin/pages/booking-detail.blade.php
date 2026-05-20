@@ -12,6 +12,12 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-2">
+            <a href="{{ route('bookings.invoice', $booking->booking_code) }}?print=true" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-zinc-700 bg-zinc-50 border border-zinc-200 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 rounded-xl transition-colors">
+                <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318-4.171a3 3 0 0 0 0-5.658L12 5.072 6.34 8.171a3 3 0 0 0 0 5.658m11.318-4.171V13.5a2.25 2.25 0 0 1-2.25 2.25h-6.75a2.25 2.25 0 0 1-2.25-2.25V9.75m11.318-4.171a10.292 10.292 0 0 0-11.318 0M12 31c.24.03.48.062.72.096" />
+                </svg>
+                Cetak Struk
+            </a>
             <a href="{{ route('admin.messages', ['booking' => $booking->id]) }}" class="px-4 py-2 text-sm font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 rounded-xl transition-colors">Pesan</a>
             @if($booking->status === 'pending')
                 <form method="POST" action="{{ route('admin.bookings.confirm', $booking) }}">
@@ -127,14 +133,32 @@
             {{-- Add Sparepart & Photo (Only when In Progress) --}}
             @if($booking->status === 'in_progress')
             <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                <h3 class="font-bold text-zinc-900 dark:text-white mb-4">Update Pekerjaan & Sparepart</h3>
+                <h3 class="font-bold text-zinc-900 dark:text-white mb-4">Update Pekerjaan, Layanan & Sparepart</h3>
                 <form method="POST" action="{{ route('admin.bookings.add_sparepart', $booking) }}" enctype="multipart/form-data" class="space-y-4">
                     @csrf
+                    
+                    {{-- Select Service (Optional) --}}
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Pilih Layanan Tambahan (Opsional)</label>
+                        <div class="relative">
+                            <select name="service_id" class="w-full appearance-none px-4 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white pr-10">
+                                <option value="">-- Pilih Layanan Tambahan --</option>
+                                @foreach($services as $svc)
+                                    <option value="{{ $svc->id }}">{{ $svc->name }} — Rp {{ number_format($svc->price,0,',','.') }}</option>
+                                @endforeach
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-zinc-400">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Select Sparepart (Optional) --}}
                     <div class="flex flex-col sm:flex-row gap-3">
                         <div class="flex-1">
-                            <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Pilih Sparepart</label>
+                            <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Pilih Sparepart Tambahan (Opsional)</label>
                             <div class="relative">
-                                <select name="sparepart_id" required class="w-full appearance-none px-4 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white pr-10">
+                                <select name="sparepart_id" class="w-full appearance-none px-4 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white pr-10">
                                     <option value="">-- Pilih Sparepart --</option>
                                     @foreach($spareparts as $sp)
                                         <option value="{{ $sp->id }}">{{ $sp->name }} — Rp {{ number_format($sp->price,0,',','.') }} (Stok: {{ $sp->stock }})</option>
@@ -147,17 +171,22 @@
                         </div>
                         <div class="sm:w-24">
                             <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Jumlah</label>
-                            <input type="number" name="quantity" min="1" value="1" required class="w-full px-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white text-center">
+                            <input type="number" name="quantity" min="1" value="1" class="w-full px-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white text-center">
                         </div>
                     </div>
+
+                    {{-- Foto Bukti --}}
                     <div>
                         <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Foto Bukti</label>
                         <input type="file" name="photos[]" multiple accept="image/*" class="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-sm dark:bg-zinc-800 dark:border-zinc-700 dark:text-white">
                     </div>
+
+                    {{-- Catatan Pekerjaan --}}
                     <div>
                         <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Catatan Pekerjaan</label>
-                        <textarea name="work_notes" rows="2" placeholder="Detail pergantian sparepart..." class="w-full px-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white resize-none"></textarea>
+                        <textarea name="work_notes" rows="2" placeholder="Detail penambahan layanan atau sparepart..." class="w-full px-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white resize-none"></textarea>
                     </div>
+
                     <button type="submit" class="w-full px-5 py-2.5 bg-slate-900 hover:bg-orange-500 text-white rounded-xl text-sm font-bold transition-colors whitespace-nowrap">Simpan Update</button>
                 </form>
             </div>
@@ -266,6 +295,10 @@
                     @if($booking->pickup_delivery)
                         <div class="flex justify-between pt-2 border-t border-zinc-100 dark:border-zinc-800"><span class="text-zinc-500">Antar Jemput</span><span class="font-semibold dark:text-white">Rp {{ number_format($booking->pickup_total_cost,0,',','.') }}</span></div>
                     @endif
+                    <div class="flex justify-between pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                        <span class="text-zinc-500">Poin Diperoleh</span>
+                        <span class="font-bold text-[#FF5C1A]">+{{ number_format(floor(($booking->service_total ?? 0)/1000) + floor(($booking->sparepart_total ?? 0)/2000)) }} Poin</span>
+                    </div>
                     <div class="flex justify-between pt-3 border-t-2 border-orange-200 dark:border-orange-900">
                         <span class="font-black text-zinc-900 dark:text-white">TOTAL</span>
                         <span class="font-black text-lg text-orange-500">Rp {{ number_format($booking->grand_total,0,',','.') }}</span>

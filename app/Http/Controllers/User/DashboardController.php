@@ -49,9 +49,17 @@ class DashboardController extends Controller
             $catalogRewards = \App\Models\Reward::active()->orderBy('points_required', 'asc')->get();
         }
 
-        $viewPath = "dashboard.user.pages.$page";
+        $viewMap = [
+            'dashboard' => 'dashboard.user.menuutama.dashboard',
+            'bookings'  => 'dashboard.user.aktivitassaya.bookingsaya',
+            'messages'  => 'dashboard.user.aktivitassaya.pesansaya',
+            'rewards'   => 'dashboard.user.aktivitassaya.poinreward',
+            'settings'  => 'dashboard.user.akun.pengaturan',
+        ];
 
-        return view('dashboard.user.layout', [
+        $viewPath = $viewMap[$page] ?? 'dashboard.user.menuutama.dashboard';
+
+        return view('components.dashboard.layouts.user', [
             'current'       => $page,
             'currentView'   => $viewPath,
             'menuConfig'    => $menuConfig,

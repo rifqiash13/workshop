@@ -10,7 +10,7 @@ class UserController extends DashboardController
 {
     public function index(Request $request, $page = 'dashboard')
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'users',
             'currentView'   => 'dashboard.admin.management.pengguna.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

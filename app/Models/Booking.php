@@ -73,7 +73,7 @@ class Booking extends Model
 
     public static function generateBookingCode(): string
     {
-        $prefix = 'ARI';
+        $prefix = 'AM';
         $date = now()->format('Ymd');
         $random = strtoupper(substr(uniqid(), -4));
         return "{$prefix}-{$date}-{$random}";

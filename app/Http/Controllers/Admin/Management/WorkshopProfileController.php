@@ -64,7 +64,7 @@ class WorkshopProfileController extends DashboardController
             'feature_pickup_dropoff' => Setting::get('feature_pickup_dropoff', true),
         ];
 
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'     => 'workshop',
             'currentView' => 'dashboard.admin.management.profilbengkel.index',
             'menuConfig'  => $this->getAdminMenuConfig(),

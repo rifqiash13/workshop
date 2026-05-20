@@ -85,7 +85,7 @@ class MessageController extends Controller
         $metaMethod = $reflection->getMethod('getPageMeta');
         $metaMethod->setAccessible(true);
 
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'messages',
             'currentView'   => 'dashboard.admin.pages.messages',
             'menuConfig'    => $menuMethod->invoke($dashController),

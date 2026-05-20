@@ -10,7 +10,7 @@ class RackController extends DashboardController
 {
     public function index(\Illuminate\Http\Request $request, $page = 'dashboard')
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'racks',
             'currentView'   => 'dashboard.admin.masterdata.racks.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -25,7 +25,7 @@ class RackController extends DashboardController
 
     public function create()
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'racks',
             'currentView'   => 'dashboard.admin.masterdata.racks.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -38,7 +38,7 @@ class RackController extends DashboardController
 
     public function edit(Rack $rack)
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'       => 'racks',
             'currentView'   => 'dashboard.admin.masterdata.racks.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -100,7 +100,7 @@ class RackController extends DashboardController
 
     public function show(Rack $rack)
     {
-        return view('dashboard.admin.layout', [
+        return view('components.dashboard.layouts.admin', [
             'current'     => 'racks',
             'currentView' => 'dashboard.admin.masterdata.racks.show',
             'menuConfig'  => $this->getAdminMenuConfig(),

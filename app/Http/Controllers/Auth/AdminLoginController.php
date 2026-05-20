@@ -26,7 +26,7 @@ class AdminLoginController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
-        return view('pages.auth.admin-login');
+        return view('authadmin.login');
     }
 
     /**

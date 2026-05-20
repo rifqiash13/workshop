@@ -10,7 +10,7 @@ class ContactController extends Controller
 {
     public function index()
     {
-        return view('contact');
+        return view('landingpage.page.kontak');
     }
 
     public function store(Request $request)

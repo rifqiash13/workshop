@@ -62,10 +62,23 @@ class BookingController extends Controller
             'messages.sender',
         ]);
 
-        $mechanics  = Mechanic::active()->orderBy('name')->get();
-        $spareparts = Sparepart::where('is_active', true)->where('stock', '>', 0)->orderBy('name')->get();
+        $existingServiceIds   = $booking->services->pluck('id')->toArray();
+        $existingSparepartIds = $booking->spareparts->pluck('id')->toArray();
 
-        return $this->renderAdminPage('booking-detail', compact('booking', 'mechanics', 'spareparts'));
+        $mechanics  = Mechanic::active()->orderBy('name')->get();
+        
+        $spareparts = Sparepart::where('is_active', true)
+            ->where('stock', '>', 0)
+            ->whereNotIn('id', $existingSparepartIds)
+            ->orderBy('name')
+            ->get();
+            
+        $services   = \App\Models\Service::active()
+            ->whereNotIn('id', $existingServiceIds)
+            ->orderBy('name')
+            ->get();
+
+        return $this->renderAdminPage('booking-detail', compact('booking', 'mechanics', 'spareparts', 'services'));
     }
 
     /**
@@ -215,46 +228,71 @@ class BookingController extends Controller
     }
 
     /**
-     * Add additional sparepart to a booking.
+     * Add additional sparepart or service to a booking.
      */
     public function addSparepart(Request $request, Booking $booking)
     {
         $request->validate([
-            'sparepart_id' => 'required|exists:spareparts,id',
-            'quantity'     => 'required|integer|min:1',
+            'sparepart_id' => 'nullable|exists:spareparts,id',
+            'quantity'     => 'nullable|integer|min:1',
+            'service_id'   => 'nullable|exists:services,id',
             'photos'       => 'nullable|array',
             'photos.*'     => 'image|max:5120',
             'work_notes'   => 'nullable|string|max:1000',
         ]);
 
-        $sparepart = Sparepart::findOrFail($request->sparepart_id);
-        $quantity  = $request->quantity;
-        $subtotal  = $sparepart->price * $quantity;
+        if (!$request->sparepart_id && !$request->service_id) {
+            return back()->with('error', 'Silakan pilih sparepart atau layanan tambahan yang ingin ditambahkan.');
+        }
 
-        // Attach to pivot
-        $booking->spareparts()->attach($sparepart->id, [
-            'quantity' => $quantity,
-            'price'    => $sparepart->price,
-            'subtotal' => $subtotal,
-        ]);
-
-        // Decrement stock
-        $sparepart->decrement('stock', $quantity);
-
-        // Recalculate totals
-        $booking->load('services', 'spareparts');
-        $booking->sparepart_total = $booking->spareparts->sum('pivot.subtotal');
-        $booking->grand_total     = $booking->service_total + $booking->sparepart_total + ($booking->pickup_total_cost ?? 0);
-        $booking->save();
-
+        $descParts = [];
         $photoPaths = [];
+
         if ($request->hasFile('photos')) {
             foreach ($request->file('photos') as $photo) {
                 $photoPaths[] = $photo->store('bookings/tracking', 'public');
             }
         }
 
-        $desc = "Sparepart ditambahkan: {$sparepart->name} (x{$quantity}) — Rp " . number_format($subtotal, 0, ',', '.');
+        // 1. Handle Service Addition
+        if ($request->filled('service_id')) {
+            $service = \App\Models\Service::findOrFail($request->service_id);
+            
+            // Check if service is already attached to prevent duplicate additions
+            if (!$booking->services->contains($service->id)) {
+                $booking->services()->attach($service->id, [
+                    'price' => $service->price,
+                ]);
+                $descParts[] = "Layanan ditambahkan: {$service->name} — Rp " . number_format($service->price, 0, ',', '.');
+            } else {
+                return back()->with('error', "Layanan {$service->name} sudah ada di dalam booking ini.");
+            }
+        }
+
+        // 2. Handle Sparepart Addition
+        if ($request->filled('sparepart_id')) {
+            $sparepart = Sparepart::findOrFail($request->sparepart_id);
+            $quantity  = $request->quantity ?? 1;
+            $subtotal  = $sparepart->price * $quantity;
+
+            // Attach to pivot
+            $booking->spareparts()->attach($sparepart->id, [
+                'quantity' => $quantity,
+                'price'    => $sparepart->price,
+                'subtotal' => $subtotal,
+            ]);
+
+            // Decrement stock
+            $sparepart->decrement('stock', $quantity);
+            
+            $descParts[] = "Sparepart ditambahkan: {$sparepart->name} (x{$quantity}) — Rp " . number_format($subtotal, 0, ',', '.');
+        }
+
+        // Recalculate totals
+        $booking->load('services', 'spareparts');
+        $booking->calculateTotals();
+
+        $desc = implode("\n", $descParts);
         if ($request->work_notes) {
             $desc .= "\nCatatan Pekerjaan: " . $request->work_notes;
         }
@@ -267,7 +305,7 @@ class BookingController extends Controller
             'updated_by'  => Auth::user()->name,
         ]);
 
-        return back()->with('success', "Sparepart {$sparepart->name} berhasil ditambahkan.");
+        return back()->with('success', 'Update pekerjaan berhasil disimpan.');
     }
 
     /**
@@ -478,7 +516,7 @@ class BookingController extends Controller
         $metaMethod = $reflection->getMethod('getPageMeta');
         $metaMethod->setAccessible(true);
 
-        return view('dashboard.admin.layout', array_merge($data, [
+        return view('components.dashboard.layouts.admin', array_merge($data, [
             'current'     => $page === 'booking-detail' ? 'bookings' : $page,
             'currentView' => "dashboard.admin.pages.$page",
             'menuConfig'  => $menuMethod->invoke($dashController),

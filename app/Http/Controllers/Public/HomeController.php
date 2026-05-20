@@ -11,12 +11,12 @@ class HomeController extends Controller
     {
         $services = Service::active()->orderBy('sort_order')->take(6)->get();
         $settings = \App\Models\Setting::pluck('value', 'key')->toArray();
-        return view('home', compact('services', 'settings'));
+        return view('landingpage.page.home', compact('services', 'settings'));
     }
 
     public function services()
     {
         $services = Service::active()->orderBy('sort_order')->get();
-        return view('services', compact('services'));
+        return view('landingpage.page.layanan', compact('services'));
     }
 }
