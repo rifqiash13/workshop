@@ -64,6 +64,11 @@
                 </div>
             </div>
 
+            <!-- Cloudflare Turnstile Widget -->
+            <div style="margin-top: 12px; margin-bottom: 12px; display: flex; justify-content: center;">
+                <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}" data-theme="dark"></div>
+            </div>
+
             {{-- Submit --}}
             <div class="pt-2">
                 <button type="submit" class="btn-admin">
@@ -80,4 +85,6 @@
         </svg>
         Halaman ini dimonitor. Akses tanpa izin akan dicatat.
     </div>
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </x-auth.layoutadmin>

@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use Illuminate\Http\Request;
 
+use App\Rules\Turnstile;
+use Illuminate\Validation\ValidationException;
+
 class BookingTrackController extends Controller
 {
     public function search()
@@ -15,9 +18,16 @@ class BookingTrackController extends Controller
 
     public function submit(Request $request)
     {
-        $request->validate([
-            'booking_code' => 'required|string',
-        ]);
+        try {
+            $request->validate([
+                'booking_code' => 'required|string',
+                'cf-turnstile-response' => ['required', new Turnstile],
+            ], [
+                'cf-turnstile-response.required' => 'Verifikasi keamanan (Turnstile) diperlukan.',
+            ]);
+        } catch (ValidationException $e) {
+            return back()->withInput()->with('error', $e->validator->errors()->first());
+        }
 
         return redirect()->route('booking.track', ['bookingCode' => $request->booking_code]);
     }

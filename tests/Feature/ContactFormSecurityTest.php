@@ -3,13 +3,17 @@
 namespace Tests\Feature;
 
 use App\Models\ContactMessage;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class ContactFormSecurityTest extends TestCase
 {
     use RefreshDatabase;
+
+    /* ─── Contact Form Turnstile Security ────────────────────────────────────── */
 
     public function test_contact_form_submission_fails_without_turnstile(): void
     {
@@ -63,5 +67,110 @@ class ContactFormSecurityTest extends TestCase
             'email' => 'budi@domain.com',
             'message' => 'Halo Ari Motor!',
         ]);
+    }
+
+    /* ─── Booking Tracking Turnstile Security ────────────────────────────────── */
+
+    public function test_booking_track_fails_without_turnstile(): void
+    {
+        $response = $this->post(route('booking.track.submit'), [
+            'booking_code' => 'ARI-2026-0001',
+        ]);
+
+        $response->assertSessionHas('error', 'Verifikasi keamanan (Turnstile) diperlukan.');
+    }
+
+    public function test_booking_track_fails_with_invalid_turnstile(): void
+    {
+        Http::fake([
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => false], 200),
+        ]);
+
+        $response = $this->post(route('booking.track.submit'), [
+            'booking_code' => 'ARI-2026-0001',
+            'cf-turnstile-response' => 'fake-invalid-token',
+        ]);
+
+        $response->assertSessionHas('error', 'Verifikasi keamanan gagal. Silakan coba lagi.');
+    }
+
+    public function test_booking_track_succeeds_with_valid_turnstile(): void
+    {
+        Http::fake([
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => true], 200),
+        ]);
+
+        $response = $this->post(route('booking.track.submit'), [
+            'booking_code' => 'ARI-2026-0001',
+            'cf-turnstile-response' => 'fake-valid-token',
+        ]);
+
+        $response->assertRedirect(route('booking.track', ['bookingCode' => 'ARI-2026-0001']));
+    }
+
+    /* ─── Admin Login Turnstile Security ─────────────────────────────────────── */
+
+    public function test_admin_login_fails_without_turnstile(): void
+    {
+        $user = User::create([
+            'name' => 'Admin Ari',
+            'email' => 'admin@arimotor.com',
+            'password' => Hash::make('password123'),
+            'role' => 'admin',
+        ]);
+
+        $response = $this->post(route('admin.login.submit'), [
+            'email' => 'admin@arimotor.com',
+            'password' => 'password123',
+        ]);
+
+        $response->assertSessionHasErrors('cf-turnstile-response');
+        $this->assertGuest();
+    }
+
+    public function test_admin_login_fails_with_invalid_turnstile(): void
+    {
+        Http::fake([
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => false], 200),
+        ]);
+
+        $user = User::create([
+            'name' => 'Admin Ari',
+            'email' => 'admin@arimotor.com',
+            'password' => Hash::make('password123'),
+            'role' => 'admin',
+        ]);
+
+        $response = $this->post(route('admin.login.submit'), [
+            'email' => 'admin@arimotor.com',
+            'password' => 'password123',
+            'cf-turnstile-response' => 'fake-invalid-token',
+        ]);
+
+        $response->assertSessionHasErrors('cf-turnstile-response');
+        $this->assertGuest();
+    }
+
+    public function test_admin_login_succeeds_with_valid_turnstile(): void
+    {
+        Http::fake([
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => true], 200),
+        ]);
+
+        $user = User::create([
+            'name' => 'Admin Ari',
+            'email' => 'admin@arimotor.com',
+            'password' => Hash::make('password123'),
+            'role' => 'admin',
+        ]);
+
+        $response = $this->post(route('admin.login.submit'), [
+            'email' => 'admin@arimotor.com',
+            'password' => 'password123',
+            'cf-turnstile-response' => 'fake-valid-token',
+        ]);
+
+        $response->assertRedirect(route('admin.dashboard'));
+        $this->assertAuthenticatedAs($user);
     }
 }

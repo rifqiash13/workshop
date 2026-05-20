@@ -37,6 +37,9 @@ class AdminLoginController extends Controller
         $request->validate([
             'email'    => ['required', 'email'],
             'password' => ['required', 'string'],
+            'cf-turnstile-response' => ['required', new \App\Rules\Turnstile],
+        ], [
+            'cf-turnstile-response.required' => 'Verifikasi keamanan (Turnstile) diperlukan.',
         ]);
 
         // ── Rate Limiting ──────────────────────────────────────
