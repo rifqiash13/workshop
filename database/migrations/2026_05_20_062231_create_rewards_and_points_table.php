@@ -18,16 +18,31 @@ return new class extends Migration
             });
         }
 
-        // 2. Create point_redemptions table
-        Schema::create('point_redemptions', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('reward_type'); // 'free_oil' or 'free_service'
-            $table->integer('points_redeemed');
-            $table->string('status')->default('pending'); // 'pending', 'claimed'
-            $table->string('claim_code')->unique();
-            $table->timestamps();
-        });
+        // 2. Create rewards table
+        if (!Schema::hasTable('rewards')) {
+            Schema::create('rewards', function (Blueprint $table) {
+                $table->id();
+                $table->string('name');
+                $table->integer('points_required');
+                $table->text('description')->nullable();
+                $table->boolean('is_active')->default(true);
+                $table->timestamps();
+            });
+        }
+
+        // 3. Create point_redemptions table
+        if (!Schema::hasTable('point_redemptions')) {
+            Schema::create('point_redemptions', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+                $table->unsignedBigInteger('reward_id')->nullable();
+                $table->string('reward_type');
+                $table->integer('points_redeemed');
+                $table->string('status')->default('pending'); // 'pending', 'claimed'
+                $table->string('claim_code')->unique();
+                $table->timestamps();
+            });
+        }
     }
 
     /**
@@ -36,6 +51,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('point_redemptions');
+        Schema::dropIfExists('rewards');
 
         if (Schema::hasColumn('users', 'points')) {
             Schema::table('users', function (Blueprint $table) {

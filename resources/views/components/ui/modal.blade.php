@@ -63,6 +63,14 @@ $accentTitle = match($accent) {
     x-on:open-modal.window="$event.detail === '{{ $name }}' && (show = true)"
     x-on:close-modal.window="$event.detail === '{{ $name }}' && (show = false)"
     x-on:keydown.escape.window="show && (show = false)"
+    x-on:keydown.enter.window="if (show) {
+        const active = document.activeElement;
+        if (active && (active.tagName === 'TEXTAREA' || active.tagName === 'SELECT')) return;
+        const submitBtn = $el.querySelector('button[type=\'submit\']') || $el.querySelector('form button') || $el.querySelector('.bg-red-600') || $el.querySelector('.bg-orange-600') || $el.querySelector('.bg-blue-600');
+        if (submitBtn && submitBtn !== active) {
+            submitBtn.click();
+        }
+    }"
 >
 
     <template x-teleport="body">
