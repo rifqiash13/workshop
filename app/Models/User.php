@@ -46,7 +46,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return in_array($this->role, ['super_admin', 'management']);
+        return in_array($this->role, ['super_admin', 'admin', 'management']);
     }
 
     public function isSuperAdmin(): bool
@@ -56,7 +56,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function isAdmin(): bool
     {
-        return in_array($this->role, ['super_admin', 'management']);
+        return in_array($this->role, ['super_admin', 'admin', 'management']);
     }
 
     public function hasPermission(string $permission): bool
@@ -66,8 +66,12 @@ class User extends Authenticatable implements FilamentUser
         }
 
         if (! $this->permissions || ! is_array($this->permissions)) {
+            if ($this->role === 'admin') {
+                $defaults = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'montir', 'financials', 'workshop', 'profile_bengkel', 'settings'];
+                return in_array($permission, $defaults);
+            }
             if ($this->role === 'management') {
-                $defaults = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'montir', 'profile_bengkel'];
+                $defaults = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'montir', 'profile_bengkel', 'workshop'];
                 return in_array($permission, $defaults);
             }
             return false;

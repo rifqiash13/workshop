@@ -2,11 +2,13 @@
     editOpen: false, 
     userId: null, 
     userName: '', 
+    userRole: '',
     userPermissions: [], 
     actionUrl: '',
-    openEdit(id, name, permissionsJson, url) {
+    openEdit(id, name, role, permissionsJson, url) {
         this.userId = id;
         this.userName = name;
+        this.userRole = role;
         this.userPermissions = JSON.parse(permissionsJson) || [];
         this.actionUrl = url;
         this.editOpen = true;
@@ -41,7 +43,20 @@
                                         </div>
                                     @endif
                                     <div>
-                                        <div class="text-sm font-bold text-zinc-900 dark:text-white">{{ $u->name }}</div>
+                                        <div class="flex items-center gap-2">
+                                            <div class="text-sm font-bold text-zinc-900 dark:text-white">{{ $u->name }}</div>
+                                            @php
+                                                $roleColorClass = 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400';
+                                                if ($u->role === 'admin') {
+                                                    $roleColorClass = 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400';
+                                                } elseif ($u->role === 'management') {
+                                                    $roleColorClass = 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400';
+                                                }
+                                            @endphp
+                                            <span class="inline-flex items-center rounded-lg border px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider {{ $roleColorClass }}">
+                                                {{ str_replace('_', ' ', $u->role) }}
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </td>
@@ -64,7 +79,7 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4 text-right">
-                                <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ json_encode($u->permissions ?: []) }}', '{{ route('admin.permissions.update', $u->id) }}')" class="text-xs font-bold text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">Atur Akses</button>
+                                <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ json_encode($u->permissions ?: []) }}', '{{ route('admin.permissions.update', $u->id) }}')" class="text-xs font-bold text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">Atur Akses</button>
                             </td>
                         </tr>
                     @empty
@@ -92,10 +107,24 @@
                                 </div>
                             @endif
                             <div class="min-w-0">
-                                <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $u->name }}</div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $u->name }}</div>
+                                    @php
+                                        $roleColorClass = 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400';
+                                        if ($u->role === 'admin') {
+                                            $roleColorClass = 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400';
+                                        } elseif ($u->role === 'management') {
+                                            $roleColorClass = 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400';
+                                        }
+                                    @endphp
+                                    <span class="shrink-0 rounded border px-1.5 py-0.2 text-[8px] font-bold uppercase tracking-wider {{ $roleColorClass }}">
+                                        {{ str_replace('_', ' ', $u->role) }}
+                                    </span>
+                                </div>
                             </div>
                         </div>
-                        <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ json_encode($u->permissions ?: []) }}', '{{ route('admin.permissions.update', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
+                        <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ json_encode($u->permissions ?: []) }}', '{{ route('admin.permissions.update', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
                             Atur Akses
                         </button>
                     </div>
@@ -172,8 +201,7 @@
                         <div class="text-[10px] font-bold text-[#7A8099] uppercase tracking-wider mb-1">Pengguna</div>
                         <div class="text-base font-extrabold text-[#F0F2F7]" x-text="userName"></div>
                     </div>
-                    <span class="rounded-xl border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-blue-400">
-                        MANAGEMENT
+                    <span class="rounded-xl border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-blue-400" x-text="userRole.toUpperCase()">
                     </span>
                 </div>
 

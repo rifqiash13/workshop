@@ -61,6 +61,8 @@
                                     $roleColorClass = 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400';
                                     if ($u->role === 'super_admin') {
                                         $roleColorClass = 'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-400';
+                                    } elseif ($u->role === 'admin') {
+                                        $roleColorClass = 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400';
                                     } elseif ($u->role === 'management') {
                                         $roleColorClass = 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400';
                                     }
@@ -105,6 +107,8 @@
                             $roleColorClass = 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400';
                             if ($u->role === 'super_admin') {
                                 $roleColorClass = 'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-400';
+                            } elseif ($u->role === 'admin') {
+                                $roleColorClass = 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400';
                             } elseif ($u->role === 'management') {
                                 $roleColorClass = 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400';
                             }
@@ -183,8 +187,9 @@
                     <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Pilih Peran (Role)</label>
                     <div class="relative w-full">
                         <select name="role" x-model="userRole" required class="w-full appearance-none px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] outline-none transition cursor-pointer pr-10">
-                            <option value="user" class="bg-[#111520] text-[#F0F2F7]">User Biasa</option>
-                            <option value="management" class="bg-[#111520] text-[#F0F2F7]">Manajemen</option>
+                            <option value="user" class="bg-[#111520] text-[#F0F2F7]">User Biasa (Pelanggan)</option>
+                            <option value="management" class="bg-[#111520] text-[#F0F2F7]">Manajemen (Staff/Kasir/Mekanik)</option>
+                            <option value="admin" class="bg-[#111520] text-[#F0F2F7]">Admin</option>
                             <option value="super_admin" class="bg-[#111520] text-[#F0F2F7]">Super Admin</option>
                         </select>
                         <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7A8099]">
@@ -281,7 +286,8 @@
                     <div class="relative w-full">
                         <select name="role" required class="w-full appearance-none px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition cursor-pointer pr-10">
                             <option value="user" {{ (old('_type') === 'create' && old('role') === 'user') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">User Biasa (Pelanggan)</option>
-                            <option value="management" {{ (!old('_type') || (old('_type') === 'create' && old('role') === 'management')) ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Manajemen (Staff/Kasir/Mekanik)</option>
+                            <option value="management" {{ (old('_type') === 'create' && old('role') === 'management') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Manajemen (Staff/Kasir/Mekanik)</option>
+                            <option value="admin" {{ (!old('_type') || (old('_type') === 'create' && old('role') === 'admin')) ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Admin</option>
                             <option value="super_admin" {{ (old('_type') === 'create' && old('role') === 'super_admin') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Super Admin</option>
                         </select>
                         <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7A8099]">

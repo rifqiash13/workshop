@@ -15,8 +15,8 @@ class PermissionController extends DashboardController
             abort(403, 'Hanya Super Admin yang dapat mengelola hak akses.');
         }
 
-        // List all management users (sub-admins) whose permissions can be configured
-        $managementUsers = User::where('role', 'management')->get();
+        // List all management/admin users whose permissions can be configured
+        $managementUsers = User::whereIn('role', ['admin', 'management'])->get();
 
         // All available permissions with readable labels and groups
         $availablePermissions = [

@@ -31,7 +31,7 @@ class UserController extends DashboardController
             'email'    => 'required|string|email|max:255|unique:users,email',
             'phone'    => 'nullable|string|max:20',
             'address'  => 'nullable|string|max:500',
-            'role'     => 'required|in:super_admin,management,user',
+            'role'     => 'required|in:super_admin,admin,management,user',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
@@ -63,7 +63,7 @@ class UserController extends DashboardController
         }
 
         $validated = $request->validate([
-            'role' => 'required|in:super_admin,management,user',
+            'role' => 'required|in:super_admin,admin,management,user',
         ]);
 
         $user->update([
