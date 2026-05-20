@@ -67,11 +67,11 @@ class User extends Authenticatable implements FilamentUser
 
         if (! $this->permissions || ! is_array($this->permissions)) {
             if ($this->role === 'admin') {
-                $defaults = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'montir', 'financials', 'workshop', 'profile_bengkel', 'settings'];
+                $defaults = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'hrm-mechanics', 'finance-expenses', 'finance-reports', 'workshop', 'profile_bengkel', 'settings', 'crm-customers', 'crm-broadcasts', 'crm-feedback', 'hrm-payroll'];
                 return in_array($permission, $defaults);
             }
             if ($this->role === 'management') {
-                $defaults = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'montir', 'profile_bengkel', 'workshop'];
+                $defaults = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'hrm-mechanics', 'finance-expenses', 'finance-reports', 'profile_bengkel', 'workshop', 'crm-customers', 'crm-broadcasts', 'crm-feedback', 'hrm-payroll'];
                 return in_array($permission, $defaults);
             }
             return false;

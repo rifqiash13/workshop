@@ -31,10 +31,21 @@ class PermissionController extends DashboardController
                 'services'   => 'Layanan & Kategori Layanan',
                 'vehicles'   => 'Kendaraan (Merek, Jenis & Model)',
                 'spareparts' => 'Sparepart & Rak Gudang',
-                'montir'     => 'Daftar Montir/Teknisi',
+            ],
+            'CRM' => [
+                'crm-customers'  => 'Pelanggan & Motor',
+                'crm-broadcasts' => 'Promo & Broadcast',
+                'crm-feedback'   => 'Ulasan & Keluhan',
+            ],
+            'HRM & Penggajian' => [
+                'hrm-mechanics'  => 'Daftar Montir/Teknisi',
+                'hrm-payroll'    => 'Gaji & Komisi Mekanik',
+            ],
+            'Keuangan' => [
+                'finance-expenses' => 'Kelola Biaya Operasional (Fixed & Variable)',
+                'finance-reports'  => 'Lihat Laporan Laba Rugi & Analisis',
             ],
             'Manajemen' => [
-                'financials'      => 'Laporan Keuangan',
                 'users'           => 'Manajemen Pengguna (Role)',
                 'permissions'     => 'Pengaturan Hak Akses (Menu)',
                 'workshop'        => 'Profil Bengkel & Preferensi',

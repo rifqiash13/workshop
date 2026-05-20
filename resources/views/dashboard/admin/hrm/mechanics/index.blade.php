@@ -3,10 +3,10 @@
     {{-- Header --}}
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-            <h2 class="text-base sm:text-lg md:text-xl font-black tracking-tight text-zinc-900 dark:text-white">Daftar Montir</h2>
-            <p class="text-xs sm:text-sm text-zinc-505">{{ $mechanics->count() }} montir terdaftar</p>
+            <h2 class="text-base sm:text-lg md:text-xl font-black tracking-tight text-zinc-900 dark:text-white">Daftar Montir & Teknisi</h2>
+            <p class="text-xs sm:text-sm text-zinc-505">{{ $mechanics->count() }} montir terdaftar dalam tim</p>
         </div>
-        <a href="{{ route('admin.mechanics.create') }}" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition-all active:scale-95 no-underline w-fit">
+        <a href="{{ route('admin.hrm.mechanics.create') }}" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-2xl text-xs font-bold transition-all active:scale-95 no-underline w-fit shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
             Tambah Montir
         </a>
@@ -15,11 +15,11 @@
     {{-- Grid Cards --}}
     @if($mechanics->isEmpty())
         <div class="rounded-[24px] border border-dashed border-zinc-300 dark:border-zinc-700 p-16 text-center">
-            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-500 dark:bg-orange-950/40 dark:text-orange-400">
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-[#FF5C1A] dark:bg-orange-950/40 dark:text-orange-400">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
             </div>
             <p class="font-extrabold text-sm text-zinc-700 dark:text-zinc-300">Belum ada montir</p>
-            <p class="text-xs text-zinc-450 mt-1 max-w-xs mx-auto">Tambahkan data montir bengkel Anda untuk mulai melayani booking.</p>
+            <p class="text-xs text-zinc-450 mt-1 max-w-xs mx-auto">Tambahkan data montir bengkel Anda untuk melayani order service secara profesional.</p>
         </div>
     @else
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
@@ -28,7 +28,7 @@
                 <div>
                     <div class="flex items-start justify-between gap-3 mb-3.5">
                         <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center text-white text-base sm:text-lg font-black shadow-sm shrink-0">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] flex items-center justify-center text-white text-base sm:text-lg font-black shadow-sm shrink-0">
                                 {{ substr($mechanic->name, 0, 1) }}
                             </div>
                             <div class="min-w-0">
@@ -54,10 +54,10 @@
                     </div>
                 </div>
                 <div class="mt-4 pt-3.5 border-t border-dashed border-zinc-150 dark:border-zinc-800 flex items-center gap-2">
-                    <a href="{{ route('admin.mechanics.edit', $mechanic->id) }}" class="flex-1 py-2 text-center text-xs font-bold border border-zinc-200 dark:border-zinc-700 text-zinc-650 dark:text-zinc-300 hover:border-orange-500 hover:text-orange-600 rounded-xl transition-all no-underline">Edit</a>
-                    <form method="POST" action="{{ route('admin.mechanics.destroy', $mechanic) }}" class="flex-1">
+                    <a href="{{ route('admin.hrm.mechanics.edit', $mechanic->id) }}" class="flex-1 py-2 text-center text-xs font-bold border border-zinc-200 dark:border-zinc-700 text-zinc-650 dark:text-zinc-300 hover:border-orange-500 hover:text-orange-655 rounded-xl transition-all no-underline">Edit</a>
+                    <form method="POST" action="{{ route('admin.hrm.mechanics.destroy', $mechanic) }}" class="flex-1">
                         @csrf @method('DELETE')
-                        <button type="submit" onclick="return confirm('Nonaktifkan montir ini?')" class="w-full py-2 text-xs font-bold border border-red-150 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-xl transition-all">Nonaktifkan</button>
+                        <button type="submit" onclick="return confirm('Nonaktifkan montir ini?')" class="w-full py-2 text-xs font-bold border border-red-150 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-xl transition-all bg-transparent">Nonaktifkan</button>
                     </form>
                 </div>
             </div>

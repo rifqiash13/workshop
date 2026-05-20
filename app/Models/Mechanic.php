@@ -29,6 +29,11 @@ class Mechanic extends Model
         return $this->hasMany(Booking::class);
     }
 
+    public function salaries()
+    {
+        return $this->hasMany(MechanicSalary::class);
+    }
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);

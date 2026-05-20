@@ -48,6 +48,7 @@ class DashboardController extends Controller
                 'title' => 'Overview',
                 'items' => [
                     ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'home'],
+                    ['key' => 'owner-notes', 'label' => 'Catatan Owner', 'icon' => 'book-open', 'route' => 'admin.owner-notes.index'],
                 ],
             ],
             [
@@ -68,17 +69,37 @@ class DashboardController extends Controller
                     ['key' => 'vehicle-models', 'label' => 'Model Motor',    'icon' => 'truck',    'route' => 'admin.vehicle-models.index'],
                     ['key' => 'spareparts', 'label' => 'Sparepart',      'icon' => 'package',  'route' => 'admin.spareparts.index'],
                     ['key' => 'racks',      'label' => 'Rak Gudang',     'icon' => 'archive',  'route' => 'admin.racks.index'],
-                    ['key' => 'mechanics',  'label' => 'Daftar Montir',  'icon' => 'user-cog', 'route' => 'admin.mechanics.index'],
                 ],
             ],
             [
                 'title' => 'Manajemen',
                 'items' => [
-                    ['key' => 'financials', 'label' => 'Keuangan',       'icon' => 'chart-bar', 'route' => 'admin.financials.index'],
                     ['key' => 'users',      'label' => 'Pengguna',       'icon' => 'users',     'route' => 'admin.users.index'],
                     ['key' => 'permissions', 'label' => 'Hak Akses',     'icon' => 'lock',      'route' => 'admin.permissions.index'],
                     ['key' => 'workshop',   'label' => 'Profil Bengkel', 'icon' => 'building',  'route' => 'admin.workshop.index'],
                     ['key' => 'settings',   'label' => 'Pengaturan',     'icon' => 'user',      'route' => 'admin.settings.index'],
+                ],
+            ],
+            [
+                'title' => 'CRM',
+                'items' => [
+                    ['key' => 'crm-customers',  'label' => 'Pelanggan & Motor', 'icon' => 'users',          'route' => 'admin.crm.customers.index'],
+                    ['key' => 'crm-broadcasts', 'label' => 'Promo & Broadcast', 'icon' => 'mail',           'route' => 'admin.crm.broadcasts.index'],
+                    ['key' => 'crm-feedback',   'label' => 'Ulasan & Keluhan',  'icon' => 'message-square', 'route' => 'admin.crm.feedback.index'],
+                ],
+            ],
+            [
+                'title' => 'HRM & Penggajian',
+                'items' => [
+                    ['key' => 'hrm-mechanics',  'label' => 'Daftar Montir',  'icon' => 'user-cog',    'route' => 'admin.hrm.mechanics.index'],
+                    ['key' => 'hrm-payroll',    'label' => 'Gaji & Komisi',     'icon' => 'dollar-sign',    'route' => 'admin.hrm.payroll.index'],
+                ],
+            ],
+            [
+                'title' => 'Keuangan',
+                'items' => [
+                    ['key' => 'finance-expenses', 'label' => 'Biaya Operasional', 'icon' => 'credit-card', 'route' => 'admin.finance.expenses.index'],
+                    ['key' => 'finance-reports',  'label' => 'Laba Rugi & Analisis', 'icon' => 'chart-bar',  'route' => 'admin.finance.reports.index'],
                 ],
             ],
         ];
@@ -138,6 +159,7 @@ class DashboardController extends Controller
     {
         return [
             'dashboard'  => ['title' => 'Dashboard',       'desc' => 'Ringkasan operasional bengkel hari ini, performa booking, dan aktivitas terbaru.'],
+            'owner-notes' => ['title' => 'Catatan Internal Owner', 'desc' => 'Pencatatan ide, to-do list, catatan bisnis, dan strategi internal yang aman dan eksklusif untuk Anda.'],
             'bookings'   => ['title' => 'Booking',          'desc' => 'Kelola seluruh booking service, status pengerjaan, jadwal, dan detail pelanggan.'],
             'tracking'   => ['title' => 'Live Tracking',    'desc' => 'Pantau progres pengerjaan kendaraan secara real-time dan update status service.'],
             'messages'   => ['title' => 'Pesan Masuk',      'desc' => 'Lihat pertanyaan pelanggan, follow up leads, dan balas pesan yang belum ditangani.'],
@@ -149,16 +171,21 @@ class DashboardController extends Controller
             'vehicle-models' => ['title' => 'Model Kendaraan', 'desc' => 'Kelola varian spesifik dari tipe motor.'],
             'spareparts' => ['title' => 'Inventory Sparepart', 'desc' => 'Pantau stok, tambah barang baru, dan atur posisi sparepart.'],
             'racks'      => ['title' => 'Rak Gudang',       'desc' => 'Kelola tata letak rak penyimpanan sparepart — baris, kolom, tingkat, dan zona gudang.'],
-            'mechanics'  => ['title' => 'Daftar Montir',   'desc' => 'Kelola daftar teknisi/montir bengkel, spesialisasi, dan penugasan kendaraan.'],
             'users'      => ['title' => 'Pengguna',         'desc' => 'Manajemen akun admin, kasir, mekanik, dan pengaturan peran pengguna.'],
             'permissions'=> ['title' => 'Hak Akses',        'desc' => 'Atur hak akses menu dan fitur untuk setiap peran manajemen.'],
             'workshop'   => ['title' => 'Profil Bengkel',   'desc' => 'Atur profil bengkel, jam operasional, kontak, notifikasi, dan preferensi sistem.'],
             'settings'   => ['title' => 'Pengaturan',       'desc' => 'Kelola informasi pribadi, ubah foto profil, dan atur kata sandi akun Anda.'],
-            'financials' => ['title' => 'Laporan Keuangan', 'desc' => 'Monitor omzet, laba bersih, dan analisis performa bisnis bengkel Anda secara detail.'],
+            'finance-expenses'=> ['title' => 'Biaya Operasional',   'desc' => 'Kelola biaya operasional tetap (fixed cost) dan variabel (variable cost) bengkel Anda.'],
+            'finance-reports' => ['title' => 'Laba Rugi & Analisis', 'desc' => 'Monitor ringkasan omzet, HPP, komisi mekanik, biaya operasional, dan laba bersih secara berkala.'],
             'profile'    => ['title' => 'Profil Saya',      'desc' => 'Kelola informasi pribadi, foto profil, dan detail akun administrator Anda.'],
             'security'   => ['title' => 'Keamanan Akun',    'desc' => 'Perbarui kata sandi, aktifkan otentikasi dua faktor, dan pantau sesi aktif.'],
             'help'       => ['title' => 'Pusat Bantuan',    'desc' => 'Temukan jawaban, panduan penggunaan, dan hubungi dukungan teknis kami.'],
             'booking-detail' => ['title' => 'Detail Booking', 'desc' => 'Kelola detail booking, update status pengerjaan, dan komunikasi dengan pelanggan.'],
+            'crm-customers'  => ['title' => 'Pelanggan & Motor', 'desc' => 'Pantau daftar pelanggan terdaftar, riwayat booking, total transaksi belanja, dan riwayat kendaraan mereka.'],
+            'crm-broadcasts' => ['title' => 'Promo & Broadcast', 'desc' => 'Buat, jadwalkan, dan kirim pesan promosi massal kepada pelanggan untuk meningkatkan repeat order.'],
+            'crm-feedback'   => ['title' => 'Keluhan & Ulasan', 'desc' => 'Pantau ulasan kepuasan, rating layanan, serta tanggapi komplain langsung dari pelanggan.'],
+            'hrm-mechanics'  => ['title' => 'Daftar Montir',   'desc' => 'Kelola daftar teknisi/montir bengkel, spesialisasi, dan penugasan kendaraan.'],
+            'hrm-payroll'    => ['title' => 'Gaji & Komisi Mekanik', 'desc' => 'Hitung komisi servis mekanik secara otomatis berdasarkan performa penyelesaian booking dan kelola penggajian bulanan.'],
         ];
     }
 

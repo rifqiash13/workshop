@@ -37,7 +37,6 @@ class EnsureAdminRole
             
             // Map routes to permission keys
             $permissionsMap = [
-                'admin.financials' => 'financials',
                 'admin.users' => 'users',
                 'admin.permissions' => 'permissions',
                 'admin.workshop' => 'workshop',
@@ -49,7 +48,14 @@ class EnsureAdminRole
                 'admin.vehicle-models' => 'vehicles',
                 'admin.spareparts' => 'spareparts',
                 'admin.racks' => 'spareparts',
-                'admin.mechanics' => 'montir',
+                'admin.hrm.mechanics' => 'hrm-mechanics',
+                'admin.hrm.payroll' => 'hrm-payroll',
+                'admin.crm.customers' => 'crm-customers',
+                'admin.crm.broadcasts' => 'crm-broadcasts',
+                'admin.crm.feedback' => 'crm-feedback',
+                'admin.finance.expenses' => 'finance-expenses',
+                'admin.finance.reports' => 'finance-reports',
+                'admin.owner-notes' => 'owner-notes',
                 'admin.bookings' => 'bookings',
                 'admin.messages' => 'messages',
             ];

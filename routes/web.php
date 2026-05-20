@@ -69,7 +69,6 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     Route::post('/profile/update', [AdminDashboardController::class, 'updateProfile'])->name('profile.update');
 
     // ── Manajemen ──────────────────────────────────────────────────
-    require __DIR__ . '/admin/manajemen/keuangan.php';
     require __DIR__ . '/admin/manajemen/pengguna.php';
     require __DIR__ . '/admin/manajemen/permissions.php';
     require __DIR__ . '/admin/manajemen/profilbengkel.php';
@@ -81,12 +80,27 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     require __DIR__ . '/admin/masterdata/kendaraan.php';
     require __DIR__ . '/admin/masterdata/sparepart.php';
     require __DIR__ . '/admin/masterdata/rakgudang.php';
-    require __DIR__ . '/admin/masterdata/daftarmontir.php';
 
     // ── Transaksi ──────────────────────────────────────────────────
     require __DIR__ . '/admin/transaksi/booking.php';
     require __DIR__ . '/admin/transaksi/pesanmasuk.php';
     require __DIR__ . '/admin/transaksi/klaimreward.php';
+
+    // ── CRM ────────────────────────────────────────────────────────
+    require __DIR__ . '/admin/crm/customers.php';
+    require __DIR__ . '/admin/crm/broadcast.php';
+    require __DIR__ . '/admin/crm/feedback.php';
+
+    // ── HRM & Penggajian ───────────────────────────────────────────
+    require __DIR__ . '/admin/hrm/mechanics.php';
+    require __DIR__ . '/admin/hrm/payroll.php';
+
+    // ── Keuangan ───────────────────────────────────────────────────
+    require __DIR__ . '/admin/finance/expenses.php';
+    require __DIR__ . '/admin/finance/reports.php';
+
+    // ── Owner Notes (Khusus Owner) ────────────────────────────────
+    require __DIR__ . '/admin/ownernotes.php';
 });
 
 require __DIR__ . '/settings.php';

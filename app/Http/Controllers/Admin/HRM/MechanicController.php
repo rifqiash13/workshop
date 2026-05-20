@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\MasterData;
+namespace App\Http\Controllers\Admin\HRM;
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Models\Mechanic;
@@ -8,11 +8,16 @@ use Illuminate\Http\Request;
 
 class MechanicController extends DashboardController
 {
-    public function index(\Illuminate\Http\Request $request, $page = 'dashboard')
+    public function index(Request $request, $page = 'dashboard')
     {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('hrm-mechanics') && !$currentUser->isSuperAdmin()) {
+            abort(403, 'Akses ditolak.');
+        }
+
         return view('components.dashboard.layouts.admin', [
-            'current'       => 'mechanics',
-            'currentView'   => 'dashboard.admin.masterdata.mechanics.index',
+            'current'       => 'hrm-mechanics',
+            'currentView'   => 'dashboard.admin.hrm.mechanics.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => $this->getPageMeta(),
             'statCards'     => [],
@@ -22,12 +27,17 @@ class MechanicController extends DashboardController
 
     public function create()
     {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('hrm-mechanics') && !$currentUser->isSuperAdmin()) {
+            abort(403, 'Akses ditolak.');
+        }
+
         return view('components.dashboard.layouts.admin', [
-            'current'       => 'mechanics',
-            'currentView'   => 'dashboard.admin.masterdata.mechanics.create',
+            'current'       => 'hrm-mechanics',
+            'currentView'   => 'dashboard.admin.hrm.mechanics.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => array_merge($this->getPageMeta(), [
-                'mechanics' => ['title' => 'Tambah Montir Baru', 'desc' => 'Tambahkan data montir baru ke sistem.']
+                'hrm-mechanics' => ['title' => 'Tambah Montir Baru', 'desc' => 'Tambahkan data montir baru ke sistem.']
             ]),
             'statCards'     => [],
         ]);
@@ -35,12 +45,17 @@ class MechanicController extends DashboardController
 
     public function edit(Mechanic $mechanic)
     {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('hrm-mechanics') && !$currentUser->isSuperAdmin()) {
+            abort(403, 'Akses ditolak.');
+        }
+
         return view('components.dashboard.layouts.admin', [
-            'current'       => 'mechanics',
-            'currentView'   => 'dashboard.admin.masterdata.mechanics.edit',
+            'current'       => 'hrm-mechanics',
+            'currentView'   => 'dashboard.admin.hrm.mechanics.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => array_merge($this->getPageMeta(), [
-                'mechanics' => ['title' => 'Edit Data Montir', 'desc' => 'Ubah data montir yang sudah terdaftar.']
+                'hrm-mechanics' => ['title' => 'Edit Data Montir', 'desc' => 'Ubah data montir yang sudah terdaftar.']
             ]),
             'statCards'     => [],
             'mechanic'      => $mechanic,
@@ -49,6 +64,11 @@ class MechanicController extends DashboardController
 
     public function store(Request $request)
     {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('hrm-mechanics') && !$currentUser->isSuperAdmin()) {
+            abort(403, 'Akses ditolak.');
+        }
+
         $validated = $request->validate([
             'name'           => 'required|string|max:255',
             'phone'          => 'nullable|string|max:20',
@@ -61,11 +81,16 @@ class MechanicController extends DashboardController
             'is_active' => $request->boolean('is_active', true),
         ]));
 
-        return redirect()->route('admin.mechanics.index')->with('success', 'Montir berhasil ditambahkan!');
+        return redirect()->route('admin.hrm.mechanics.index')->with('success', 'Montir berhasil ditambahkan!');
     }
 
     public function update(Request $request, Mechanic $mechanic)
     {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('hrm-mechanics') && !$currentUser->isSuperAdmin()) {
+            abort(403, 'Akses ditolak.');
+        }
+
         $validated = $request->validate([
             'name'           => 'required|string|max:255',
             'phone'          => 'nullable|string|max:20',
@@ -78,11 +103,16 @@ class MechanicController extends DashboardController
             'is_active' => $request->boolean('is_active', true),
         ]));
 
-        return redirect()->route('admin.mechanics.index')->with('success', 'Data montir berhasil diperbarui!');
+        return redirect()->route('admin.hrm.mechanics.index')->with('success', 'Data montir berhasil diperbarui!');
     }
 
     public function destroy(Mechanic $mechanic)
     {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('hrm-mechanics') && !$currentUser->isSuperAdmin()) {
+            abort(403, 'Akses ditolak.');
+        }
+
         $mechanic->update(['is_active' => false]);
         return back()->with('success', 'Montir dinonaktifkan.');
     }

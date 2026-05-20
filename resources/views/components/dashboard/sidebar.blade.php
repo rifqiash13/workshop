@@ -11,6 +11,67 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
 
 <aside
     wire:persist="sidebar"
+    x-data="{ 
+        currentUrl: window.location.href,
+        isRouteActive(href) {
+            try {
+                const currentPath = new URL(this.currentUrl).pathname.replace(/\/$/, '');
+                const targetPath = new URL(href, window.location.origin).pathname.replace(/\/$/, '');
+                if (targetPath === '/admin' || targetPath === '/dashboard' || targetPath === '/admin/dashboard') {
+                    return currentPath === targetPath;
+                }
+                return currentPath === targetPath || currentPath.startsWith(targetPath + '/');
+            } catch (e) {
+                return false;
+            }
+        },
+        init() {
+            const container = document.getElementById('sidebar-scroll-container');
+            if (container) {
+                // Restore scroll position
+                const scrollPos = localStorage.getItem('sidebar-scroll-position');
+                if (scrollPos) {
+                    container.scrollTop = parseInt(scrollPos, 10);
+                }
+                // Save scroll position on scroll
+                container.addEventListener('scroll', () => {
+                    localStorage.setItem('sidebar-scroll-position', container.scrollTop);
+                });
+            }
+
+            // Scroll the active link into view on initial load
+            this.$nextTick(() => {
+                this.scrollToActive('auto');
+            });
+
+            // Listen for Livewire navigation events to update URL and handle scrolling
+            document.addEventListener('livewire:navigated', () => {
+                this.currentUrl = window.location.href;
+                
+                // Restore scroll position first
+                if (container) {
+                    const scrollPos = localStorage.getItem('sidebar-scroll-position');
+                    if (scrollPos) {
+                        container.scrollTop = parseInt(scrollPos, 10);
+                    }
+                }
+
+                // Wait for Alpine reactive bindings to update, then scroll active item into view
+                this.$nextTick(() => {
+                    this.scrollToActive('smooth');
+                });
+            });
+        },
+        scrollToActive(behavior = 'smooth') {
+            const container = document.getElementById('sidebar-scroll-container');
+            if (container) {
+                const activeEl = container.querySelector('.sidebar-active-link');
+                if (activeEl) {
+                    activeEl.scrollIntoView({ block: 'nearest', behavior: behavior });
+                }
+            }
+        }
+    }"
     class="fixed inset-y-0 left-0 z-40 flex w-[260px] shrink-0 flex-col border-r border-[rgba(255,255,255,0.07)] bg-[#0D1018] text-[#F0F2F7] transition-transform lg:sticky lg:top-0 lg:h-[100dvh] lg:translate-x-0"
     :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
 >
@@ -85,11 +146,14 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                             <a
                                 href="{{ $href }}"
                                 @if(isset($item['url'])) target="_blank" @else wire:navigate @endif
-                                class="relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-semibold transition-all {{ $isActive ? 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border border-[rgba(255,92,26,0.25)]' : 'text-[#7A8099] border border-transparent hover:bg-[rgba(255,92,26,0.1)] hover:text-[#F0F2F7]' }}"
+                                class="sidebar-link relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-semibold transition-all border {{ $isActive ? 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border-[rgba(255,92,26,0.25)] sidebar-active-link' : 'text-[#7A8099] border-transparent hover:bg-[rgba(255,92,26,0.1)] hover:text-[#F0F2F7]' }}"
+                                :class="{ 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border-[rgba(255,92,26,0.25)] sidebar-active-link': isRouteActive('{{ $href }}'), 'text-[#7A8099] border-transparent hover:bg-[rgba(255,92,26,0.1)] hover:text-[#F0F2F7]': !isRouteActive('{{ $href }}') }"
                             >
-                                @if($isActive)
-                                    <div class="absolute left-0 top-1/2 h-[60%] w-[3px] -translate-y-1/2 rounded-r bg-[#FF5C1A]"></div>
-                                @endif
+                                <div 
+                                    x-show="isRouteActive('{{ $href }}')" 
+                                    class="absolute left-0 top-1/2 h-[60%] w-[3px] -translate-y-1/2 rounded-r bg-[#FF5C1A]"
+                                    @if(!$isActive) style="display: none;" @endif
+                                ></div>
                                 <span class="flex w-[18px] shrink-0 items-center justify-center">
                                     {!! iconSymbol($item['icon']) !!}
                                 </span>
@@ -126,31 +190,3 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
     </div>
 </aside>
 
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const container = document.getElementById('sidebar-scroll-container');
-        if (container) {
-            // Restore scroll position
-            const scrollPos = localStorage.getItem('sidebar-scroll-position');
-            if (scrollPos) {
-                container.scrollTop = parseInt(scrollPos, 10);
-            }
-
-            // Save scroll position on scroll
-            container.addEventListener('scroll', () => {
-                localStorage.setItem('sidebar-scroll-position', container.scrollTop);
-            });
-        }
-    });
-
-    // Support Livewire navigating / page swaps
-    document.addEventListener('livewire:navigated', () => {
-        const container = document.getElementById('sidebar-scroll-container');
-        if (container) {
-            const scrollPos = localStorage.getItem('sidebar-scroll-position');
-            if (scrollPos) {
-                container.scrollTop = parseInt(scrollPos, 10);
-            }
-        }
-    });
-</script>

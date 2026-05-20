@@ -1,7 +1,7 @@
 <div class="space-y-6 sm:space-y-8 animate-in fade-in duration-700 w-full max-w-2xl overflow-hidden box-border">
 
     <div class="flex items-center gap-3 sm:gap-4 w-full">
-        <a href="{{ route('admin.mechanics.index') }}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-white no-underline">
+        <a href="{{ route('admin.hrm.mechanics.index') }}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-white no-underline">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         </a>
         <h2 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white truncate">Tambah Montir Baru</h2>
@@ -22,32 +22,32 @@
     @endif
 
     <div class="rounded-2xl md:rounded-[32px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 w-full max-w-full box-border overflow-hidden">
-        <form method="POST" action="{{ route('admin.mechanics.store') }}" class="space-y-4 w-full max-w-full box-border">
+        <form method="POST" action="{{ route('admin.hrm.mechanics.store') }}" class="space-y-4 w-full max-w-full box-border">
             @csrf
             <div>
                 <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Nama Montir *</label>
-                <input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama lengkap" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-orange-500 box-border outline-none transition">
+                <input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama lengkap" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">No. Telp</label>
-                <input type="text" name="phone" value="{{ old('phone') }}" placeholder="08xx-xxxx-xxxx" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-orange-500 box-border outline-none transition">
+                <input type="text" name="phone" value="{{ old('phone') }}" placeholder="08xx-xxxx-xxxx" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Spesialisasi</label>
-                <input type="text" name="specialization" value="{{ old('specialization') }}" placeholder="Mesin, Kelistrikan, Injeksi, dll." class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-orange-500 box-border outline-none transition">
+                <input type="text" name="specialization" value="{{ old('specialization') }}" placeholder="Mesin, Kelistrikan, Injeksi, dll." class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Catatan</label>
-                <textarea name="notes" rows="3" placeholder="Catatan tambahan..." class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-orange-500 box-border outline-none transition resize-none">{{ old('notes') }}</textarea>
+                <textarea name="notes" rows="3" placeholder="Catatan tambahan..." class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition resize-none">{{ old('notes') }}</textarea>
             </div>
             
             <div class="mt-8 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 sm:gap-4 border-t border-zinc-100 dark:border-zinc-800 pt-6 w-full max-w-full box-border">
-                <a href="{{ route('admin.mechanics.index') }}"
+                <a href="{{ route('admin.hrm.mechanics.index') }}"
                     class="w-full sm:w-auto text-center rounded-xl border border-zinc-200 bg-white px-6 py-3 text-sm font-bold text-zinc-600 transition hover:bg-zinc-50 active:scale-95 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 no-underline box-border">
                     Batal
                 </a>
                 <button type="submit"
-                    class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-orange-600 px-8 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700 active:scale-95 cursor-pointer border-none box-border">
+                    class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-[#FF5C1A] px-8 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#FF7A3D] active:scale-95 cursor-pointer border-none box-border">
                     Simpan Montir
                 </button>
             </div>
