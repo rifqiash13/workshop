@@ -70,7 +70,13 @@
                                 </span>
                             </td>
                             <td class="px-6 py-4 text-right">
-                                <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="text-xs font-bold text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">Edit Peran</button>
+                                @if($u->id === auth()->id())
+                                    <span class="text-xs font-bold text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Anda tidak dapat mengubah peran Anda sendiri">Edit Peran</span>
+                                @elseif($u->role === 'super_admin')
+                                    <span class="text-xs font-bold text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Peran Super Admin tidak dapat diubah">Edit Peran</span>
+                                @else
+                                    <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="text-xs font-bold text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">Edit Peran</button>
+                                @endif
                             </td>
                         </tr>
                     @endforeach
@@ -112,9 +118,15 @@
                         <div class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-450 truncate">
                             {{ $u->email }}
                         </div>
-                        <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
-                            Edit Peran
-                        </button>
+                        @if($u->id === auth()->id())
+                            <span class="shrink-0 text-xs font-black text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Anda tidak dapat mengubah peran Anda sendiri">Edit Peran</span>
+                        @elseif($u->role === 'super_admin')
+                            <span class="shrink-0 text-xs font-black text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Peran Super Admin tidak dapat diubah">Edit Peran</span>
+                        @else
+                            <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
+                                Edit Peran
+                            </button>
+                        @endif
                     </div>
                 </div>
             @endforeach

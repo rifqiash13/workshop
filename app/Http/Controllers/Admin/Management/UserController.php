@@ -54,6 +54,14 @@ class UserController extends DashboardController
             return back()->with('error', 'Hanya Super Admin yang dapat mengubah peran pengguna.');
         }
 
+        if ($user->id === auth()->id()) {
+            return back()->with('error', 'Anda tidak dapat mengubah peran Anda sendiri.');
+        }
+
+        if ($user->isSuperAdmin()) {
+            return back()->with('error', 'Peran Super Admin bersifat mutlak dan tidak dapat diubah.');
+        }
+
         $validated = $request->validate([
             'role' => 'required|in:super_admin,management,user',
         ]);
