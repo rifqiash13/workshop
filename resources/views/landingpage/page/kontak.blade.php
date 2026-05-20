@@ -144,6 +144,10 @@
                                 <label style="display: block; font-size: 13px; font-weight: 600; color: #94a3b8; margin-bottom: 8px;">Pesan Anda</label>
                                 <textarea name="message" rows="4" required placeholder="Tuliskan pertanyaan atau keluhan Anda..." class="contact-form-field" style="resize: none;"></textarea>
                             </div>
+                            <!-- Cloudflare Turnstile Widget -->
+                            <div style="margin-bottom: 20px; display: flex; justify-content: center;">
+                                <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}" data-theme="dark"></div>
+                            </div>
                             <button type="submit" class="btn-primary-dark" style="width: 100%; justify-content: center; padding: 16px;">
                                 Kirim Pesan
                             </button>
@@ -155,4 +159,8 @@
     </section>
 
     @include('landingpage.section.ctasection')
+
+    @push('scripts')
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    @endpush
 </x-landingpage.layout>

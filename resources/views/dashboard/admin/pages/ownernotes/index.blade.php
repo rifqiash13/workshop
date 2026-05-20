@@ -417,10 +417,32 @@
         border-bottom-left-radius: 1rem !important;
         border-bottom-right-radius: 1rem !important;
         color: #f4f4f5 !important;
-        font-size: 0.75rem !important;
-        font-weight: 700 !important;
-        padding-left: 0.875rem !important;
-        padding-right: 0.875rem !important;
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+        padding: 1.25rem 1.5rem !important;
+        line-height: 1.625 !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable ul {
+        list-style-type: disc !important;
+        padding-left: 1.5rem !important;
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable ol {
+        list-style-type: decimal !important;
+        padding-left: 1.5rem !important;
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable p {
+        margin-bottom: 0.75rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable blockquote {
+        border-left: 3px solid #FF5C1A !important;
+        padding-left: 0.75rem !important;
+        color: #a1a1aa !important;
+        font-style: italic !important;
+        margin-bottom: 0.75rem !important;
     }
     .dark .ck.ck-editor__main > .ck-editor__editable.ck-focused {
         border-color: #FF5C1A !important;

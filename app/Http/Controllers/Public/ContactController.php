@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use Illuminate\Http\Request;
+use App\Rules\Turnstile;
+use Illuminate\Validation\ValidationException;
 
 class ContactController extends Controller
 {
@@ -15,11 +17,18 @@ class ContactController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name'    => 'required|string|max:255',
-            'contact' => 'required|string|max:255',
-            'message' => 'required|string',
-        ]);
+        try {
+            $validated = $request->validate([
+                'name'    => 'required|string|max:255',
+                'contact' => 'required|string|max:255',
+                'message' => 'required|string',
+                'cf-turnstile-response' => ['required', new Turnstile],
+            ], [
+                'cf-turnstile-response.required' => 'Verifikasi keamanan (Turnstile) diperlukan.',
+            ]);
+        } catch (ValidationException $e) {
+            return back()->withInput()->with('error', $e->validator->errors()->first());
+        }
 
         $isEmail = filter_var($validated['contact'], FILTER_VALIDATE_EMAIL);
 

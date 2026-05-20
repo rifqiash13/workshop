@@ -13,33 +13,38 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // 1. Check if users.id is already a string/char. If so, skip (already migrated).
-        if (in_array(Schema::getColumnType('users', 'id'), ['string', 'guid', 'char'])) {
-            return;
+        $isMysql = DB::connection()->getDriverName() === 'mysql';
+        if (!$isMysql) {
+            return; // Skip complex schema transformation on SQLite test database
         }
+
 
         // Disable foreign key checks
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-
-        // 2. Drop the foreign key constraints first using raw DB statements so we can catch exceptions immediately
-        try {
-            DB::statement('ALTER TABLE bookings DROP FOREIGN KEY bookings_user_id_foreign');
-        } catch (\Exception $e) {}
-
-        try {
-            DB::statement('ALTER TABLE contact_messages DROP FOREIGN KEY contact_messages_user_id_foreign');
-        } catch (\Exception $e) {}
-
-        if (Schema::hasTable('point_redemptions')) {
-            try {
-                DB::statement('ALTER TABLE point_redemptions DROP FOREIGN KEY point_redemptions_user_id_foreign');
-            } catch (\Exception $e) {}
+        if ($isMysql) {
+            DB::statement('SET FOREIGN_KEY_CHECKS=0;');
         }
 
-        if (Schema::hasTable('booking_messages')) {
+        // 2. Drop the foreign key constraints first using raw DB statements so we can catch exceptions immediately
+        if ($isMysql) {
             try {
-                DB::statement('ALTER TABLE booking_messages DROP FOREIGN KEY booking_messages_sender_id_foreign');
+                DB::statement('ALTER TABLE bookings DROP FOREIGN KEY bookings_user_id_foreign');
             } catch (\Exception $e) {}
+
+            try {
+                DB::statement('ALTER TABLE contact_messages DROP FOREIGN KEY contact_messages_user_id_foreign');
+            } catch (\Exception $e) {}
+
+            if (Schema::hasTable('point_redemptions')) {
+                try {
+                    DB::statement('ALTER TABLE point_redemptions DROP FOREIGN KEY point_redemptions_user_id_foreign');
+                } catch (\Exception $e) {}
+            }
+
+            if (Schema::hasTable('booking_messages')) {
+                try {
+                    DB::statement('ALTER TABLE booking_messages DROP FOREIGN KEY booking_messages_sender_id_foreign');
+                } catch (\Exception $e) {}
+            }
         }
 
         // 3. Add temporary new columns to users and all related tables (only if they do not exist yet)
@@ -164,7 +169,9 @@ return new class extends Migration
         }
 
         // Re-enable foreign key checks
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        if ($isMysql) {
+            DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        }
     }
 
     /**
