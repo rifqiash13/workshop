@@ -13,7 +13,7 @@ return new class extends Migration
                 $table->id();
                 $table->foreignId('booking_id')->constrained()->onDelete('cascade');
                 $table->enum('sender_type', ['admin', 'user']);
-                $table->foreignId('sender_id')->nullable()->constrained('users')->nullOnDelete();
+                $table->foreignUlid('sender_id')->nullable()->constrained('users')->nullOnDelete();
                 $table->text('message');
                 $table->timestamp('read_at')->nullable();
                 $table->timestamps();

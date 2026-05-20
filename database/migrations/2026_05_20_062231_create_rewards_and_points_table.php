@@ -34,7 +34,7 @@ return new class extends Migration
         if (!Schema::hasTable('point_redemptions')) {
             Schema::create('point_redemptions', function (Blueprint $table) {
                 $table->id();
-                $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+                $table->foreignUlid('user_id')->constrained()->cascadeOnDelete();
                 $table->unsignedBigInteger('reward_id')->nullable();
                 $table->string('reward_type');
                 $table->integer('points_redeemed');

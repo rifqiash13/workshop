@@ -50,7 +50,7 @@
                                     @endif
                                     <div>
                                         <div class="text-sm font-bold text-zinc-900 dark:text-white">{{ $u->name }}</div>
-                                        <div class="text-[10px] text-zinc-500">ID: #{{ $u->id }}</div>
+                                        <div class="text-[9px] font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-tight cursor-help" title="{{ $u->id }}">ULID: {{ substr($u->id, 0, 8) }}...</div>
                                     </div>
                                 </div>
                             </td>
@@ -94,7 +94,7 @@
                             @endif
                             <div class="min-w-0">
                                 <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $u->name }}</div>
-                                <div class="text-[10px] text-zinc-400 mt-0.5">ID: #{{ $u->id }}</div>
+                                <div class="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 mt-0.5 uppercase tracking-tight cursor-help" title="{{ $u->id }}">ULID: {{ substr($u->id, 0, 8) }}...</div>
                             </div>
                         </div>
                         @php
