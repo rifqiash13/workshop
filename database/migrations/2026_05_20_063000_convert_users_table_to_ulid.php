@@ -50,39 +50,47 @@ return new class extends Migration
             });
         }
 
-        // 3. Add temporary new columns to users and all related tables
-        Schema::table('users', function (Blueprint $table) {
-            $table->char('new_id', 26)->nullable()->after('id');
-        });
+        // 3. Add temporary new columns to users and all related tables (only if they do not exist yet)
+        if (!Schema::hasColumn('users', 'new_id')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->char('new_id', 26)->nullable()->after('id');
+            });
+        }
 
-        Schema::table('sessions', function (Blueprint $table) {
-            $table->char('new_user_id', 26)->nullable()->after('user_id');
-        });
+        if (!Schema::hasColumn('sessions', 'new_user_id')) {
+            Schema::table('sessions', function (Blueprint $table) {
+                $table->char('new_user_id', 26)->nullable()->after('user_id');
+            });
+        }
 
-        Schema::table('bookings', function (Blueprint $table) {
-            $table->char('new_user_id', 26)->nullable()->after('user_id');
-        });
+        if (!Schema::hasColumn('bookings', 'new_user_id')) {
+            Schema::table('bookings', function (Blueprint $table) {
+                $table->char('new_user_id', 26)->nullable()->after('user_id');
+            });
+        }
 
-        Schema::table('contact_messages', function (Blueprint $table) {
-            $table->char('new_user_id', 26)->nullable()->after('user_id');
-        });
+        if (!Schema::hasColumn('contact_messages', 'new_user_id')) {
+            Schema::table('contact_messages', function (Blueprint $table) {
+                $table->char('new_user_id', 26)->nullable()->after('user_id');
+            });
+        }
 
-        if (Schema::hasTable('point_redemptions')) {
+        if (Schema::hasTable('point_redemptions') && !Schema::hasColumn('point_redemptions', 'new_user_id')) {
             Schema::table('point_redemptions', function (Blueprint $table) {
                 $table->char('new_user_id', 26)->nullable()->after('user_id');
             });
         }
 
-        if (Schema::hasTable('booking_messages')) {
+        if (Schema::hasTable('booking_messages') && !Schema::hasColumn('booking_messages', 'new_sender_id')) {
             Schema::table('booking_messages', function (Blueprint $table) {
                 $table->char('new_sender_id', 26)->nullable()->after('sender_id');
             });
         }
 
-        // 4. Generate ULIDs and map relationships
-        $users = DB::table('users')->select('id')->get();
+        // 4. Generate ULIDs and map relationships (preserving any already generated in previous run)
+        $users = DB::table('users')->select('id', 'new_id')->get();
         foreach ($users as $user) {
-            $ulid = strtolower((string) Str::ulid());
+            $ulid = $user->new_id ?: strtolower((string) Str::ulid());
             
             DB::table('users')->where('id', $user->id)->update(['new_id' => $ulid]);
             DB::table('sessions')->where('user_id', $user->id)->update(['new_user_id' => $ulid]);
