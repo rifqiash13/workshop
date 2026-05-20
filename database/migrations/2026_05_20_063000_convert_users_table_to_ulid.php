@@ -21,33 +21,25 @@ return new class extends Migration
         // Disable foreign key checks
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
-        // 2. Drop the foreign key constraints first so MySQL allows dropping the PRIMARY key on users
-        Schema::table('bookings', function (Blueprint $table) {
-            try {
-                $table->dropForeign('bookings_user_id_foreign');
-            } catch (\Exception $e) {}
-        });
+        // 2. Drop the foreign key constraints first using raw DB statements so we can catch exceptions immediately
+        try {
+            DB::statement('ALTER TABLE bookings DROP FOREIGN KEY bookings_user_id_foreign');
+        } catch (\Exception $e) {}
 
-        Schema::table('contact_messages', function (Blueprint $table) {
-            try {
-                $table->dropForeign('contact_messages_user_id_foreign');
-            } catch (\Exception $e) {}
-        });
+        try {
+            DB::statement('ALTER TABLE contact_messages DROP FOREIGN KEY contact_messages_user_id_foreign');
+        } catch (\Exception $e) {}
 
         if (Schema::hasTable('point_redemptions')) {
-            Schema::table('point_redemptions', function (Blueprint $table) {
-                try {
-                    $table->dropForeign('point_redemptions_user_id_foreign');
-                } catch (\Exception $e) {}
-            });
+            try {
+                DB::statement('ALTER TABLE point_redemptions DROP FOREIGN KEY point_redemptions_user_id_foreign');
+            } catch (\Exception $e) {}
         }
 
         if (Schema::hasTable('booking_messages')) {
-            Schema::table('booking_messages', function (Blueprint $table) {
-                try {
-                    $table->dropForeign('booking_messages_sender_id_foreign');
-                } catch (\Exception $e) {}
-            });
+            try {
+                DB::statement('ALTER TABLE booking_messages DROP FOREIGN KEY booking_messages_sender_id_foreign');
+            } catch (\Exception $e) {}
         }
 
         // 3. Add temporary new columns to users and all related tables (only if they do not exist yet)
