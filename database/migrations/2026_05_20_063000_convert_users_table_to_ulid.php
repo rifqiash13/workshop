@@ -21,7 +21,36 @@ return new class extends Migration
         // Disable foreign key checks
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
-        // Add temporary new columns to users and all related tables
+        // 2. Drop the foreign key constraints first so MySQL allows dropping the PRIMARY key on users
+        Schema::table('bookings', function (Blueprint $table) {
+            try {
+                $table->dropForeign('bookings_user_id_foreign');
+            } catch (\Exception $e) {}
+        });
+
+        Schema::table('contact_messages', function (Blueprint $table) {
+            try {
+                $table->dropForeign('contact_messages_user_id_foreign');
+            } catch (\Exception $e) {}
+        });
+
+        if (Schema::hasTable('point_redemptions')) {
+            Schema::table('point_redemptions', function (Blueprint $table) {
+                try {
+                    $table->dropForeign('point_redemptions_user_id_foreign');
+                } catch (\Exception $e) {}
+            });
+        }
+
+        if (Schema::hasTable('booking_messages')) {
+            Schema::table('booking_messages', function (Blueprint $table) {
+                try {
+                    $table->dropForeign('booking_messages_sender_id_foreign');
+                } catch (\Exception $e) {}
+            });
+        }
+
+        // 3. Add temporary new columns to users and all related tables
         Schema::table('users', function (Blueprint $table) {
             $table->char('new_id', 26)->nullable()->after('id');
         });
@@ -50,7 +79,7 @@ return new class extends Migration
             });
         }
 
-        // Generate ULIDs and map relationships
+        // 4. Generate ULIDs and map relationships
         $users = DB::table('users')->select('id')->get();
         foreach ($users as $user) {
             $ulid = strtolower((string) Str::ulid());
@@ -68,7 +97,7 @@ return new class extends Migration
             }
         }
 
-        // Drop the old auto-increment and foreign keys
+        // 5. Drop the old auto-increment and foreign keys
         Schema::table('users', function (Blueprint $table) {
             $table->unsignedBigInteger('id')->change(); // remove auto_increment
         });
@@ -96,9 +125,6 @@ return new class extends Migration
 
         // Update bookings table
         Schema::table('bookings', function (Blueprint $table) {
-            try {
-                $table->dropForeign(['user_id']);
-            } catch (\Exception $e) {}
             $table->dropColumn('user_id');
             $table->renameColumn('new_user_id', 'user_id');
         });
@@ -108,9 +134,6 @@ return new class extends Migration
 
         // Update contact_messages table
         Schema::table('contact_messages', function (Blueprint $table) {
-            try {
-                $table->dropForeign(['user_id']);
-            } catch (\Exception $e) {}
             $table->dropColumn('user_id');
             $table->renameColumn('new_user_id', 'user_id');
         });
@@ -121,9 +144,6 @@ return new class extends Migration
         // Update point_redemptions table
         if (Schema::hasTable('point_redemptions')) {
             Schema::table('point_redemptions', function (Blueprint $table) {
-                try {
-                    $table->dropForeign(['user_id']);
-                } catch (\Exception $e) {}
                 $table->dropColumn('user_id');
                 $table->renameColumn('new_user_id', 'user_id');
             });
@@ -135,9 +155,6 @@ return new class extends Migration
         // Update booking_messages table
         if (Schema::hasTable('booking_messages')) {
             Schema::table('booking_messages', function (Blueprint $table) {
-                try {
-                    $table->dropForeign(['sender_id']);
-                } catch (\Exception $e) {}
                 $table->dropColumn('sender_id');
                 $table->renameColumn('new_sender_id', 'sender_id');
             });
