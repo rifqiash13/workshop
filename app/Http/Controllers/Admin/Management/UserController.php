@@ -22,6 +22,10 @@ class UserController extends DashboardController
 
     public function store(Request $request)
     {
+        if (! auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'Hanya Super Admin yang dapat menambahkan pengguna baru.');
+        }
+
         $validated = $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users,email',
@@ -46,6 +50,10 @@ class UserController extends DashboardController
 
     public function updateRole(Request $request, User $user)
     {
+        if (! auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'Hanya Super Admin yang dapat mengubah peran pengguna.');
+        }
+
         $validated = $request->validate([
             'role' => 'required|in:super_admin,management,user',
         ]);

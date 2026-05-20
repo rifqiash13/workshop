@@ -42,7 +42,6 @@
                                     @endif
                                     <div>
                                         <div class="text-sm font-bold text-zinc-900 dark:text-white">{{ $u->name }}</div>
-                                        <div class="text-[9px] font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-tight cursor-help" title="{{ $u->id }}">ULID: {{ substr($u->id, 0, 8) }}...</div>
                                     </div>
                                 </div>
                             </td>
@@ -94,7 +93,6 @@
                             @endif
                             <div class="min-w-0">
                                 <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $u->name }}</div>
-                                <div class="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 mt-0.5 uppercase tracking-tight cursor-help" title="{{ $u->id }}">ULID: {{ substr($u->id, 0, 8) }}...</div>
                             </div>
                         </div>
                         <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ json_encode($u->permissions ?: []) }}', '{{ route('admin.permissions.update', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
