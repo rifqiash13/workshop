@@ -20,6 +20,30 @@ class UserController extends DashboardController
         ]);
     }
 
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|string|email|max:255|unique:users,email',
+            'phone'    => 'nullable|string|max:20',
+            'address'  => 'nullable|string|max:500',
+            'role'     => 'required|in:super_admin,management,user',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        User::create([
+            'name'              => $validated['name'],
+            'email'             => $validated['email'],
+            'phone'             => $validated['phone'] ?? null,
+            'address'           => $validated['address'] ?? null,
+            'role'              => $validated['role'],
+            'password'          => \Illuminate\Support\Facades\Hash::make($validated['password']),
+            'email_verified_at' => now(),
+        ]);
+
+        return back()->with('success', 'Pengguna baru berhasil ditambahkan!');
+    }
+
     public function updateRole(Request $request, User $user)
     {
         $validated = $request->validate([

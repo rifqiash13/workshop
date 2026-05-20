@@ -4,9 +4,13 @@
         <!-- Avatar Section -->
         <div>
             <div class="relative mx-auto h-32 w-32 md:h-40 md:w-40">
-                <div class="flex h-full w-full items-center justify-center rounded-[32px] bg-zinc-900 text-3xl font-bold text-white dark:bg-zinc-800 md:text-4xl">
-                    {{ auth()->user()->initials() }}
-                </div>
+                @if(auth()->user()->avatar_url)
+                    <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="h-full w-full rounded-[32px] object-cover border border-zinc-200 dark:border-zinc-800 shadow-md">
+                @else
+                    <div class="flex h-full w-full items-center justify-center rounded-[32px] bg-zinc-900 text-3xl font-bold text-white dark:bg-zinc-800 md:text-4xl">
+                        {{ auth()->user()->initials() }}
+                    </div>
+                @endif
                 <button type="button" class="absolute -bottom-2 -right-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg ring-4 ring-white transition hover:bg-orange-600 dark:ring-zinc-900">
                     📷
                 </button>
