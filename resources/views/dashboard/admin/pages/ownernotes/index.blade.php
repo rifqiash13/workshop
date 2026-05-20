@@ -3,16 +3,21 @@
     openEditModal: false,
     editId: '',
     editTitle: '',
-    editContent: '',
     editColor: 'zinc',
     editIsPinned: false,
     setEditNote(note) {
         this.editId = note.id;
         this.editTitle = note.title;
-        this.editContent = note.content;
         this.editColor = note.color;
         this.editIsPinned = note.is_pinned;
         this.openEditModal = true;
+        
+        // Populate CKEditor data dynamically
+        this.$nextTick(() => {
+            if (window.editEditorInstance) {
+                window.editEditorInstance.setData(note.content);
+            }
+        });
     }
 }">
 
@@ -47,7 +52,7 @@
                 @endif
             </form>
 
-            <button @click="openAddModal = true" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-2xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
+            <button @click="openAddModal = true; if(window.addEditorInstance) window.addEditorInstance.setData('');" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-2xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
                 Buat Catatan
             </button>
@@ -99,9 +104,9 @@
                                     </form>
                                 </div>
                             </div>
-                            <p class="text-xs md:text-sm font-medium opacity-80 whitespace-pre-wrap leading-relaxed line-clamp-6">
-                                {{ $note->content }}
-                            </p>
+                            <div class="text-xs md:text-sm font-medium opacity-80 leading-relaxed line-clamp-6 rich-note-content">
+                                {!! $note->content !!}
+                            </div>
                         </div>
 
                         <div class="mt-5 pt-3.5 border-t border-dashed border-black/5 dark:border-white/5 flex items-center justify-between">
@@ -112,8 +117,8 @@
                             <div class="flex items-center gap-1">
                                 <button @click="setEditNote({
                                     id: '{{ $note->id }}',
-                                    title: '{{ addslashes($note->title) }}',
-                                    content: '{{ addslashes($note->content) }}',
+                                    title: @js($note->title),
+                                    content: @js($note->content),
                                     color: '{{ $note->color }}',
                                     is_pinned: {{ $note->is_pinned ? 'true' : 'false' }}
                                 })" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 opacity-60 hover:opacity-100 transition-all text-current" title="Edit">
@@ -168,9 +173,9 @@
                                     </form>
                                 </div>
                             </div>
-                            <p class="text-xs md:text-sm font-medium opacity-80 whitespace-pre-wrap leading-relaxed line-clamp-6">
-                                {{ $note->content }}
-                            </p>
+                            <div class="text-xs md:text-sm font-medium opacity-80 leading-relaxed line-clamp-6 rich-note-content">
+                                {!! $note->content !!}
+                            </div>
                         </div>
 
                         <div class="mt-5 pt-3.5 border-t border-dashed border-black/5 dark:border-white/5 flex items-center justify-between">
@@ -181,8 +186,8 @@
                             <div class="flex items-center gap-1">
                                 <button @click="setEditNote({
                                     id: '{{ $note->id }}',
-                                    title: '{{ addslashes($note->title) }}',
-                                    content: '{{ addslashes($note->content) }}',
+                                    title: @js($note->title),
+                                    content: @js($note->content),
                                     color: '{{ $note->color }}',
                                     is_pinned: {{ $note->is_pinned ? 'true' : 'false' }}
                                 })" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 opacity-60 hover:opacity-100 transition-all text-current" title="Edit">
@@ -243,7 +248,7 @@
                     {{-- Content --}}
                     <div>
                         <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Konten / Isi Catatan</label>
-                        <textarea name="content" required rows="6" placeholder="Tuliskan isi memo, to-do list, ide strategi, dll..." class="w-full rounded-2xl border-zinc-800 bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
+                        <textarea id="add-note-editor" name="content" rows="6" placeholder="Tuliskan isi memo, to-do list, ide strategi, dll..." class="w-full rounded-2xl border-zinc-800 bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
                     </div>
 
                     {{-- Pinned Switch --}}
@@ -309,7 +314,7 @@
                     {{-- Content --}}
                     <div>
                         <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Konten / Isi Catatan</label>
-                        <textarea name="content" required x-model="editContent" rows="6" placeholder="Tuliskan isi memo, to-do list, ide strategi, dll..." class="w-full rounded-2xl border-zinc-800 bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
+                        <textarea id="edit-note-editor" name="content" rows="6" placeholder="Tuliskan isi memo, to-do list, ide strategi, dll..." class="w-full rounded-2xl border-zinc-800 bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
                     </div>
 
                     {{-- Pinned Switch --}}
@@ -334,3 +339,154 @@
         </div>
     </div>
 </div>
+
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+<script>
+    (function() {
+        let addEditor = null;
+        let editEditor = null;
+
+        function initNotesCKEditors() {
+            // Destroy existing instances if any to avoid duplication/leaks
+            if (addEditor) {
+                addEditor.destroy().catch(() => {});
+                addEditor = null;
+            }
+            if (editEditor) {
+                editEditor.destroy().catch(() => {});
+                editEditor = null;
+            }
+
+            const addTextarea = document.querySelector('#add-note-editor');
+            const editTextarea = document.querySelector('#edit-note-editor');
+
+            if (addTextarea) {
+                ClassicEditor
+                    .create(addTextarea, {
+                        toolbar: {
+                            items: [ 'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', '|', 'undo', 'redo' ],
+                            shouldNotGroupWhenFull: true
+                        }
+                    })
+                    .then(editor => {
+                        addEditor = editor;
+                        window.addEditorInstance = editor;
+                    })
+                    .catch(error => console.error(error));
+            }
+
+            if (editTextarea) {
+                ClassicEditor
+                    .create(editTextarea, {
+                        toolbar: {
+                            items: [ 'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', '|', 'undo', 'redo' ],
+                            shouldNotGroupWhenFull: true
+                        }
+                    })
+                    .then(editor => {
+                        editEditor = editor;
+                        window.editEditorInstance = editor;
+                    })
+                    .catch(error => console.error(error));
+            }
+        }
+
+        // Initialize on DOM load
+        document.addEventListener('DOMContentLoaded', initNotesCKEditors);
+        // Initialize on Livewire navigation
+        document.addEventListener('livewire:navigated', initNotesCKEditors);
+    })();
+</script>
+
+<style>
+    /* Dark Theme Overrides for CKEditor 5 in Modal */
+    .ck-editor__editable_inline {
+        min-height: 200px;
+    }
+    .ck.ck-editor {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .ck.ck-toolbar {
+        flex-wrap: wrap !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable {
+        background-color: #111520 !important;
+        border-color: #27272a !important; /* zinc-800 */
+        border-bottom-left-radius: 1rem !important;
+        border-bottom-right-radius: 1rem !important;
+        color: #f4f4f5 !important;
+        font-size: 0.75rem !important;
+        font-weight: 700 !important;
+        padding-left: 0.875rem !important;
+        padding-right: 0.875rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable.ck-focused {
+        border-color: #FF5C1A !important;
+        box-shadow: 0 0 0 1px #FF5C1A !important;
+    }
+    .dark .ck.ck-toolbar {
+        background-color: #0D1018 !important;
+        border-color: #27272a !important;
+        border-top-left-radius: 1rem !important;
+        border-top-right-radius: 1rem !important;
+    }
+    .dark .ck.ck-toolbar .ck-button {
+        color: #a1a1aa !important;
+        cursor: pointer;
+    }
+    .dark .ck.ck-toolbar .ck-button:hover,
+    .dark .ck.ck-toolbar .ck-button.ck-on {
+        background-color: #181d2c !important;
+        color: #FF5C1A !important;
+    }
+    .dark .ck.ck-dropdown__panel {
+        background-color: #0D1018 !important;
+        border-color: #27272a !important;
+    }
+    .dark .ck.ck-list {
+        background-color: #0D1018 !important;
+    }
+    .dark .ck.ck-list__item > .ck-button {
+        color: #f4f4f5 !important;
+    }
+    .dark .ck.ck-list__item > .ck-button:hover {
+        background-color: #111520 !important;
+        color: #FF5C1A !important;
+    }
+    .dark .ck.ck-toolbar__separator {
+        background-color: #27272a !important;
+    }
+    
+    /* Rich text note content renderer style inside cards */
+    .rich-note-content p {
+        margin-bottom: 0.5rem;
+    }
+    .rich-note-content p:last-child {
+        margin-bottom: 0;
+    }
+    .rich-note-content ul {
+        list-style-type: disc !important;
+        padding-left: 1.25rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .rich-note-content ol {
+        list-style-type: decimal !important;
+        padding-left: 1.25rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .rich-note-content strong {
+        font-weight: 700 !important;
+    }
+    .rich-note-content em {
+        font-style: italic !important;
+    }
+    .rich-note-content blockquote {
+        border-left: 3px solid #FF5C1A !important;
+        padding-left: 0.75rem !important;
+        color: #a1a1aa !important;
+        font-style: italic !important;
+        margin-bottom: 0.5rem !important;
+    }
+</style>
