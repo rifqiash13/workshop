@@ -16,7 +16,7 @@ class UserController extends DashboardController
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => $this->getPageMeta(),
             'statCards'     => [],
-            'users'         => User::all(),
+            'users'         => User::where('role', '!=', 'user')->get(),
         ]);
     }
 

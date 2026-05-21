@@ -70,8 +70,23 @@
 
 
     </style>
+    <script>
+        // Global escape key listener — closes both legacy hidden-class modals AND Alpine x-show modals
+        window.addEventListener('keydown', function(e) {
+            if (e.key !== 'Escape') return;
+
+            // Legacy id-based modals
+            ['cancelModal','checklistModal','paymentModal','receiptModal','walkInModal','qrisModal'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el && !el.classList.contains('hidden')) el.classList.add('hidden');
+            });
+
+            // Alpine-powered POS modals (dispatch to x-on:keydown.escape.window)
+            // Alpine handles this natively via x-on:keydown.escape.window on each modal div
+        });
+    </script>
 </head>
-<body class="overflow-hidden text-[#F0F2F7]" style="background-color: #080A0F; height: 100vh; height: 100dvh;" x-data="{ mobileOpen: false }">
+<body class="overflow-hidden text-[#F0F2F7]" style="background-color: #080A0F; height: 100vh; height: 100dvh;" x-data="{ mobileOpen: false, sidebarCollapsed: localStorage.getItem('sidebarCollapsed') === 'true' }" x-init="$watch('sidebarCollapsed', val => localStorage.setItem('sidebarCollapsed', val))">
 <div class="flex overflow-hidden" style="height: 100vh; height: 100dvh;">
 
     {{-- Mobile overlay --}}

@@ -72,11 +72,11 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
             }
         }
     }"
-    class="fixed inset-y-0 left-0 z-40 flex w-[260px] shrink-0 flex-col border-r border-[rgba(255,255,255,0.07)] bg-[#0D1018] text-[#F0F2F7] transition-transform lg:sticky lg:top-0 lg:h-[100dvh] lg:translate-x-0"
-    :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+    class="fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col border-r border-[rgba(255,255,255,0.07)] bg-[#0D1018] text-[#F0F2F7] transition-all duration-300 lg:sticky lg:top-0 lg:h-[100dvh] lg:translate-x-0"
+    :class="[mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0', sidebarCollapsed ? 'w-[84px]' : 'w-[260px]']"
 >
     {{-- Header --}}
-    <div class="flex h-20 items-center justify-between border-b border-[rgba(255,255,255,0.07)] px-6">
+    <div class="flex h-20 items-center border-b border-[rgba(255,255,255,0.07)] transition-all" :class="sidebarCollapsed ? 'justify-center px-0' : 'justify-between px-6'">
         <div class="flex items-center gap-3">
             @php
                 $workshopName = \App\Models\Setting::get('workshop_name', 'Ari Motor');
@@ -92,7 +92,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                     {!! $svgWrench !!}
                 </div>
             @endif
-            <div>
+            <div x-show="!sidebarCollapsed" class="overflow-hidden transition-all whitespace-nowrap">
                 <div class="font-syne text-lg font-bold tracking-tight text-[#F0F2F7] leading-tight">
                     {{ $firstName }}<span class="text-[#FF5C1A]">{{ $restName }}</span>
                 </div>
@@ -110,9 +110,9 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
     </div>
 
     {{-- System Status (Like the landing page badge) --}}
-    <div class="mx-6 mt-4 flex items-center gap-2 rounded-xl border border-[rgba(74,222,128,0.15)] bg-[rgba(74,222,128,0.06)] px-3 py-2 text-xs font-semibold text-[#4ade80]">
+    <div class="mt-4 flex items-center rounded-xl border border-[rgba(74,222,128,0.15)] bg-[rgba(74,222,128,0.06)] px-3 py-2 text-xs font-semibold text-[#4ade80] transition-all" :class="sidebarCollapsed ? 'justify-center mx-3 px-0 gap-0' : 'gap-2 mx-6'">
         <span class="flex h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#4ade80]"></span>
-        Sistem Aktif
+        <span x-show="!sidebarCollapsed" class="whitespace-nowrap">Sistem Aktif</span>
     </div>
 
     {{-- Scrollable Nav --}}
@@ -120,7 +120,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
         <div class="space-y-6 px-4 pb-4 pt-6">
             @foreach($menuConfig as $group)
                 <div>
-                    <div class="mb-3 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#7A8099]">
+                    <div class="mb-3 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#7A8099] whitespace-nowrap" x-show="!sidebarCollapsed">
                         {{ $group['title'] }}
                     </div>
                     <div class="space-y-1">
@@ -145,25 +145,28 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                             @endphp
                             <a
                                 href="{{ $href }}"
+                                title="{{ $item['label'] }}"
                                 @if(isset($item['url'])) target="_blank" @else wire:navigate @endif
-                                class="sidebar-link relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-semibold transition-all border {{ $isActive ? 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border-[rgba(255,92,26,0.25)] sidebar-active-link' : 'text-[#7A8099] border-transparent hover:bg-[rgba(255,92,26,0.1)] hover:text-[#F0F2F7]' }}"
-                                :class="{ 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border-[rgba(255,92,26,0.25)] sidebar-active-link': isRouteActive('{{ $href }}'), 'text-[#7A8099] border-transparent hover:bg-[rgba(255,92,26,0.1)] hover:text-[#F0F2F7]': !isRouteActive('{{ $href }}') }"
+                                class="sidebar-link relative flex items-center rounded-xl py-2.5 text-[14px] font-semibold transition-all border"
+                                :class="[
+                                    isRouteActive('{{ $href }}') ? 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border-[rgba(255,92,26,0.25)] sidebar-active-link' : 'text-[#7A8099] border-transparent hover:bg-[rgba(255,92,26,0.1)] hover:text-[#F0F2F7]',
+                                    sidebarCollapsed ? 'justify-center px-0 mx-2 gap-0' : 'gap-3 px-3'
+                                ]"
                             >
                                 <div 
                                     x-show="isRouteActive('{{ $href }}')" 
                                     class="absolute left-0 top-1/2 h-[60%] w-[3px] -translate-y-1/2 rounded-r bg-[#FF5C1A]"
-                                    @if(!$isActive) style="display: none;" @endif
                                 ></div>
                                 <span class="flex w-[18px] shrink-0 items-center justify-center">
                                     {!! iconSymbol($item['icon']) !!}
                                 </span>
-                                <span>{{ $item['label'] }}</span>
+                                <span x-show="!sidebarCollapsed" class="whitespace-nowrap">{{ $item['label'] }}</span>
                                 @if ($item['key'] === 'bookings' && ($role === 'admin' || (auth()->check() && auth()->user()->isAdmin())))
                                     @php
                                         $pendingCount = \App\Models\Booking::where('status', 'pending')->count();
                                     @endphp
                                     @if ($pendingCount > 0)
-                                        <span class="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#FF5C1A] px-1.5 text-[10px] font-bold text-white ring-1 ring-[rgba(255,92,26,0.2)]">
+                                        <span x-show="!sidebarCollapsed" class="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#FF5C1A] px-1.5 text-[10px] font-bold text-white ring-1 ring-[rgba(255,92,26,0.2)]">
                                             {{ $pendingCount }}
                                         </span>
                                     @endif
@@ -180,12 +183,14 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
     <div class="border-t border-[rgba(255,255,255,0.07)] p-4">
         <a
             href="{{ route('home') }}"
-            class="flex items-center gap-3 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] px-4 py-3 text-[13px] font-semibold text-[#7A8099] transition-colors hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A]"
+            title="Kembali ke Website"
+            class="flex items-center rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] py-3 text-[13px] font-semibold text-[#7A8099] transition-colors hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A]"
+            :class="sidebarCollapsed ? 'justify-center px-0 mx-2 gap-0' : 'gap-3 px-4 mx-0'"
         >
             <span class="flex w-[18px] shrink-0 items-center justify-center">
                 {!! $svgArrowLeft !!}
             </span>
-            <span>Kembali ke Website</span>
+            <span x-show="!sidebarCollapsed" class="whitespace-nowrap">Kembali ke Website</span>
         </a>
     </div>
 </aside>

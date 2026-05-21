@@ -53,6 +53,7 @@ class EnsureAdminRole
                 'admin.crm.customers' => 'crm-customers',
                 'admin.crm.broadcasts' => 'crm-broadcasts',
                 'admin.crm.feedback' => 'crm-feedback',
+                'admin.integrations' => 'crm-broadcasts',
                 'admin.finance.expenses' => 'finance-expenses',
                 'admin.finance.reports' => 'finance-reports',
                 'admin.owner-notes' => 'owner-notes',

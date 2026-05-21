@@ -1,15 +1,31 @@
 <div class="space-y-6" x-data="{ 
     openAddModal: false, 
     openEditModal: false,
+    openPreviewModal: false,
     editId: '',
     editTitle: '',
     editColor: 'zinc',
     editIsPinned: false,
+    editContent: '',
+    previewTitle: '',
+    previewContent: '',
+    previewColor: 'zinc',
+    previewIsPinned: false,
+    previewUpdatedAt: '',
+    colorMap: {
+        zinc: '#a1a1aa',
+        orange: '#f97316',
+        rose: '#f43f5e',
+        emerald: '#10b981',
+        sky: '#0ea5e9',
+        violet: '#8b5cf6'
+    },
     setEditNote(note) {
         this.editId = note.id;
         this.editTitle = note.title;
         this.editColor = note.color;
         this.editIsPinned = note.is_pinned;
+        this.editContent = note.content;
         this.openEditModal = true;
         
         // Populate CKEditor data dynamically
@@ -18,8 +34,16 @@
                 window.editEditorInstance.setData(note.content);
             }
         });
+    },
+    setPreviewNote(note) {
+        this.previewTitle = note.title;
+        this.previewContent = note.content;
+        this.previewColor = note.color;
+        this.previewIsPinned = note.is_pinned;
+        this.previewUpdatedAt = note.updated_at;
+        this.openPreviewModal = true;
     }
-}">
+}" @keydown.escape.window="openAddModal = false; openEditModal = false; openPreviewModal = false">
 
     {{-- Header & Action Controls --}}
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -90,12 +114,19 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($pinnedNotes as $note)
                     <div class="rounded-3xl border p-5 flex flex-col justify-between group transition-all duration-300 hover:scale-[1.01] hover:shadow-lg {{ $cardColorClasses[$note->color] }}">
-                        <div class="space-y-3.5">
+                        <div class="space-y-3.5 cursor-pointer" @click="setPreviewNote({
+                            id: '{{ $note->id }}',
+                            title: @js($note->title),
+                            content: @js($note->content),
+                            color: '{{ $note->color }}',
+                            is_pinned: {{ $note->is_pinned ? 'true' : 'false' }},
+                            updated_at: '{{ $note->updated_at->diffForHumans() }}'
+                        })">
                             <div class="flex items-start justify-between gap-3">
                                 <h4 class="font-extrabold text-sm md:text-base leading-snug tracking-tight">
                                     {{ $note->title }}
                                 </h4>
-                                <div class="flex items-center gap-1.5 shrink-0">
+                                <div class="flex items-center gap-1.5 shrink-0" @click.stop="">
                                     <form method="POST" action="{{ route('admin.owner-notes.toggle-pin', $note->id) }}">
                                         @csrf
                                         <button type="submit" class="p-1.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-[#FF5C1A] transition-all" title="Lepas Sematan">
@@ -115,6 +146,16 @@
                                 {{ $note->updated_at->diffForHumans() }}
                             </span>
                             <div class="flex items-center gap-1">
+                                <button @click="setPreviewNote({
+                                    id: '{{ $note->id }}',
+                                    title: @js($note->title),
+                                    content: @js($note->content),
+                                    color: '{{ $note->color }}',
+                                    is_pinned: {{ $note->is_pinned ? 'true' : 'false' }},
+                                    updated_at: '{{ $note->updated_at->diffForHumans() }}'
+                                })" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 opacity-60 hover:opacity-100 transition-all text-current" title="Pratinjau">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                </button>
                                 <button @click="setEditNote({
                                     id: '{{ $note->id }}',
                                     title: @js($note->title),
@@ -159,16 +200,23 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($unpinnedNotes as $note)
                     <div class="rounded-3xl border p-5 flex flex-col justify-between group transition-all duration-300 hover:scale-[1.01] hover:shadow-lg {{ $cardColorClasses[$note->color] }}">
-                        <div class="space-y-3.5">
+                        <div class="space-y-3.5 cursor-pointer" @click="setPreviewNote({
+                            id: '{{ $note->id }}',
+                            title: @js($note->title),
+                            content: @js($note->content),
+                            color: '{{ $note->color }}',
+                            is_pinned: {{ $note->is_pinned ? 'true' : 'false' }},
+                            updated_at: '{{ $note->updated_at->diffForHumans() }}'
+                        })">
                             <div class="flex items-start justify-between gap-3">
                                 <h4 class="font-extrabold text-sm md:text-base leading-snug tracking-tight">
                                     {{ $note->title }}
                                 </h4>
-                                <div class="flex items-center gap-1.5 shrink-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200">
+                                <div class="flex items-center gap-1.5 shrink-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200" @click.stop="">
                                     <form method="POST" action="{{ route('admin.owner-notes.toggle-pin', $note->id) }}">
                                         @csrf
                                         <button type="submit" class="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-zinc-400 dark:text-zinc-550 hover:text-zinc-700 dark:hover:text-zinc-200 transition-all" title="Sematkan di Atas">
-                                            <svg class="h-4 w-4 fill-none stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                                            <svg class="h-4 w-4 fill-none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                                         </button>
                                     </form>
                                 </div>
@@ -184,6 +232,16 @@
                                 {{ $note->updated_at->diffForHumans() }}
                             </span>
                             <div class="flex items-center gap-1">
+                                <button @click="setPreviewNote({
+                                    id: '{{ $note->id }}',
+                                    title: @js($note->title),
+                                    content: @js($note->content),
+                                    color: '{{ $note->color }}',
+                                    is_pinned: {{ $note->is_pinned ? 'true' : 'false' }},
+                                    updated_at: '{{ $note->updated_at->diffForHumans() }}'
+                                })" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 opacity-60 hover:opacity-100 transition-all text-current" title="Pratinjau">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                </button>
                                 <button @click="setEditNote({
                                     id: '{{ $note->id }}',
                                     title: @js($note->title),
@@ -314,7 +372,7 @@
                     {{-- Content --}}
                     <div>
                         <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Konten / Isi Catatan</label>
-                        <textarea id="edit-note-editor" name="content" rows="6" placeholder="Tuliskan isi memo, to-do list, ide strategi, dll..." class="w-full rounded-2xl border-zinc-800 bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
+                        <textarea id="edit-note-editor" name="content" rows="6" x-model="editContent" placeholder="Tuliskan isi memo, to-do list, ide strategi, dll..." class="w-full rounded-2xl border-zinc-800 bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
                     </div>
 
                     {{-- Pinned Switch --}}
@@ -335,6 +393,41 @@
                         <button type="submit" class="px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_12px_rgba(255,92,26,0.2)]">Perbarui Catatan</button>
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    {{-- PREVIEW NOTE MODAL --}}
+    <div x-show="openPreviewModal" class="fixed inset-0 z-50 overflow-y-auto" style="display: none;" x-transition>
+        <div class="flex min-h-screen items-center justify-center p-4 text-center">
+            <div class="fixed inset-0 bg-zinc-950/60 backdrop-blur-sm transition-opacity" @click="openPreviewModal = false"></div>
+
+            <div class="relative w-full max-w-lg transform overflow-hidden rounded-[28px] border border-zinc-850 bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
+                <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: colorMap[previewColor] || '#a1a1aa' }"></span>
+                        <h3 class="text-base font-black text-white" x-text="previewTitle">Pratinjau Catatan</h3>
+                    </div>
+                    <button @click="openPreviewModal = false" class="text-zinc-400 hover:text-zinc-300 p-1 bg-zinc-850 hover:bg-zinc-800 rounded-full transition-colors">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <div class="mt-4 space-y-4">
+                    <div class="p-5 rounded-2xl bg-[#111520] border border-zinc-800/80 text-sm text-zinc-300 overflow-y-auto max-h-[60vh] leading-relaxed rich-note-content" x-html="previewContent"></div>
+                    
+                    <div class="flex items-center justify-between text-[11px] text-zinc-550 font-bold px-1">
+                        <span x-text="`Waktu: ${previewUpdatedAt}`"></span>
+                        <span x-show="previewIsPinned" class="text-[#FF5C1A] flex items-center gap-1">
+                            <svg class="h-3 w-3 fill-current" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg>
+                            Tersemat
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-end">
+                    <button type="button" @click="openPreviewModal = false" class="px-5 py-2.5 bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_12px_rgba(255,92,26,0.2)]">Tutup</button>
+                </div>
             </div>
         </div>
     </div>

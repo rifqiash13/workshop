@@ -15,6 +15,11 @@ class Turnstile implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
+        // Bypass Turnstile validation in local or testing environments to prevent local verification issues
+        if (app()->environment('local', 'testing')) {
+            return;
+        }
+
         $secret = config('services.turnstile.secret_key');
 
         if (empty($value)) {
@@ -22,14 +27,21 @@ class Turnstile implements ValidationRule
             return;
         }
 
-        $response = Http::asForm()->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
-            'secret' => $secret,
-            'response' => $value,
-            'remoteip' => request()->ip(),
-        ]);
+        try {
+            $response = Http::asForm()
+                ->timeout(5)
+                ->withoutVerifying() // Menghindari masalah sertifikat SSL lokal
+                ->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                    'secret' => $secret,
+                    'response' => $value,
+                    'remoteip' => request()->ip(),
+                ]);
 
-        if (!$response->successful() || !$response->json('success')) {
-            $fail('Verifikasi keamanan gagal. Silakan coba lagi.');
+            if (!$response->successful() || !$response->json('success')) {
+                $fail('Verifikasi keamanan gagal. Silakan coba lagi.');
+            }
+        } catch (\Exception $e) {
+            $fail('Gagal melakukan verifikasi keamanan. Silakan coba beberapa saat lagi.');
         }
     }
 }

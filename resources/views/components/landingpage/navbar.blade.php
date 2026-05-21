@@ -33,7 +33,7 @@
                         {{-- Avatar --}}
                         @if(auth()->user()->avatar_url)
                             <div class="relative flex" style="width: 32px; height: 32px; flex-shrink: 0; position: relative;">
-                                <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="shadow-sm border border-[rgba(255,255,255,0.07)]" style="width: 32px; height: 32px; min-width: 32px; min-height: 32px; flex-shrink: 0; object-fit: cover; border-radius: 8px; display: block;">
+                                <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="shadow-sm border border-[rgba(255,255,255,0.07)]" style="width: 32px; height: 32px; min-width: 32px; min-height: 32px; flex-shrink: 0; object-fit: cover; border-radius: 8px; display: block;">
                                 <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2" style="ring-color: #0a0c10; width: 10px; height: 10px; border-radius: 50%; background-color: #10b981; position: absolute; bottom: -2px; right: -2px; border: 2px solid #0a0c10;"></span>
                             </div>
                         @else
@@ -74,7 +74,7 @@
                         {{-- User identity header --}}
                         <div class="border-b border-[rgba(255,255,255,0.07)] px-5 py-5 bg-[#111520] flex items-center gap-4" style="border-bottom: 1px solid rgba(255,255,255,0.07); padding: 20px; background-color: #111520; display: flex; align-items: center; gap: 16px;">
                             @if(auth()->user()->avatar_url)
-                                <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]" style="width: 48px; height: 48px; min-width: 48px; min-height: 48px; flex-shrink: 0; object-fit: cover; border-radius: 12px; display: block;">
+                                <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]" style="width: 48px; height: 48px; min-width: 48px; min-height: 48px; flex-shrink: 0; object-fit: cover; border-radius: 12px; display: block;">
                             @else
                                 <div class="flex shrink-0 items-center justify-center text-[16px] font-bold text-white shadow-[0_2px_8px_rgba(255,92,26,0.3)]" style="background: linear-gradient(to bottom right, #FF5C1A, #FF7A3D); width: 48px; height: 48px; min-width: 48px; min-height: 48px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
                                     {{ auth()->user()->initials() ?? '?' }}

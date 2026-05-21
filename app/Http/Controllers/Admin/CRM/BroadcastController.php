@@ -71,27 +71,28 @@ class BroadcastController extends DashboardController
             'target_type' => 'required|in:all,active_customers,inactive_customers',
         ]);
 
-        // Calculate sent count based on target type
-        $sentCount = 0;
-        if ($validated['target_type'] === 'all') {
-            $sentCount = User::where('role', 'user')->count();
-        } elseif ($validated['target_type'] === 'active_customers') {
-            $sentCount = User::where('role', 'user')
-                ->whereHas('bookings', function($q) {
-                    $q->where('status', 'completed')
-                      ->where('completed_at', '>=', Carbon::now()->subDays(60));
-                })->count();
+        // Calculate and fetch target users based on target type
+        $query = User::where('role', 'user');
+        
+        if ($validated['target_type'] === 'active_customers') {
+            $query->whereHas('bookings', function($q) {
+                $q->where('status', 'completed')
+                  ->where('completed_at', '>=', Carbon::now()->subDays(60));
+            });
         } elseif ($validated['target_type'] === 'inactive_customers') {
-            $sentCount = User::where('role', 'user')
-                ->where(function($query) {
-                    $query->whereDoesntHave('bookings')
-                          ->orWhereHas('bookings', function($q) {
-                              $q->where('status', 'completed')
-                                ->where('completed_at', '<', Carbon::now()->subDays(60));
-                          });
-                })->count();
+            $query->where(function($query) {
+                $query->whereDoesntHave('bookings')
+                      ->orWhereHas('bookings', function($q) {
+                          $q->where('status', 'completed')
+                            ->where('completed_at', '<', Carbon::now()->subDays(60));
+                      });
+            });
         }
 
+        $users = $query->get();
+        $sentCount = $users->count();
+
+        // Create broadcast campaign record
         CrmBroadcast::create([
             'title'       => $validated['title'],
             'message'     => $validated['message'],
@@ -100,6 +101,147 @@ class BroadcastController extends DashboardController
             'sent_count'  => $sentCount,
         ]);
 
+        // Dispatch actual broadcast via configured Email and WhatsApp integrations
+        $this->dispatchBroadcast($users, $validated['title'], $validated['message']);
+
         return redirect()->route('admin.crm.broadcasts.index')->with('success', "Kampanye promo '{$validated['title']}' berhasil disiarkan ke {$sentCount} pelanggan.");
+    }
+
+    /**
+     * Dispatch broadcast messages to targeted users via Email (SMTP) and/or WhatsApp Gateway.
+     */
+    private function dispatchBroadcast($users, $title, $messageContent)
+    {
+        // ── 1. Configure and send via SMTP Email if configured ──
+        $smtpHost = \App\Models\Setting::get('smtp_host');
+        $smtpPort = \App\Models\Setting::get('smtp_port', '587');
+        $smtpUsername = \App\Models\Setting::get('smtp_username');
+        $smtpPassword = \App\Models\Setting::get('smtp_password');
+        $smtpEncryption = \App\Models\Setting::get('smtp_encryption', 'tls');
+        $smtpFromAddress = \App\Models\Setting::get('smtp_from_address');
+        $smtpFromName = \App\Models\Setting::get('smtp_from_name', 'AriMotor');
+
+        $emailEnabled = $smtpHost && $smtpUsername && $smtpPassword && $smtpFromAddress;
+
+        if ($emailEnabled) {
+            try {
+                // Backup current mail configuration
+                $backupConfig = config('mail.mailers.smtp');
+                $backupFrom = config('mail.from');
+
+                // Dynamically apply settings to current request
+                config([
+                    'mail.default' => 'smtp',
+                    'mail.mailers.smtp.host' => $smtpHost,
+                    'mail.mailers.smtp.port' => (int)$smtpPort,
+                    'mail.mailers.smtp.encryption' => $smtpEncryption === 'none' ? null : $smtpEncryption,
+                    'mail.mailers.smtp.username' => $smtpUsername,
+                    'mail.mailers.smtp.password' => $smtpPassword,
+                    'mail.from.address' => $smtpFromAddress,
+                    'mail.from.name' => $smtpFromName,
+                ]);
+
+                // Re-resolve the mail manager to apply config changes
+                app()->singleton('mail.manager', function ($app) {
+                    return new \Illuminate\Mail\MailManager($app);
+                });
+                \Illuminate\Support\Facades\Mail::clearResolvedInstances();
+
+                // Send email to all target users
+                foreach ($users as $user) {
+                    if (!empty($user->email)) {
+                        try {
+                            \Illuminate\Support\Facades\Mail::raw($messageContent, function ($message) use ($user, $smtpFromAddress, $smtpFromName, $title) {
+                                $message->to($user->email)
+                                        ->from($smtpFromAddress, $smtpFromName)
+                                        ->subject($title);
+                            });
+                        } catch (\Exception $e) {
+                            \Illuminate\Support\Facades\Log::error("Broadcast Email Error for {$user->email}: " . $e->getMessage());
+                        }
+                    }
+                }
+
+                // Restore original configuration
+                config([
+                    'mail.mailers.smtp' => $backupConfig,
+                    'mail.from' => $backupFrom,
+                ]);
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::error("Broadcast Email Setup Error: " . $e->getMessage());
+            }
+        }
+
+        // ── 2. Send via WhatsApp Gateway if configured ──
+        $waProvider = \App\Models\Setting::get('wa_provider', 'fonnte');
+        $waApiUrl = \App\Models\Setting::get('wa_api_url');
+        $waApiToken = \App\Models\Setting::get('wa_api_token');
+        $waSenderPhone = \App\Models\Setting::get('wa_sender_phone');
+
+        $whatsappEnabled = !empty($waApiToken);
+
+        if ($whatsappEnabled) {
+            foreach ($users as $user) {
+                $phone = $user->phone ?? null;
+                if (!empty($phone)) {
+                    try {
+                        switch ($waProvider) {
+                            case 'fonnte':
+                                $url = $waApiUrl ?: 'https://api.fonnte.com/send';
+                                \Illuminate\Support\Facades\Http::withHeaders([
+                                    'Authorization' => $waApiToken,
+                                ])->post($url, [
+                                    'target' => $phone,
+                                    'message' => $messageContent,
+                                ]);
+                                break;
+
+                            case 'wablas':
+                                $url = $waApiUrl ?: 'https://api.wablas.com/api/send-message';
+                                \Illuminate\Support\Facades\Http::withHeaders([
+                                    'Authorization' => $waApiToken,
+                                ])->post($url, [
+                                    'phone' => $phone,
+                                    'message' => $messageContent,
+                                ]);
+                                break;
+
+                            case 'starsender':
+                                $url = $waApiUrl ?: 'https://api.starsender.online/api/send';
+                                \Illuminate\Support\Facades\Http::withHeaders([
+                                    'Authorization' => 'Bearer ' . $waApiToken,
+                                ])->post($url, [
+                                    'to' => $phone,
+                                    'message' => $messageContent,
+                                ]);
+                                break;
+
+                            case 'ruangwa':
+                                $url = $waApiUrl ?: 'https://ruangwa.com/api/send';
+                                \Illuminate\Support\Facades\Http::post($url, [
+                                    'token' => $waApiToken,
+                                    'number' => $phone,
+                                    'message' => $messageContent,
+                                ]);
+                                break;
+
+                            case 'custom':
+                                if ($waApiUrl) {
+                                    \Illuminate\Support\Facades\Http::withHeaders([
+                                        'Authorization' => 'Bearer ' . $waApiToken,
+                                    ])->post($waApiUrl, [
+                                        'to' => $phone,
+                                        'message' => $messageContent,
+                                        'sender' => $waSenderPhone
+                                    ]);
+                                }
+                                break;
+                        }
+                    } catch (\Exception $e) {
+                        \Illuminate\Support\Facades\Log::error("Broadcast WhatsApp Error for {$phone}: " . $e->getMessage());
+                    }
+                }
+            }
+        }
     }
 }

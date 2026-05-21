@@ -22,7 +22,7 @@ class ContactController extends Controller
                 'name'    => 'required|string|max:255',
                 'contact' => 'required|string|max:255',
                 'message' => 'required|string',
-                'cf-turnstile-response' => ['required', new Turnstile],
+                'cf-turnstile-response' => app()->environment('local', 'testing') ? ['nullable'] : ['required', new Turnstile],
             ], [
                 'cf-turnstile-response.required' => 'Verifikasi keamanan (Turnstile) diperlukan.',
             ]);

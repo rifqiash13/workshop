@@ -22,7 +22,7 @@
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-3">
                                     @if($c->avatar_url)
-                                        <img src="{{ $c->avatar_url }}" alt="{{ $c->name }}" class="h-10 w-10 shrink-0 rounded-2xl object-cover border border-zinc-100 dark:border-white/5 shadow-sm">
+                                        <img src="{{ $c->avatar_url }}" alt="{{ $c->name }}" referrerpolicy="no-referrer" class="h-10 w-10 shrink-0 rounded-2xl object-cover border border-zinc-100 dark:border-white/5 shadow-sm">
                                     @else
                                         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-xs font-bold text-white shadow-sm">
                                             {{ $c->initials() }}
@@ -81,7 +81,7 @@
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
                             @if($c->avatar_url)
-                                <img src="{{ $c->avatar_url }}" alt="{{ $c->name }}" class="h-10 w-10 shrink-0 rounded-xl object-cover border border-zinc-100 dark:border-white/5 shadow-sm">
+                                <img src="{{ $c->avatar_url }}" alt="{{ $c->name }}" referrerpolicy="no-referrer" class="h-10 w-10 shrink-0 rounded-xl object-cover border border-zinc-100 dark:border-white/5 shadow-sm">
                             @else
                                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-xs font-black text-white shadow-sm">
                                     {{ $c->initials() }}

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\BookingChecklistController;
 use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,7 @@ Route::post('/bookings/{booking}/complete',        [BookingController::class, 'c
 Route::post('/bookings/{booking}/cancel',          [BookingController::class, 'cancel'])->name('bookings.cancel');
 Route::post('/bookings/{booking}/messages',        [BookingController::class, 'sendMessage'])->name('bookings.send_message');
 Route::get('/bookings/{booking}/messages',         [BookingController::class, 'getMessages'])->name('bookings.get_messages');
+Route::post('/bookings/{booking}/checklist',        [BookingChecklistController::class, 'storeOrUpdate'])->name('bookings.checklist.store');
 
 // Notifications
 Route::post('/notifications/mark-booking-read/{id}',      [DashboardController::class, 'markBookingRead'])->name('notifications.mark_booking_read');

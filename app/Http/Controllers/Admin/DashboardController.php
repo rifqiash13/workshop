@@ -48,15 +48,38 @@ class DashboardController extends Controller
                 'title' => 'Overview',
                 'items' => [
                     ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'home'],
-                    ['key' => 'owner-notes', 'label' => 'Catatan Owner', 'icon' => 'book-open', 'route' => 'admin.owner-notes.index'],
                 ],
             ],
             [
                 'title' => 'Transaksi',
                 'items' => [
                     ['key' => 'bookings',  'label' => 'Booking',       'icon' => 'calendar'],
+                    ['key' => 'pos',       'label' => 'Kasir POS',     'icon' => 'shopping-cart', 'route' => 'admin.pos.index'],
                     ['key' => 'messages',  'label' => 'Pesan Masuk',    'icon' => 'mail'],
                     ['key' => 'rewards',   'label' => 'Klaim Reward',   'icon' => 'gift', 'route' => 'admin.rewards'],
+                ],
+            ],
+            [
+                'title' => 'CRM',
+                'items' => [
+                    ['key' => 'crm-customers',  'label' => 'Pelanggan & Motor', 'icon' => 'users',          'route' => 'admin.crm.customers.index'],
+                    ['key' => 'crm-broadcasts', 'label' => 'Promo & Broadcast', 'icon' => 'mail',           'route' => 'admin.crm.broadcasts.index'],
+                    ['key' => 'crm-feedback',   'label' => 'Ulasan & Keluhan',  'icon' => 'message-square', 'route' => 'admin.crm.feedback.index'],
+                    ['key' => 'integrations',   'label' => 'Integrasi Pengiriman', 'icon' => 'share',       'route' => 'admin.integrations.index'],
+                ],
+            ],
+            [
+                'title' => 'HRM & Penggajian',
+                'items' => [
+                    ['key' => 'hrm-mechanics',  'label' => 'Daftar Montir',  'icon' => 'user-cog',    'route' => 'admin.hrm.mechanics.index'],
+                    ['key' => 'hrm-payroll',    'label' => 'Gaji & Komisi',     'icon' => 'dollar-sign',    'route' => 'admin.hrm.payroll.index'],
+                ],
+            ],
+            [
+                'title' => 'Keuangan',
+                'items' => [
+                    ['key' => 'finance-expenses', 'label' => 'Biaya Operasional', 'icon' => 'credit-card', 'route' => 'admin.finance.expenses.index'],
+                    ['key' => 'finance-reports',  'label' => 'Laba Rugi & Analisis', 'icon' => 'chart-bar',  'route' => 'admin.finance.reports.index'],
                 ],
             ],
             [
@@ -74,32 +97,11 @@ class DashboardController extends Controller
             [
                 'title' => 'Manajemen',
                 'items' => [
+                    ['key' => 'owner-notes', 'label' => 'Catatan Owner', 'icon' => 'book-open', 'route' => 'admin.owner-notes.index'],
                     ['key' => 'users',      'label' => 'Pengguna',       'icon' => 'users',     'route' => 'admin.users.index'],
                     ['key' => 'permissions', 'label' => 'Hak Akses',     'icon' => 'lock',      'route' => 'admin.permissions.index'],
                     ['key' => 'workshop',   'label' => 'Profil Bengkel', 'icon' => 'building',  'route' => 'admin.workshop.index'],
                     ['key' => 'settings',   'label' => 'Pengaturan',     'icon' => 'user',      'route' => 'admin.settings.index'],
-                ],
-            ],
-            [
-                'title' => 'CRM',
-                'items' => [
-                    ['key' => 'crm-customers',  'label' => 'Pelanggan & Motor', 'icon' => 'users',          'route' => 'admin.crm.customers.index'],
-                    ['key' => 'crm-broadcasts', 'label' => 'Promo & Broadcast', 'icon' => 'mail',           'route' => 'admin.crm.broadcasts.index'],
-                    ['key' => 'crm-feedback',   'label' => 'Ulasan & Keluhan',  'icon' => 'message-square', 'route' => 'admin.crm.feedback.index'],
-                ],
-            ],
-            [
-                'title' => 'HRM & Penggajian',
-                'items' => [
-                    ['key' => 'hrm-mechanics',  'label' => 'Daftar Montir',  'icon' => 'user-cog',    'route' => 'admin.hrm.mechanics.index'],
-                    ['key' => 'hrm-payroll',    'label' => 'Gaji & Komisi',     'icon' => 'dollar-sign',    'route' => 'admin.hrm.payroll.index'],
-                ],
-            ],
-            [
-                'title' => 'Keuangan',
-                'items' => [
-                    ['key' => 'finance-expenses', 'label' => 'Biaya Operasional', 'icon' => 'credit-card', 'route' => 'admin.finance.expenses.index'],
-                    ['key' => 'finance-reports',  'label' => 'Laba Rugi & Analisis', 'icon' => 'chart-bar',  'route' => 'admin.finance.reports.index'],
                 ],
             ],
         ];
@@ -113,12 +115,15 @@ class DashboardController extends Controller
             $filteredItems = [];
             foreach ($group['items'] as $item) {
                 $permKey = $item['key'];
-                if ($permKey === 'rewards') {
+                if ($permKey === 'rewards' || $permKey === 'pos') {
                     $filteredItems[] = $item;
                     continue;
                 }
                 if (in_array($permKey, ['service-categories'])) {
                     $permKey = 'services';
+                }
+                if (in_array($permKey, ['integrations'])) {
+                    $permKey = 'crm-broadcasts';
                 }
                 if (in_array($permKey, ['vehicle-brands', 'vehicle-types', 'vehicle-models'])) {
                     $permKey = 'vehicles';
@@ -159,6 +164,7 @@ class DashboardController extends Controller
     {
         return [
             'dashboard'  => ['title' => 'Dashboard',       'desc' => 'Ringkasan operasional bengkel hari ini, performa booking, dan aktivitas terbaru.'],
+            'pos'        => ['title' => 'Kasir POS & Cetak Struk', 'desc' => 'Kasir modern dengan multi-metode pembayaran, kalkulasi real-time, cetak struk termal, dan transaksi Walk-In.'],
             'owner-notes' => ['title' => 'Catatan Internal Owner', 'desc' => 'Pencatatan ide, to-do list, catatan bisnis, dan strategi internal yang aman dan eksklusif untuk Anda.'],
             'bookings'   => ['title' => 'Booking',          'desc' => 'Kelola seluruh booking service, status pengerjaan, jadwal, dan detail pelanggan.'],
             'tracking'   => ['title' => 'Live Tracking',    'desc' => 'Pantau progres pengerjaan kendaraan secara real-time dan update status service.'],
@@ -184,6 +190,7 @@ class DashboardController extends Controller
             'crm-customers'  => ['title' => 'Pelanggan & Motor', 'desc' => 'Pantau daftar pelanggan terdaftar, riwayat booking, total transaksi belanja, dan riwayat kendaraan mereka.'],
             'crm-broadcasts' => ['title' => 'Promo & Broadcast', 'desc' => 'Buat, jadwalkan, dan kirim pesan promosi massal kepada pelanggan untuk meningkatkan repeat order.'],
             'crm-feedback'   => ['title' => 'Keluhan & Ulasan', 'desc' => 'Pantau ulasan kepuasan, rating layanan, serta tanggapi komplain langsung dari pelanggan.'],
+            'integrations'   => ['title' => 'Integrasi Pengiriman', 'desc' => 'Kelola konfigurasi gateway pengiriman email otomatis (SMTP) dan notifikasi WhatsApp.'],
             'hrm-mechanics'  => ['title' => 'Daftar Montir',   'desc' => 'Kelola daftar teknisi/montir bengkel, spesialisasi, dan penugasan kendaraan.'],
             'hrm-payroll'    => ['title' => 'Gaji & Komisi Mekanik', 'desc' => 'Hitung komisi servis mekanik secara otomatis berdasarkan performa penyelesaian booking dan kelola penggajian bulanan.'],
         ];

@@ -12,6 +12,7 @@ class Booking extends Model
     protected $fillable = [
         'booking_code',
         'user_id',
+        'customer_vehicle_id',
         'vehicle_type',
         'vehicle_brand',
         'vehicle_year',
@@ -37,6 +38,11 @@ class Booking extends Model
         'confirmed_at',
         'completed_at',
         'is_points_awarded',
+        'payment_method',
+        'payment_status',
+        'paid_amount',
+        'change_amount',
+        'payment_at',
     ];
 
     protected function casts(): array
@@ -54,6 +60,9 @@ class Booking extends Model
             'completed_at' => 'datetime',
             'damage_photos' => 'array',
             'is_points_awarded' => 'boolean',
+            'paid_amount' => 'decimal:2',
+            'change_amount' => 'decimal:2',
+            'payment_at' => 'datetime',
         ];
     }
 
@@ -82,6 +91,11 @@ class Booking extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function customerVehicle()
+    {
+        return $this->belongsTo(CustomerVehicle::class);
     }
 
     public function services()
@@ -179,5 +193,15 @@ class Booking extends Model
         $this->sparepart_total = $this->spareparts->sum('pivot.subtotal');
         $this->grand_total = $this->service_total + $this->sparepart_total + ($this->pickup_total_cost ?? 0);
         $this->save();
+    }
+
+    public function checklist()
+    {
+        return $this->hasOne(BookingChecklist::class);
+    }
+
+    public function isPaid(): bool
+    {
+        return $this->payment_status === 'paid';
     }
 }

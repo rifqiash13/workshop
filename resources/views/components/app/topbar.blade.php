@@ -41,7 +41,7 @@
                     class="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3 py-2 shadow-sm hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
                 >
                     @if(auth()->user()?->avatar_url)
-                        <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="h-10 w-10 shrink-0 rounded-2xl object-cover shadow-sm border border-zinc-200 dark:border-zinc-800">
+                        <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="h-10 w-10 shrink-0 rounded-2xl object-cover shadow-sm border border-zinc-200 dark:border-zinc-800">
                     @else
                         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-zinc-800 text-sm font-bold text-white dark:bg-[#0d1117]">{{ auth()->user()?->initials() ?? '??' }}</div>
                     @endif

@@ -80,6 +80,12 @@
                                             Lacak Status
                                             <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
                                         </a>
+                                        @if($booking->status === 'completed')
+                                            <a href="{{ route('bookings.invoice', $booking->booking_code) }}" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors bg-white/5 border border-white/10 px-2 py-1.5 rounded-lg">
+                                                Invoice Digital
+                                                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2m2 4h6a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2zm6-12V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4"/></svg>
+                                            </a>
+                                        @endif
                                         @if($booking->status === 'pending')
                                             <button type="button" @click="actionUrl = '{{ route('user.booking.cancel', $booking->id) }}'; showCancelModal = true" class="inline-flex items-center gap-1 text-xs font-bold text-red-500 hover:text-red-400 transition-colors bg-transparent border-none p-0 cursor-pointer">
                                                 Batalkan

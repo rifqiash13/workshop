@@ -34,6 +34,47 @@
           class="space-y-6">
         @csrf
 
+        @if(isset($myVehicles) && $myVehicles->isNotEmpty())
+        {{-- 1a. Pilih dari Garasi --}}
+        <div class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <h3 class="mb-3 flex items-center gap-2.5 sm:gap-3 text-base font-bold text-zinc-900 dark:text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                Pilih Dari Garasi Virtual
+            </h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <label class="relative flex cursor-pointer rounded-xl border p-4 transition"
+                       :class="selectedGarageVehicle === '' ? 'border-orange-500 bg-orange-50/50 ring-1 ring-orange-500 dark:bg-orange-500/10' : 'border-zinc-200 bg-zinc-50 hover:border-orange-500 hover:bg-orange-50/50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-orange-500/10'">
+                    <input type="radio" name="customer_vehicle_id" value="" x-model="selectedGarageVehicle" @change="fillVehicleData(null)" class="hidden">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-200 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-zinc-900 dark:text-white text-sm">Motor Baru</p>
+                            <p class="text-xs text-zinc-500 mt-0.5">Isi data manual</p>
+                        </div>
+                    </div>
+                </label>
+                @foreach($myVehicles as $v)
+                    <label class="relative flex cursor-pointer rounded-xl border p-4 transition"
+                           :class="selectedGarageVehicle == '{{ $v->id }}' ? 'border-orange-500 bg-orange-50/50 ring-1 ring-orange-500 dark:bg-orange-500/10' : 'border-zinc-200 bg-zinc-50 hover:border-orange-500 hover:bg-orange-50/50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-orange-500/10'">
+                        <input type="radio" name="customer_vehicle_id" value="{{ $v->id }}" x-model="selectedGarageVehicle" @change="fillVehicleData({{ $v->toJson() }})" class="hidden">
+                        <div class="flex items-center gap-3 w-full">
+                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-500 dark:bg-orange-500/20">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-bold text-zinc-900 dark:text-white text-sm truncate">{{ $v->brand }} {{ $v->model }}</p>
+                                <p class="text-xs text-zinc-500 mt-0.5 uppercase">{{ $v->license_plate }}</p>
+                            </div>
+                        </div>
+                    </label>
+                @endforeach
+            </div>
+        </div>
+        @endif
+
         {{-- 1. Vehicle Info --}}
         <div class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <h3 class="mb-4 sm:mb-5 flex items-center gap-2.5 sm:gap-3 text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
@@ -42,31 +83,31 @@
             </h3>
             
             <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
-                <div>
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Merek Motor *</label>
-                    <select name="vehicle_brand" x-model="selectedBrand" @change="selectedModel = ''" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
+                <div x-show="!selectedGarageVehicle">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Merek Motor <span x-show="!selectedGarageVehicle" class="text-red-500">*</span></label>
+                    <select name="vehicle_brand" x-model="selectedBrand" @change="selectedModel = ''" :required="!selectedGarageVehicle" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
                         <option value="">— Pilih Merek —</option>
                         @foreach($vehicleBrands as $brand)
                             <option value="{{ $brand->name }}">{{ $brand->name }}</option>
                         @endforeach
                     </select>
                 </div>
-                <div>
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Model Motor *</label>
-                    <select name="vehicle_type" x-model="selectedModel" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
+                <div x-show="!selectedGarageVehicle">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Model Motor <span x-show="!selectedGarageVehicle" class="text-red-500">*</span></label>
+                    <select name="vehicle_type" x-model="selectedModel" :required="!selectedGarageVehicle" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
                         <option value="">— Pilih Model —</option>
                         <template x-for="model in filteredModels" :key="model.id">
                             <option :value="model.name" x-text="model.name"></option>
                         </template>
                     </select>
                 </div>
-                <div>
+                <div x-show="!selectedGarageVehicle">
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Tahun Kendaraan</label>
-                    <input type="text" name="vehicle_year" value="{{ old('vehicle_year') }}" placeholder="Contoh: 2024" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
+                    <input type="text" name="vehicle_year" x-model="selectedYear" placeholder="Contoh: 2024" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
                 </div>
-                <div>
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Plat Nomor *</label>
-                    <input type="text" name="license_plate" value="{{ old('license_plate') }}" placeholder="B 1234 ABC" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white uppercase">
+                <div x-show="!selectedGarageVehicle">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Plat Nomor <span x-show="!selectedGarageVehicle" class="text-red-500">*</span></label>
+                    <input type="text" name="license_plate" x-model="selectedPlate" placeholder="B 1234 ABC" :required="!selectedGarageVehicle" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white uppercase">
                 </div>
                 <div class="md:col-span-2">
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Keluhan / Masalah *</label>
@@ -279,9 +320,28 @@
             userMarker: null,
             routeLine: null,
             
+            selectedGarageVehicle: '',
             selectedBrand: '{{ old('vehicle_brand') }}',
             selectedModel: '{{ old('vehicle_type') }}',
+            selectedYear: '{{ old('vehicle_year') }}',
+            selectedPlate: '{{ old('license_plate') }}',
             allModels: @json($vehicleModels->map(function($m) { return ['id' => $m->id, 'name' => $m->name, 'brand_name' => $m->brand->name ?? '']; })),
+            
+            fillVehicleData(vehicle) {
+                if (vehicle) {
+                    this.selectedBrand = vehicle.brand;
+                    setTimeout(() => {
+                        this.selectedModel = vehicle.model;
+                    }, 50);
+                    this.selectedYear = vehicle.year;
+                    this.selectedPlate = vehicle.license_plate;
+                } else {
+                    this.selectedBrand = '';
+                    this.selectedModel = '';
+                    this.selectedYear = '';
+                    this.selectedPlate = '';
+                }
+            },
 
             get filteredModels() {
                 if(!this.selectedBrand) return this.allModels;

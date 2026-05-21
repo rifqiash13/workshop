@@ -53,7 +53,7 @@ class OwnerNoteController extends DashboardController
 
         return view('components.dashboard.layouts.admin', [
             'current'       => 'owner-notes',
-            'currentView'   => 'dashboard.admin.pages.ownernotes.index',
+            'currentView'   => 'dashboard.admin.management.ownernotes.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => $this->getPageMeta(),
             'pinnedNotes'   => $pinnedNotes,

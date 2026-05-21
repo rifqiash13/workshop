@@ -10,7 +10,7 @@
                 <div class="p-5 sm:p-6 text-center">
                     <div class="relative inline-block mb-4">
                         @if(auth()->user()->avatar_url)
-                            <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border border-[rgba(255,255,255,0.07)] shadow-lg mx-auto">
+                            <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border border-[rgba(255,255,255,0.07)] shadow-lg mx-auto">
                             
                             <form method="POST" action="{{ route('admin.settings.avatar.delete') }}" class="absolute -bottom-2 -right-2">
                                 @csrf

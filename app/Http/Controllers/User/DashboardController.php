@@ -39,6 +39,12 @@ class DashboardController extends Controller
             }
         }
 
+        
+        $myVehicles = [];
+        if ($page === 'vehicles') {
+            $myVehicles = \App\Models\CustomerVehicle::where('user_id', Auth::id())->latest()->get();
+        }
+
         $redemptions = [];
         $catalogRewards = [];
         if ($page === 'rewards') {
@@ -51,6 +57,7 @@ class DashboardController extends Controller
 
         $viewMap = [
             'dashboard' => 'dashboard.user.menuutama.dashboard',
+            'vehicles'  => 'dashboard.user.aktivitassaya.garasi',
             'bookings'  => 'dashboard.user.aktivitassaya.bookingsaya',
             'messages'  => 'dashboard.user.aktivitassaya.pesansaya',
             'rewards'   => 'dashboard.user.aktivitassaya.poinreward',
@@ -66,6 +73,7 @@ class DashboardController extends Controller
             'pageMeta'      => $pageMeta,
             'myBookings'    => $myBookings,
             'activeBooking' => $activeBooking,
+            'myVehicles'    => $myVehicles,
             'redemptions'   => $redemptions,
             'catalogRewards'=> $catalogRewards,
         ]);
@@ -83,7 +91,8 @@ class DashboardController extends Controller
             [
                 'title' => 'Aktivitas Saya',
                 'items' => [
-                    ['key' => 'bookings', 'label' => 'Booking Saya', 'icon' => 'calendar'],
+                    ['key' => 'vehicles', 'label' => 'Garasi Virtual', 'icon' => 'archive'],
+                    ['key' => 'bookings', 'label' => 'Riwayat Servis', 'icon' => 'calendar'],
                     ['key' => 'messages', 'label' => 'Pesan Saya',   'icon' => 'mail'],
                     ['key' => 'rewards',  'label' => 'Poin Reward',  'icon' => 'gift'],
                 ],
@@ -101,7 +110,8 @@ class DashboardController extends Controller
     {
         return [
             'dashboard' => ['title' => 'Dashboard',    'desc' => 'Selamat datang kembali! Lihat ringkasan aktivitas dan booking Anda.'],
-            'bookings'  => ['title' => 'Booking Saya', 'desc' => 'Daftar seluruh booking service motor Anda, termasuk status dan histori.'],
+            'vehicles'  => ['title' => 'Garasi Virtual', 'desc' => 'Daftar kendaraan Anda yang terdaftar di bengkel kami. Tambah atau kelola kendaraan di sini.'],
+            'bookings'  => ['title' => 'Riwayat Servis', 'desc' => 'Daftar riwayat servis dan perbaikan kendaraan Anda.'],
             'messages'  => ['title' => 'Pesan Saya',   'desc' => 'Kelola pesan dan notifikasi yang berkaitan dengan akun Anda.'],
             'rewards'   => ['title' => 'Poin Reward',  'desc' => 'Tukarkan poin reward Anda dengan layanan service gratis atau ganti oli gratis.'],
             'settings'  => ['title' => 'Pengaturan',   'desc' => 'Kelola informasi pribadi, ubah foto profil, dan atur kata sandi akun Anda.'],

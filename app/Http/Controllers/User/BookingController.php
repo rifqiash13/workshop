@@ -24,6 +24,7 @@ class BookingController extends Controller
         $workshopLng     = Setting::get('workshop_longitude', '106.7450');
 
         $vehicleBrands = \App\Models\VehicleBrand::orderBy('name')->get();
+        $myVehicles = \App\Models\CustomerVehicle::where('user_id', Auth::id())->latest()->get();
         $vehicleTypes  = \App\Models\VehicleType::orderBy('name')->get();
         $vehicleModels = \App\Models\VehicleModel::orderBy('name')->get();
 
@@ -60,16 +61,18 @@ class BookingController extends Controller
             'vehicleModels'   => $vehicleModels,
             'featureServices' => $featureServices,
             'featurePickup'   => $featurePickup,
+            'myVehicles'      => $myVehicles,
         ]);
     }
 
     public function store(Request $request)
     {
         $rules = [
-            'vehicle_brand'       => 'required|string|max:255',
-            'vehicle_type'        => 'required|string|max:255',
+            'customer_vehicle_id' => 'nullable|exists:customer_vehicles,id',
+            'vehicle_brand'       => 'required_without:customer_vehicle_id|string|max:255|nullable',
+            'vehicle_type'        => 'required_without:customer_vehicle_id|string|max:255|nullable',
             'vehicle_year'        => 'nullable|string|max:10',
-            'license_plate'       => 'required|string|max:20',
+            'license_plate'       => 'required_without:customer_vehicle_id|string|max:20|nullable',
             'complaint'           => 'required|string',
             'booking_date'        => 'required|date|after_or_equal:today',
             'booking_time'        => 'required',
@@ -99,13 +102,33 @@ class BookingController extends Controller
         $multiplier      = $pickupType === 'antar_jemput' ? 2 : 1;
         $pickupTotalCost = $pickupDelivery ? ($pickupDistance * $pickupCostPerKm * $multiplier) : 0;
 
+
+        $customerVehicleId = $validated['customer_vehicle_id'] ?? null;
+        $vehicleBrand = $validated['vehicle_brand'] ?? null;
+        $vehicleType = $validated['vehicle_type'] ?? null;
+        $vehicleYear = $validated['vehicle_year'] ?? null;
+        $licensePlate = $validated['license_plate'] ?? null;
+
+        if ($customerVehicleId) {
+            $vehicle = \App\Models\CustomerVehicle::find($customerVehicleId);
+            if ($vehicle && $vehicle->user_id === Auth::id()) {
+                $vehicleBrand = $vehicle->brand;
+                $vehicleType = $vehicle->model;
+                $vehicleYear = $vehicle->year;
+                $licensePlate = $vehicle->license_plate;
+            } else {
+                $customerVehicleId = null;
+            }
+        }
+
         $booking = Booking::create([
             'booking_code'       => Booking::generateBookingCode(),
             'user_id'            => Auth::id(),
-            'vehicle_brand'      => $validated['vehicle_brand'],
-            'vehicle_type'       => $validated['vehicle_type'],
-            'vehicle_year'       => $validated['vehicle_year'],
-            'license_plate'      => $validated['license_plate'],
+            'customer_vehicle_id'=> $customerVehicleId,
+            'vehicle_brand'      => $vehicleBrand,
+            'vehicle_type'       => $vehicleType,
+            'vehicle_year'       => $vehicleYear,
+            'license_plate'      => $licensePlate,
             'complaint'          => $validated['complaint'],
             'booking_date'       => $validated['booking_date'],
             'booking_time'       => $validated['booking_time'],

@@ -21,7 +21,7 @@ class BookingTrackController extends Controller
         try {
             $request->validate([
                 'booking_code' => 'required|string',
-                'cf-turnstile-response' => ['required', new Turnstile],
+                'cf-turnstile-response' => app()->environment('local', 'testing') ? ['nullable'] : ['required', new Turnstile],
             ], [
                 'cf-turnstile-response.required' => 'Verifikasi keamanan (Turnstile) diperlukan.',
             ]);

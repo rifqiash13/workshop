@@ -59,6 +59,19 @@
                     <line x1="3" y1="18" x2="21" y2="18"/>
                 </svg>
             </button>
+            
+            {{-- Sidebar Toggle (desktop) --}}
+            <button
+                type="button"
+                class="hidden lg:inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] text-[#7A8099] hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A] transition-colors"
+                @click="sidebarCollapsed = !sidebarCollapsed"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6"  x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
 
             {{-- Search --}}
             <div class="relative hidden max-w-sm flex-1 sm:block">
@@ -107,8 +120,23 @@
                      style="display:none;"
                  >
                      <div class="border-b border-[rgba(255,255,255,0.07)] px-5 py-4 bg-[#111520] flex items-center justify-between">
-                         <div class="text-[14px] font-bold text-[#F0F2F7]">Notifikasi</div>
-                         <div id="notif-header-count" class="text-[11px] font-bold text-[#FF5C1A] bg-[rgba(255,92,26,0.12)] px-2 py-0.5 rounded-full" style="{{ $totalNotifCount == 0 ? 'display: none;' : '' }}">{{ $totalNotifCount }} Baru</div>
+                         <div class="flex items-center gap-2">
+                             <span class="text-[14px] font-bold text-[#F0F2F7]">Notifikasi</span>
+                             <span id="notif-header-count" class="text-[11px] font-bold text-[#FF5C1A] bg-[rgba(255,92,26,0.12)] px-2 py-0.5 rounded-full" style="{{ $totalNotifCount == 0 ? 'display: none;' : '' }}">{{ $totalNotifCount }} Baru</span>
+                         </div>
+                         <button
+                             id="notif-mark-all-btn"
+                             type="button"
+                             @click.stop.prevent="markAllAsRead($event, '{{ $isAdmin ? route('admin.notifications.mark_all_read') : route('user.notifications.mark_all_read') }}')"
+                             class="text-[11px] font-bold text-[#FF5C1A] hover:text-[#FF7A3D] transition-colors flex items-center gap-1 focus:outline-none bg-[rgba(255,92,26,0.08)] px-2.5 py-1 rounded-lg border border-[rgba(255,92,26,0.2)]"
+                             style="{{ $totalNotifCount == 0 ? 'display: none;' : '' }}"
+                         >
+                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="inline">
+                                 <polyline points="20 6 9 17 4 12"/>
+                                 <polyline points="12 17 21 8"/>
+                             </svg>
+                             Tandai Semua
+                         </button>
                      </div>
  
                      <div id="notif-items-container" class="max-h-80 overflow-y-auto custom-scrollbar">
@@ -300,7 +328,7 @@
                     class="flex items-center gap-3 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] px-3 py-2 hover:border-[rgba(255,92,26,0.25)] transition-colors"
                 >
                     @if(auth()->user()->avatar_url)
-                        <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="h-8 w-8 shrink-0 rounded-lg object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]">
+                        <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="h-8 w-8 shrink-0 rounded-lg object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]">
                     @else
                         <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-[13px] font-bold text-white shadow-[0_2px_8px_rgba(255,92,26,0.3)]">
                             {{ auth()->user()?->initials() ?? '?' }}
@@ -329,7 +357,7 @@
                 >
                     <div class="border-b border-[rgba(255,255,255,0.07)] px-5 py-4 bg-[#111520] flex items-center gap-4">
                         @if(auth()->user()->avatar_url)
-                            <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="h-10 w-10 shrink-0 rounded-xl object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]">
+                            <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="h-10 w-10 shrink-0 rounded-xl object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]">
                         @else
                             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-[15px] font-bold text-white shadow-[0_2px_8px_rgba(255,92,26,0.3)]">
                                 {{ auth()->user()?->initials() ?? '?' }}
@@ -433,6 +461,8 @@ function markAsRead(event, type, id, url) {
                     if (currentCount === 0) {
                         if (bellDot) bellDot.remove();
                         if (headerCount) headerCount.style.display = 'none';
+                        const markAllBtn = document.getElementById('notif-mark-all-btn');
+                        if (markAllBtn) markAllBtn.remove();
                         if (container) {
                             container.innerHTML = `
                                 <div class="px-5 py-6 text-center text-[13px] text-[#7A8099]">
@@ -463,6 +493,81 @@ function markAsRead(event, type, id, url) {
         element.style.paddingBottom = '';
         element.style.borderBottomWidth = '';
         element.style.overflow = '';
+    });
+}
+
+function markAllAsRead(event, url) {
+    event.stopPropagation();
+    event.preventDefault();
+    
+    const container = document.getElementById('notif-items-container');
+    if (!container) return;
+    
+    const items = container.querySelectorAll('a');
+    if (items.length === 0) return;
+    
+    // Smooth transition
+    items.forEach(element => {
+        element.style.transition = 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)';
+        element.style.opacity = '0';
+        element.style.transform = 'translateX(30px)';
+        element.style.maxHeight = '0px';
+        element.style.paddingTop = '0px';
+        element.style.paddingBottom = '0px';
+        element.style.borderBottomWidth = '0px';
+        element.style.overflow = 'hidden';
+    });
+    
+    fetch(url, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="px-5 py-6 text-center text-[13px] text-[#7A8099]">
+                        Tidak ada notifikasi baru.
+                    </div>
+                `;
+                
+                const headerCount = document.getElementById('notif-header-count');
+                const bellDot = document.getElementById('notif-bell-dot');
+                const markAllBtn = document.getElementById('notif-mark-all-btn');
+                
+                if (headerCount) headerCount.style.display = 'none';
+                if (bellDot) bellDot.remove();
+                if (markAllBtn) markAllBtn.remove();
+            }, 350);
+        } else {
+            // Restore styling if failed
+            items.forEach(element => {
+                element.style.opacity = '1';
+                element.style.transform = 'none';
+                element.style.maxHeight = '';
+                element.style.paddingTop = '';
+                element.style.paddingBottom = '';
+                element.style.borderBottomWidth = '';
+                element.style.overflow = '';
+            });
+        }
+    })
+    .catch(err => {
+        console.error('Failed to mark all notifications as read:', err);
+        items.forEach(element => {
+            element.style.opacity = '1';
+            element.style.transform = 'none';
+            element.style.maxHeight = '';
+            element.style.paddingTop = '';
+            element.style.paddingBottom = '';
+            element.style.borderBottomWidth = '';
+            element.style.overflow = '';
+        });
     });
 }
 </script>

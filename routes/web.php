@@ -42,12 +42,19 @@ Route::prefix($adminLoginPath)->name('admin.')->group(function () {
     Route::post('/logout', [AdminLoginController::class, 'logout'])->name('logout');
 });
 
-// ── Authenticated User/Customer Routes ─────────────────────────────
+// ── Authenticated User Phone Verification (No phone.filled middleware) ──
 Route::middleware(['auth', 'verified'])->name('user.')->group(function () {
+    Route::get('/verify-phone', [\App\Http\Controllers\User\PhoneVerificationController::class, 'show'])->name('verify-phone');
+    Route::post('/verify-phone', [\App\Http\Controllers\User\PhoneVerificationController::class, 'store'])->name('verify-phone.store');
+});
+
+// ── Authenticated User/Customer Routes ─────────────────────────────
+Route::middleware(['auth', 'verified', 'phone.filled'])->name('user.')->group(function () {
     // Menu Utama
     require __DIR__ . '/user/menuutama.php';
 
     // Aktivitas Saya
+    require __DIR__ . '/user/aktivitassaya/garasi.php';
     require __DIR__ . '/user/aktivitassaya/bookingsaya.php';
     require __DIR__ . '/user/aktivitassaya/pesansaya.php';
     require __DIR__ . '/user/aktivitassaya/poinreward.php';
@@ -73,6 +80,8 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     require __DIR__ . '/admin/manajemen/permissions.php';
     require __DIR__ . '/admin/manajemen/profilbengkel.php';
     require __DIR__ . '/admin/manajemen/pengaturan.php';
+    require __DIR__ . '/admin/manajemen/integrasi.php';
+    require __DIR__ . '/admin/manajemen/ownernotes.php';
 
     // ── Master Data ────────────────────────────────────────────────
     require __DIR__ . '/admin/masterdata/layanan.php';
@@ -85,6 +94,7 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     require __DIR__ . '/admin/transaksi/booking.php';
     require __DIR__ . '/admin/transaksi/pesanmasuk.php';
     require __DIR__ . '/admin/transaksi/klaimreward.php';
+    require __DIR__ . '/admin/transaksi/pos.php';
 
     // ── CRM ────────────────────────────────────────────────────────
     require __DIR__ . '/admin/crm/customers.php';
@@ -99,8 +109,6 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     require __DIR__ . '/admin/finance/expenses.php';
     require __DIR__ . '/admin/finance/reports.php';
 
-    // ── Owner Notes (Khusus Owner) ────────────────────────────────
-    require __DIR__ . '/admin/ownernotes.php';
 });
 
 require __DIR__ . '/settings.php';
