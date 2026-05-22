@@ -70,9 +70,11 @@ class MechanicController extends DashboardController
         }
 
         $validated = $request->validate([
-            'name'           => 'required|string|max:255',
+            'email'          => 'required|email|max:255|unique:mechanics,email',
+            'name'           => 'nullable|string|max:255',
             'phone'          => 'nullable|string|max:20',
             'specialization' => 'nullable|string|max:255',
+            'daily_wage'     => 'required|numeric|min:0',
             'notes'          => 'nullable|string',
             'is_active'      => 'boolean',
         ]);
@@ -92,9 +94,11 @@ class MechanicController extends DashboardController
         }
 
         $validated = $request->validate([
-            'name'           => 'required|string|max:255',
+            'email'          => 'required|email|max:255|unique:mechanics,email,'.$mechanic->id,
+            'name'           => 'nullable|string|max:255',
             'phone'          => 'nullable|string|max:20',
             'specialization' => 'nullable|string|max:255',
+            'daily_wage'     => 'required|numeric|min:0',
             'notes'          => 'nullable|string',
             'is_active'      => 'boolean',
         ]);

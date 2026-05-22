@@ -12,7 +12,7 @@
                         @if(auth()->user()->avatar_url)
                             <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl object-cover border border-[rgba(255,255,255,0.07)] shadow-lg mx-auto">
                             
-                            <form method="POST" action="{{ route('user.settings.avatar.delete') }}" class="absolute -bottom-2 -right-2">
+                            <form method="POST" action="{{ route(auth()->user()->role === 'mechanic' ? 'mechanic.settings.avatar.delete' : 'user.settings.avatar.delete') }}" class="absolute -bottom-2 -right-2">
                                 @csrf
                                 @method('DELETE')
                                 <button type="button" onclick="if(confirm('Apakah Anda yakin ingin menghapus foto profil?')) this.form.submit();" class="flex h-8 w-8 items-center justify-center rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-colors border border-[rgba(255,255,255,0.05)] shadow-sm backdrop-blur-sm" title="Hapus Foto">
@@ -32,7 +32,7 @@
 
         {{-- Right: Profile Form --}}
         <div class="md:col-span-2 space-y-6 sm:space-y-8">
-            <form method="POST" action="{{ route('user.settings.profile.update') }}" enctype="multipart/form-data" class="space-y-6 sm:space-y-8">
+            <form method="POST" action="{{ route(auth()->user()->role === 'mechanic' ? 'mechanic.settings.profile.update' : 'user.settings.profile.update') }}" enctype="multipart/form-data" class="space-y-6 sm:space-y-8">
                 @csrf
 
                 <div class="rounded-2xl border border-[rgba(255,255,255,0.07)] bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">

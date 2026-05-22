@@ -11,11 +11,30 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(append: [
+            \App\Http\Middleware\CheckSuspendedUser::class,
+        ]);
+
         // Register the 'admin' alias for the admin role gate middleware
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureAdminRole::class,
             'phone.filled' => \App\Http\Middleware\EnsurePhoneFilled::class,
+            'role' => \App\Http\Middleware\CheckRole::class,
         ]);
+
+        $middleware->redirectUsersTo(function (\Illuminate\Http\Request $request) {
+            $user = $request->user();
+            if ($user) {
+                if ($user->isAdmin()) {
+                    return route('admin.dashboard');
+                }
+                if ($user->role === 'mechanic') {
+                    return route('mechanic.dashboard');
+                }
+                return route('user.dashboard');
+            }
+            return '/dashboard';
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

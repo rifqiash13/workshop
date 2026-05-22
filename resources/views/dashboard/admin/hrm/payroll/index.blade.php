@@ -1,5 +1,6 @@
 <div x-data="{ 
     createOpen: false,
+    commissionOpen: false,
     mechanicId: '',
     period: '{{ now()->format('Y-m') }}',
     baseSalary: 0,
@@ -12,6 +13,7 @@
     loading: false,
     completedBookingsCount: 0,
     totalServiceRevenue: 0,
+    attendanceCount: 0,
     apiCalculated: false,
 
     fetchPerformance() {
@@ -35,6 +37,10 @@
             this.commission = parseFloat(data.commission) || 0;
             this.completedBookingsCount = data.completed_bookings_count || 0;
             this.totalServiceRevenue = data.total_service_revenue || 0;
+            this.attendanceCount = data.attendance_count || 0;
+            if (parseFloat(data.suggested_base_salary) > 0) {
+                this.baseSalary = parseFloat(data.suggested_base_salary);
+            }
             this.apiCalculated = true;
             this.loading = false;
         })
@@ -46,10 +52,11 @@
     },
 
     getNetSalary() {
-        const base = parseFloat(this.baseSalary) || 0;
-        const comm = parseFloat(this.commission) || 0;
-        const bon = parseFloat(this.bonus) || 0;
-        const ded = parseFloat(this.deductions) || 0;
+        const parseNum = (val) => parseFloat(String(val).replace(/\D/g, '')) || 0;
+        const base = parseNum(this.baseSalary);
+        const comm = parseNum(this.commission);
+        const bon = parseNum(this.bonus);
+        const ded = parseNum(this.deductions);
         return base + comm + bon - ded;
     },
 
@@ -60,12 +67,21 @@
 
     <div class="flex items-center justify-between mb-5">
         <div class="text-sm font-bold text-zinc-550 dark:text-zinc-400">Total Penggajian Montir: {{ $salaries->count() }}</div>
-        <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-            </svg>
-            <span>Input Gaji Montir</span>
-        </button>
+        <div class="flex items-center gap-3">
+            <button @click="commissionOpen = true" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-zinc-100 dark:bg-zinc-800 text-sm font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer border-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Atur Komisi</span>
+            </button>
+            <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span>Input Gaji Montir</span>
+            </button>
+        </div>
     </div>
 
     @if(session('success'))
@@ -95,7 +111,7 @@
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Montir</th>
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Periode</th>
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Gaji Pokok</th>
-                        <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 text-center">Komisi Servis (10%)</th>
+                        <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 text-center">Komisi Servis ({{ $commissionRate }}%)</th>
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 text-center">Bonus / Potongan</th>
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Gaji Bersih</th>
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Status</th>
@@ -195,7 +211,7 @@
                             <span class="font-semibold text-zinc-900 dark:text-white">Rp {{ number_format($s->base_salary, 0, ',', '.') }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-zinc-500 dark:text-zinc-400">Komisi Servis (10%):</span>
+                            <span class="text-zinc-500 dark:text-zinc-400">Komisi Servis ({{ $commissionRate }}%):</span>
                             <span class="font-semibold text-emerald-600 dark:text-[#4ade80]">+Rp {{ number_format($s->service_commissions, 0, ',', '.') }}</span>
                         </div>
                         <div class="flex justify-between">
@@ -346,8 +362,12 @@
                             <span class="font-bold text-zinc-850 dark:text-zinc-200" x-text="formatRupiah(totalServiceRevenue)"></span>
                         </div>
                         <div class="flex justify-between font-bold text-emerald-600 dark:text-[#4ade80]">
-                            <span>Hasil Komisi Servis (10%):</span>
+                            <span>Hasil Komisi Servis ({{ $commissionRate }}%):</span>
                             <span x-text="formatRupiah(commission)"></span>
+                        </div>
+                        <div class="flex justify-between border-t border-dashed border-zinc-200 dark:border-zinc-800/80 pt-1.5 mt-1.5">
+                            <span class="text-zinc-550 dark:text-zinc-400">Total Kehadiran:</span>
+                            <span class="font-bold text-zinc-850 dark:text-zinc-200" x-text="attendanceCount + ' Hari'"></span>
                         </div>
                     </div>
                     
@@ -360,26 +380,24 @@
                     <div>
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Gaji Pokok (Rupiah)</label>
                         <input 
-                            type="number" 
+                            type="text" 
                             name="base_salary" 
                             required 
-                            min="0"
                             placeholder="Gaji pokok nominal"
-                            x-model.number="baseSalary"
-                            class="w-full rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white"
+                            x-model="baseSalary"
+                            class="currency-input appearance-none w-full rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white"
                         />
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-zinc-550 dark:text-zinc-450 uppercase tracking-wider mb-2">Komisi Servis (Rupiah)</label>
                         <input 
-                            type="number" 
+                            type="text" 
                             name="service_commissions" 
                             readonly
                             required
-                            min="0"
-                            x-model.number="commission"
-                            class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 dark:bg-zinc-800/80 px-4 py-3 text-sm text-zinc-550 dark:text-zinc-400 outline-none cursor-not-allowed border-none font-semibold"
+                            x-model="commission"
+                            class="currency-input appearance-none w-full rounded-2xl border border-zinc-200 bg-zinc-50 dark:bg-zinc-800/80 px-4 py-3 text-sm text-zinc-550 dark:text-zinc-400 outline-none cursor-not-allowed border-none font-semibold"
                         />
                         <span class="text-[10px] text-zinc-400 mt-1 block">Komisi ini terisi otomatis dari tombol performa di atas.</span>
                     </div>
@@ -389,24 +407,22 @@
                     <div>
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Bonus Tambahan (Rupiah)</label>
                         <input 
-                            type="number" 
+                            type="text" 
                             name="bonus" 
-                            min="0"
                             placeholder="0"
-                            x-model.number="bonus"
-                            class="w-full rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white"
+                            x-model="bonus"
+                            class="currency-input appearance-none w-full rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white"
                         />
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Potongan / Denda (Rupiah)</label>
                         <input 
-                            type="number" 
+                            type="text" 
                             name="deductions" 
-                            min="0"
                             placeholder="0"
-                            x-model.number="deductions"
-                            class="w-full rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white"
+                            x-model="deductions"
+                            class="currency-input appearance-none w-full rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white"
                         />
                     </div>
                 </div>
@@ -445,4 +461,78 @@
             </form>
         </div>
     </div>
+    {{-- Update Commission Modal --}}
+    <div 
+        x-show="commissionOpen" 
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" 
+        style="display: none;"
+    >
+        {{-- Backdrop --}}
+        <div 
+            x-show="commissionOpen"
+            x-transition:enter="ease-out duration-300"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="ease-in duration-200"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            class="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            @click="commissionOpen = false"
+        ></div>
+
+        {{-- Modal Content --}}
+        <div 
+            x-show="commissionOpen"
+            x-transition:enter="ease-out duration-300"
+            x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+            x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+            x-transition:leave="ease-in duration-200"
+            x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+            x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+            class="relative z-10 w-full max-w-sm rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-zinc-900 transition-all overflow-hidden"
+        >
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-bold text-zinc-900 dark:text-white leading-none">Pengaturan Komisi</h3>
+                <button @click="commissionOpen = false" class="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-700 dark:text-zinc-400 cursor-pointer border-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form action="{{ route('admin.hrm.payroll.commission-rate') }}" method="POST" class="space-y-4">
+                @csrf
+                <div>
+                    <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Persentase Komisi (%)</label>
+                    <div class="relative">
+                        <input 
+                            type="number" 
+                            name="commission_rate" 
+                            required 
+                            min="0"
+                            max="100"
+                            step="0.1"
+                            value="{{ $commissionRate }}"
+                            class="appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none w-full rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white"
+                        />
+                        <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-zinc-400 font-bold">%</div>
+                    </div>
+                    <p class="text-[10px] text-zinc-400 mt-2">Menentukan persentase bagian montir dari total nilai layanan servis (contoh: 20%).</p>
+                </div>
+
+                <div class="flex items-center gap-3 pt-2">
+                    <button 
+                        type="button" 
+                        @click="commissionOpen = false"
+                        class="flex-1 px-4 py-2.5 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent"
+                    >Batal</button>
+                    <button 
+                        type="submit" 
+                        class="flex-1 px-4 py-2.5 rounded-2xl bg-[#FF5C1A] text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]"
+                    >Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
 </div>

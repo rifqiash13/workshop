@@ -17,7 +17,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
             try {
                 const currentPath = new URL(this.currentUrl).pathname.replace(/\/$/, '');
                 const targetPath = new URL(href, window.location.origin).pathname.replace(/\/$/, '');
-                if (targetPath === '/admin' || targetPath === '/dashboard' || targetPath === '/admin/dashboard') {
+                if (targetPath === '/admin' || targetPath === '/dashboard' || targetPath === '/admin/dashboard' || targetPath === '/mechanic/dashboard') {
                     return currentPath === targetPath;
                 }
                 return currentPath === targetPath || currentPath.startsWith(targetPath + '/');
@@ -136,6 +136,10 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                                         $href = $item['key'] === 'dashboard'
                                             ? route('admin.dashboard')
                                             : route('admin.page', $item['key']);
+                                    } elseif ($role === 'mechanic') {
+                                        $href = $item['key'] === 'dashboard'
+                                            ? route('mechanic.dashboard')
+                                            : route('mechanic.page', $item['key']);
                                     } else {
                                         $href = $item['key'] === 'dashboard'
                                             ? route('user.dashboard')

@@ -22,6 +22,7 @@ class User extends Authenticatable implements FilamentUser
         'phone',
         'address',
         'role',
+        'is_suspended',
         'google_id',
         'avatar',
         'permissions',
@@ -41,6 +42,7 @@ class User extends Authenticatable implements FilamentUser
             'email_verified_at' => 'datetime',
             'password'          => 'hashed',
             'permissions'       => 'array',
+            'is_suspended'      => 'boolean',
         ];
     }
 
@@ -57,6 +59,16 @@ class User extends Authenticatable implements FilamentUser
     public function isAdmin(): bool
     {
         return in_array($this->role, ['super_admin', 'admin', 'management']);
+    }
+
+    public function mechanic()
+    {
+        return $this->hasOne(Mechanic::class);
+    }
+
+    public function customerVehicles()
+    {
+        return $this->hasMany(CustomerVehicle::class);
     }
 
     public function hasPermission(string $permission): bool

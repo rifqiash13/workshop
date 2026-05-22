@@ -73,11 +73,26 @@
                             </td>
                             <td class="px-6 py-4 text-right">
                                 @if($u->id === auth()->id())
-                                    <span class="text-xs font-bold text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Anda tidak dapat mengubah peran Anda sendiri">Edit Peran</span>
+                                    <span class="text-xs font-bold text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Anda tidak dapat mengubah akun Anda sendiri">-</span>
                                 @elseif($u->role === 'super_admin')
-                                    <span class="text-xs font-bold text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Peran Super Admin tidak dapat diubah">Edit Peran</span>
+                                    <span class="text-xs font-bold text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Akun Super Admin tidak dapat dimodifikasi">-</span>
                                 @else
-                                    <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="text-xs font-bold text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">Edit Peran</button>
+                                    <div class="flex items-center justify-end gap-3">
+                                        <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="text-xs font-bold text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">Edit</button>
+                                        
+                                        <form action="{{ route('admin.users.suspend', $u->id) }}" method="POST" class="inline m-0">
+                                            @csrf
+                                            <button type="submit" class="text-xs font-bold {{ $u->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}" onclick="return confirm('{{ $u->is_suspended ? 'Aktifkan kembali pengguna ini?' : 'Tangguhkan (suspend) pengguna ini?' }}');">
+                                                {{ $u->is_suspended ? 'Aktifkan' : 'Suspend' }}
+                                            </button>
+                                        </form>
+
+                                        <form action="{{ route('admin.users.destroy', $u->id) }}" method="POST" class="inline m-0">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-xs font-bold text-red-500 hover:text-red-400" onclick="return confirm('Apakah Anda yakin ingin menghapus permanen pengguna ini?');">Hapus</button>
+                                        </form>
+                                    </div>
                                 @endif
                             </td>
                         </tr>
@@ -123,13 +138,28 @@
                             {{ $u->email }}
                         </div>
                         @if($u->id === auth()->id())
-                            <span class="shrink-0 text-xs font-black text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Anda tidak dapat mengubah peran Anda sendiri">Edit Peran</span>
+                            <span class="shrink-0 text-xs font-black text-zinc-400 dark:text-zinc-650 cursor-not-allowed">-</span>
                         @elseif($u->role === 'super_admin')
-                            <span class="shrink-0 text-xs font-black text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Peran Super Admin tidak dapat diubah">Edit Peran</span>
+                            <span class="shrink-0 text-xs font-black text-zinc-400 dark:text-zinc-650 cursor-not-allowed">-</span>
                         @else
-                            <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
-                                Edit Peran
-                            </button>
+                            <div class="flex items-center gap-3">
+                                <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
+                                    Edit
+                                </button>
+                                <form action="{{ route('admin.users.suspend', $u->id) }}" method="POST" class="inline m-0">
+                                    @csrf
+                                    <button type="submit" class="shrink-0 text-xs font-black {{ $u->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}" onclick="return confirm('{{ $u->is_suspended ? 'Aktifkan kembali pengguna ini?' : 'Tangguhkan pengguna ini?' }}');">
+                                        {{ $u->is_suspended ? 'Aktifkan' : 'Suspend' }}
+                                    </button>
+                                </form>
+                                <form action="{{ route('admin.users.destroy', $u->id) }}" method="POST" class="inline m-0">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="shrink-0 text-xs font-black text-red-500 hover:text-red-400" onclick="return confirm('Hapus permanen pengguna ini?');">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </div>
                         @endif
                     </div>
                 </div>

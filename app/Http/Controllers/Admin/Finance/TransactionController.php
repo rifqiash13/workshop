@@ -25,35 +25,53 @@ class TransactionController extends DashboardController
         $startDate = Carbon::create($filterYear, $filterMonth, 1)->startOfMonth();
         $endDate = Carbon::create($filterYear, $filterMonth, 1)->endOfMonth();
 
-        // Get completed bookings
-        $bookings = Booking::where('status', 'completed')
-            ->whereBetween('completed_at', [$startDate, $endDate])
+        // Separate POS walk-in vs online booking transactions
+        $baseQuery = Booking::where('status', 'completed')
+            ->whereBetween('completed_at', [$startDate, $endDate]);
+
+        // POS Walk-In: booking_code starts with 'POS-'
+        $posTransactions = (clone $baseQuery)
+            ->where('booking_code', 'like', 'POS-%')
             ->orderBy('completed_at', 'desc')
             ->get();
 
-        $revenueService = $bookings->sum('service_total');
-        $revenueSpareparts = $bookings->sum('sparepart_total');
-        $grossRevenue = $revenueService + $revenueSpareparts;
+        // Online Booking: booking_code does NOT start with 'POS-'
+        $onlineBookings = (clone $baseQuery)
+            ->where('booking_code', 'not like', 'POS-%')
+            ->orderBy('completed_at', 'desc')
+            ->get();
+
+        $allBookings = $posTransactions->merge($onlineBookings);
+
+        $revenueService    = $allBookings->sum('service_total');
+        $revenueSpareparts = $allBookings->sum('sparepart_total');
+        $grossRevenue      = $revenueService + $revenueSpareparts;
+
+        $posRevenue     = $posTransactions->sum('grand_total');
+        $onlineRevenue  = $onlineBookings->sum('grand_total');
 
         // Daily revenue for the chart/analysis
-        $dailyRevenue = $bookings->groupBy(function($b) {
+        $dailyRevenue = $allBookings->groupBy(function($b) {
             return Carbon::parse($b->completed_at)->format('d M');
         })->map(function($dayBookings) {
             return $dayBookings->sum('grand_total');
         });
 
         return view('components.dashboard.layouts.admin', [
-            'current'                  => 'finance-transactions',
-            'currentView'              => 'dashboard.admin.finance.transactions.index',
-            'menuConfig'               => $this->getAdminMenuConfig(),
-            'pageMeta'                 => $this->getPageMeta(),
-            'filterMonth'              => $filterMonth,
-            'filterYear'               => $filterYear,
-            'grossRevenue'             => $grossRevenue,
-            'revenueService'           => $revenueService,
-            'revenueSpareparts'        => $revenueSpareparts,
-            'completedBookings'        => $bookings,
-            'dailyRevenue'             => $dailyRevenue,
+            'current'           => 'finance-transactions',
+            'currentView'       => 'dashboard.admin.finance.transactions.index',
+            'menuConfig'        => $this->getAdminMenuConfig(),
+            'pageMeta'          => $this->getPageMeta(),
+            'filterMonth'       => $filterMonth,
+            'filterYear'        => $filterYear,
+            'grossRevenue'      => $grossRevenue,
+            'revenueService'    => $revenueService,
+            'revenueSpareparts' => $revenueSpareparts,
+            'posTransactions'   => $posTransactions,
+            'onlineBookings'    => $onlineBookings,
+            'posRevenue'        => $posRevenue,
+            'onlineRevenue'     => $onlineRevenue,
+            'dailyRevenue'      => $dailyRevenue,
         ]);
     }
 }

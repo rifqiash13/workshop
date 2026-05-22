@@ -34,7 +34,7 @@
             </div>
         </div>
         <div style="margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; font-size: 14px;">
-            &copy; {{ date('Y') }} {{ \App\Models\Setting::get('workshop_name', 'Ari Motor') }} Workshop. All rights reserved.
+            &copy; {{ date('Y') }} {{ \App\Models\Setting::get('workshop_name', 'Ari Motor') }} Workshop Made By <a href="https://sienative.id" style="color:var(--primary); text-nodecoration:none ">Sienative</a>. All rights reserved.
         </div>
     </div>
 </footer>

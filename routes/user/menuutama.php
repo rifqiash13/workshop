@@ -15,5 +15,5 @@ Route::get('/dashboard/dashboard', [DashboardController::class, 'index'])->name(
 
 // Catch-all dynamic page routing for backward compatibility
 Route::get('/dashboard/{page}', [DashboardController::class, 'index'])
-    ->where('page', 'dashboard|bookings|messages|settings|rewards')
+    ->where('page', 'dashboard|bookings|messages|settings|rewards|vehicles')
     ->name('page');

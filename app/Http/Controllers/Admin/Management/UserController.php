@@ -72,4 +72,45 @@ class UserController extends DashboardController
 
         return back()->with('success', 'Peran pengguna berhasil diperbarui!');
     }
+
+    public function toggleSuspend(User $user)
+    {
+        if (! auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'Hanya Super Admin yang dapat menangguhkan pengguna.');
+        }
+
+        if ($user->id === auth()->id()) {
+            return back()->with('error', 'Anda tidak dapat menangguhkan akun Anda sendiri.');
+        }
+
+        if ($user->isSuperAdmin()) {
+            return back()->with('error', 'Akun Super Admin tidak dapat ditangguhkan.');
+        }
+
+        $user->update([
+            'is_suspended' => !$user->is_suspended
+        ]);
+
+        $status = $user->is_suspended ? 'ditangguhkan' : 'diaktifkan kembali';
+        return back()->with('success', "Akun pengguna berhasil {$status}!");
+    }
+
+    public function destroy(User $user)
+    {
+        if (! auth()->user()->isSuperAdmin()) {
+            return back()->with('error', 'Hanya Super Admin yang dapat menghapus pengguna.');
+        }
+
+        if ($user->id === auth()->id()) {
+            return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
+        }
+
+        if ($user->isSuperAdmin()) {
+            return back()->with('error', 'Akun Super Admin tidak dapat dihapus.');
+        }
+
+        $user->delete();
+
+        return back()->with('success', 'Pengguna berhasil dihapus!');
+    }
 }

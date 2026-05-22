@@ -79,8 +79,8 @@
     {{-- Mobile overlay --}}
     <div x-show="mobileOpen" x-transition.opacity class="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden" @click="mobileOpen = false" style="display:none;"></div>
 
-    {{-- Sidebar (user role) --}}
-    @include('components.dashboard.sidebar', ['menuConfig' => $menuConfig, 'current' => $current, 'role' => 'user'])
+    {{-- Sidebar (dynamic role) --}}
+    @include('components.dashboard.sidebar', ['menuConfig' => $menuConfig, 'current' => $current, 'role' => auth()->user()->role ?? 'user'])
 
     {{-- Main --}}
     <main class="flex min-w-0 flex-1 flex-col overflow-hidden" style="height: 100vh; height: 100dvh;">

@@ -36,8 +36,18 @@
             </div>
             
             <div>
+                <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Email (Untuk Akses Dashboard Montir)</label>
+                <input type="email" name="email" value="{{ old('email', $mechanic->email) }}" placeholder="email@gmail.com" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
+            </div>
+            
+            <div>
                 <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Spesialisasi</label>
                 <input type="text" name="specialization" value="{{ old('specialization', $mechanic->specialization) }}" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
+            </div>
+            
+            <div>
+                <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Gaji Harian (Rp)</label>
+                <input type="text" name="daily_wage" value="{{ old('daily_wage', $mechanic->daily_wage) }}" class="currency-input w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
             </div>
             
             <div>

@@ -120,6 +120,38 @@
     </main>
 </div>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const currencyInputs = document.querySelectorAll('.currency-input');
+        
+        currencyInputs.forEach(input => {
+            // Format on load
+            if (input.value) {
+                let val = input.value.replace(/\D/g, '');
+                if(val) input.value = new Intl.NumberFormat('id-ID').format(val);
+            }
+
+            // Format on input
+            input.addEventListener('input', function(e) {
+                let val = this.value.replace(/\D/g, '');
+                if(val) {
+                    this.value = new Intl.NumberFormat('id-ID').format(val);
+                } else {
+                    this.value = '';
+                }
+            });
+
+            // Remove formatting on submit
+            let form = input.closest('form');
+            if (form) {
+                form.addEventListener('submit', function() {
+                    input.value = input.value.replace(/\./g, '');
+                });
+            }
+        });
+    });
+</script>
+
 @stack('scripts')
 @livewireScripts
 </body>

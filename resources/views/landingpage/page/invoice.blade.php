@@ -30,68 +30,10 @@
             }
         }
     </style>
-    <style id="dynamic-print-styles">
-        @media print {
-            @page {
-                size: A4;
-                margin: 10mm;
-            }
-        }
-    </style>
-</head>
+    </head>
 <body class="bg-zinc-50 font-sans antialiased text-zinc-800 print:bg-white print:text-black">
 
-    <div x-data="{ 
-        format: 'a4',
-        updatePrintStyles() {
-            let styleTag = document.getElementById('dynamic-print-styles');
-            if (this.format === 'thermal') {
-                styleTag.innerHTML = `
-                    @media print {
-                        @page {
-                            size: 80mm auto;
-                            margin: 0mm;
-                        }
-                        body {
-                            width: 80mm !important;
-                            margin: 0 !important;
-                            padding: 4mm !important;
-                            background: white !important;
-                        }
-                        .invoice-card {
-                            border: none !important;
-                            box-shadow: none !important;
-                            margin: 0 !important;
-                            padding: 0 !important;
-                            max-width: 100% !important;
-                            width: 100% !important;
-                        }
-                    }
-                `;
-            } else {
-                styleTag.innerHTML = `
-                    @media print {
-                        @page {
-                            size: A4;
-                            margin: 10mm;
-                        }
-                        body {
-                            width: auto !important;
-                            margin: auto !important;
-                            padding: 0 !important;
-                        }
-                        .invoice-card {
-                            border: none !important;
-                            box-shadow: none !important;
-                            margin: 0 !important;
-                            padding: 0 !important;
-                            max-width: 100% !important;
-                        }
-                    }
-                `;
-            }
-        }
-    }" x-init="$watch('format', value => updatePrintStyles())" class="min-h-screen py-6 print:py-0">
+    <div class="min-h-screen py-6 print:py-0">
 
         {{-- Utility Header (Non-Printable) --}}
         <div class="no-print max-w-3xl mx-auto mb-6 px-4 sm:px-0 flex flex-col sm:flex-row justify-between items-center gap-4">
@@ -102,28 +44,18 @@
                 Kembali
             </a>
             
-            {{-- Format Selector Tab --}}
-            <div class="flex items-center p-1 bg-zinc-200/60 dark:bg-zinc-800/40 rounded-2xl border border-zinc-250/20 shadow-inner">
-                <button @click="format = 'a4'" :class="format === 'a4' ? 'bg-white text-zinc-950 shadow-sm' : 'text-zinc-500 hover:text-zinc-800'" class="px-4 py-2 rounded-xl text-xs font-bold transition-all">
-                    Format A4 (PDF / Lembar)
-                </button>
-                <button @click="format = 'thermal'" :class="format === 'thermal' ? 'bg-white text-zinc-950 shadow-sm' : 'text-zinc-500 hover:text-zinc-800'" class="px-4 py-2 rounded-xl text-xs font-bold transition-all">
-                    Struk Kasir (Thermal 80mm)
-                </button>
-            </div>
-
-            <button onclick="window.print();" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm px-5 py-2.5 rounded-2xl shadow-lg shadow-orange-500/20 transition-all transform hover:-translate-y-0.5">
+            <button onclick="downloadPDF();" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm px-5 py-2.5 rounded-2xl shadow-lg shadow-orange-500/20 transition-all transform hover:-translate-y-0.5">
                 <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318-4.171a3 3 0 0 0 0-5.658L12 5.072 6.34 8.171a3 3 0 0 0 0 5.658m11.318-4.171V13.5a2.25 2.25 0 0 1-2.25 2.25h-6.75a2.25 2.25 0 0 1-2.25-2.25V9.75m11.318-4.171a10.292 10.292 0 0 0-11.318 0M12 31c.24.03.48.062.72.096" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
                 </svg>
-                Cetak Struk Sekarang
+                Download / Simpan PDF
             </button>
         </div>
 
         {{-- ---------------------------------------------------- --}}
         {{-- 1. FORMAT A4 (PDF / INVOICE)                         --}}
         {{-- ---------------------------------------------------- --}}
-        <div x-show="format === 'a4'" class="invoice-card max-w-3xl mx-auto bg-white border border-zinc-200 shadow-sm rounded-3xl p-5 sm:p-6 my-4 print:border-none print:shadow-none print:p-0 print:my-0 print:block">
+        <div id="invoice-content" class="invoice-card max-w-3xl mx-auto bg-white border border-zinc-200 shadow-sm rounded-3xl p-5 sm:p-6 my-4 print:border-none print:shadow-none print:p-0 print:my-0 print:block">
             
             {{-- Header: Workshop Info --}}
             <div class="flex flex-col sm:flex-row justify-between items-start gap-4 pb-4 border-b border-zinc-100">
@@ -195,7 +127,7 @@
                     </div>
 
                     <div class="text-left md:text-right">
-                        <span class="block text-[9px] font-bold text-zinc-400 uppercase tracking-widest">TANGGAL CETAK</span>
+                        <span class="block text-[9px] font-bold text-zinc-400 uppercase tracking-widest">TANGGAL UNDUH</span>
                         <span class="text-[10px] font-medium text-zinc-500">{{ now()->translatedFormat('d F Y H:i') }} WIB</span>
                     </div>
                 </div>
@@ -362,141 +294,30 @@
             </div>
         </div>
 
-        {{-- ---------------------------------------------------- --}}
-        {{-- 2. FORMAT THERMAL STRUK KASIR (80MM / NARROW)        --}}
-        {{-- ---------------------------------------------------- --}}
-        <div x-show="format === 'thermal'" class="invoice-card max-w-[80mm] mx-auto bg-white border border-zinc-200 p-4 shadow-sm rounded-none my-6 print:border-none print:shadow-none print:p-0 print:my-0 print:block" style="font-size: 11px; line-height: 1.35; color: black;">
-            
-            {{-- Center Head --}}
-            <div class="text-center space-y-1 pb-4 border-b border-dashed border-zinc-350">
-                <h1 class="text-sm font-black tracking-tight uppercase">{{ $profile['name'] }}</h1>
-                <p class="text-[9px] uppercase tracking-wider font-semibold">{{ $profile['tagline'] ?? 'WORKSHOP MOTOR' }}</p>
-                <p class="text-[9px] text-zinc-650 leading-normal">{{ $profile['address'] }}</p>
-                <p class="text-[9px] font-bold">Telp: {{ $profile['phone'] }}</p>
-            </div>
-
-            {{-- Struk Metadata --}}
-            <div class="py-3 border-b border-dashed border-zinc-350 text-[10px] space-y-1">
-                <div class="flex justify-between font-mono">
-                    <span>No. Booking:</span>
-                    <span class="font-bold">{{ $booking->booking_code }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span>Tgl Service:</span>
-                    <span>{{ \Carbon\Carbon::parse($booking->booking_date)->format('d-m-Y') }} {{ \Carbon\Carbon::parse($booking->booking_time)->format('H:i') }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span>Pelanggan:</span>
-                    <span class="font-bold uppercase">{{ $booking->user->name }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span>Kendaraan:</span>
-                    <span class="font-bold uppercase">{{ $booking->vehicle_brand }} {{ $booking->vehicle_type }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span>Plat Nomor:</span>
-                    <span class="font-mono font-bold uppercase">{{ $booking->license_plate }}</span>
-                </div>
-                @if($booking->mechanic)
-                    <div class="flex justify-between">
-                        <span>Montir:</span>
-                        <span>{{ $booking->mechanic->name }}</span>
-                    </div>
-                @endif
-            </div>
-
-            {{-- Breakdown --}}
-            <div class="py-3 border-b border-dashed border-zinc-350">
-                <div class="font-bold text-[9px] uppercase tracking-wider mb-2 text-zinc-400">RINCIAN LAYANAN & SPAREPART</div>
-                <div class="space-y-3">
-                    {{-- Services --}}
-                    @foreach($booking->services as $svc)
-                        <div>
-                            <div class="font-bold text-[10px]">{{ $svc->name }}</div>
-                            <div class="flex justify-between text-[10px] pl-2 mt-0.5">
-                                <span>1 x Rp {{ number_format($svc->pivot->price, 0, ',', '.') }}</span>
-                                <span class="font-mono">Rp {{ number_format($svc->pivot->price, 0, ',', '.') }}</span>
-                            </div>
-                        </div>
-                    @endforeach
-
-                    {{-- Spareparts --}}
-                    @foreach($booking->spareparts as $sp)
-                        <div>
-                            <div class="font-bold text-[10px]">{{ $sp->name }}</div>
-                            <div class="flex justify-between text-[10px] pl-2 mt-0.5">
-                                <span>{{ $sp->pivot->quantity }} x Rp {{ number_format($sp->pivot->price, 0, ',', '.') }}</span>
-                                <span class="font-mono">Rp {{ number_format($sp->pivot->subtotal, 0, ',', '.') }}</span>
-                            </div>
-                        </div>
-                    @endforeach
-
-                    {{-- Pickup --}}
-                    @if($booking->pickup_delivery)
-                        <div>
-                            <div class="font-bold text-[10px]">Layanan Antar Jemput</div>
-                            <div class="flex justify-between text-[10px] pl-2 mt-0.5">
-                                <span>Jarak: {{ $booking->pickup_distance_km }} KM</span>
-                                <span class="font-mono">Rp {{ number_format($booking->pickup_total_cost, 0, ',', '.') }}</span>
-                            </div>
-                        </div>
-                    @endif
-                </div>
-            </div>
-
-            {{-- Summary Subtotals --}}
-            <div class="py-3 border-b border-dashed border-zinc-350 space-y-1.5 text-[10px]">
-                <div class="flex justify-between">
-                    <span>Total Jasa Layanan:</span>
-                    <span class="font-mono">Rp {{ number_format($booking->service_total, 0, ',', '.') }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span>Total Sparepart & Oli:</span>
-                    <span class="font-mono">Rp {{ number_format($booking->sparepart_total, 0, ',', '.') }}</span>
-                </div>
-                @if($booking->pickup_delivery)
-                    <div class="flex justify-between">
-                        <span>Total Antar Jemput:</span>
-                        <span class="font-mono">Rp {{ number_format($booking->pickup_total_cost, 0, ',', '.') }}</span>
-                    </div>
-                @endif
-                <div class="flex justify-between text-xs font-black border-t border-dashed border-zinc-200 pt-2">
-                    <span>TOTAL TAGIHAN:</span>
-                    <span class="font-mono">Rp {{ number_format($booking->grand_total, 0, ',', '.') }}</span>
-                </div>
-            </div>
-
-            {{-- Points & Status --}}
-            <div class="py-2.5 bg-zinc-50 border border-zinc-100 rounded-lg p-2 text-center text-[10px] space-y-1 my-3">
-                <div class="font-bold text-[#FF5C1A]">
-                    Poin Reward Diperoleh: +{{ number_format(floor(($booking->service_total ?? 0)/1000) + floor(($booking->sparepart_total ?? 0)/2000)) }} Poin
-                </div>
-                <div class="text-[9px] text-zinc-500 uppercase tracking-widest font-bold">
-                    Status: {{ $booking->status === 'completed' ? 'LUNAS / SELESAI' : strtoupper($booking->status_label) }}
-                </div>
-            </div>
-
-            {{-- Footer Struk --}}
-            <div class="text-center space-y-1 mt-6 text-[9px] text-zinc-500">
-                <p class="font-bold text-zinc-700">Terima Kasih Atas Kunjungan Anda!</p>
-                <p>Harap simpan struk ini sebagai bukti resmi</p>
-                <p>Garansi Service: 1 Minggu setelah selesai</p>
-                <p class="pt-4 text-[8px] font-semibold uppercase tracking-widest border-t border-dashed border-zinc-200">Powered by {{ $profile['name'] }}</p>
-            </div>
         </div>
 
-    </div>
-
-    {{-- Automatic Print Parameter Handling --}}
+    {{-- HTML to PDF Logic --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.has('print')) {
-                setTimeout(() => {
-                    window.print();
-                }, 800);
-            }
-        });
+        function downloadPDF() {
+            const element = document.getElementById('invoice-content');
+            
+            // Temporary styles for PDF rendering if needed
+            element.classList.remove('my-4', 'shadow-sm', 'border', 'border-zinc-200', 'rounded-3xl');
+            
+            const opt = {
+                margin:       0.5,
+                filename:     'Invoice_{{ $booking->booking_code }}.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Restore styles
+                element.classList.add('my-4', 'shadow-sm', 'border', 'border-zinc-200', 'rounded-3xl');
+            });
+        }
     </script>
 </body>
 </html>

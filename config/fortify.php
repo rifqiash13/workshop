@@ -67,13 +67,13 @@ return [
     | Home Path
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the path where users will get redirected during
-    | authentication or password reset when the operations are successful
-    | and the user is authenticated. You are free to change this value.
+    | Here you may configure the path where users will redirect following login
+    | or registration. This URI is used by Fortify's authentication provider
+    | to direct users to the home screen after logging in successfully.
     |
     */
 
-    'home' => '/',
+    'home' => '/dashboard',
 
     /*
     |--------------------------------------------------------------------------

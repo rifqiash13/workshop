@@ -34,6 +34,23 @@ Route::prefix('admin/auth/google')->name('admin.auth.google.')->group(function (
     Route::get('/callback', [GoogleAuthController::class, 'adminCallback'])->name('callback');
 });
 
+// ── Mechanic Routes ───────────────────────────────────────────
+use App\Http\Controllers\Mechanic\DashboardController as MechanicDashboardController;
+use App\Http\Controllers\Mechanic\ProfileController as MechanicProfileController;
+
+Route::prefix('mechanic')->name('mechanic.')->middleware(['auth', 'role:mechanic'])->group(function () {
+    Route::get('/profile/setup', [MechanicProfileController::class, 'setup'])->name('profile.setup');
+    Route::post('/profile/setup', [MechanicProfileController::class, 'storeSetup'])->name('profile.store');
+    
+    Route::get('/dashboard', [MechanicDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/{page}', [MechanicDashboardController::class, 'index'])
+        ->where('page', 'dashboard|attendances|services|settings')
+        ->name('page');
+        
+    Route::post('/settings/profile', [MechanicDashboardController::class, 'updateProfile'])->name('settings.profile.update');
+    Route::delete('/settings/avatar', [MechanicDashboardController::class, 'deleteAvatar'])->name('settings.avatar.delete');
+});
+
 // ── Admin Auth (public, but path is obscured via env) ─────────────
 $adminLoginPath = config('app.admin_login_path', 'sys-entry');
 Route::prefix($adminLoginPath)->name('admin.')->group(function () {

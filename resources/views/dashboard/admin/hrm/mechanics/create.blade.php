@@ -25,16 +25,17 @@
         <form method="POST" action="{{ route('admin.hrm.mechanics.store') }}" class="space-y-4 w-full max-w-full box-border">
             @csrf
             <div>
-                <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Nama Montir *</label>
-                <input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama lengkap" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">No. Telp</label>
-                <input type="text" name="phone" value="{{ old('phone') }}" placeholder="08xx-xxxx-xxxx" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
+                <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Email Montir (Untuk Akses Dashboard) *</label>
+                <input type="email" name="email" value="{{ old('email') }}" required placeholder="email@gmail.com" class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
+                <p class="text-[11px] text-zinc-500 mt-1">Nama dan nomor HP akan diisi sendiri oleh montir saat pertama kali login menggunakan email ini.</p>
             </div>
             <div>
                 <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Spesialisasi</label>
                 <input type="text" name="specialization" value="{{ old('specialization') }}" placeholder="Mesin, Kelistrikan, Injeksi, dll." class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Gaji Harian (Rp)</label>
+                <input type="text" name="daily_wage" value="{{ old('daily_wage', 0) }}" class="currency-input w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-sm focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] dark:bg-zinc-800 dark:border-zinc-700 dark:text-white dark:focus:border-[#FF5C1A] box-border outline-none transition">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-widest">Catatan</label>

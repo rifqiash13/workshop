@@ -49,6 +49,37 @@ class GoogleAuthController extends Controller
             ->orWhere('email', $googleUser->getEmail())
             ->first();
 
+        // ── Check if User is a Mechanic ───────────────────────────
+        $mechanic = \App\Models\Mechanic::where('email', $googleUser->getEmail())->first();
+
+        if ($mechanic) {
+            if ($user) {
+                $user->update([
+                    'google_id' => $googleUser->getId(),
+                    'avatar'    => $user->avatar ?: $googleUser->getAvatar(),
+                    'role'      => 'mechanic',
+                ]);
+            } else {
+                $user = User::create([
+                    'name'              => $googleUser->getName(),
+                    'email'             => $googleUser->getEmail(),
+                    'email_verified_at' => now(),
+                    'google_id'         => $googleUser->getId(),
+                    'avatar'            => $googleUser->getAvatar(),
+                    'role'              => 'mechanic',
+                    'password'          => null,
+                ]);
+            }
+
+            if (!$mechanic->user_id) {
+                $mechanic->update(['user_id' => $user->id]);
+            }
+
+            Auth::login($user);
+            $request->session()->regenerate();
+            return redirect()->intended(route('mechanic.dashboard'));
+        }
+
         if ($user) {
             // If user already exists (e.g. manual registration), link Google ID
             $user->update([
@@ -82,14 +113,14 @@ class GoogleAuthController extends Controller
 
         // ── Customer Login Flow ───────────────────────────────────
         if ($user->isAdmin()) {
-            return redirect()->route('login')
-                ->with('error', 'Akun Anda telah diubah menjadi Manajemen/Admin. Silakan masuk melalui portal masuk admin.');
+            return redirect()->route('admin.login')
+                ->with('error', 'Akun Anda adalah Manajemen/Admin. Silakan masuk melalui portal masuk admin.');
         }
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('home'));
+        return redirect()->intended(route('user.dashboard'));
     }
 
     /**

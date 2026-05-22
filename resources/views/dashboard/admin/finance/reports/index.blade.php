@@ -24,6 +24,10 @@
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </button>
             </form>
+            <button onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#111520] hover:bg-zinc-800 border border-zinc-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Cetak Laporan
+            </button>
         </div>
     </div>
 
@@ -128,7 +132,7 @@
                                     <span>Rp {{ number_format($mechanicBasicPayroll, 0, ',', '.') }}</span>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span>- Komisi Servis (10%)</span>
+                                    <span>- Komisi Servis ({{ $commissionRate }}%)</span>
                                     <span>Rp {{ number_format($mechanicCommissions, 0, ',', '.') }}</span>
                                 </div>
                                 <div class="flex justify-between">
@@ -149,9 +153,15 @@
                 <hr class="border-2 border-dashed border-zinc-200 dark:border-zinc-800">
 
                 {{-- NET PROFIT --}}
-                <div class="p-4 sm:p-5 rounded-[20px] flex items-center justify-between font-black text-sm sm:text-base {{ $netProfit >= 0 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400' : 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400' }} shadow-sm">
-                    <span>LABA BERSIH (NET PROFIT)</span>
-                    <span>Rp {{ number_format($netProfit, 0, ',', '.') }}</span>
+                <div class="p-4 sm:p-5 rounded-[20px] flex flex-col sm:flex-row sm:items-center justify-between font-black text-sm sm:text-base {{ $netProfit >= 0 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400' : 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400' }} shadow-sm gap-2">
+                    <div class="flex flex-col">
+                        <span>LABA BERSIH (NET PROFIT)</span>
+                        @php
+                            $profitMargin = $grossRevenue > 0 ? ($netProfit / $grossRevenue) * 100 : 0;
+                        @endphp
+                        <span class="text-[10px] font-bold opacity-80 mt-0.5">Net Profit Margin: {{ number_format($profitMargin, 1, ',', '.') }}%</span>
+                    </div>
+                    <span class="text-xl">Rp {{ number_format($netProfit, 0, ',', '.') }}</span>
                 </div>
             </div>
         </div>

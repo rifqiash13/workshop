@@ -59,6 +59,7 @@
                             <th class="px-6 py-4">Kategori</th>
                             <th class="px-6 py-4">Nama Pengeluaran</th>
                             <th class="px-6 py-4">Catatan</th>
+                            <th class="px-6 py-4">Status</th>
                             <th class="px-6 py-4 text-right">Jumlah (Nominal)</th>
                             <th class="px-6 py-4 text-center">Aksi</th>
                         </tr>
@@ -91,17 +92,53 @@
                                 <td class="px-6 py-4 text-zinc-450 max-w-xs truncate">
                                     {{ $expense->notes ?? '-' }}
                                 </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @if($expense->status === 'approved')
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-650 dark:bg-emerald-950/40 dark:text-emerald-450">Disetujui</span>
+                                    @elseif($expense->status === 'rejected')
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-50 text-rose-650 dark:bg-rose-950/40 dark:text-rose-450">Ditolak</span>
+                                    @else
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-50 text-amber-650 dark:bg-amber-950/40 dark:text-amber-450">Pending</span>
+                                    @endif
+                                </td>
                                 <td class="px-6 py-4 whitespace-nowrap font-extrabold text-right text-zinc-900 dark:text-white">
                                     Rp {{ number_format($expense->amount, 0, ',', '.') }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-center">
-                                    <form method="POST" action="{{ route('admin.finance.expenses.destroy', $expense->id) }}" class="inline-block" onsubmit="return confirm('Hapus pencatatan pengeluaran ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="p-1.5 text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-xl transition-all">
-                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                        </button>
-                                    </form>
+                                    <div class="flex items-center justify-center gap-2">
+                                        @if($expense->receipt_path)
+                                            <a href="{{ Storage::url($expense->receipt_path) }}" target="_blank" class="p-1.5 text-blue-500 hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/20 rounded-xl transition-all" title="Lihat Bukti">
+                                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                                            </a>
+                                        @endif
+
+                                        @if(auth()->user()->role === 'super_admin' && $expense->status === 'pending')
+                                            <form method="POST" action="{{ route('admin.finance.expenses.status', $expense->id) }}" class="inline-block" onsubmit="return confirm('Setujui pengeluaran ini?')">
+                                                @csrf
+                                                @method('PATCH')
+                                                <input type="hidden" name="status" value="approved">
+                                                <button type="submit" class="p-1.5 text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-950/20 rounded-xl transition-all" title="Setujui">
+                                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                                </button>
+                                            </form>
+                                            <form method="POST" action="{{ route('admin.finance.expenses.status', $expense->id) }}" class="inline-block" onsubmit="return confirm('Tolak pengeluaran ini?')">
+                                                @csrf
+                                                @method('PATCH')
+                                                <input type="hidden" name="status" value="rejected">
+                                                <button type="submit" class="p-1.5 text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/20 rounded-xl transition-all" title="Tolak">
+                                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                                </button>
+                                            </form>
+                                        @endif
+
+                                        <form method="POST" action="{{ route('admin.finance.expenses.destroy', $expense->id) }}" class="inline-block" onsubmit="return confirm('Hapus pencatatan pengeluaran ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="p-1.5 text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-xl transition-all">
+                                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
@@ -124,7 +161,7 @@
                     </button>
                 </div>
 
-                <form method="POST" action="{{ route('admin.finance.expenses.store') }}" class="mt-4 space-y-4">
+                <form method="POST" action="{{ route('admin.finance.expenses.store') }}" enctype="multipart/form-data" class="mt-4 space-y-4">
                     @csrf
                     
                     {{-- Type Selection --}}
@@ -179,7 +216,7 @@
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
                                 <span class="text-xs font-black text-zinc-400">Rp</span>
                             </div>
-                            <input type="number" name="amount" required min="0" placeholder="0" class="w-full rounded-2xl border-zinc-800 bg-[#111520] pl-10 pr-4 py-2.5 text-xs font-bold text-white focus:border-[#FF5C1A] focus:ring-[#FF5C1A]">
+                            <input type="text" name="amount" required placeholder="0" class="currency-input w-full rounded-2xl border-zinc-800 bg-[#111520] pl-10 pr-4 py-2.5 text-xs font-bold text-white focus:border-[#FF5C1A] focus:ring-[#FF5C1A]">
                         </div>
                     </div>
 
@@ -187,6 +224,12 @@
                     <div>
                         <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Catatan (Opsional)</label>
                         <textarea name="notes" rows="2" placeholder="Catatan opsional mengenai transaksi pengeluaran ini..." class="w-full rounded-2xl border-zinc-800 bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
+                    </div>
+
+                    {{-- Receipt --}}
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Bukti Transaksi / Nota</label>
+                        <input type="file" name="receipt" accept="image/*" class="w-full rounded-2xl border-zinc-800 bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A] file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#FF5C1A] file:text-white hover:file:bg-[#FF7A3D]">
                     </div>
 
                     {{-- Footer Actions --}}

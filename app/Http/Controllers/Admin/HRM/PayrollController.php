@@ -44,6 +44,8 @@ class PayrollController extends DashboardController
             return response()->json($calcData);
         }
 
+        $commissionRate = \App\Models\Setting::get('mechanic_commission_rate', 20);
+
         return view('components.dashboard.layouts.admin', [
             'current'       => 'hrm-payroll',
             'currentView'   => 'dashboard.admin.hrm.payroll.index',
@@ -52,6 +54,7 @@ class PayrollController extends DashboardController
             'statCards'     => $statCards,
             'salaries'      => $salaries,
             'mechanics'     => $mechanics,
+            'commissionRate'=> $commissionRate,
         ]);
     }
 
@@ -135,6 +138,8 @@ class PayrollController extends DashboardController
         // Parse period YYYY-MM
         [$year, $month] = explode('-', $period);
 
+        $mechanic = \App\Models\Mechanic::find($mechanicId);
+
         $bookings = Booking::where('mechanic_id', $mechanicId)
             ->whereIn('status', ['completed', 'delivered'])
             ->whereYear('completed_at', $year)
@@ -143,13 +148,40 @@ class PayrollController extends DashboardController
 
         $completedCount = $bookings->count();
         $totalServiceRevenue = $bookings->sum('service_total');
-        // Commission rate is 10%
-        $commission = $totalServiceRevenue * 0.10;
+        
+        $commissionRate = \App\Models\Setting::get('mechanic_commission_rate', 20);
+        $commission = $totalServiceRevenue * ($commissionRate / 100);
+
+        $attendanceCount = \App\Models\MechanicAttendance::where('mechanic_id', $mechanicId)
+            ->whereYear('date', $year)
+            ->whereMonth('date', $month)
+            ->where('status', 'present')
+            ->count();
+
+        $suggestedBaseSalary = $attendanceCount * ($mechanic ? $mechanic->daily_wage : 0);
 
         return [
             'completed_bookings_count' => $completedCount,
             'total_service_revenue'    => $totalServiceRevenue,
             'commission'               => $commission,
+            'attendance_count'         => $attendanceCount,
+            'suggested_base_salary'    => $suggestedBaseSalary,
         ];
+    }
+
+    public function updateCommissionRate(Request $request)
+    {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('hrm-payroll') && !$currentUser->isSuperAdmin()) {
+            abort(403, 'Akses ditolak.');
+        }
+
+        $request->validate([
+            'commission_rate' => 'required|numeric|min:0|max:100',
+        ]);
+
+        \App\Models\Setting::set('mechanic_commission_rate', $request->commission_rate, 'number', 'hrm');
+
+        return redirect()->route('admin.hrm.payroll.index')->with('success', 'Persentase komisi montir berhasil diperbarui menjadi ' . $request->commission_rate . '%.');
     }
 }

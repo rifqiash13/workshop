@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Models\FinancialExpense;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class ExpenseController extends DashboardController
 {
@@ -66,11 +67,79 @@ class ExpenseController extends DashboardController
             'amount'       => 'required|numeric|min:0',
             'expense_date' => 'required|date',
             'notes'        => 'nullable|string',
+            'receipt'      => 'nullable|image|max:5120',
         ]);
+
+        if ($request->hasFile('receipt')) {
+            $validated['receipt_path'] = $request->file('receipt')->store('expenses/receipts', 'public');
+        }
+        
+        // Auto-approve if created by super_admin
+        if ($currentUser->role === 'super_admin') {
+            $validated['status'] = 'approved';
+            $validated['approved_by_id'] = $currentUser->id;
+        } else {
+            $validated['status'] = 'pending';
+        }
 
         FinancialExpense::create($validated);
 
         return redirect()->back()->with('success', 'Biaya pengeluaran berhasil dicatat.');
+    }
+
+    public function update(Request $request, FinancialExpense $expense)
+    {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('finance-expenses') && !$currentUser->isSuperAdmin()) {
+            abort(403, 'Akses ditolak.');
+        }
+
+        $validated = $request->validate([
+            'type'         => 'required|in:fixed,variable',
+            'category'     => 'required|string|max:100',
+            'name'         => 'required|string|max:255',
+            'amount'       => 'required|numeric|min:0',
+            'expense_date' => 'required|date',
+            'notes'        => 'nullable|string',
+            'receipt'      => 'nullable|image|max:5120',
+        ]);
+
+        if ($request->hasFile('receipt')) {
+            if ($expense->receipt_path) {
+                Storage::disk('public')->delete($expense->receipt_path);
+            }
+            $validated['receipt_path'] = $request->file('receipt')->store('expenses/receipts', 'public');
+        }
+
+        // If amount/type changes and it was approved, maybe revert to pending unless super_admin?
+        // Let's keep it simple: super_admin auto-approves.
+        if ($currentUser->role === 'super_admin') {
+            $validated['status'] = 'approved';
+            $validated['approved_by_id'] = $currentUser->id;
+        }
+
+        $expense->update($validated);
+
+        return redirect()->back()->with('success', 'Data pengeluaran berhasil diperbarui.');
+    }
+
+    public function updateStatus(Request $request, FinancialExpense $expense)
+    {
+        $currentUser = auth()->user();
+        if ($currentUser->role !== 'super_admin') {
+            abort(403, 'Hanya Super Admin yang dapat menyetujui pengeluaran.');
+        }
+
+        $request->validate([
+            'status' => 'required|in:approved,rejected,pending',
+        ]);
+
+        $expense->update([
+            'status' => $request->status,
+            'approved_by_id' => $request->status === 'approved' ? $currentUser->id : null,
+        ]);
+
+        return redirect()->back()->with('success', 'Status pengeluaran berhasil diperbarui.');
     }
 
     public function destroy(FinancialExpense $expense)
@@ -78,6 +147,10 @@ class ExpenseController extends DashboardController
         $currentUser = auth()->user();
         if (!$currentUser->hasPermission('finance-expenses') && !$currentUser->isSuperAdmin()) {
             abort(403, 'Akses ditolak.');
+        }
+
+        if ($expense->receipt_path) {
+            Storage::disk('public')->delete($expense->receipt_path);
         }
 
         $expense->delete();

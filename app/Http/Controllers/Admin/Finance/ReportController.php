@@ -93,6 +93,8 @@ class ReportController extends DashboardController
             ];
         })->values()->toArray();
 
+        $commissionRate = \App\Models\Setting::get('mechanic_commission_rate', 20);
+
         return view('components.dashboard.layouts.admin', [
             'current'                  => 'finance-reports',
             'currentView'              => 'dashboard.admin.finance.reports.index',
@@ -120,6 +122,7 @@ class ReportController extends DashboardController
             'customExpensesByCategory' => $customExpensesByCategory,
             'completedBookingsCount'   => $bookings->count(),
             'completedBookings'        => $bookings->sortByDesc('completed_at')->take(10), // Pass the last 10 completed bookings
+            'commissionRate'           => $commissionRate,
         ]);
     }
 }

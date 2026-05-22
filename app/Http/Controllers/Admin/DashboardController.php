@@ -72,6 +72,7 @@ class DashboardController extends Controller
                 'title' => 'HRM & Penggajian',
                 'items' => [
                     ['key' => 'hrm-mechanics',  'label' => 'Daftar Montir',  'icon' => 'user-cog',    'route' => 'admin.hrm.mechanics.index'],
+                    ['key' => 'hrm-attendance', 'label' => 'Absensi Montir', 'icon' => 'calendar',    'route' => 'admin.hrm.attendance.index'],
                     ['key' => 'hrm-payroll',    'label' => 'Gaji & Komisi',     'icon' => 'dollar-sign',    'route' => 'admin.hrm.payroll.index'],
                 ],
             ],

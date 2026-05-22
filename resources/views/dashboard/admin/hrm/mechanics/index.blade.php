@@ -28,11 +28,13 @@
                 <div>
                     <div class="flex items-start justify-between gap-3 mb-3.5">
                         <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] flex items-center justify-center text-white text-base sm:text-lg font-black shadow-sm shrink-0">
-                                {{ substr($mechanic->name, 0, 1) }}
+                            <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white flex items-center justify-center font-black text-xl shadow-lg shadow-[#FF5C1A]/20">
+                                {{ substr($mechanic->name ?: $mechanic->email, 0, 1) }}
                             </div>
                             <div class="min-w-0">
-                                <div class="font-extrabold text-sm sm:text-base text-zinc-900 dark:text-white truncate">{{ $mechanic->name }}</div>
+                                <h3 class="font-black text-sm sm:text-base text-zinc-900 dark:text-white truncate pr-2">
+                                    {{ $mechanic->name ?: $mechanic->email }}
+                                </h3>
                                 <div class="text-[11px] sm:text-xs text-zinc-400 truncate">{{ $mechanic->specialization ?? 'Montir Umum' }}</div>
                             </div>
                         </div>

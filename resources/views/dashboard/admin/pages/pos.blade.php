@@ -21,6 +21,7 @@ function posData() {
         wiSpareparts:    [],
         wiPayMethod:     'cash',
         wiPaidAmount:    0,
+        wiPaidAmountDisplay: '',
         wiAdminNotes:    '',
         wiServiceSearch:    '',
         wiSparepartSearch:  '',
@@ -29,6 +30,7 @@ function posData() {
         selectedBooking:   null,
         coPayMethod:       'cash',
         coPaidAmount:      0,
+        coPaidAmountDisplay: '',
         coAdminNotes:      '',
 
         // ── UI state ─────────────────────────────────────────────
@@ -195,6 +197,7 @@ function posData() {
         openCheckout(booking) {
             this.selectedBooking = booking;
             this.coPaidAmount    = parseFloat(booking.grand_total);
+            this.coPaidAmountDisplay = new Intl.NumberFormat('id-ID').format(this.coPaidAmount);
             this.coPayMethod     = 'cash';
             this.coAdminNotes    = booking.admin_notes || '';
             this.paymentModalOpen = true;
@@ -210,6 +213,7 @@ function posData() {
             this.wiSpareparts     = [];
             this.wiPayMethod      = 'cash';
             this.wiPaidAmount     = 0;
+            this.wiPaidAmountDisplay = '';
             this.wiAdminNotes     = '';
             this.wiServiceSearch  = '';
             this.wiSparepartSearch = '';
@@ -518,7 +522,14 @@ function posData() {
                                         <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Uang Diterima</label>
                                         <div class="relative">
                                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 text-sm font-bold">Rp</span>
-                                            <input type="number" name="paid_amount" x-model.number="wiPaidAmount"
+                                            <input type="text" 
+                                                   name="paid_amount" 
+                                                   x-model="wiPaidAmountDisplay"
+                                                   @input="
+                                                       let raw = $event.target.value.replace(/\D/g, '');
+                                                       wiPaidAmount = parseInt(raw) || 0;
+                                                       wiPaidAmountDisplay = raw ? new Intl.NumberFormat('id-ID').format(raw) : '';
+                                                   "
                                                    class="w-full pl-9 pr-3 py-2 rounded-lg text-sm font-bold text-white"
                                                    style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
                                         </div>
@@ -536,7 +547,7 @@ function posData() {
                                 </div>
                                 <div class="flex flex-wrap gap-1.5">
                                     <template x-for="cash in quickCash(wiTotal)" :key="cash">
-                                        <button type="button" @click="wiPaidAmount = cash"
+                                        <button type="button" @click="wiPaidAmount = cash; wiPaidAmountDisplay = new Intl.NumberFormat('id-ID').format(cash)"
                                                 class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all"
                                                 :style="wiPaidAmount === cash ? 'background:#FF5C1A;border:1px solid #FF5C1A;color:white' : 'background:#0D1018;border:1px solid rgba(255,255,255,0.07);color:#71717a'"
                                                 x-text="'Rp ' + cash.toLocaleString('id-ID')"></button>
@@ -1043,7 +1054,14 @@ function posData() {
                             <label class="block text-xs font-semibold text-zinc-400 mb-1">Uang Diterima</label>
                             <div class="relative">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 text-sm font-bold">Rp</span>
-                                <input type="number" name="paid_amount" x-model.number="coPaidAmount"
+                                <input type="text" 
+                                       name="paid_amount" 
+                                       x-model="coPaidAmountDisplay"
+                                       @input="
+                                           let raw = $event.target.value.replace(/\D/g, '');
+                                           coPaidAmount = parseInt(raw) || 0;
+                                           coPaidAmountDisplay = raw ? new Intl.NumberFormat('id-ID').format(raw) : '';
+                                       "
                                        class="w-full pl-9 pr-3 py-2.5 rounded-xl text-sm font-bold text-white"
                                        style="background:#111520;border:1px solid rgba(255,255,255,0.08)">
                             </div>
@@ -1064,7 +1082,7 @@ function posData() {
                         <p class="text-[10px] text-zinc-600 uppercase tracking-wider font-bold mb-1.5">Uang Pas / Cepat</p>
                         <div class="flex flex-wrap gap-1.5">
                             <template x-for="cash in quickCash(coTotal)" :key="cash">
-                                <button type="button" @click="coPaidAmount = cash"
+                                <button type="button" @click="coPaidAmount = cash; coPaidAmountDisplay = new Intl.NumberFormat('id-ID').format(cash)"
                                         class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all"
                                         :class="coPaidAmount === cash ? 'text-white' : 'text-zinc-400'"
                                         :style="coPaidAmount === cash ? 'background:#FF5C1A;border:1px solid #FF5C1A' : 'background:#111520;border:1px solid rgba(255,255,255,0.07)'"
