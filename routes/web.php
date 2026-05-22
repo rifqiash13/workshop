@@ -106,6 +106,7 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     require __DIR__ . '/admin/hrm/payroll.php';
 
     // ── Keuangan ───────────────────────────────────────────────────
+    require __DIR__ . '/admin/finance/transactions.php';
     require __DIR__ . '/admin/finance/expenses.php';
     require __DIR__ . '/admin/finance/reports.php';
 

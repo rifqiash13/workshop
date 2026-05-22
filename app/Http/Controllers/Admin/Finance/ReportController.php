@@ -119,6 +119,7 @@ class ReportController extends DashboardController
             'netProfit'                => $netProfit,
             'customExpensesByCategory' => $customExpensesByCategory,
             'completedBookingsCount'   => $bookings->count(),
+            'completedBookings'        => $bookings->sortByDesc('completed_at')->take(10), // Pass the last 10 completed bookings
         ]);
     }
 }

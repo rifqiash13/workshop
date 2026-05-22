@@ -78,6 +78,7 @@ class DashboardController extends Controller
             [
                 'title' => 'Keuangan',
                 'items' => [
+                    ['key' => 'finance-transactions', 'label' => 'Daftar Transaksi Masuk', 'icon' => 'file-text', 'route' => 'admin.finance.transactions.index'],
                     ['key' => 'finance-expenses', 'label' => 'Biaya Operasional', 'icon' => 'credit-card', 'route' => 'admin.finance.expenses.index'],
                     ['key' => 'finance-reports',  'label' => 'Laba Rugi & Analisis', 'icon' => 'chart-bar',  'route' => 'admin.finance.reports.index'],
                 ],

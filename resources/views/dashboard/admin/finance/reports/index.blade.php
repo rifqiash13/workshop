@@ -20,7 +20,7 @@
                         <option value="{{ $y }}" {{ $filterYear == $y ? 'selected' : '' }}>{{ $y }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="p-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl dark:bg-zinc-850 dark:hover:bg-zinc-800 transition-colors">
+                <button type="submit" class="p-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl dark:bg-zinc-800 dark:hover:bg-zinc-800 transition-colors">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </button>
             </form>
@@ -35,7 +35,7 @@
             <div class="flex items-center justify-between border-b border-dashed border-zinc-200 dark:border-zinc-800 pb-4">
                 <div>
                     <h3 class="font-extrabold text-base text-zinc-900 dark:text-white">Laporan Laba Rugi</h3>
-                    <p class="text-[11px] sm:text-xs text-zinc-450">Bulan: {{ Carbon\Carbon::create($filterYear, $filterMonth, 1)->format('F Y') }} • {{ $completedBookingsCount }} Servis Selesai</p>
+                    <p class="text-[11px] sm:text-xs text-zinc-400">Bulan: {{ Carbon\Carbon::create($filterYear, $filterMonth, 1)->format('F Y') }} • {{ $completedBookingsCount }} Servis Selesai</p>
                 </div>
                 <span class="px-2.5 py-1 text-[10px] font-black uppercase bg-[#FF5C1A]/10 text-[#FF5C1A] rounded-full">
                     Sistem Bengkel
@@ -62,7 +62,7 @@
                     </div>
                 </div>
 
-                <hr class="border-zinc-100 dark:border-zinc-850">
+                <hr class="border-zinc-100 dark:border-zinc-800">
 
                 {{-- COGS --}}
                 <div class="space-y-2">
@@ -79,12 +79,12 @@
                 </div>
 
                 {{-- GROSS PROFIT --}}
-                <div class="p-3.5 bg-zinc-50 dark:bg-zinc-850/50 rounded-2xl flex items-center justify-between font-extrabold text-xs sm:text-sm text-zinc-900 dark:text-white">
+                <div class="p-3.5 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl flex items-center justify-between font-extrabold text-xs sm:text-sm text-zinc-900 dark:text-white">
                     <span>LABA KOTOR (GROSS PROFIT)</span>
                     <span>Rp {{ number_format($grossProfit, 0, ',', '.') }}</span>
                 </div>
 
-                <hr class="border-zinc-100 dark:border-zinc-850">
+                <hr class="border-zinc-100 dark:border-zinc-800">
 
                 {{-- EXPENSES --}}
                 <div class="space-y-2">
@@ -95,7 +95,7 @@
                     
                     {{-- Fixed Costs breakdown --}}
                     <div class="pl-4 space-y-1.5 text-xs">
-                        <div class="flex justify-between font-bold text-zinc-700 dark:text-zinc-350">
+                        <div class="flex justify-between font-bold text-zinc-700 dark:text-zinc-400">
                             <span>A. Total Biaya Tetap (Fixed Cost)</span>
                             <span>Rp {{ number_format($totalFixedCost, 0, ',', '.') }}</span>
                         </div>
@@ -109,7 +109,7 @@
 
                     {{-- Variable Costs breakdown --}}
                     <div class="pl-4 space-y-1.5 text-xs pt-1">
-                        <div class="flex justify-between font-bold text-zinc-700 dark:text-zinc-350">
+                        <div class="flex justify-between font-bold text-zinc-700 dark:text-zinc-400">
                             <span>B. Total Biaya Variabel (Variable Cost)</span>
                             <span>Rp {{ number_format($totalVariableCost, 0, ',', '.') }}</span>
                         </div>
@@ -146,7 +146,7 @@
                     </div>
                 </div>
 
-                <hr class="border-2 border-dashed border-zinc-150 dark:border-zinc-800">
+                <hr class="border-2 border-dashed border-zinc-200 dark:border-zinc-800">
 
                 {{-- NET PROFIT --}}
                 <div class="p-4 sm:p-5 rounded-[20px] flex items-center justify-between font-black text-sm sm:text-base {{ $netProfit >= 0 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400' : 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400' }} shadow-sm">
@@ -160,25 +160,25 @@
         <div class="rounded-[32px] border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 space-y-5">
             <div>
                 <h3 class="font-extrabold text-sm text-zinc-900 dark:text-white">Analisis Kategori Biaya</h3>
-                <p class="text-[11px] text-zinc-450 mt-0.5">Pengeluaran operasional di luar HPP sparepart & gaji montir</p>
+                <p class="text-[11px] text-zinc-400 mt-0.5">Pengeluaran operasional di luar HPP sparepart & gaji montir</p>
             </div>
 
             @if(empty($customExpensesByCategory))
                 <div class="py-16 text-center">
-                    <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-50 text-zinc-400 dark:bg-zinc-850 dark:text-zinc-650">
+                    <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-50 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-600">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z"/></svg>
                     </div>
-                    <p class="font-bold text-xs text-zinc-600 dark:text-zinc-450">Belum ada rincian biaya dicatat</p>
+                    <p class="font-bold text-xs text-zinc-600 dark:text-zinc-400">Belum ada rincian biaya dicatat</p>
                 </div>
             @else
                 <div class="space-y-3">
                     @foreach($customExpensesByCategory as $cat)
-                        <div class="p-4 rounded-2xl border border-zinc-150 dark:border-zinc-800 bg-zinc-50/20 dark:bg-zinc-850/10 space-y-2">
+                        <div class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/20 dark:bg-zinc-800/10 space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="font-extrabold text-xs text-zinc-850 dark:text-zinc-200">{{ $cat['category'] }}</span>
+                                <span class="font-extrabold text-xs text-zinc-800 dark:text-zinc-200">{{ $cat['category'] }}</span>
                                 <span class="font-black text-xs text-zinc-900 dark:text-white">Rp {{ number_format($cat['total'], 0, ',', '.') }}</span>
                             </div>
-                            <div class="flex items-center justify-between text-[10px] text-zinc-450">
+                            <div class="flex items-center justify-between text-[10px] text-zinc-400">
                                 <span>Fixed: Rp {{ number_format($cat['fixed'], 0, ',', '.') }}</span>
                                 <span>Variable: Rp {{ number_format($cat['variable'], 0, ',', '.') }}</span>
                             </div>
@@ -187,7 +187,7 @@
                             @php
                                 $percentage = $totalExpenses > 0 ? ($cat['total'] / $totalExpenses) * 100 : 0;
                             @endphp
-                            <div class="w-full bg-zinc-150 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                            <div class="w-full bg-zinc-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
                                 <div class="bg-[#FF5C1A] h-full rounded-full" style="width: {{ $percentage }}%"></div>
                             </div>
                         </div>
