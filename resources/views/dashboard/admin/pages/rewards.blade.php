@@ -139,7 +139,7 @@
                                     </td>
                                     <td class="px-5 py-4 text-right">
                                         @if($item->status === 'pending')
-                                            <form action="{{ route('admin.rewards.claim', $item->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menyelesaikan klaim voucher ini? Poin sudah dipotong dan layanan/oli gratis harus diberikan kepada pelanggan.');">
+                                            <form action="{{ route('admin.rewards.claim', $item->id) }}" method="POST" class="inline-block" x-data @submit.prevent="$dispatch('open-confirm', { message: 'Apakah Anda yakin ingin menyelesaikan klaim voucher ini? Poin sudah dipotong dan layanan/oli gratis harus diberikan kepada pelanggan.', form: $el })">
                                                 @csrf
                                                 <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-[#FF5C1A]/10 border border-[#FF5C1A]/20 hover:bg-[#FF5C1A]/20 px-3 py-1.5 text-[11px] font-bold text-[#FF5C1A] active:scale-95 transition-all">
                                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -277,7 +277,7 @@
                             Edit
                         </button>
                         
-                        <form action="{{ route('admin.rewards.catalog.destroy', $reward->id) }}" method="POST" class="flex-1" onsubmit="return confirm('Apakah Anda yakin ingin menghapus reward ini dari katalog? Tindakan ini tidak dapat dibatalkan.');">
+                        <form action="{{ route('admin.rewards.catalog.destroy', $reward->id) }}" method="POST" class="flex-1" x-data @submit.prevent="$dispatch('open-confirm', { message: 'Apakah Anda yakin ingin menghapus reward ini dari katalog? Tindakan ini tidak dapat dibatalkan.', form: $el })">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="w-full flex items-center justify-center gap-1.5 rounded-lg border border-red-500/20 bg-red-500/5 hover:bg-red-500/10 text-red-400 py-2 text-xs font-bold transition-all">

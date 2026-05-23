@@ -195,7 +195,7 @@
 
                                     <form action="{{ route('admin.crm.customers.suspend', $c->id) }}" method="POST" class="inline m-0">
                                         @csrf
-                                        <button type="submit" class="text-xs font-bold {{ $c->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}" onclick="return confirm('{{ $c->is_suspended ? 'Aktifkan kembali pelanggan ini?' : 'Tangguhkan (suspend) pelanggan ini?' }}');">
+                                        <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $c->is_suspended ? 'Aktifkan kembali pelanggan ini?' : 'Tangguhkan (suspend) pelanggan ini?' }}', form: $el.closest('form') })" class="text-xs font-bold {{ $c->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}">
                                             {{ $c->is_suspended ? 'Aktifkan' : 'Suspend' }}
                                         </button>
                                     </form>
@@ -203,7 +203,7 @@
                                     <form action="{{ route('admin.crm.customers.destroy', $c->id) }}" method="POST" class="inline m-0">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-xs font-bold text-red-500 hover:text-red-400" onclick="return confirm('Apakah Anda yakin ingin menghapus permanen pelanggan ini?');">Hapus</button>
+                                        <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: 'Apakah Anda yakin ingin menghapus permanen pelanggan ini?', form: $el.closest('form') })" class="text-xs font-bold text-red-500 hover:text-red-400">Hapus</button>
                                     </form>
                                 </div>
                                 
@@ -426,14 +426,14 @@
                     <div class="flex items-center justify-end gap-3 pt-2">
                         <form action="{{ route('admin.crm.customers.suspend', $c->id) }}" method="POST" class="inline m-0">
                             @csrf
-                            <button type="submit" class="shrink-0 text-xs font-black {{ $c->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}" onclick="return confirm('{{ $c->is_suspended ? 'Aktifkan kembali pelanggan ini?' : 'Tangguhkan pelanggan ini?' }}');">
+                            <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $c->is_suspended ? 'Aktifkan kembali pelanggan ini?' : 'Tangguhkan pelanggan ini?' }}', form: $el.closest('form') })" class="shrink-0 text-xs font-black {{ $c->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}">
                                 {{ $c->is_suspended ? 'Aktifkan' : 'Suspend' }}
                             </button>
                         </form>
                         <form action="{{ route('admin.crm.customers.destroy', $c->id) }}" method="POST" class="inline m-0">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="shrink-0 text-xs font-black text-red-500 hover:text-red-400" onclick="return confirm('Hapus permanen pelanggan ini?');">
+                            <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: 'Hapus permanen pelanggan ini?', form: $el.closest('form') })" class="shrink-0 text-xs font-black text-red-500 hover:text-red-400">
                                 Hapus
                             </button>
                         </form>

@@ -100,6 +100,7 @@
             @endif
 
             <x-dashboard.toast />
+            <x-dashboard.confirm-modal />
 
             @include($currentView)
         </div>

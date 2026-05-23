@@ -56,10 +56,16 @@
                     </div>
                 </div>
                 <div class="mt-4 pt-3.5 border-t border-dashed border-zinc-150 dark:border-zinc-800 flex items-center gap-2">
-                    <a href="{{ route('admin.hrm.mechanics.edit', $mechanic->id) }}" class="flex-1 py-2 text-center text-xs font-bold border border-zinc-200 dark:border-zinc-700 text-zinc-650 dark:text-zinc-300 hover:border-orange-500 hover:text-orange-655 rounded-xl transition-all no-underline">Edit</a>
+                    <a href="{{ route('admin.hrm.mechanics.edit', $mechanic->id) }}" class="flex-1 py-2 text-center text-[11px] font-bold border border-zinc-200 dark:border-zinc-700 text-zinc-650 dark:text-zinc-300 hover:border-orange-500 hover:text-orange-655 rounded-xl transition-all no-underline">Edit</a>
+                    <form method="POST" action="{{ route('admin.hrm.mechanics.toggle', $mechanic) }}" class="flex-1">
+                        @csrf
+                        <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $mechanic->is_active ? 'Nonaktifkan' : 'Aktifkan' }} montir ini?', form: $el.closest('form') })" class="w-full py-2 text-[11px] font-bold border {{ $mechanic->is_active ? 'border-amber-200 text-amber-500 hover:bg-amber-50 dark:border-amber-900/30 dark:hover:bg-amber-950/20' : 'border-emerald-200 text-emerald-500 hover:bg-emerald-50 dark:border-emerald-900/30 dark:hover:bg-emerald-950/20' }} rounded-xl transition-all bg-transparent">
+                            {{ $mechanic->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                        </button>
+                    </form>
                     <form method="POST" action="{{ route('admin.hrm.mechanics.destroy', $mechanic) }}" class="flex-1">
                         @csrf @method('DELETE')
-                        <button type="submit" onclick="return confirm('Nonaktifkan montir ini?')" class="w-full py-2 text-xs font-bold border border-red-150 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-xl transition-all bg-transparent">Nonaktifkan</button>
+                        <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: 'Hapus permanen data montir ini?', form: $el.closest('form') })" class="w-full py-2 text-[11px] font-bold border border-red-150 text-red-500 hover:bg-red-50 dark:border-red-900/30 dark:hover:bg-red-950/20 rounded-xl transition-all bg-transparent">Hapus</button>
                     </form>
                 </div>
             </div>

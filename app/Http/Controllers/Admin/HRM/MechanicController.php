@@ -117,7 +117,23 @@ class MechanicController extends DashboardController
             abort(403, 'Akses ditolak.');
         }
 
-        $mechanic->update(['is_active' => false]);
-        return back()->with('success', 'Montir dinonaktifkan.');
+        if ($mechanic->bookings()->count() > 0) {
+            return back()->with('error', 'Tidak dapat menghapus montir karena masih memiliki riwayat booking. Silakan nonaktifkan saja.');
+        }
+
+        $mechanic->delete();
+        return back()->with('success', 'Data montir berhasil dihapus permanen.');
+    }
+
+    public function toggleActive(Mechanic $mechanic)
+    {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('hrm-mechanics') && !$currentUser->isSuperAdmin()) {
+            abort(403, 'Akses ditolak.');
+        }
+
+        $mechanic->update(['is_active' => !$mechanic->is_active]);
+        $status = $mechanic->is_active ? 'diaktifkan' : 'dinonaktifkan';
+        return back()->with('success', "Montir berhasil $status.");
     }
 }

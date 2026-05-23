@@ -27,23 +27,31 @@ class UserController extends DashboardController
         }
 
         $validated = $request->validate([
-            'name'     => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users,email',
-            'phone'    => 'nullable|string|max:20',
-            'address'  => 'nullable|string|max:500',
-            'role'     => 'required|in:super_admin,admin,management,user',
-            'password' => 'required|string|min:8|confirmed',
+            'role'     => 'required|in:super_admin,admin,management,mechanic,user',
         ]);
 
+        $permissions = [];
+        if ($validated['role'] === 'admin') {
+            $permissions = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'hrm-mechanics', 'finance-expenses', 'finance-reports', 'workshop', 'profile_bengkel', 'settings', 'crm-customers', 'crm-broadcasts', 'crm-feedback', 'hrm-payroll'];
+        } elseif ($validated['role'] === 'management') {
+            $permissions = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'hrm-mechanics', 'finance-expenses', 'finance-reports', 'profile_bengkel', 'workshop', 'crm-customers', 'crm-broadcasts', 'crm-feedback', 'hrm-payroll'];
+        }
+
+        $name = explode('@', $validated['email'])[0];
+        $name = ucwords(str_replace(['.', '_', '-'], ' ', $name));
+
         User::create([
-            'name'              => $validated['name'],
+            'name'              => $name,
             'email'             => $validated['email'],
-            'phone'             => $validated['phone'] ?? null,
-            'address'           => $validated['address'] ?? null,
             'role'              => $validated['role'],
-            'password'          => \Illuminate\Support\Facades\Hash::make($validated['password']),
+            'permissions'       => $permissions,
+            'password'          => \Illuminate\Support\Facades\Hash::make(\Illuminate\Support\Str::random(16)),
             'email_verified_at' => now(),
+            'is_profile_completed' => false,
         ]);
+
+        return back()->with('success', 'Akses berhasil diberikan! Karyawan dapat langsung login menggunakan akun Google-nya.');
 
         return back()->with('success', 'Pengguna baru berhasil ditambahkan!');
     }
@@ -63,11 +71,19 @@ class UserController extends DashboardController
         }
 
         $validated = $request->validate([
-            'role' => 'required|in:super_admin,admin,management,user',
+            'role' => 'required|in:super_admin,admin,management,mechanic,user',
         ]);
 
+        $permissions = $user->permissions ?? [];
+        if ($validated['role'] === 'admin') {
+            $permissions = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'hrm-mechanics', 'finance-expenses', 'finance-reports', 'workshop', 'profile_bengkel', 'settings', 'crm-customers', 'crm-broadcasts', 'crm-feedback', 'hrm-payroll'];
+        } elseif ($validated['role'] === 'management') {
+            $permissions = ['dashboard', 'bookings', 'messages', 'services', 'vehicles', 'spareparts', 'hrm-mechanics', 'finance-expenses', 'finance-reports', 'profile_bengkel', 'workshop', 'crm-customers', 'crm-broadcasts', 'crm-feedback', 'hrm-payroll'];
+        }
+
         $user->update([
-            'role' => $validated['role']
+            'role' => $validated['role'],
+            'permissions' => $permissions
         ]);
 
         return back()->with('success', 'Peran pengguna berhasil diperbarui!');

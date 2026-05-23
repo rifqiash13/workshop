@@ -82,7 +82,7 @@
                                         
                                         <form action="{{ route('admin.users.suspend', $u->id) }}" method="POST" class="inline m-0">
                                             @csrf
-                                            <button type="submit" class="text-xs font-bold {{ $u->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}" onclick="return confirm('{{ $u->is_suspended ? 'Aktifkan kembali pengguna ini?' : 'Tangguhkan (suspend) pengguna ini?' }}');">
+                                            <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $u->is_suspended ? 'Aktifkan kembali pengguna ini?' : 'Tangguhkan (suspend) pengguna ini?' }}', form: $el.closest('form') })" class="text-xs font-bold {{ $u->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}">
                                                 {{ $u->is_suspended ? 'Aktifkan' : 'Suspend' }}
                                             </button>
                                         </form>
@@ -90,7 +90,7 @@
                                         <form action="{{ route('admin.users.destroy', $u->id) }}" method="POST" class="inline m-0">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-xs font-bold text-red-500 hover:text-red-400" onclick="return confirm('Apakah Anda yakin ingin menghapus permanen pengguna ini?');">Hapus</button>
+                                            <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: 'Apakah Anda yakin ingin menghapus permanen pengguna ini?', form: $el.closest('form') })" class="text-xs font-bold text-red-500 hover:text-red-400">Hapus</button>
                                         </form>
                                     </div>
                                 @endif
@@ -148,14 +148,14 @@
                                 </button>
                                 <form action="{{ route('admin.users.suspend', $u->id) }}" method="POST" class="inline m-0">
                                     @csrf
-                                    <button type="submit" class="shrink-0 text-xs font-black {{ $u->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}" onclick="return confirm('{{ $u->is_suspended ? 'Aktifkan kembali pengguna ini?' : 'Tangguhkan pengguna ini?' }}');">
+                                    <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $u->is_suspended ? 'Aktifkan kembali pengguna ini?' : 'Tangguhkan pengguna ini?' }}', form: $el.closest('form') })" class="shrink-0 text-xs font-black {{ $u->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}">
                                         {{ $u->is_suspended ? 'Aktifkan' : 'Suspend' }}
                                     </button>
                                 </form>
                                 <form action="{{ route('admin.users.destroy', $u->id) }}" method="POST" class="inline m-0">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="shrink-0 text-xs font-black text-red-500 hover:text-red-400" onclick="return confirm('Hapus permanen pengguna ini?');">
+                                    <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: 'Hapus permanen pengguna ini?', form: $el.closest('form') })" class="shrink-0 text-xs font-black text-red-500 hover:text-red-400">
                                         Hapus
                                     </button>
                                 </form>
@@ -218,8 +218,9 @@
                     <div class="relative w-full">
                         <select name="role" x-model="userRole" required class="w-full appearance-none px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] outline-none transition cursor-pointer pr-10">
                             <option value="user" class="bg-[#111520] text-[#F0F2F7]">User Biasa (Pelanggan)</option>
-                            <option value="management" class="bg-[#111520] text-[#F0F2F7]">Manajemen (Staff/Kasir/Mekanik)</option>
-                            <option value="admin" class="bg-[#111520] text-[#F0F2F7]">Admin</option>
+                            <option value="mechanic" class="bg-[#111520] text-[#F0F2F7]">Montir / Teknisi</option>
+                            <option value="management" class="bg-[#111520] text-[#F0F2F7]">Service Advisor (Management)</option>
+                            <option value="admin" class="bg-[#111520] text-[#F0F2F7]">Admin Operasional</option>
                             <option value="super_admin" class="bg-[#111520] text-[#F0F2F7]">Super Admin</option>
                         </select>
                         <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7A8099]">
@@ -281,77 +282,34 @@
                 @csrf
                 <input type="hidden" name="_type" value="create">
                 
-                {{-- Name --}}
-                <div>
-                    <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Nama Lengkap *</label>
-                    <input type="text" name="name" value="{{ old('_type') === 'create' ? old('name') : '' }}" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition">
-                    @if($errors->any() && old('_type') === 'create')
-                        @error('name') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
-                    @endif
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-4">
                     {{-- Email --}}
                     <div>
-                        <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Alamat Email *</label>
-                        <input type="email" name="email" value="{{ old('_type') === 'create' ? old('email') : '' }}" required placeholder="staff@arimotor.com" class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition">
+                        <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Alamat Email Karyawan (Gmail) *</label>
+                        <input type="email" name="email" value="{{ old('_type') === 'create' ? old('email') : '' }}" required placeholder="staff@arimotor.com atau staff@gmail.com" class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition">
                         @if($errors->any() && old('_type') === 'create')
                             @error('email') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                         @endif
+                        <p class="mt-2 text-xs text-[#7A8099]">Kami akan mengirimkan akses masuk melalui email ini. Karyawan wajib menggunakan akun Google ini saat pertama kali login.</p>
                     </div>
 
-                    {{-- Phone --}}
+                    {{-- Role --}}
                     <div>
-                        <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Nomor Telepon (Opsional)</label>
-                        <input type="text" name="phone" value="{{ old('_type') === 'create' ? old('phone') : '' }}" placeholder="08123456789" class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition">
+                        <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Peran & Posisi Karyawan *</label>
+                        <div class="relative w-full">
+                            <select name="role" required class="w-full appearance-none px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition cursor-pointer pr-10">
+                                <option value="mechanic" {{ (old('_type') === 'create' && old('role') === 'mechanic') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Montir / Teknisi</option>
+                                <option value="management" {{ (old('_type') === 'create' && old('role') === 'management') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Service Advisor (Management)</option>
+                                <option value="admin" {{ (!old('_type') || (old('_type') === 'create' && old('role') === 'admin')) ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Admin Operasional</option>
+                                <option value="super_admin" {{ (old('_type') === 'create' && old('role') === 'super_admin') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Pemilik / Super Admin</option>
+                            </select>
+                            <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7A8099]">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </span>
+                        </div>
                         @if($errors->any() && old('_type') === 'create')
-                            @error('phone') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+                            @error('role') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                         @endif
-                    </div>
-                </div>
-
-                {{-- Role --}}
-                <div>
-                    <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Peran (Role) *</label>
-                    <div class="relative w-full">
-                        <select name="role" required class="w-full appearance-none px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition cursor-pointer pr-10">
-                            <option value="user" {{ (old('_type') === 'create' && old('role') === 'user') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">User Biasa (Pelanggan)</option>
-                            <option value="management" {{ (old('_type') === 'create' && old('role') === 'management') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Manajemen (Staff/Kasir/Mekanik)</option>
-                            <option value="admin" {{ (!old('_type') || (old('_type') === 'create' && old('role') === 'admin')) ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Admin</option>
-                            <option value="super_admin" {{ (old('_type') === 'create' && old('role') === 'super_admin') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Super Admin</option>
-                        </select>
-                        <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7A8099]">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </span>
-                    </div>
-                    @if($errors->any() && old('_type') === 'create')
-                        @error('role') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
-                    @endif
-                </div>
-
-                {{-- Address --}}
-                <div>
-                    <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Alamat (Opsional)</label>
-                    <textarea name="address" rows="2" placeholder="Alamat lengkap staff..." class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition resize-none">{{ old('_type') === 'create' ? old('address') : '' }}</textarea>
-                    @if($errors->any() && old('_type') === 'create')
-                        @error('address') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
-                    @endif
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {{-- Password --}}
-                    <div>
-                        <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Kata Sandi *</label>
-                        <input type="password" name="password" required placeholder="Minimal 8 karakter" class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition">
-                        @if($errors->any() && old('_type') === 'create')
-                            @error('password') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
-                        @endif
-                    </div>
-
-                    {{-- Confirm Password --}}
-                    <div>
-                        <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Konfirmasi Kata Sandi *</label>
-                        <input type="password" name="password_confirmation" required placeholder="Ulangi kata sandi" class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition">
                     </div>
                 </div>
 

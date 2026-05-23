@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
             \App\Http\Middleware\CheckSuspendedUser::class,
+            \App\Http\Middleware\EnsureEmployeeProfileComplete::class,
         ]);
 
         // Register the 'admin' alias for the admin role gate middleware

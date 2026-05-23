@@ -113,7 +113,7 @@
                                         @endif
 
                                         @if(auth()->user()->role === 'super_admin' && $expense->status === 'pending')
-                                            <form method="POST" action="{{ route('admin.finance.expenses.status', $expense->id) }}" class="inline-block" onsubmit="return confirm('Setujui pengeluaran ini?')">
+                                            <form method="POST" action="{{ route('admin.finance.expenses.status', $expense->id) }}" class="inline-block" x-data @submit.prevent="$dispatch('open-confirm', { message: 'Setujui pengeluaran ini?', form: $el })">
                                                 @csrf
                                                 @method('PATCH')
                                                 <input type="hidden" name="status" value="approved">
@@ -121,7 +121,7 @@
                                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                                 </button>
                                             </form>
-                                            <form method="POST" action="{{ route('admin.finance.expenses.status', $expense->id) }}" class="inline-block" onsubmit="return confirm('Tolak pengeluaran ini?')">
+                                            <form method="POST" action="{{ route('admin.finance.expenses.status', $expense->id) }}" class="inline-block" x-data @submit.prevent="$dispatch('open-confirm', { message: 'Tolak pengeluaran ini?', form: $el })">
                                                 @csrf
                                                 @method('PATCH')
                                                 <input type="hidden" name="status" value="rejected">
@@ -131,7 +131,7 @@
                                             </form>
                                         @endif
 
-                                        <form method="POST" action="{{ route('admin.finance.expenses.destroy', $expense->id) }}" class="inline-block" onsubmit="return confirm('Hapus pencatatan pengeluaran ini?')">
+                                        <form method="POST" action="{{ route('admin.finance.expenses.destroy', $expense->id) }}" class="inline-block" x-data @submit.prevent="$dispatch('open-confirm', { message: 'Hapus pencatatan pengeluaran ini?', form: $el })">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="p-1.5 text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-xl transition-all">

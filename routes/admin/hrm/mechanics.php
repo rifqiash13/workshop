@@ -8,6 +8,7 @@ Route::get('/hrm/mechanics/create',        [MechanicController::class, 'create']
 Route::post('/hrm/mechanics',              [MechanicController::class, 'store'])->name('hrm.mechanics.store');
 Route::get('/hrm/mechanics/{mechanic}/edit', [MechanicController::class, 'edit'])->name('hrm.mechanics.edit');
 Route::put('/hrm/mechanics/{mechanic}',    [MechanicController::class, 'update'])->name('hrm.mechanics.update');
+Route::post('/hrm/mechanics/{mechanic}/toggle', [MechanicController::class, 'toggleActive'])->name('hrm.mechanics.toggle');
 Route::delete('/hrm/mechanics/{mechanic}', [MechanicController::class, 'destroy'])->name('hrm.mechanics.destroy');
 
 use App\Http\Controllers\Admin\HRM\AttendanceController;

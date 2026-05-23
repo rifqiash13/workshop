@@ -65,14 +65,20 @@ class DashboardController extends Controller
                     ['key' => 'crm-customers',  'label' => 'Pelanggan & Motor', 'icon' => 'users',          'route' => 'admin.crm.customers.index'],
                     ['key' => 'crm-broadcasts', 'label' => 'Promo & Broadcast', 'icon' => 'mail',           'route' => 'admin.crm.broadcasts.index'],
                     ['key' => 'crm-feedback',   'label' => 'Ulasan & Keluhan',  'icon' => 'message-square', 'route' => 'admin.crm.feedback.index'],
-                    ['key' => 'integrations',   'label' => 'Integrasi Pengiriman', 'icon' => 'share',       'route' => 'admin.integrations.index'],
+                ],
+            ],
+            [
+                'title' => 'Integrasi & Otomatisasi',
+                'items' => [
+                    ['key' => 'integrations',      'label' => 'Integrasi Email & WA', 'icon' => 'share-2', 'route' => 'admin.integrations.index'],
+                    ['key' => 'attendance-device', 'label' => 'Mesin Absen Otomatis', 'icon' => 'cpu',     'route' => 'admin.attendance-device.index'],
                 ],
             ],
             [
                 'title' => 'HRM & Penggajian',
                 'items' => [
                     ['key' => 'hrm-mechanics',  'label' => 'Daftar Montir',  'icon' => 'user-cog',    'route' => 'admin.hrm.mechanics.index'],
-                    ['key' => 'hrm-attendance', 'label' => 'Absensi Montir', 'icon' => 'calendar',    'route' => 'admin.hrm.attendance.index'],
+                    ['key' => 'hrm-attendance', 'label' => 'Kehadiran Karyawan', 'icon' => 'calendar',    'route' => 'admin.hrm.attendance.index'],
                     ['key' => 'hrm-payroll',    'label' => 'Gaji & Komisi',     'icon' => 'dollar-sign',    'route' => 'admin.hrm.payroll.index'],
                 ],
             ],
@@ -124,8 +130,8 @@ class DashboardController extends Controller
                 if (in_array($permKey, ['service-categories'])) {
                     $permKey = 'services';
                 }
-                if (in_array($permKey, ['integrations'])) {
-                    $permKey = 'crm-broadcasts';
+                if (in_array($permKey, ['integrations', 'attendance-device'])) {
+                    $permKey = 'crm-broadcasts'; // Default fallback permission for integrations group
                 }
                 if (in_array($permKey, ['vehicle-brands', 'vehicle-types', 'vehicle-models'])) {
                     $permKey = 'vehicles';
@@ -192,7 +198,8 @@ class DashboardController extends Controller
             'crm-customers'  => ['title' => 'Pelanggan & Motor', 'desc' => 'Pantau daftar pelanggan terdaftar, riwayat booking, total transaksi belanja, dan riwayat kendaraan mereka.'],
             'crm-broadcasts' => ['title' => 'Promo & Broadcast', 'desc' => 'Buat, jadwalkan, dan kirim pesan promosi massal kepada pelanggan untuk meningkatkan repeat order.'],
             'crm-feedback'   => ['title' => 'Keluhan & Ulasan', 'desc' => 'Pantau ulasan kepuasan, rating layanan, serta tanggapi komplain langsung dari pelanggan.'],
-            'integrations'   => ['title' => 'Integrasi Pengiriman', 'desc' => 'Kelola konfigurasi gateway pengiriman email otomatis (SMTP) dan notifikasi WhatsApp.'],
+            'integrations'   => ['title' => 'Integrasi Email & WA', 'desc' => 'Kelola konfigurasi gateway pengiriman email otomatis (SMTP) dan notifikasi WhatsApp.'],
+            'attendance-device' => ['title' => 'Mesin Absen Otomatis', 'desc' => 'Integrasi dan sinkronisasi data kehadiran otomatis dari mesin absensi bengkel.'],
             'hrm-mechanics'  => ['title' => 'Daftar Montir',   'desc' => 'Kelola daftar teknisi/montir bengkel, spesialisasi, dan penugasan kendaraan.'],
             'hrm-payroll'    => ['title' => 'Gaji & Komisi Mekanik', 'desc' => 'Hitung komisi servis mekanik secara otomatis berdasarkan performa penyelesaian booking dan kelola penggajian bulanan.'],
         ];
