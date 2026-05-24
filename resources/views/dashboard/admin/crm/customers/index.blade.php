@@ -150,6 +150,40 @@
                                                     </div>
                                                 </div>
 
+                                                {{-- Kelola Poin Section --}}
+                                                <div x-data="{ mode: null }" class="bg-[#111520] rounded-2xl border border-[rgba(255,255,255,0.07)] p-4">
+                                                    <div class="flex items-center justify-between">
+                                                        <div>
+                                                            <div class="text-[10px] text-[#7A8099] uppercase tracking-wider font-bold mb-1">Poin Reward Saat Ini</div>
+                                                            <div class="text-lg font-black text-[#FF5C1A]">{{ number_format($c->points, 0, ',', '.') }} Poin</div>
+                                                        </div>
+                                                        <div class="flex items-center gap-2">
+                                                            <button @click="mode = mode === 'add' ? null : 'add'" class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/20 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors">+ Tambah</button>
+                                                            <button @click="mode = mode === 'deduct' ? null : 'deduct'" class="bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500/20 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors">- Kurangi</button>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div x-show="mode === 'add'" x-collapse class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.05)]">
+                                                        <form action="{{ route('admin.crm.customers.points.add', $c->id) }}" method="POST" class="flex items-end gap-2">
+                                                            @csrf
+                                                            <div class="flex-1">
+                                                                <input type="number" name="points" min="1" required placeholder="Jml Poin" class="w-full bg-[#0D1018] border border-[rgba(255,255,255,0.1)] text-white text-xs rounded-lg px-3 py-2 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none">
+                                                            </div>
+                                                            <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
+                                                        </form>
+                                                    </div>
+
+                                                    <div x-show="mode === 'deduct'" x-collapse class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.05)]">
+                                                        <form action="{{ route('admin.crm.customers.points.deduct', $c->id) }}" method="POST" class="flex items-end gap-2">
+                                                            @csrf
+                                                            <div class="flex-1">
+                                                                <input type="number" name="points" min="1" max="{{ $c->points }}" required placeholder="Jml Poin" class="w-full bg-[#0D1018] border border-[rgba(255,255,255,0.1)] text-white text-xs rounded-lg px-3 py-2 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none">
+                                                            </div>
+                                                            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+
                                                 <div>
                                                     <div class="flex items-center justify-between mb-3">
                                                         <h4 class="text-[11px] font-bold text-[#7A8099] uppercase tracking-wider">Detail Kendaraan Terdaftar</h4>
@@ -263,6 +297,40 @@
                                                 <div class="bg-[#111520] rounded-2xl p-4 border border-[rgba(255,255,255,0.07)] col-span-2 flex items-center justify-between">
                                                     <div class="text-[10px] text-[#7A8099] uppercase tracking-wider font-bold">Total Nilai Transaksi</div>
                                                     <div class="text-lg font-black text-[#4ade80]">Rp {{ number_format($c->total_spent, 0, ',', '.') }}</div>
+                                                </div>
+                                            </div>
+
+                                            {{-- Kelola Poin Section --}}
+                                            <div x-data="{ mode: null }" class="bg-[#111520] rounded-2xl border border-[rgba(255,255,255,0.07)] p-4">
+                                                <div class="flex items-center justify-between">
+                                                    <div>
+                                                        <div class="text-[10px] text-[#7A8099] uppercase tracking-wider font-bold mb-1">Poin Reward Saat Ini</div>
+                                                        <div class="text-lg font-black text-[#FF5C1A]">{{ number_format($c->points, 0, ',', '.') }} Poin</div>
+                                                    </div>
+                                                    <div class="flex items-center gap-2">
+                                                        <button @click="mode = mode === 'add' ? null : 'add'" class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/20 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">+ Tambah</button>
+                                                        <button @click="mode = mode === 'deduct' ? null : 'deduct'" class="bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500/20 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">- Kurangi</button>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div x-show="mode === 'add'" x-collapse class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.05)]">
+                                                    <form action="{{ route('admin.crm.customers.points.add', $c->id) }}" method="POST" class="flex items-end gap-2">
+                                                        @csrf
+                                                        <div class="flex-1">
+                                                            <input type="number" name="points" min="1" required placeholder="Jml Poin" class="w-full bg-[#0D1018] border border-[rgba(255,255,255,0.1)] text-white text-xs rounded-lg px-3 py-2 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none">
+                                                        </div>
+                                                        <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
+                                                    </form>
+                                                </div>
+
+                                                <div x-show="mode === 'deduct'" x-collapse class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.05)]">
+                                                    <form action="{{ route('admin.crm.customers.points.deduct', $c->id) }}" method="POST" class="flex items-end gap-2">
+                                                        @csrf
+                                                        <div class="flex-1">
+                                                            <input type="number" name="points" min="1" max="{{ $c->points }}" required placeholder="Jml Poin" class="w-full bg-[#0D1018] border border-[rgba(255,255,255,0.1)] text-white text-xs rounded-lg px-3 py-2 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none">
+                                                        </div>
+                                                        <button type="submit" class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
+                                                    </form>
                                                 </div>
                                             </div>
 
@@ -385,6 +453,40 @@
                                     <div class="bg-[#111520] rounded-2xl p-4 border border-[rgba(255,255,255,0.07)]">
                                         <div class="text-[10px] text-[#7A8099] uppercase tracking-wider font-bold mb-1">Transaksi</div>
                                         <div class="text-lg font-black text-[#4ade80]">Rp {{ number_format($c->total_spent, 0, ',', '.') }}</div>
+                                    </div>
+                                </div>
+
+                                {{-- Kelola Poin Section --}}
+                                <div x-data="{ mode: null }" class="bg-[#111520] rounded-2xl border border-[rgba(255,255,255,0.07)] p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="text-[10px] text-[#7A8099] uppercase tracking-wider font-bold mb-1">Poin Saat Ini</div>
+                                            <div class="text-lg font-black text-[#FF5C1A]">{{ number_format($c->points, 0, ',', '.') }}</div>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button @click="mode = mode === 'add' ? null : 'add'" class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/20 text-[11px] font-bold px-2 py-1.5 rounded-lg transition-colors border-none cursor-pointer">+ Tambah</button>
+                                            <button @click="mode = mode === 'deduct' ? null : 'deduct'" class="bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500/20 text-[11px] font-bold px-2 py-1.5 rounded-lg transition-colors border-none cursor-pointer">- Kurangi</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div x-show="mode === 'add'" x-collapse class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.05)]">
+                                        <form action="{{ route('admin.crm.customers.points.add', $c->id) }}" method="POST" class="flex items-end gap-2">
+                                            @csrf
+                                            <div class="flex-1">
+                                                <input type="number" name="points" min="1" required placeholder="Jml Poin" class="w-full bg-[#0D1018] border border-[rgba(255,255,255,0.1)] text-white text-xs rounded-lg px-3 py-2 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none">
+                                            </div>
+                                            <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
+                                        </form>
+                                    </div>
+
+                                    <div x-show="mode === 'deduct'" x-collapse class="mt-4 pt-4 border-t border-[rgba(255,255,255,0.05)]">
+                                        <form action="{{ route('admin.crm.customers.points.deduct', $c->id) }}" method="POST" class="flex items-end gap-2">
+                                            @csrf
+                                            <div class="flex-1">
+                                                <input type="number" name="points" min="1" max="{{ $c->points }}" required placeholder="Jml Poin" class="w-full bg-[#0D1018] border border-[rgba(255,255,255,0.1)] text-white text-xs rounded-lg px-3 py-2 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none">
+                                            </div>
+                                            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
+                                        </form>
                                     </div>
                                 </div>
 

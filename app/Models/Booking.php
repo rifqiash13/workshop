@@ -43,6 +43,8 @@ class Booking extends Model
         'paid_amount',
         'change_amount',
         'payment_at',
+        'discount_amount',
+        'reward_claim_id',
     ];
 
     protected function casts(): array
@@ -62,6 +64,7 @@ class Booking extends Model
             'is_points_awarded' => 'boolean',
             'paid_amount' => 'decimal:2',
             'change_amount' => 'decimal:2',
+            'discount_amount' => 'decimal:2',
             'payment_at' => 'datetime',
         ];
     }
@@ -69,6 +72,12 @@ class Booking extends Model
     public function awardPoints(): void
     {
         if ($this->status === 'completed' && !$this->is_points_awarded) {
+            // Do not award points if a reward was claimed in this transaction
+            if (!empty($this->reward_claim_id)) {
+                $this->update(['is_points_awarded' => true]);
+                return;
+            }
+
             $servicePoints = floor(($this->service_total ?? 0) / 1000);
             $sparepartPoints = floor(($this->sparepart_total ?? 0) / 2000);
             $pointsToAward = $servicePoints + $sparepartPoints;
@@ -203,5 +212,10 @@ class Booking extends Model
     public function isPaid(): bool
     {
         return $this->payment_status === 'paid';
+    }
+
+    public function rewardClaim()
+    {
+        return $this->belongsTo(RewardClaim::class);
     }
 }

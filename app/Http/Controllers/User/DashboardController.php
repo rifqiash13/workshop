@@ -48,7 +48,7 @@ class DashboardController extends Controller
         $redemptions = [];
         $catalogRewards = [];
         if ($page === 'rewards') {
-            $redemptions = \DB::table('point_redemptions')
+            $redemptions = \App\Models\RewardClaim::with('reward')
                 ->where('user_id', Auth::id())
                 ->orderBy('created_at', 'desc')
                 ->get();
@@ -124,14 +124,14 @@ class DashboardController extends Controller
             'reward_id' => 'required|exists:rewards,id',
         ]);
 
-        $user = auth()->user();
+        $user   = auth()->user();
         $reward = \App\Models\Reward::findOrFail($request->reward_id);
 
         if (!$reward->is_active) {
             return back()->with('error', 'Hadiah reward ini sedang tidak aktif dan tidak dapat ditukarkan.');
         }
 
-        $pointsCost = $reward->points_required;
+        $pointsCost  = $reward->points_required;
         $rewardLabel = $reward->name;
 
         if ($user->points < $pointsCost) {
@@ -143,21 +143,18 @@ class DashboardController extends Controller
 
         // Generate unique claim code
         $prefix = 'RWD-' . strtoupper(substr(preg_replace('/[^A-Za-z0-9]/', '', $reward->name), 0, 3));
-        $code = $prefix . '-' . strtoupper(substr(uniqid(), -5));
+        $code   = $prefix . '-' . strtoupper(substr(uniqid(), -5));
 
-        // Create point redemption record
-        \DB::table('point_redemptions')->insert([
-            'user_id' => $user->id,
-            'reward_id' => $reward->id,
-            'reward_type' => $reward->name,
+        // Create reward claim record (usable directly at POS)
+        \App\Models\RewardClaim::create([
+            'user_id'         => $user->id,
+            'reward_id'       => $reward->id,
+            'claim_code'      => $code,
             'points_redeemed' => $pointsCost,
-            'claim_code' => $code,
-            'status' => 'pending',
-            'created_at' => now(),
-            'updated_at' => now(),
+            'status'          => 'pending',
         ]);
 
-        return back()->with('success', "Selamat! Anda berhasil menukarkan {$pointsCost} poin dengan {$rewardLabel}. Tunjukkan kode klaim {$code} ke admin saat berkunjung.");
+        return back()->with('success', "Selamat! Anda berhasil menukarkan {$pointsCost} poin dengan {$rewardLabel}. Tunjukkan kode klaim {$code} ke kasir saat berkunjung.");
     }
 
     public function updateProfile(Request $request)

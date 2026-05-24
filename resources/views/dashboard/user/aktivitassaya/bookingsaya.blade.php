@@ -28,7 +28,7 @@
                 <table class="w-full text-left text-sm text-zinc-600 dark:text-zinc-400">
                     <thead class="bg-zinc-50 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:bg-zinc-800/50">
                         <tr>
-                            <th class="px-6 py-4">Kode Booking</th>
+                            <th class="px-6 py-4">Kode Transaksi / Booking</th>
                             <th class="px-6 py-4">Jadwal</th>
                             <th class="px-6 py-4">Kendaraan</th>
                             <th class="px-6 py-4">Total Biaya</th>

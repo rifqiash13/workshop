@@ -103,4 +103,42 @@ class CustomerController extends DashboardController
 
         return back()->with('success', 'Akun pelanggan berhasil dihapus!');
     }
+
+    public function addPoints(Request $request, User $user)
+    {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('crm-customers') && !$currentUser->isSuperAdmin()) {
+            return back()->with('error', 'Akses ditolak.');
+        }
+
+        $request->validate([
+            'points' => 'required|integer|min:1',
+            'reason' => 'nullable|string|max:255',
+        ]);
+
+        $user->increment('points', $request->points);
+
+        return back()->with('success', "Berhasil menambahkan {$request->points} poin ke pelanggan {$user->name}.");
+    }
+
+    public function deductPoints(Request $request, User $user)
+    {
+        $currentUser = auth()->user();
+        if (!$currentUser->hasPermission('crm-customers') && !$currentUser->isSuperAdmin()) {
+            return back()->with('error', 'Akses ditolak.');
+        }
+
+        $request->validate([
+            'points' => 'required|integer|min:1',
+            'reason' => 'nullable|string|max:255',
+        ]);
+
+        if ($user->points < $request->points) {
+            return back()->with('error', "Gagal mengurangi poin. Poin pelanggan ({$user->points}) lebih kecil dari jumlah yang ingin dikurangi ({$request->points}).");
+        }
+
+        $user->decrement('points', $request->points);
+
+        return back()->with('success', "Berhasil mengurangi {$request->points} poin dari pelanggan {$user->name}.");
+    }
 }

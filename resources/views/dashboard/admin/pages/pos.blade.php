@@ -17,6 +17,9 @@ function posData() {
         wiLicensePlate:  '',
         wiVehicleBrand:  'Honda',
         wiVehicleType:   '',
+        wiVehicleYear:   '',
+        wiCustomerVehicles: [],
+        wiSelectedCustomerVehicle: '',
         wiServices:      [],
         wiSpareparts:    [],
         wiPayMethod:     'cash',
@@ -25,6 +28,11 @@ function posData() {
         wiAdminNotes:    '',
         wiServiceSearch:    '',
         wiSparepartSearch:  '',
+        wiVouchers: [],
+        wiSelectedVoucherId: '',
+        wiSelectedLinkedItem: '',
+        wiDiscountAmount: 0,
+        wiDiscountAmountDisplay: '',
 
         // ── Checkout (existing booking) ───────────────────────────
         selectedBooking:   null,
@@ -32,6 +40,11 @@ function posData() {
         coPaidAmount:      0,
         coPaidAmountDisplay: '',
         coAdminNotes:      '',
+        coVouchers: [],
+        coSelectedVoucherId: '',
+        coSelectedLinkedItem: '',
+        coDiscountAmount: 0,
+        coDiscountAmountDisplay: '',
 
         // ── UI state ─────────────────────────────────────────────
         paymentModalOpen: false,
@@ -39,9 +52,6 @@ function posData() {
         walkInModalOpen:  false,
 
         init() {
-            @if(session('print_booking_code'))
-                window.open('/bookings/{{ session("print_booking_code") }}/invoice?print=true', '_blank');
-            @endif
             const savedDrafts = localStorage.getItem('pos_drafts');
             if (savedDrafts) {
                 try { this.drafts = JSON.parse(savedDrafts); } catch (e) { this.drafts = []; }
@@ -68,6 +78,7 @@ function posData() {
                 wiLicensePlate: this.wiLicensePlate,
                 wiVehicleBrand: this.wiVehicleBrand,
                 wiVehicleType: this.wiVehicleType,
+                wiVehicleYear: this.wiVehicleYear,
                 wiServices: [...this.wiServices],
                 wiSpareparts: [...this.wiSpareparts],
             };
@@ -95,6 +106,7 @@ function posData() {
                 this.wiLicensePlate   = draft.wiLicensePlate || '';
                 this.wiVehicleBrand   = draft.wiVehicleBrand || 'Honda';
                 this.wiVehicleType    = draft.wiVehicleType || '';
+                this.wiVehicleYear    = draft.wiVehicleYear || '';
                 this.wiServices       = draft.wiServices || [];
                 this.wiSpareparts     = draft.wiSpareparts || [];
                 
@@ -109,6 +121,25 @@ function posData() {
         clearDraft() {
             // We no longer auto clear draft on success because the active transaction is NOT in drafts array
             // If they want to clear all drafts, they can clear localStorage.
+        },
+
+        confirmDeleteDraft(id) {
+            window.dispatchEvent(new CustomEvent('open-confirm', {
+                detail: {
+                    message: 'Hapus draft transaksi ini? Data di dalamnya tidak dapat dikembalikan.',
+                    actionEvent: 'delete-pos-draft',
+                    actionData: { id: id }
+                }
+            }));
+        },
+
+        deleteDraft(id) {
+            const idx = this.drafts.findIndex(d => d.id === id);
+            if (idx > -1) {
+                this.drafts.splice(idx, 1);
+                localStorage.setItem('pos_drafts', JSON.stringify(this.drafts));
+                window.dispatchEvent(new CustomEvent('toast', { detail: { type: 'success', message: 'Draft berhasil dihapus.' }}));
+            }
         },
 
         // ── Customer search (AJAX) ────────────────────────────────
@@ -127,7 +158,7 @@ function posData() {
             this.wiSearching = false;
         },
 
-        selectCustomer(c) {
+        async selectCustomer(c) {
             this.wiCustomerId     = c.id;
             this.wiCustomerName   = c.name;
             this.wiCustomerPhone  = c.phone;
@@ -135,6 +166,120 @@ function posData() {
             this.wiCustomerFound  = true;
             this.wiSearchQuery    = c.name;
             this.wiSearchResults  = [];
+            this.wiCustomerVehicles = c.vehicles || [];
+            this.wiSelectedCustomerVehicle = '';
+            
+            // Fetch vouchers (with linked_item) for this customer
+            try {
+                const res = await fetch(`/admin/pos/customer-vouchers/${c.id}`);
+                this.wiVouchers = await res.json();
+            } catch(e) {
+                this.wiVouchers = [];
+            }
+        },
+
+        applySelectedCustomerVehicle() {
+            if (!this.wiSelectedCustomerVehicle) {
+                this.wiLicensePlate = '';
+                this.wiVehicleBrand = 'Honda';
+                this.wiVehicleType = '';
+                this.wiVehicleYear = '';
+                return;
+            }
+            const vehicle = this.wiCustomerVehicles.find(v => v.id == this.wiSelectedCustomerVehicle);
+            if (vehicle) {
+                this.wiLicensePlate = vehicle.license_plate || '';
+                this.wiVehicleBrand = vehicle.brand || 'Honda';
+                this.wiVehicleType = vehicle.model || '';
+                this.wiVehicleYear = vehicle.year || '';
+            }
+        },
+
+        // Apply linked items when a walk-in voucher is selected
+        applyWiVoucher() {
+            // Clear previously reward-injected items
+            this.wiServices   = this.wiServices.filter(s => !s._fromReward);
+            this.wiSpareparts = this.wiSpareparts.filter(p => !p._fromReward);
+            this.wiDiscountAmount = 0;
+            this.wiDiscountAmountDisplay = '';
+            this.wiSelectedLinkedItem = '';
+
+            if (!this.wiSelectedVoucherId) return;
+
+            const voucher = this.wiVouchers.find(v => v.id == this.wiSelectedVoucherId);
+            if (!voucher || !voucher.linked_items || voucher.linked_items.length === 0) return;
+
+            if (voucher.linked_items.length === 1) {
+                this.wiSelectedLinkedItem = voucher.linked_items[0].type + ':' + voucher.linked_items[0].id;
+                this.applyWiSelectedLinkedItem();
+            }
+        },
+
+        applyWiSelectedLinkedItem() {
+            // Clear previously reward-injected items
+            this.wiServices   = this.wiServices.filter(s => !s._fromReward);
+            this.wiSpareparts = this.wiSpareparts.filter(p => !p._fromReward);
+            this.wiDiscountAmount = 0;
+            this.wiDiscountAmountDisplay = '';
+
+            if (!this.wiSelectedVoucherId || !this.wiSelectedLinkedItem) return;
+
+            const voucher = this.wiVouchers.find(v => v.id == this.wiSelectedVoucherId);
+            if (!voucher) return;
+            
+            const [type, idStr] = this.wiSelectedLinkedItem.split(':');
+            const id = parseInt(idStr);
+            const item = voucher.linked_items.find(i => i.type === type && i.id === id);
+            
+            if (!item) return;
+
+            if (item.type === 'service') {
+                if (!this.wiServices.find(s => s.id === item.id)) {
+                    this.wiServices.push({ id: item.id, name: item.name, price: item.price, _fromReward: true });
+                }
+            } else if (item.type === 'sparepart') {
+                if (!this.wiSpareparts.find(p => p.id === item.id)) {
+                    this.wiSpareparts.push({ id: item.id, name: item.name, price: item.price, stock: 99, qty: 1, _fromReward: true });
+                }
+            }
+            this.wiDiscountAmount = item.price;
+            this.wiDiscountAmountDisplay = new Intl.NumberFormat('id-ID').format(item.price);
+        },
+
+        // Apply linked items when a checkout voucher is selected
+        applyCoVoucher() {
+            this.coDiscountAmount = 0;
+            this.coDiscountAmountDisplay = '';
+            this.coSelectedLinkedItem = '';
+
+            if (!this.coSelectedVoucherId) return;
+
+            const voucher = this.coVouchers.find(v => v.id == this.coSelectedVoucherId);
+            if (!voucher || !voucher.linked_items || voucher.linked_items.length === 0) return;
+
+            if (voucher.linked_items.length === 1) {
+                this.coSelectedLinkedItem = voucher.linked_items[0].type + ':' + voucher.linked_items[0].id;
+                this.applyCoSelectedLinkedItem();
+            }
+        },
+
+        applyCoSelectedLinkedItem() {
+            this.coDiscountAmount = 0;
+            this.coDiscountAmountDisplay = '';
+
+            if (!this.coSelectedVoucherId || !this.coSelectedLinkedItem) return;
+
+            const voucher = this.coVouchers.find(v => v.id == this.coSelectedVoucherId);
+            if (!voucher) return;
+
+            const [type, idStr] = this.coSelectedLinkedItem.split(':');
+            const id = parseInt(idStr);
+            const item = voucher.linked_items.find(i => i.type === type && i.id === id);
+            
+            if (!item) return;
+
+            this.coDiscountAmount = item.price;
+            this.coDiscountAmountDisplay = new Intl.NumberFormat('id-ID').format(item.price);
         },
 
         clearCustomer() {
@@ -144,6 +289,13 @@ function posData() {
             this.wiCustomerPoints = 0;
             this.wiCustomerFound  = false;
             this.wiSearchQuery    = '';
+            this.wiCustomerVehicles = [];
+            this.wiSelectedCustomerVehicle = '';
+            this.wiVouchers       = [];
+            this.wiSelectedVoucherId = '';
+            this.wiSelectedLinkedItem = '';
+            this.wiDiscountAmount = 0;
+            this.wiDiscountAmountDisplay = '';
         },
 
         // ── Walk-In cart ──────────────────────────────────────────
@@ -170,15 +322,19 @@ function posData() {
         // ── Walk-In totals ────────────────────────────────────────
         get wiSvcTotal()   { return this.wiServices.reduce((s, i) => s + i.price, 0); },
         get wiSpTotal()    { return this.wiSpareparts.reduce((s, i) => s + i.price * i.qty, 0); },
-        get wiTotal()      { return this.wiSvcTotal + this.wiSpTotal; },
+        get wiTotal()      { return Math.max(0, this.wiSvcTotal + this.wiSpTotal - this.wiDiscountAmount); },
         get wiChange()     { let c = this.wiPaidAmount - this.wiTotal; return c > 0 ? c : 0; },
-        get wiPoints()     { return Math.floor(this.wiSvcTotal / 1000) + Math.floor(this.wiSpTotal / 2000); },
+        get wiPoints()     { 
+            if (this.wiSelectedVoucherId) return 0;
+            return Math.floor(this.wiSvcTotal / 1000) + Math.floor(this.wiSpTotal / 2000); 
+        },
 
         // ── Checkout totals ───────────────────────────────────────
-        get coTotal()      { return this.selectedBooking ? parseFloat(this.selectedBooking.grand_total) : 0; },
+        get coTotal()      { return this.selectedBooking ? Math.max(0, parseFloat(this.selectedBooking.grand_total) - this.coDiscountAmount) : 0; },
         get coChange()     { let c = this.coPaidAmount - this.coTotal; return c > 0 ? c : 0; },
         get coPoints()     {
             if (!this.selectedBooking) return 0;
+            if (this.coSelectedVoucherId || (this.selectedBooking.reward_claim_id)) return 0;
             return Math.floor(parseFloat(this.selectedBooking.service_total || 0) / 1000)
                  + Math.floor(parseFloat(this.selectedBooking.sparepart_total || 0) / 2000);
         },
@@ -194,13 +350,26 @@ function posData() {
         },
 
         // ── Open checkout modal ───────────────────────────────────
-        openCheckout(booking) {
+        async openCheckout(booking) {
             this.selectedBooking = booking;
             this.coPaidAmount    = parseFloat(booking.grand_total);
             this.coPaidAmountDisplay = new Intl.NumberFormat('id-ID').format(this.coPaidAmount);
             this.coPayMethod     = 'cash';
             this.coAdminNotes    = booking.admin_notes || '';
+            this.coVouchers      = [];
+            this.coSelectedVoucherId = '';
+            this.coDiscountAmount = 0;
+            this.coDiscountAmountDisplay = '';
             this.paymentModalOpen = true;
+
+            if (booking.user_id) {
+                try {
+                    const res = await fetch(`/admin/pos/customer-vouchers/${booking.user_id}`);
+                    this.coVouchers = await res.json();
+                } catch(e) {
+                    this.coVouchers = [];
+                }
+            }
         },
 
         // ── Reset walk-in ─────────────────────────────────────────
@@ -227,7 +396,7 @@ function posData() {
 }
 </script>
 
-<div x-data="posData()" class="flex flex-col h-full space-y-4 pb-10">
+<div x-data="posData()" @delete-pos-draft.window="deleteDraft($event.detail.id)" class="flex flex-col h-full space-y-4 pb-10">
 
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
     {{-- TAB NAVIGATION                                                      --}}
@@ -246,9 +415,12 @@ function posData() {
         {{-- DRAFTS TABS --}}
         <template x-for="draft in drafts" :key="draft.id">
             <div class="flex items-center ml-2 pl-2 border-l border-[rgba(255,255,255,0.07)] shrink-0">
-                <button @click="loadDraft(draft.id)" class="px-4 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2 text-zinc-400 hover:text-white hover:bg-white/5">
+                <button @click="loadDraft(draft.id)" class="pl-4 pr-2 py-2.5 rounded-l-lg text-sm font-bold transition-all flex items-center gap-2 text-zinc-400 hover:text-white hover:bg-white/5">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     <span x-text="draft.label"></span>
+                </button>
+                <button @click="confirmDeleteDraft(draft.id)" class="pr-3 pl-2 py-2.5 rounded-r-lg text-zinc-600 hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Hapus Draft">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
         </template>
@@ -315,6 +487,7 @@ function posData() {
                                     </svg>
                                     <input type="text" x-model="wiSearchQuery"
                                            @input.debounce.400ms="searchCustomer()"
+                                           @keydown.enter.prevent="searchCustomer()"
                                            :placeholder="wiCustomerFound ? wiCustomerName : 'Ketik nama atau no. HP...'"
                                            class="w-full pl-9 pr-10 py-2.5 rounded-xl text-sm text-white placeholder-zinc-600"
                                            style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
@@ -382,34 +555,52 @@ function posData() {
                             </div>
 
                             {{-- Vehicle --}}
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div>
-                                    <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Plat Nomor *</label>
-                                    <input type="text" name="license_plate" x-model="wiLicensePlate" required
-                                           @input="wiLicensePlate = wiLicensePlate.toUpperCase()"
-                                           placeholder="B 1234 ABC"
-                                           class="w-full px-3 py-2 rounded-lg text-sm text-white placeholder-zinc-600 font-mono font-bold tracking-widest uppercase"
-                                           style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
-                                </div>
-                                <div>
-                                    <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Merek Motor *</label>
-                                    <select name="vehicle_brand" x-model="wiVehicleBrand" required
-                                            class="w-full px-3 py-2 rounded-lg text-sm text-white"
-                                            style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
-                                        <option value="Honda">Honda</option>
-                                        <option value="Yamaha">Yamaha</option>
-                                        <option value="Suzuki">Suzuki</option>
-                                        <option value="Kawasaki">Kawasaki</option>
-                                        <option value="TVS">TVS</option>
-                                        <option value="Lainnya">Lainnya</option>
+                            <div class="space-y-3">
+                                <div x-show="wiCustomerFound && wiCustomerVehicles.length > 0" x-collapse>
+                                    <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Pilih Dari Garasi Pelanggan</label>
+                                    <select x-model="wiSelectedCustomerVehicle" @change="applySelectedCustomerVehicle()" class="w-full px-3 py-2 rounded-lg text-sm font-bold text-white mb-2" style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
+                                        <option value="">-- Isi Manual Kendaraan --</option>
+                                        <template x-for="v in wiCustomerVehicles" :key="v.id">
+                                            <option :value="v.id" x-text="v.brand + ' ' + v.model + ' (' + v.license_plate + ')'"></option>
+                                        </template>
                                     </select>
                                 </div>
-                                <div>
-                                    <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Tipe / Model *</label>
-                                    <input type="text" name="vehicle_type" x-model="wiVehicleType" required
-                                           placeholder="Vario 150, NMAX..."
-                                           class="w-full px-3 py-2 rounded-lg text-sm text-white placeholder-zinc-600"
-                                           style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Plat Nomor *</label>
+                                        <input type="text" name="license_plate" x-model="wiLicensePlate" required
+                                               @input="wiLicensePlate = wiLicensePlate.toUpperCase()"
+                                               placeholder="B 1234 ABC"
+                                               class="w-full px-3 py-2 rounded-lg text-sm text-white placeholder-zinc-600 font-mono font-bold tracking-widest uppercase"
+                                               style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Merek Motor *</label>
+                                        <select name="vehicle_brand" x-model="wiVehicleBrand" required
+                                                class="w-full px-3 py-2 rounded-lg text-sm text-white"
+                                                style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
+                                            <option value="Honda">Honda</option>
+                                            <option value="Yamaha">Yamaha</option>
+                                            <option value="Suzuki">Suzuki</option>
+                                            <option value="Kawasaki">Kawasaki</option>
+                                            <option value="TVS">TVS</option>
+                                            <option value="Lainnya">Lainnya</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Tipe / Model *</label>
+                                        <input type="text" name="vehicle_type" x-model="wiVehicleType" required
+                                               placeholder="Vario 150..."
+                                               class="w-full px-3 py-2 rounded-lg text-sm text-white placeholder-zinc-600"
+                                               style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">Tahun Motor *</label>
+                                        <input type="text" name="vehicle_year" x-model="wiVehicleYear" required
+                                               placeholder="2020..."
+                                               class="w-full px-3 py-2 rounded-lg text-sm text-white placeholder-zinc-600"
+                                               style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -422,17 +613,17 @@ function posData() {
                                     Pilih Jasa Layanan
                                 </h5>
                                 <input type="text" x-model="wiServiceSearch" placeholder="Cari jasa..."
+                                       @keydown.enter.prevent=""
                                        class="w-36 px-2.5 py-1 rounded-lg text-[11px] text-white placeholder-zinc-600"
                                        style="background:#0D1018;border:1px solid rgba(255,255,255,0.07)">
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto custom-scrollbar pr-1">
                                 <template x-for="svc in allServices" :key="svc.id">
                                     <div x-show="!wiServiceSearch || svc.name.toLowerCase().includes(wiServiceSearch.toLowerCase())"
-                                         @click="addService(svc)"
+                                         @click.prevent="addService(svc)"
                                          class="flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all"
                                          :class="wiServices.find(s => s.id === svc.id) ? 'border-orange-500/50' : ''"
-                                         :style="wiServices.find(s => s.id === svc.id) ? 'background:rgba(255,92,26,0.08);border:1px solid rgba(255,92,26,0.3)' : 'background:#0D1018;border:1px solid rgba(255,255,255,0.06)'"
-                                         style="cursor:pointer">
+                                         :style="wiServices.find(s => s.id === svc.id) ? { backgroundColor: 'rgba(255,92,26,0.08)', border: '1px solid rgba(255,92,26,0.3)' } : { backgroundColor: '#0D1018', border: '1px solid rgba(255,255,255,0.06)' }">
                                         <div>
                                             <p class="text-xs font-bold text-white" x-text="svc.name"></p>
                                             <p class="text-[10px] text-zinc-500" x-text="svc.category ? svc.category.replace(/_/g,' ') : ''"></p>
@@ -456,15 +647,16 @@ function posData() {
                                     Pilih Sparepart
                                 </h5>
                                 <input type="text" x-model="wiSparepartSearch" placeholder="Cari sparepart..."
+                                       @keydown.enter.prevent=""
                                        class="w-36 px-2.5 py-1 rounded-lg text-[11px] text-white placeholder-zinc-600"
                                        style="background:#0D1018;border:1px solid rgba(255,255,255,0.07)">
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto custom-scrollbar pr-1">
                                 <template x-for="sp in allSpareparts" :key="sp.id">
                                     <div x-show="!wiSparepartSearch || sp.name.toLowerCase().includes(wiSparepartSearch.toLowerCase())"
-                                         @click="addSparepart(sp)"
+                                         @click.prevent="addSparepart(sp)"
                                          class="flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all"
-                                         :style="wiSpareparts.find(p => p.id === sp.id) ? 'background:rgba(255,92,26,0.08);border:1px solid rgba(255,92,26,0.3)' : 'background:#0D1018;border:1px solid rgba(255,255,255,0.06)'">
+                                         :style="wiSpareparts.find(p => p.id === sp.id) ? { backgroundColor: 'rgba(255,92,26,0.08)', border: '1px solid rgba(255,92,26,0.3)' } : { backgroundColor: '#0D1018', border: '1px solid rgba(255,255,255,0.06)' }" >
                                         <div>
                                             <p class="text-xs font-bold text-white" x-text="sp.name"></p>
                                             <p class="text-[10px] text-zinc-500" x-text="'Stok: ' + sp.stock + ' unit'"></p>
@@ -632,6 +824,64 @@ function posData() {
                             </div>
                         </div>
 
+                        {{-- Voucher Reward --}}
+                        <div x-show="wiVouchers.length > 0" class="pt-4 space-y-3" style="border-top:1px solid rgba(255,255,255,0.06)">
+                            <h5 class="text-xs font-bold text-orange-400 uppercase tracking-widest flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
+                                Klaim Reward
+                            </h5>
+                            
+                            <div>
+                                <select x-model="wiSelectedVoucherId" @change="applyWiVoucher()" class="w-full px-3 py-2 rounded-lg text-sm font-bold text-white mb-2" style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
+                                    <option value="">-- Pilih Voucher --</option>
+                                    <template x-for="v in wiVouchers" :key="v.id">
+                                        <option :value="v.id" x-text="v.reward_name + ' (' + v.claim_code + ')'"></option>
+                                    </template>
+                                </select>
+                                {{-- Show linked items badges when voucher selected --}}
+                                <template x-if="wiSelectedVoucherId !== ''">
+                                    <div x-data="{ get items() { return (wiVouchers.find(v=>v.id==wiSelectedVoucherId)||{}).linked_items || []; } }">
+                                        <template x-if="items.length === 1">
+                                            <div class="space-y-1 mb-2">
+                                                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg" style="background:rgba(255,92,26,0.07);border:1px solid rgba(255,92,26,0.2)">
+                                                    <span class="text-xs text-orange-300 font-bold" x-text="'Item gratis: ' + items[0].name"></span>
+                                                    <span class="text-xs text-orange-400 font-mono" x-text="'Rp ' + items[0].price.toLocaleString('id-ID')"></span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template x-if="items.length > 1">
+                                            <div class="mb-2">
+                                                <select x-model="wiSelectedLinkedItem" @change="applyWiSelectedLinkedItem()" class="w-full px-3 py-2 rounded-lg text-sm font-bold text-orange-300 focus:outline-none focus:ring-1 focus:ring-orange-500" style="background:rgba(255,92,26,0.07);border:1px solid rgba(255,92,26,0.2)">
+                                                    <option value="" class="text-black bg-white">-- Pilih Salah Satu Item Hadiah --</option>
+                                                    <template x-for="item in items" :key="item.type + ':' + item.id">
+                                                        <option :value="item.type + ':' + item.id" x-text="item.name + ' (Rp ' + item.price.toLocaleString('id-ID') + ')'" class="text-black bg-white"></option>
+                                                    </template>
+                                                </select>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+
+                            <div x-show="wiSelectedVoucherId !== ''" class="flex items-center gap-2">
+                                <div class="relative flex-1">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 text-sm font-bold">Rp</span>
+                                    <input type="text" x-model="wiDiscountAmountDisplay"
+                                           placeholder="Nominal diskon"
+                                           :readonly="((wiVouchers.find(v=>v.id==wiSelectedVoucherId)||{}).linked_items||[]).length > 0"
+                                           @input="
+                                               let raw = $event.target.value.replace(/\D/g, '');
+                                               wiDiscountAmount = parseInt(raw) || 0;
+                                               wiDiscountAmountDisplay = raw ? new Intl.NumberFormat('id-ID').format(raw) : '';
+                                           "
+                                           class="w-full pl-9 pr-3 py-2 rounded-lg text-sm font-bold text-orange-400 placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-orange-500/50"
+                                           style="background:#0D1018;border:1px dashed rgba(255,92,26,0.3)">
+                                </div>
+                                <input type="hidden" name="discount_amount" :value="wiDiscountAmount">
+                                <input type="hidden" name="reward_claim_id" :value="wiSelectedVoucherId">
+                            </div>
+                        </div>
+
                         {{-- Totals --}}
                         <div style="border-top:1px solid rgba(255,255,255,0.06)" class="pt-4 space-y-2">
                             <div class="flex justify-between text-xs">
@@ -641,6 +891,10 @@ function posData() {
                             <div class="flex justify-between text-xs">
                                 <span class="text-zinc-500">Subtotal Sparepart</span>
                                 <span class="text-zinc-300 font-mono" x-text="'Rp ' + wiSpTotal.toLocaleString('id-ID')"></span>
+                            </div>
+                            <div class="flex justify-between text-xs" x-show="wiDiscountAmount > 0">
+                                <span class="text-orange-400">Diskon Reward</span>
+                                <span class="text-orange-400 font-mono" x-text="'-Rp ' + wiDiscountAmount.toLocaleString('id-ID')"></span>
                             </div>
                             <div class="flex justify-between items-center pt-2" style="border-top:1px solid rgba(255,255,255,0.06)">
                                 <span class="text-sm font-bold text-white">Total</span>
@@ -655,7 +909,7 @@ function posData() {
                         {{-- Submit --}}
                         <div class="space-y-2">
                             <button type="submit"
-                                    :disabled="wiTotal <= 0 || !wiLicensePlate || !wiVehicleType || (wiPayMethod === 'cash' && wiPaidAmount < wiTotal)"
+                                    :disabled="(wiServices.length === 0 && wiSpareparts.length === 0) || !wiLicensePlate || !wiVehicleType || !wiVehicleYear || (wiPayMethod === 'cash' && wiPaidAmount < wiTotal)"
                                     class="w-full py-3 rounded-xl text-sm font-bold text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
                                     style="background:#FF5C1A;box-shadow:0 4px 16px rgba(255,92,26,0.3)">
                                 Proses Transaksi Walk-In
@@ -991,7 +1245,7 @@ function posData() {
                 {{-- Booking Summary Box --}}
                 <div x-show="selectedBooking" class="rounded-xl p-4 space-y-2" style="background:#111520;border:1px solid rgba(255,255,255,0.06)">
                     <div class="flex justify-between text-xs">
-                        <span class="text-zinc-500">Kode Booking</span>
+                        <span class="text-zinc-500">Kode Invoice</span>
                         <span class="font-mono font-bold text-white" x-text="selectedBooking ? selectedBooking.booking_code : ''"></span>
                     </div>
                     <div class="flex justify-between text-xs">
@@ -1010,6 +1264,65 @@ function posData() {
                     <div class="flex items-center justify-between pt-2" style="border-top:1px solid rgba(255,255,255,0.05)">
                         <span class="text-[10px] text-zinc-500">Poin reward pelanggan</span>
                         <span class="text-xs font-bold text-orange-400">+<span x-text="coPoints"></span> poin</span>
+                    </div>
+                </div>
+
+                {{-- Checkout Voucher Reward --}}
+                <div x-show="coVouchers.length > 0" class="rounded-xl p-4 space-y-2" style="background:#111520;border:1px solid rgba(255,255,255,0.06)">
+                    <h5 class="text-xs font-bold text-orange-400 uppercase tracking-widest flex items-center gap-2 mb-3">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
+                        Klaim Reward
+                    </h5>
+                    
+                    <div>
+                        <select x-model="coSelectedVoucherId" @change="applyCoVoucher()" class="w-full px-3 py-2 rounded-lg text-sm font-bold text-white mb-2" style="background:#0D1018;border:1px solid rgba(255,255,255,0.08)">
+                            <option value="">-- Pilih Voucher --</option>
+                            <template x-for="v in coVouchers" :key="v.id">
+                                <option :value="v.id" x-text="v.reward_name + ' (' + v.claim_code + ')'"></option>
+                            </template>
+                        </select>
+                        {{-- Show linked items badges --}}
+                        <template x-if="coSelectedVoucherId !== ''">
+                            <div x-data="{ get items() { return (coVouchers.find(v=>v.id==coSelectedVoucherId)||{}).linked_items || []; } }">
+                                <template x-if="items.length === 1">
+                                    <div class="space-y-1 mb-2">
+                                        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg" style="background:rgba(255,92,26,0.07);border:1px solid rgba(255,92,26,0.2)">
+                                            <span class="text-xs text-orange-300 font-bold" x-text="'Item gratis: ' + items[0].name"></span>
+                                            <span class="text-xs text-orange-400 font-mono" x-text="'Rp ' + items[0].price.toLocaleString('id-ID')"></span>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template x-if="items.length > 1">
+                                    <div class="mb-2">
+                                        <select x-model="coSelectedLinkedItem" @change="applyCoSelectedLinkedItem()" class="w-full px-3 py-2 rounded-lg text-sm font-bold text-orange-300 focus:outline-none focus:ring-1 focus:ring-orange-500" style="background:rgba(255,92,26,0.07);border:1px solid rgba(255,92,26,0.2)">
+                                            <option value="" class="text-black bg-white">-- Pilih Salah Satu Item Hadiah --</option>
+                                            <template x-for="item in items" :key="item.type + ':' + item.id">
+                                                <option :value="item.type + ':' + item.id" x-text="item.name + ' (Rp ' + item.price.toLocaleString('id-ID') + ')'" class="text-black bg-white"></option>
+                                            </template>
+                                        </select>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div x-show="coSelectedVoucherId !== ''" class="flex items-center gap-2">
+                        <div class="relative flex-1">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 text-sm font-bold">Rp</span>
+                            <input type="text" x-model="coDiscountAmountDisplay"
+                                   placeholder="Nominal diskon"
+                                   :readonly="((coVouchers.find(v=>v.id==coSelectedVoucherId)||{}).linked_items||[]).length > 0"
+                                   @input="
+                                       let raw = $event.target.value.replace(/\D/g, '');
+                                       coDiscountAmount = parseInt(raw) || 0;
+                                       coDiscountAmountDisplay = raw ? new Intl.NumberFormat('id-ID').format(raw) : '';
+                                       if(coTotal < coPaidAmount) { coPaidAmount = coTotal; coPaidAmountDisplay = new Intl.NumberFormat('id-ID').format(coTotal); }
+                                   "
+                                   class="w-full pl-9 pr-3 py-2 rounded-lg text-sm font-bold text-orange-400 placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-orange-500/50"
+                                   style="background:#0D1018;border:1px dashed rgba(255,92,26,0.3)">
+                        </div>
+                        <input type="hidden" name="discount_amount" :value="coDiscountAmount">
+                        <input type="hidden" name="reward_claim_id" :value="coSelectedVoucherId">
                     </div>
                 </div>
 
@@ -1150,7 +1463,63 @@ function posData() {
     </div>
 </div>
 
+<x-dashboard.confirm-modal />
 
-
+@if(session('success_transaction'))
+<div x-data="{ showModal: true }" x-show="showModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-0" style="display: none;">
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" @click="showModal = false"></div>
+    <div class="relative transform overflow-hidden rounded-3xl bg-[#111520] border border-[rgba(255,255,255,0.08)] p-6 sm:p-8 text-left shadow-2xl transition-all w-full max-w-sm m-auto text-center"
+         x-show="showModal"
+         x-transition.opacity.scale.90>
+        
+        <div class="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-4 border border-emerald-500/20">
+            <svg class="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+        </div>
+        
+        <h3 class="text-xl font-black text-white mb-1">Transaksi Berhasil!</h3>
+        <p class="text-xs text-zinc-400 mb-6 font-mono font-bold">{{ session('success_transaction')['code'] }}</p>
+        
+        <div class="bg-[#080A0F] rounded-2xl p-4 mb-6 text-left border border-[rgba(255,255,255,0.04)] shadow-inner">
+            <div class="flex justify-between mb-2">
+                <span class="text-[11px] text-zinc-500 font-bold uppercase tracking-wider">Pelanggan</span>
+                <span class="text-[11px] text-white font-bold">{{ session('success_transaction')['customer_name'] }}</span>
+            </div>
+            <div class="flex justify-between mb-2">
+                <span class="text-[11px] text-zinc-500 font-bold uppercase tracking-wider">Kendaraan</span>
+                <span class="text-[11px] text-white font-bold">{{ session('success_transaction')['license_plate'] }}</span>
+            </div>
+            <div class="flex justify-between mb-3">
+                <span class="text-[11px] text-zinc-500 font-bold uppercase tracking-wider">Metode Bayar</span>
+                <span class="text-[11px] text-white font-bold">{{ session('success_transaction')['payment_method'] }}</span>
+            </div>
+            
+            <div class="w-full h-px bg-[rgba(255,255,255,0.06)] my-3"></div>
+            
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-[11px] text-zinc-500 font-bold uppercase tracking-wider">Total Tagihan</span>
+                <span class="text-sm text-white font-black font-mono">Rp {{ number_format(session('success_transaction')['grand_total'], 0, ',', '.') }}</span>
+            </div>
+            <div class="flex justify-between mb-2">
+                <span class="text-[11px] text-zinc-500 font-bold uppercase tracking-wider">Dibayar</span>
+                <span class="text-xs text-zinc-300 font-bold font-mono">Rp {{ number_format(session('success_transaction')['paid_amount'], 0, ',', '.') }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-[11px] text-zinc-500 font-bold uppercase tracking-wider">Kembalian</span>
+                <span class="text-xs text-orange-500 font-bold font-mono">Rp {{ number_format(session('success_transaction')['change_amount'], 0, ',', '.') }}</span>
+            </div>
+        </div>
+        
+        <div class="flex gap-3">
+            <button type="button" @click="showModal = false" class="flex-1 py-3 rounded-xl text-xs font-bold text-zinc-300 bg-[#2A2F3D] hover:bg-[#3A3F4D] transition-colors">
+                Selesai
+            </button>
+            <button type="button" @click="window.open('/bookings/{{ session('success_transaction')['code'] }}/invoice?print=true', '_blank')" class="flex-1 py-3 rounded-xl text-xs font-bold text-white transition-all shadow-lg flex items-center justify-center gap-2" style="background:#FF5C1A;box-shadow:0 4px 16px rgba(255,92,26,0.3)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Cetak Struk
+            </button>
+        </div>
+    </div>
+</div>
+@endif
 
 </div>

@@ -29,15 +29,15 @@ class TransactionController extends DashboardController
         $baseQuery = Booking::where('status', 'completed')
             ->whereBetween('completed_at', [$startDate, $endDate]);
 
-        // POS Walk-In: booking_code starts with 'POS-'
+        // POS Walk-In: booking_code starts with 'INV-'
         $posTransactions = (clone $baseQuery)
-            ->where('booking_code', 'like', 'POS-%')
+            ->where('booking_code', 'like', 'INV-%')
             ->orderBy('completed_at', 'desc')
             ->get();
 
-        // Online Booking: booking_code does NOT start with 'POS-'
+        // Online Booking: booking_code does NOT start with 'INV-'
         $onlineBookings = (clone $baseQuery)
-            ->where('booking_code', 'not like', 'POS-%')
+            ->where('booking_code', 'not like', 'INV-%')
             ->orderBy('completed_at', 'desc')
             ->get();
 

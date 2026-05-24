@@ -143,7 +143,7 @@
                 </button>
             </div>
             
-            <form :action="selectedVehicle ? '/user/vehicles/' + selectedVehicle.id : '#'" method="POST" class="overflow-y-auto p-6 space-y-4">
+            <form :action="selectedVehicle ? '/vehicles/' + selectedVehicle.id : '#'" method="POST" class="overflow-y-auto p-6 space-y-4">
                 @csrf
                 @method('PUT')
                 <div>
@@ -200,7 +200,7 @@
                 <h3 class="text-lg font-bold text-white mb-2">Hapus Kendaraan</h3>
                 <p class="text-sm text-[#7A8099]">Apakah Anda yakin ingin menghapus <span class="font-bold text-white" x-text="selectedVehicle ? selectedVehicle.license_plate : ''"></span> dari garasi Anda? Tindakan ini tidak dapat dibatalkan.</p>
                 
-                <form :action="selectedVehicle ? '/user/vehicles/' + selectedVehicle.id : '#'" method="POST" class="mt-6 flex gap-3">
+                <form :action="selectedVehicle ? '/vehicles/' + selectedVehicle.id : '#'" method="POST" class="mt-6 flex gap-3">
                     @csrf
                     @method('DELETE')
                     <button type="button" @click="deleteModalOpen = false" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-zinc-300 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">

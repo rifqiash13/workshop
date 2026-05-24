@@ -2,14 +2,20 @@
         isOpen: false,
         message: '',
         formToSubmit: null,
+        actionEvent: null,
+        actionData: null,
         confirmAction(e) {
             this.message = e.detail.message;
-            this.formToSubmit = e.detail.form;
+            this.formToSubmit = e.detail.form || null;
+            this.actionEvent = e.detail.actionEvent || null;
+            this.actionData = e.detail.actionData || null;
             this.isOpen = true;
         },
         proceed() {
             if (this.formToSubmit) {
                 this.formToSubmit.submit();
+            } else if (this.actionEvent) {
+                window.dispatchEvent(new CustomEvent(this.actionEvent, { detail: this.actionData }));
             }
             this.isOpen = false;
         },

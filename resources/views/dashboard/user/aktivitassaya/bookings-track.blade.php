@@ -6,9 +6,9 @@
                 <a href="{{ route('user.dashboard', ['page' => 'bookings']) }}" class="text-zinc-400 hover:text-orange-500 transition-colors">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 </a>
-                <h2 class="text-lg font-bold text-zinc-900 dark:text-white">Lacak Status Booking</h2>
+                <h2 class="text-lg font-bold text-zinc-900 dark:text-white">{{ Str::startsWith($booking->booking_code, ['INV-', 'POS-']) ? 'Lacak Status Servis' : 'Lacak Status Booking' }}</h2>
             </div>
-            <p class="text-sm text-zinc-500 ml-8">Kode Booking: <strong class="text-orange-500">{{ $booking->booking_code }}</strong></p>
+            <p class="text-sm text-zinc-500 ml-8">{{ Str::startsWith($booking->booking_code, ['INV-', 'POS-']) ? 'Kode Invoice' : 'Kode Booking' }}: <strong class="text-orange-500">{{ $booking->booking_code }}</strong></p>
         </div>
         <div class="flex flex-wrap gap-2 mt-4 sm:mt-0">
             <a href="{{ route('bookings.invoice', $booking->booking_code) }}?print=true" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-zinc-700 bg-zinc-50 border border-zinc-200 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 rounded-xl transition-colors">

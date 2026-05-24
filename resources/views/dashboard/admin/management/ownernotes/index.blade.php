@@ -271,7 +271,7 @@
         <div class="flex min-h-screen items-center justify-center p-4 text-center">
             <div class="fixed inset-0 bg-zinc-950/60 backdrop-blur-sm transition-opacity" @click="openAddModal = false"></div>
 
-            <div class="relative w-full max-w-lg transform overflow-hidden rounded-[28px] border border-zinc-850 bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
+            <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-850 bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
                 <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
                     <h3 class="text-base font-black text-white">Buat Catatan Internal Baru</h3>
                     <button @click="openAddModal = false" class="text-zinc-400 hover:text-zinc-300 p-1 bg-zinc-850 hover:bg-zinc-800 rounded-full transition-colors">
@@ -336,7 +336,7 @@
         <div class="flex min-h-screen items-center justify-center p-4 text-center">
             <div class="fixed inset-0 bg-zinc-950/60 backdrop-blur-sm transition-opacity" @click="openEditModal = false"></div>
 
-            <div class="relative w-full max-w-lg transform overflow-hidden rounded-[28px] border border-zinc-850 bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
+            <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-850 bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
                 <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
                     <h3 class="text-base font-black text-white">Ubah Catatan Internal</h3>
                     <button @click="openEditModal = false" class="text-zinc-400 hover:text-zinc-300 p-1 bg-zinc-850 hover:bg-zinc-800 rounded-full transition-colors">
@@ -402,7 +402,7 @@
         <div class="flex min-h-screen items-center justify-center p-4 text-center">
             <div class="fixed inset-0 bg-zinc-950/60 backdrop-blur-sm transition-opacity" @click="openPreviewModal = false"></div>
 
-            <div class="relative w-full max-w-lg transform overflow-hidden rounded-[28px] border border-zinc-850 bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
+            <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-850 bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
                 <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
                     <div class="flex items-center gap-2.5">
                         <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: colorMap[previewColor] || '#a1a1aa' }"></span>
@@ -484,9 +484,13 @@
             }
         }
 
-        // Initialize on DOM load
-        document.addEventListener('DOMContentLoaded', initNotesCKEditors);
-        // Initialize on Livewire navigation
+        // Initialize
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initNotesCKEditors);
+        } else {
+            // Already loaded
+            initNotesCKEditors();
+        }
         document.addEventListener('livewire:navigated', initNotesCKEditors);
     })();
 </script>

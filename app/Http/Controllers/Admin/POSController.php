@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Service;
 use App\Models\Sparepart;
 use App\Models\User;
+use App\Models\RewardClaim;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
@@ -75,7 +76,8 @@ class POSController extends DashboardController
             return response()->json([]);
         }
 
-        $customers = User::where('role', 'user')
+        $customers = User::with('customerVehicles')
+            ->where('role', 'user')
             ->where(function ($q) use ($query) {
                 $q->where('name', 'like', "%{$query}%")
                   ->orWhere('phone', 'like', "%{$query}%")
@@ -87,16 +89,65 @@ class POSController extends DashboardController
             ->get()
             ->map(function ($user) {
                 return [
-                    'id'     => $user->id,
-                    'name'   => $user->name,
-                    'phone'  => $user->phone ?? '-',
-                    'email'  => $user->email,
-                    'points' => $user->points ?? 0,
-                    'avatar' => $user->avatar_url,
+                    'id'       => $user->id,
+                    'name'     => $user->name,
+                    'phone'    => $user->phone ?? '-',
+                    'email'    => $user->email,
+                    'points'   => $user->points ?? 0,
+                    'avatar'   => $user->avatar_url,
+                    'vehicles' => $user->customerVehicles,
                 ];
             });
 
         return response()->json($customers);
+    }
+
+    /**
+     * Get active vouchers for a specific customer.
+     */
+    public function getCustomerVouchers($id): JsonResponse
+    {
+        $vouchers = \App\Models\RewardClaim::with(['reward.linkedItems'])
+            ->where('user_id', $id)
+            ->where('status', 'pending')
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($claim) {
+                $linkedItems = collect();
+
+                if ($claim->reward && $claim->reward->linkedItems->isNotEmpty()) {
+                    $linkedItems = $claim->reward->linkedItems->map(function ($li) {
+                        $model = null;
+                        $type  = null;
+
+                        if (str_contains($li->linked_type, 'Sparepart')) {
+                            $model = \App\Models\Sparepart::find($li->linked_id);
+                            $type  = 'sparepart';
+                        } elseif (str_contains($li->linked_type, 'Service')) {
+                            $model = \App\Models\Service::find($li->linked_id);
+                            $type  = 'service';
+                        }
+
+                        if (!$model) return null;
+
+                        return [
+                            'id'    => $model->id,
+                            'name'  => $model->name,
+                            'price' => (float) $model->price,
+                            'type'  => $type,
+                        ];
+                    })->filter()->values();
+                }
+
+                return [
+                    'id'           => $claim->id,
+                    'claim_code'   => $claim->claim_code,
+                    'reward_name'  => $claim->reward?->name ?? 'Reward',
+                    'linked_items' => $linkedItems,
+                ];
+            });
+
+        return response()->json($vouchers);
     }
 
     /**
@@ -109,6 +160,8 @@ class POSController extends DashboardController
             'paid_amount'    => 'required|numeric|min:0',
             'change_amount'  => 'required|numeric|min:0',
             'admin_notes'    => 'nullable|string|max:500',
+            'discount_amount' => 'nullable|numeric|min:0',
+            'reward_claim_id' => 'nullable|exists:reward_claims,id',
         ]);
 
         DB::transaction(function () use ($booking, $validated) {
@@ -119,7 +172,23 @@ class POSController extends DashboardController
                 'change_amount'  => $validated['change_amount'],
                 'payment_at'     => now(),
                 'admin_notes'    => $validated['admin_notes'] ?? $booking->admin_notes,
+                'discount_amount'=> $validated['discount_amount'] ?? 0,
+                'reward_claim_id'=> $validated['reward_claim_id'] ?? null,
             ]);
+
+            // Update grand_total if discount is applied
+            if (!empty($validated['discount_amount']) && $validated['discount_amount'] > 0) {
+                $booking->grand_total = max(0, $booking->grand_total - $validated['discount_amount']);
+                $booking->save();
+            }
+
+            // Mark voucher as used
+            if (!empty($validated['reward_claim_id'])) {
+                RewardClaim::where('id', $validated['reward_claim_id'])->update([
+                    'status' => 'used',
+                    'used_at' => now(),
+                ]);
+            }
 
             // Award loyalty points to the customer
             $booking->awardPoints();
@@ -135,8 +204,16 @@ class POSController extends DashboardController
         });
 
         return redirect()->route('admin.pos.index')
-            ->with('success', 'Pembayaran #' . $booking->booking_code . ' berhasil! Poin reward sudah dikirim ke pelanggan.')
-            ->with('print_booking_code', $booking->booking_code);
+            ->with('success', 'Pembayaran #' . $booking->booking_code . ' berhasil!')
+            ->with('success_transaction', [
+                'code'           => $booking->booking_code,
+                'customer_name'  => $booking->user->name ?? 'Walk-In',
+                'license_plate'  => $booking->license_plate,
+                'payment_method' => strtoupper($validated['payment_method']),
+                'grand_total'    => $booking->grand_total,
+                'paid_amount'    => $booking->paid_amount,
+                'change_amount'  => $booking->change_amount,
+            ]);
     }
 
     /**
@@ -151,6 +228,7 @@ class POSController extends DashboardController
             'license_plate'         => 'required|string|max:20',
             'vehicle_brand'         => 'required|string|max:100',
             'vehicle_type'          => 'required|string|max:100',
+            'vehicle_year'          => 'required|string|max:4',
             'services'              => 'nullable|array',
             'services.*'            => 'exists:services,id',
             'spareparts'            => 'nullable|array',
@@ -160,6 +238,8 @@ class POSController extends DashboardController
             'paid_amount'           => 'required|numeric|min:0',
             'change_amount'         => 'required|numeric|min:0',
             'admin_notes'           => 'nullable|string|max:500',
+            'discount_amount'       => 'nullable|numeric|min:0',
+            'reward_claim_id'       => 'nullable|exists:reward_claims,id',
         ]);
 
         $booking = DB::transaction(function () use ($validated) {
@@ -210,13 +290,14 @@ class POSController extends DashboardController
             }
 
             // ── Create the POS booking record ─────────────────────────────────
-            $bookingCode = 'POS-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4));
+            $bookingCode = 'INV-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4));
 
             $booking = Booking::create([
                 'booking_code'   => $bookingCode,
                 'user_id'        => $user->id,
                 'vehicle_type'   => $validated['vehicle_type'],
                 'vehicle_brand'  => $validated['vehicle_brand'],
+                'vehicle_year'   => $validated['vehicle_year'],
                 'license_plate'  => strtoupper($validated['license_plate']),
                 'complaint'      => 'Transaksi langsung POS Walk-In',
                 'booking_date'   => now()->toDateString(),
@@ -229,6 +310,8 @@ class POSController extends DashboardController
                 'change_amount'  => $validated['change_amount'],
                 'payment_at'     => now(),
                 'admin_notes'    => $validated['admin_notes'] ?? null,
+                'discount_amount'=> $validated['discount_amount'] ?? 0,
+                'reward_claim_id'=> $validated['reward_claim_id'] ?? null,
             ]);
 
             // ── Attach services ───────────────────────────────────────────────
@@ -268,8 +351,17 @@ class POSController extends DashboardController
             // ── Finalize totals ───────────────────────────────────────────────
             $booking->service_total   = $serviceTotal;
             $booking->sparepart_total = $sparepartTotal;
-            $booking->grand_total     = $serviceTotal + $sparepartTotal;
+            $discount = $validated['discount_amount'] ?? 0;
+            $booking->grand_total     = max(0, $serviceTotal + $sparepartTotal - $discount);
             $booking->save();
+
+            // ── Mark voucher as used ──────────────────────────────────────────
+            if (!empty($validated['reward_claim_id'])) {
+                RewardClaim::where('id', $validated['reward_claim_id'])->update([
+                    'status' => 'used',
+                    'used_at' => now(),
+                ]);
+            }
 
             // ── Award loyalty points ──────────────────────────────────────────
             $booking->awardPoints();
@@ -286,7 +378,15 @@ class POSController extends DashboardController
         });
 
         return redirect()->route('admin.pos.index')
-            ->with('success', 'Transaksi Walk-In #' . $booking->booking_code . ' berhasil diproses!')
-            ->with('print_booking_code', $booking->booking_code);
+            ->with('success', 'Transaksi #' . $booking->booking_code . ' berhasil diproses!')
+            ->with('success_transaction', [
+                'code'           => $booking->booking_code,
+                'customer_name'  => $booking->user->name ?? 'Walk-In',
+                'license_plate'  => $booking->license_plate,
+                'payment_method' => strtoupper($validated['payment_method']),
+                'grand_total'    => $booking->grand_total,
+                'paid_amount'    => $booking->paid_amount,
+                'change_amount'  => $booking->change_amount,
+            ]);
     }
 }

@@ -92,7 +92,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 py-4 border-b border-zinc-100">
                 <div class="space-y-2">
                     <div>
-                        <span class="block text-[9px] font-bold text-zinc-400 uppercase tracking-widest">KODE BOOKING</span>
+                        <span class="block text-[9px] font-bold text-zinc-400 uppercase tracking-widest">{{ Str::startsWith($booking->booking_code, ['INV-', 'POS-']) ? 'KODE INVOICE' : 'KODE BOOKING' }}</span>
                         <span class="text-lg font-black text-zinc-900 font-mono tracking-tight">{{ $booking->booking_code }}</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
