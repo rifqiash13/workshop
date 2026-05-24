@@ -51,6 +51,12 @@ Route::prefix('mechanic')->name('mechanic.')->middleware(['auth', 'role:mechanic
     Route::delete('/settings/avatar', [MechanicDashboardController::class, 'deleteAvatar'])->name('settings.avatar.delete');
 });
 
+// ── Employee Onboarding ─────────────────────────────────────────────
+Route::middleware(['auth'])->group(function () {
+    Route::get('/employee/onboarding', [\App\Http\Controllers\EmployeeOnboardingController::class, 'show'])->name('employee.onboarding');
+    Route::post('/employee/onboarding', [\App\Http\Controllers\EmployeeOnboardingController::class, 'store'])->name('employee.onboarding.store');
+});
+
 // ── Admin Auth (public, but path is obscured via env) ─────────────
 $adminLoginPath = config('app.admin_login_path', 'sys-entry');
 Route::prefix($adminLoginPath)->name('admin.')->group(function () {
