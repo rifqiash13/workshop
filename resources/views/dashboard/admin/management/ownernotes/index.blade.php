@@ -440,6 +440,12 @@
         let editEditor = null;
 
         function initNotesCKEditors() {
+            // Wait for CKEditor to load from CDN if navigating via Livewire
+            if (typeof ClassicEditor === 'undefined') {
+                setTimeout(initNotesCKEditors, 100);
+                return;
+            }
+
             // Destroy existing instances if any to avoid duplication/leaks
             if (addEditor) {
                 addEditor.destroy().catch(() => {});
