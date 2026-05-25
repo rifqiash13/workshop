@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\MasterData;
+namespace App\Http\Controllers\Admin\Inventory;
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Models\Rack;
@@ -13,7 +13,7 @@ class SparepartController extends DashboardController
     {
         return view('components.dashboard.layouts.admin', [
             'current'       => 'spareparts',
-            'currentView'   => 'dashboard.admin.masterdata.spareparts.index',
+            'currentView'   => 'dashboard.admin.inventory.spareparts.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => $this->getPageMeta(),
             'statCards'     => [],
@@ -26,7 +26,7 @@ class SparepartController extends DashboardController
     {
         return view('components.dashboard.layouts.admin', [
             'current'       => 'spareparts',
-            'currentView'   => 'dashboard.admin.masterdata.spareparts.create',
+            'currentView'   => 'dashboard.admin.inventory.spareparts.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => array_merge($this->getPageMeta(), [
                 'spareparts' => ['title' => 'Daftarkan Sparepart Baru', 'desc' => 'Tambahkan master data barang ke inventaris.']
@@ -40,7 +40,7 @@ class SparepartController extends DashboardController
     {
         return view('components.dashboard.layouts.admin', [
             'current'       => 'spareparts',
-            'currentView'   => 'dashboard.admin.masterdata.spareparts.edit',
+            'currentView'   => 'dashboard.admin.inventory.spareparts.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => array_merge($this->getPageMeta(), [
                 'spareparts' => ['title' => 'Edit Data Sparepart', 'desc' => 'Ubah detail data sparepart inventaris.']
@@ -57,16 +57,22 @@ class SparepartController extends DashboardController
             'name'          => 'required|string|max:255',
             'sku'           => 'nullable|string|max:50|unique:spareparts',
             'rack_id'       => 'nullable|exists:racks,id',
+            'cost_price'    => 'required|numeric|min:0',
+            'margin_percentage' => 'nullable|numeric|min:0',
             'price'         => 'required|numeric|min:0',
             'stock'         => 'required|integer|min:0',
             'min_stock'     => 'required|integer|min:0',
             'unit'          => 'required|string|max:50',
             'description'   => 'nullable|string',
             'is_active'     => 'boolean',
+        ], [
+            'sku.unique' => 'SKU ini sudah terdaftar pada sparepart lain!',
+            'name.unique' => 'Nama sparepart ini sudah terdaftar!',
         ]);
 
         Sparepart::create(array_merge($validated, [
             'is_active' => $request->has('is_active'),
+            'margin_percentage' => $request->input('margin_percentage') ?? 0,
         ]));
 
         return redirect()->route('admin.spareparts.index')->with('success', 'Sparepart berhasil ditambahkan!');
@@ -78,16 +84,22 @@ class SparepartController extends DashboardController
             'name'          => 'required|string|max:255',
             'sku'           => 'nullable|string|max:50|unique:spareparts,sku,' . $sparepart->id,
             'rack_id'       => 'nullable|exists:racks,id',
+            'cost_price'    => 'required|numeric|min:0',
+            'margin_percentage' => 'nullable|numeric|min:0',
             'price'         => 'required|numeric|min:0',
             'stock'         => 'required|integer|min:0',
             'min_stock'     => 'required|integer|min:0',
             'unit'          => 'required|string|max:50',
             'description'   => 'nullable|string',
             'is_active'     => 'boolean',
+        ], [
+            'sku.unique' => 'SKU ini sudah terdaftar pada sparepart lain!',
+            'name.unique' => 'Nama sparepart ini sudah terdaftar!',
         ]);
 
         $sparepart->update(array_merge($validated, [
             'is_active' => $request->has('is_active'),
+            'margin_percentage' => $request->input('margin_percentage') ?? 0,
         ]));
 
         return redirect()->route('admin.spareparts.index')->with('success', 'Sparepart berhasil diperbarui!');

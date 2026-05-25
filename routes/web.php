@@ -105,13 +105,18 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     require __DIR__ . '/admin/manajemen/pengaturan.php';
     require __DIR__ . '/admin/manajemen/integrasi.php';
     require __DIR__ . '/admin/manajemen/ownernotes.php';
+    require __DIR__ . '/admin/manajemen/komisi.php';
 
     // ── Master Data ────────────────────────────────────────────────
     require __DIR__ . '/admin/masterdata/layanan.php';
     require __DIR__ . '/admin/masterdata/kategorilayanan.php';
     require __DIR__ . '/admin/masterdata/kendaraan.php';
-    require __DIR__ . '/admin/masterdata/sparepart.php';
-    require __DIR__ . '/admin/masterdata/rakgudang.php';
+
+    // ── Inventory & Gudang ─────────────────────────────────────────
+    require __DIR__ . '/admin/inventory/sparepart.php';
+    require __DIR__ . '/admin/inventory/rakgudang.php';
+    require __DIR__ . '/admin/inventory/margin.php';
+    require __DIR__ . '/admin/inventory/index.php';
 
     // ── Transaksi ──────────────────────────────────────────────────
     require __DIR__ . '/admin/transaksi/booking.php';

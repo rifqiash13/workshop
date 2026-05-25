@@ -21,6 +21,8 @@ class Sparepart extends Model
         'is_active',
         'rack_id',
         'rack_position',
+        'min_stock',
+        'margin_percentage',
     ];
 
     protected function casts(): array

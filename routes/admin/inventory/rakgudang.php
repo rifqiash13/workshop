@@ -1,5 +1,5 @@
 <?php
-use App\Http\Controllers\Admin\MasterData\RackController;
+use App\Http\Controllers\Admin\Inventory\RackController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/racks',           [RackController::class, 'index'])->name('racks.index');

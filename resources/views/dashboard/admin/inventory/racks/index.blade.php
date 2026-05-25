@@ -83,8 +83,8 @@
                                 <div class="flex h-10 w-10 sm:h-12 sm:w-12 flex-shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-zinc-100 dark:bg-zinc-800">
                                     <svg class="h-5 w-5 sm:h-6 sm:w-6 text-zinc-650 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2L19 8m-9 4h4"/></svg>
                                 </div>
-                                <div class="min-w-0">
-                                    <h3 class="font-extrabold text-sm sm:text-base text-zinc-900 dark:text-white truncate">{{ $rack->name }}</h3>
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="font-extrabold text-sm sm:text-base text-zinc-900 dark:text-white line-clamp-2 leading-tight">{{ $rack->name }}</h3>
                                     <code class="text-[9px] sm:text-[10px] font-bold tracking-widest text-orange-500 truncate block mt-0.5">{{ $rack->code }}</code>
                                 </div>
                             </div>

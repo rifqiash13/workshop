@@ -57,7 +57,7 @@
         <div class="col-span-1 rounded-2xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
             <div>
                 <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-red-500">Stok Menipis</p>
-                <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ $spareparts->where('stock', '<', 10)->count() }}</h3>
+                <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ $spareparts->filter(fn($s) => $s->stock < $s->min_stock)->count() }}</h3>
             </div>
             <div class="mt-2.5 sm:mt-4 flex items-center gap-1 text-[9px] min-[360px]:text-[10px] sm:text-xs font-bold text-red-500 truncate">
                 <svg class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
@@ -100,7 +100,7 @@
                 {{-- Search --}}
                 <div class="relative w-full sm:max-w-xs">
                     <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input type="text" x-model="searchQuery" placeholder="Cari nama, brand, SKU..." class="w-full rounded-xl border border-zinc-150 bg-zinc-50 py-2 pl-9 pr-4 text-xs font-bold outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 dark:border-zinc-850 dark:bg-zinc-850">
+                    <input type="text" x-model="searchQuery" placeholder="Cari nama, brand, SKU..." class="w-full rounded-xl border border-zinc-200 bg-zinc-100 py-2 pl-9 pr-4 text-xs font-bold outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 dark:border-zinc-800 dark:bg-zinc-800/80 dark:text-white">
                 </div>
             </div>
         </div>
@@ -132,7 +132,12 @@
                         data-price="{{ $item->price }}"
                         class="sp-row group transition-all hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40">
                         <td class="px-8 py-6">
-                            <div class="font-black text-zinc-900 dark:text-white">{{ $item->name }}</div>
+                            <div class="font-black text-zinc-900 dark:text-white flex items-center gap-2">
+                                {{ $item->name }}
+                                @if(!$item->is_active)
+                                    <span class="rounded bg-zinc-200 px-1.5 py-0.5 text-[9px] font-black tracking-widest text-zinc-600 dark:bg-zinc-700/50 dark:text-zinc-400">NONAKTIF</span>
+                                @endif
+                            </div>
                             <div class="mt-1 flex items-center gap-2">
                                 <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[9px] font-black tracking-widest text-zinc-500 dark:bg-zinc-800">SKU: {{ $item->sku }}</span>
                             </div>
@@ -162,7 +167,7 @@
                         </td>
                         <td class="px-8 py-6 text-center">
                             <div class="flex flex-col items-center">
-                                <div class="text-xl font-black {{ $item->stock < 10 ? 'text-red-500' : 'text-emerald-500' }}">{{ $item->stock }}</div>
+                                <div class="text-xl font-black {{ $item->stock < $item->min_stock ? 'text-red-500' : 'text-emerald-500' }}">{{ $item->stock }}</div>
                                 <span class="text-[9px] font-black uppercase tracking-widest text-zinc-400">Tersedia</span>
                             </div>
                         </td>
@@ -192,7 +197,12 @@
                         
                         <div class="flex items-start justify-between gap-3">
                             <div class="min-w-0">
-                                <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $item->name }}</div>
+                                <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate flex items-center gap-2">
+                                    {{ $item->name }}
+                                    @if(!$item->is_active)
+                                        <span class="rounded bg-zinc-200 px-1.5 py-0.5 text-[9px] font-black tracking-widest text-zinc-600 dark:bg-zinc-700/50 dark:text-zinc-400">NONAKTIF</span>
+                                    @endif
+                                </div>
                                 <div class="mt-1 flex items-center gap-1.5 flex-wrap">
                                     <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-zinc-500 dark:bg-zinc-800">SKU: {{ $item->sku }}</span>
                                     <span class="h-0.5 w-0.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
@@ -215,7 +225,7 @@
                                         Rp {{ number_format($item->price, 0, ',', '.') }}
                                     </div>
                                     <span class="h-1.5 w-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
-                                    <div class="text-xs font-black {{ $item->stock < 10 ? 'text-red-500' : 'text-emerald-500' }}">
+                                    <div class="text-xs font-black {{ $item->stock < $item->min_stock ? 'text-red-500' : 'text-emerald-500' }}">
                                         {{ $item->stock }} <span class="text-[9px] font-normal text-zinc-400 uppercase tracking-wider">stok</span>
                                     </div>
                                 </div>

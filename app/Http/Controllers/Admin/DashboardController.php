@@ -98,7 +98,15 @@ class DashboardController extends Controller
                     ['key' => 'vehicle-brands', 'label' => 'Merek Motor',    'icon' => 'star',     'route' => 'admin.vehicle-brands.index'],
                     ['key' => 'vehicle-types',  'label' => 'Jenis Motor',    'icon' => 'tag',      'route' => 'admin.vehicle-types.index'],
                     ['key' => 'vehicle-models', 'label' => 'Model Motor',    'icon' => 'truck',    'route' => 'admin.vehicle-models.index'],
-                    ['key' => 'spareparts', 'label' => 'Sparepart',      'icon' => 'package',  'route' => 'admin.spareparts.index'],
+                ],
+            ],
+            [
+                'title' => 'Inventory & Gudang',
+                'items' => [
+                    ['key' => 'spareparts', 'label' => 'Katalog Sparepart',  'icon' => 'package',  'route' => 'admin.spareparts.index'],
+                    ['key' => 'inventory-restock', 'label' => 'Barang Masuk', 'icon' => 'download', 'route' => 'admin.inventory.restock.index'],
+                    ['key' => 'inventory-opname', 'label' => 'Stock Opname', 'icon' => 'refresh-cw', 'route' => 'admin.inventory.opname.index'],
+                    ['key' => 'inventory-history', 'label' => 'Riwayat Stok', 'icon' => 'clock', 'route' => 'admin.inventory.history.index'],
                     ['key' => 'racks',      'label' => 'Rak Gudang',     'icon' => 'archive',  'route' => 'admin.racks.index'],
                 ],
             ],
@@ -106,6 +114,8 @@ class DashboardController extends Controller
                 'title' => 'Manajemen',
                 'items' => [
                     ['key' => 'owner-notes', 'label' => 'Catatan Owner', 'icon' => 'book-open', 'route' => 'admin.owner-notes.index'],
+                    ['key' => 'margin-management', 'label' => 'Manajemen Margin', 'icon' => 'percent', 'route' => 'admin.inventory.margins.index'],
+                    ['key' => 'commissions', 'label' => 'Manajemen Komisi', 'icon' => 'dollar-sign', 'route' => 'admin.management.commissions.index'],
                     ['key' => 'users',      'label' => 'Pengguna',       'icon' => 'users',     'route' => 'admin.users.index'],
                     ['key' => 'permissions', 'label' => 'Hak Akses',     'icon' => 'lock',      'route' => 'admin.permissions.index'],
                     ['key' => 'workshop',   'label' => 'Profil Bengkel', 'icon' => 'building',  'route' => 'admin.workshop.index'],
@@ -136,7 +146,7 @@ class DashboardController extends Controller
                 if (in_array($permKey, ['vehicle-brands', 'vehicle-types', 'vehicle-models'])) {
                     $permKey = 'vehicles';
                 }
-                if (in_array($permKey, ['racks'])) {
+                if (in_array($permKey, ['racks', 'inventory-restock', 'inventory-opname', 'inventory-history'])) {
                     $permKey = 'spareparts';
                 }
                 if ($user && $user->hasPermission($permKey)) {
@@ -183,7 +193,10 @@ class DashboardController extends Controller
             'vehicle-brands' => ['title' => 'Merek Kendaraan', 'desc' => 'Kelola daftar merek motor yang didukung bengkel.'],
             'vehicle-types'  => ['title' => 'Jenis Kendaraan', 'desc' => 'Kelola tipe atau jenis motor.'],
             'vehicle-models' => ['title' => 'Model Kendaraan', 'desc' => 'Kelola varian spesifik dari tipe motor.'],
-            'spareparts' => ['title' => 'Inventory Sparepart', 'desc' => 'Pantau stok, tambah barang baru, dan atur posisi sparepart.'],
+            'spareparts' => ['title' => 'Katalog Sparepart', 'desc' => 'Pantau master data katalog sparepart dan atur posisi penyimpanan barang.'],
+            'inventory-restock' => ['title' => 'Barang Masuk (Restock)', 'desc' => 'Catat penambahan stok dari supplier untuk memastikan HPP dan ketersediaan barang.'],
+            'inventory-opname' => ['title' => 'Stock Opname', 'desc' => 'Sesuaikan stok fisik dengan sistem jika terdapat selisih, barang rusak, atau hilang.'],
+            'inventory-history' => ['title' => 'Riwayat Stok (Kartu Stok)', 'desc' => 'Pantau riwayat pergerakan barang (masuk, keluar, penyesuaian) layaknya rekening koran.'],
             'racks'      => ['title' => 'Rak Gudang',       'desc' => 'Kelola tata letak rak penyimpanan sparepart — baris, kolom, tingkat, dan zona gudang.'],
             'users'      => ['title' => 'Pengguna',         'desc' => 'Manajemen akun admin, kasir, mekanik, dan pengaturan peran pengguna.'],
             'permissions'=> ['title' => 'Hak Akses',        'desc' => 'Atur hak akses menu dan fitur untuk setiap peran manajemen.'],

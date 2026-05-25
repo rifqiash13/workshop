@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Admin\HRM;
 
 use App\Http\Controllers\Admin\DashboardController;
-use App\Models\Mechanic;
-use App\Models\MechanicSalary;
-use App\Models\Booking;
+use App\Models\User;
+use App\Models\EmployeeSalary;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -19,13 +18,13 @@ class PayrollController extends DashboardController
         }
 
         // Fetch payroll histories
-        $salaries = MechanicSalary::with('mechanic')
+        $salaries = EmployeeSalary::with('user')
             ->orderBy('period', 'desc')
             ->orderBy('created_at', 'desc')
             ->get();
 
-        // Fetch active mechanics for form selection
-        $mechanics = Mechanic::active()->get();
+        // Fetch active employees (Admin & Mechanic) for form selection
+        $users = User::whereIn('role', ['admin', 'mechanic'])->get();
 
         // Calculate statistics
         $totalPaid = $salaries->where('status', 'paid')->sum('net_salary');
@@ -38,23 +37,16 @@ class PayrollController extends DashboardController
             ['label' => 'Gaji Periode Ini', 'value' => 'Rp ' . number_format($salaries->where('period', now()->format('Y-m'))->sum('net_salary'), 0, ',', '.'), 'sub' => 'Bulan: ' . now()->format('F Y'), 'tone' => 'orange'],
         ];
 
-        // Optional AJAX/API helper to calculate dynamic commission for front-end preview
-        if ($request->wantsJson() && $request->has(['mechanic_id', 'period'])) {
-            $calcData = $this->calculateDynamicCommission($request->input('mechanic_id'), $request->input('period'));
-            return response()->json($calcData);
-        }
-
-        $commissionRate = \App\Models\Setting::get('mechanic_commission_rate', 20);
-
         return view('components.dashboard.layouts.admin', [
             'current'       => 'hrm-payroll',
             'currentView'   => 'dashboard.admin.hrm.payroll.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
-            'pageMeta'      => $this->getPageMeta(),
+            'pageMeta'      => array_merge($this->getPageMeta(), [
+                'hrm-payroll' => ['title' => 'Gaji & Insentif Karyawan', 'desc' => 'Kelola gaji pokok, bonus KPI bulanan, komisi, dan bonus tim untuk seluruh karyawan.']
+            ]),
             'statCards'     => $statCards,
             'salaries'      => $salaries,
-            'mechanics'     => $mechanics,
-            'commissionRate'=> $commissionRate,
+            'users'         => $users,
         ]);
     }
 
@@ -66,51 +58,53 @@ class PayrollController extends DashboardController
         }
 
         $validated = $request->validate([
-            'mechanic_id' => 'required|exists:mechanics,id',
+            'user_id'     => 'required|exists:users,id',
             'period'      => 'required|string|regex:/^\d{4}-\d{2}$/', // YYYY-MM
             'base_salary' => 'required|numeric|min:0',
-            'bonus'       => 'nullable|numeric|min:0',
+            'kpi_bonus'   => 'nullable|numeric|min:0',
+            'commission'  => 'nullable|numeric|min:0',
+            'team_bonus'  => 'nullable|numeric|min:0',
             'deductions'  => 'nullable|numeric|min:0',
             'status'      => 'required|in:pending,paid',
         ]);
 
-        $mechanicId = $validated['mechanic_id'];
+        $userId = $validated['user_id'];
         $period = $validated['period'];
 
-        // Prevent duplicate payroll for the same mechanic and period
-        $exists = MechanicSalary::where('mechanic_id', $mechanicId)
+        // Prevent duplicate payroll for the same user and period
+        $exists = EmployeeSalary::where('user_id', $userId)
             ->where('period', $period)
             ->exists();
 
         if ($exists) {
-            return redirect()->back()->with('error', 'Data penggajian untuk montir ini pada periode tersebut sudah terdaftar.');
+            return redirect()->back()->with('error', 'Data penggajian untuk karyawan ini pada periode tersebut sudah terdaftar.');
         }
 
-        // Calculate commission dynamically: 10% of service_total from completed bookings
-        $calcData = $this->calculateDynamicCommission($mechanicId, $period);
-        $serviceCommissions = $calcData['commission'];
-
         $baseSalary = $validated['base_salary'];
-        $bonus = $validated['bonus'] ?? 0;
+        $kpiBonus   = $validated['kpi_bonus'] ?? 0;
+        $commission = $validated['commission'] ?? 0;
+        $teamBonus  = $validated['team_bonus'] ?? 0;
         $deductions = $validated['deductions'] ?? 0;
-        $netSalary = $baseSalary + $serviceCommissions + $bonus - $deductions;
+        
+        $netSalary = $baseSalary + $kpiBonus + $commission + $teamBonus - $deductions;
 
-        MechanicSalary::create([
-            'mechanic_id'         => $mechanicId,
-            'period'              => $period,
-            'base_salary'         => $baseSalary,
-            'service_commissions' => $serviceCommissions,
-            'bonus'               => $bonus,
-            'deductions'          => $deductions,
-            'net_salary'          => $netSalary,
-            'status'              => $validated['status'],
-            'paid_at'             => $validated['status'] === 'paid' ? now() : null,
+        EmployeeSalary::create([
+            'user_id'     => $userId,
+            'period'      => $period,
+            'base_salary' => $baseSalary,
+            'kpi_bonus'   => $kpiBonus,
+            'commission'  => $commission,
+            'team_bonus'  => $teamBonus,
+            'deductions'  => $deductions,
+            'net_salary'  => $netSalary,
+            'status'      => $validated['status'],
+            'paid_at'     => $validated['status'] === 'paid' ? now() : null,
         ]);
 
-        return redirect()->route('admin.hrm.payroll.index')->with('success', 'Data penggajian montir berhasil ditambahkan.');
+        return redirect()->route('admin.hrm.payroll.index')->with('success', 'Data penggajian karyawan berhasil ditambahkan.');
     }
 
-    public function pay(Request $request, MechanicSalary $salary)
+    public function pay(Request $request, EmployeeSalary $salary)
     {
         $currentUser = auth()->user();
         if (!$currentUser->hasPermission('hrm-payroll') && !$currentUser->isSuperAdmin()) {
@@ -126,62 +120,6 @@ class PayrollController extends DashboardController
             'paid_at' => now(),
         ]);
 
-        return redirect()->route('admin.hrm.payroll.index')->with('success', 'Status gaji montir berhasil diubah menjadi Telah Dibayar.');
-    }
-
-    /**
-     * Calculates the dynamic commission for a mechanic during a YYYY-MM period.
-     * Commission is 10% of service_total from completed/delivered bookings.
-     */
-    private function calculateDynamicCommission($mechanicId, $period): array
-    {
-        // Parse period YYYY-MM
-        [$year, $month] = explode('-', $period);
-
-        $mechanic = \App\Models\Mechanic::find($mechanicId);
-
-        $bookings = Booking::where('mechanic_id', $mechanicId)
-            ->whereIn('status', ['completed', 'delivered'])
-            ->whereYear('completed_at', $year)
-            ->whereMonth('completed_at', $month)
-            ->get();
-
-        $completedCount = $bookings->count();
-        $totalServiceRevenue = $bookings->sum('service_total');
-        
-        $commissionRate = \App\Models\Setting::get('mechanic_commission_rate', 20);
-        $commission = $totalServiceRevenue * ($commissionRate / 100);
-
-        $attendanceCount = \App\Models\MechanicAttendance::where('mechanic_id', $mechanicId)
-            ->whereYear('date', $year)
-            ->whereMonth('date', $month)
-            ->where('status', 'present')
-            ->count();
-
-        $suggestedBaseSalary = $attendanceCount * ($mechanic ? $mechanic->daily_wage : 0);
-
-        return [
-            'completed_bookings_count' => $completedCount,
-            'total_service_revenue'    => $totalServiceRevenue,
-            'commission'               => $commission,
-            'attendance_count'         => $attendanceCount,
-            'suggested_base_salary'    => $suggestedBaseSalary,
-        ];
-    }
-
-    public function updateCommissionRate(Request $request)
-    {
-        $currentUser = auth()->user();
-        if (!$currentUser->hasPermission('hrm-payroll') && !$currentUser->isSuperAdmin()) {
-            abort(403, 'Akses ditolak.');
-        }
-
-        $request->validate([
-            'commission_rate' => 'required|numeric|min:0|max:100',
-        ]);
-
-        \App\Models\Setting::set('mechanic_commission_rate', $request->commission_rate, 'number', 'hrm');
-
-        return redirect()->route('admin.hrm.payroll.index')->with('success', 'Persentase komisi montir berhasil diperbarui menjadi ' . $request->commission_rate . '%.');
+        return redirect()->route('admin.hrm.payroll.index')->with('success', 'Status gaji berhasil diubah menjadi Lunas / Telah Dibayar.');
     }
 }

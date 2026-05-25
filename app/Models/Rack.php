@@ -41,6 +41,34 @@ class Rack extends Model
         return $this->spareparts()->count();
     }
 
+    public function getTotalHppAttribute(): float
+    {
+        return $this->spareparts->sum(function($sparepart) {
+            return $sparepart->cost_price * $sparepart->stock;
+        });
+    }
+
+    public function getTotalNilaiJualAttribute(): float
+    {
+        return $this->spareparts->sum(function($sparepart) {
+            return $sparepart->price * $sparepart->stock;
+        });
+    }
+
+    public function getTotalMarginNominalAttribute(): float
+    {
+        return $this->total_nilai_jual - $this->total_hpp;
+    }
+
+    public function getTotalMarginPercentageAttribute(): float
+    {
+        $hpp = $this->total_hpp;
+        if ($hpp > 0) {
+            return ($this->total_margin_nominal / $hpp) * 100;
+        }
+        return 0;
+    }
+
     public static function generateCode(string $name, string $column, int $level): string
     {
         $safeName = preg_replace('/[^a-zA-Z0-9]/', '', $name);

@@ -1,5 +1,5 @@
 <?php
-use App\Http\Controllers\Admin\MasterData\SparepartController;
+use App\Http\Controllers\Admin\Inventory\SparepartController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/spareparts',               [SparepartController::class, 'index'])->name('spareparts.index');

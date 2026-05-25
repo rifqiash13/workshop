@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\MasterData;
+namespace App\Http\Controllers\Admin\Inventory;
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Models\Rack;
@@ -12,7 +12,7 @@ class RackController extends DashboardController
     {
         return view('components.dashboard.layouts.admin', [
             'current'       => 'racks',
-            'currentView'   => 'dashboard.admin.masterdata.racks.index',
+            'currentView'   => 'dashboard.admin.inventory.racks.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => $this->getPageMeta(),
             'statCards'     => [],
@@ -27,7 +27,7 @@ class RackController extends DashboardController
     {
         return view('components.dashboard.layouts.admin', [
             'current'       => 'racks',
-            'currentView'   => 'dashboard.admin.masterdata.racks.create',
+            'currentView'   => 'dashboard.admin.inventory.racks.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => array_merge($this->getPageMeta(), [
                 'racks' => ['title' => 'Tambah Rak Baru', 'desc' => 'Definisikan posisi rak di gudang sparepart.']
@@ -40,7 +40,7 @@ class RackController extends DashboardController
     {
         return view('components.dashboard.layouts.admin', [
             'current'       => 'racks',
-            'currentView'   => 'dashboard.admin.masterdata.racks.edit',
+            'currentView'   => 'dashboard.admin.inventory.racks.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),
             'pageMeta'      => array_merge($this->getPageMeta(), [
                 'racks' => ['title' => 'Edit Data Rak', 'desc' => 'Ubah detail data posisi rak.']
@@ -64,6 +64,7 @@ class RackController extends DashboardController
             'description' => 'nullable|string',
             'is_active'   => 'boolean',
         ], [
+            'name.unique' => 'Nama rak ini sudah terdaftar, silakan gunakan nama lain!',
             'code.unique' => 'Kombinasi nama rak, kolom, dan tingkat menghasilkan kode rak yang sudah terdaftar!',
         ]);
 
@@ -88,6 +89,7 @@ class RackController extends DashboardController
             'description' => 'nullable|string',
             'is_active'   => 'boolean',
         ], [
+            'name.unique' => 'Nama rak ini sudah terdaftar, silakan gunakan nama lain!',
             'code.unique' => 'Kombinasi nama rak, kolom, dan tingkat menghasilkan kode rak yang sudah terdaftar!',
         ]);
 
@@ -102,7 +104,7 @@ class RackController extends DashboardController
     {
         return view('components.dashboard.layouts.admin', [
             'current'     => 'racks',
-            'currentView' => 'dashboard.admin.masterdata.racks.show',
+            'currentView' => 'dashboard.admin.inventory.racks.show',
             'menuConfig'  => $this->getAdminMenuConfig(),
             'pageMeta'    => array_merge($this->getPageMeta(), [
                 'racks' => ['title' => 'Detail Rak: ' . $rack->name, 'desc' => 'Daftar sparepart yang tersimpan di rak ini.']
