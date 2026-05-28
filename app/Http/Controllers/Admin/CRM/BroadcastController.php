@@ -47,7 +47,7 @@ class BroadcastController extends DashboardController
             ['label' => 'Estimasi Audiens Inaktif', 'value' => $counts['inactive_customers'], 'sub' => 'Belum servis kembali', 'tone' => 'red'],
         ];
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'crm-broadcasts',
             'currentView'   => 'dashboard.admin.crm.broadcasts.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

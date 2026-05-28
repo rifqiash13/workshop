@@ -10,7 +10,7 @@ class UserController extends DashboardController
 {
     public function index(Request $request, $page = 'dashboard')
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'users',
             'currentView'   => 'dashboard.admin.management.pengguna.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -23,12 +23,12 @@ class UserController extends DashboardController
     public function store(Request $request)
     {
         if (! auth()->user()->isSuperAdmin()) {
-            return back()->with('error', 'Hanya Super Admin yang dapat menambahkan pengguna baru.');
+            return back()->with('error', 'Hanya Super Admin atau Owner yang dapat menambahkan pengguna baru.');
         }
 
         $validated = $request->validate([
             'email'    => 'required|string|email|max:255|unique:users,email',
-            'role'     => 'required|in:super_admin,admin,management,mechanic,user',
+            'role'     => 'required|in:super_admin,admin,management,mechanic,user,owner',
         ]);
 
         $permissions = [];
@@ -59,7 +59,7 @@ class UserController extends DashboardController
     public function updateRole(Request $request, User $user)
     {
         if (! auth()->user()->isSuperAdmin()) {
-            return back()->with('error', 'Hanya Super Admin yang dapat mengubah peran pengguna.');
+            return back()->with('error', 'Hanya Super Admin atau Owner yang dapat mengubah peran pengguna.');
         }
 
         if ($user->id === auth()->id()) {
@@ -67,11 +67,11 @@ class UserController extends DashboardController
         }
 
         if ($user->isSuperAdmin()) {
-            return back()->with('error', 'Peran Super Admin bersifat mutlak dan tidak dapat diubah.');
+            return back()->with('error', 'Peran Super Admin atau Owner bersifat mutlak dan tidak dapat diubah.');
         }
 
         $validated = $request->validate([
-            'role' => 'required|in:super_admin,admin,management,mechanic,user',
+            'role' => 'required|in:super_admin,admin,management,mechanic,user,owner',
         ]);
 
         $permissions = $user->permissions ?? [];
@@ -92,7 +92,7 @@ class UserController extends DashboardController
     public function toggleSuspend(User $user)
     {
         if (! auth()->user()->isSuperAdmin()) {
-            return back()->with('error', 'Hanya Super Admin yang dapat menangguhkan pengguna.');
+            return back()->with('error', 'Hanya Super Admin atau Owner yang dapat menangguhkan pengguna.');
         }
 
         if ($user->id === auth()->id()) {
@@ -100,7 +100,7 @@ class UserController extends DashboardController
         }
 
         if ($user->isSuperAdmin()) {
-            return back()->with('error', 'Akun Super Admin tidak dapat ditangguhkan.');
+            return back()->with('error', 'Akun Super Admin atau Owner tidak dapat ditangguhkan.');
         }
 
         $user->update([
@@ -114,7 +114,7 @@ class UserController extends DashboardController
     public function destroy(User $user)
     {
         if (! auth()->user()->isSuperAdmin()) {
-            return back()->with('error', 'Hanya Super Admin yang dapat menghapus pengguna.');
+            return back()->with('error', 'Hanya Super Admin atau Owner yang dapat menghapus pengguna.');
         }
 
         if ($user->id === auth()->id()) {
@@ -122,7 +122,7 @@ class UserController extends DashboardController
         }
 
         if ($user->isSuperAdmin()) {
-            return back()->with('error', 'Akun Super Admin tidak dapat dihapus.');
+            return back()->with('error', 'Akun Super Admin atau Owner tidak dapat dihapus.');
         }
 
         $user->delete();

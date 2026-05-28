@@ -76,7 +76,7 @@
                             ['Pusat Bantuan', 'help', false],
                         ] as [$label, $key, $danger])
                             <a
-                                href="{{ route('admin.page', $key) }}"
+                                href="{{ route('dashboard.page', $key) }}"
                                 class="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-semibold transition text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800"
                             >
                                 <span>{{ $label }}</span>

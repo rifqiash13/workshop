@@ -24,7 +24,7 @@ class AttendanceController extends DashboardController
         
         $attendances = MechanicAttendance::whereDate('date', $carbonDate->format('Y-m-d'))->get()->keyBy('mechanic_id');
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'hrm-attendance',
             'currentView'   => 'dashboard.admin.hrm.attendance.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

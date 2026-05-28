@@ -55,12 +55,19 @@ class DashboardController extends Controller
             'dashboard'   => 'dashboard.mechanic.dashboard',
             'attendances' => 'dashboard.mechanic.attendances',
             'services'    => 'dashboard.mechanic.services',
+            'sops'        => 'dashboard.mechanic.sops',
             'settings'    => 'dashboard.user.akun.pengaturan',
         ];
 
+        // Fetch active SOPs for mechanics
+        $sops = \App\Models\Sop::where('is_active', true)
+            ->whereIn('target_role', ['all', 'mechanic'])
+            ->orderBy('id', 'desc')
+            ->get();
+
         $viewPath = $viewMap[$page] ?? 'dashboard.mechanic.dashboard';
 
-        return view('components.dashboard.layouts.user', [
+        return view('components.dashboard.layouts.app', [
             'current'             => $page,
             'currentView'         => $viewPath,
             'menuConfig'          => $menuConfig,
@@ -75,6 +82,7 @@ class DashboardController extends Controller
             'baseSalary'          => $baseSalary,
             'estimatedTotal'      => $estimatedTotal,
             'bookings'            => $bookings,
+            'sops'                => $sops ?? collect(),
         ]);
     }
 
@@ -95,6 +103,12 @@ class DashboardController extends Controller
                 ],
             ],
             [
+                'title' => 'Informasi',
+                'items' => [
+                    ['key' => 'sops', 'label' => 'SOP Perusahaan', 'icon' => 'book'],
+                ],
+            ],
+            [
                 'title' => 'Akun',
                 'items' => [
                     ['key' => 'settings',  'label' => 'Pengaturan',  'icon' => 'user'],
@@ -109,6 +123,7 @@ class DashboardController extends Controller
             'dashboard'   => ['title' => 'Dashboard Montir',    'desc' => 'Selamat datang kembali! Lihat ringkasan aktivitas, performa, dan estimasi gaji Anda.'],
             'attendances' => ['title' => 'Riwayat Kehadiran',   'desc' => 'Daftar riwayat kehadiran Anda pada bulan ini.'],
             'services'    => ['title' => 'Riwayat Servis',      'desc' => 'Daftar kendaraan pelanggan yang selesai Anda perbaiki bulan ini.'],
+            'sops'        => ['title' => 'SOP Perusahaan',      'desc' => 'Daftar Standar Operasional Prosedur yang berlaku.'],
             'settings'    => ['title' => 'Pengaturan',          'desc' => 'Kelola informasi pribadi dan profil Anda.'],
         ];
     }

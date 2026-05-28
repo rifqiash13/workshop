@@ -10,7 +10,7 @@ class ServiceCategoryController extends DashboardController
 {
     public function index(\Illuminate\Http\Request $request, $page = 'dashboard')
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'           => 'service-categories',
             'currentView'       => 'dashboard.admin.masterdata.categoryservices.index',
             'menuConfig'        => $this->getAdminMenuConfig(),
@@ -22,7 +22,7 @@ class ServiceCategoryController extends DashboardController
 
     public function create()
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'service-categories',
             'currentView'   => 'dashboard.admin.masterdata.categoryservices.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -35,7 +35,7 @@ class ServiceCategoryController extends DashboardController
 
     public function edit(ServiceCategory $category)
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'service-categories',
             'currentView'   => 'dashboard.admin.masterdata.categoryservices.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),

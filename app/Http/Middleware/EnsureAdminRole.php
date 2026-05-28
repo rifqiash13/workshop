@@ -64,7 +64,7 @@ class EnsureAdminRole
             foreach ($permissionsMap as $routePrefix => $permKey) {
                 if (str_starts_with($route, $routePrefix)) {
                     if (! $user->hasPermission($permKey)) {
-                        return redirect()->route('admin.dashboard')
+                        return redirect()->route('dashboard')
                             ->with('error', 'Anda tidak memiliki akses ke fitur tersebut.');
                     }
                 }

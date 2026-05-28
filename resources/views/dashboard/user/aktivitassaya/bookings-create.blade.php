@@ -9,7 +9,7 @@
 
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-3 sm:gap-4">
-            <a href="{{ route('user.page', 'bookings') }}" class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800">
+            <a href="{{ route('dashboard.page', 'bookings') }}" class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800">
                 <svg class="h-4.5 w-4.5 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             </a>
             <div>

@@ -27,7 +27,7 @@
                         $lastMessage = $b->messages->first();
                         $hasUnread = $b->messages->where('sender_type', 'admin')->whereNull('read_at')->count() > 0;
                     @endphp
-                    <a href="{{ route('user.page', ['page' => 'messages', 'booking' => $b->id]) }}" class="block p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
+                    <a href="{{ route('dashboard.page', ['page' => 'messages', 'booking' => $b->id]) }}" class="block p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
                         <div class="flex items-start justify-between mb-1">
                             <span class="font-bold text-sm text-zinc-900 dark:text-white line-clamp-1">Booking #{{ $b->booking_code }}</span>
                             <span class="text-xs text-zinc-400 whitespace-nowrap ml-2">{{ $lastMessage ? $lastMessage->created_at->format('H:i') : '' }}</span>
@@ -52,7 +52,7 @@
         @if($activeBooking)
             {{-- Chat Header --}}
             <div class="p-3.5 sm:p-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center gap-3 sm:gap-4">
-                <a href="{{ route('user.page', ['page' => 'messages']) }}" class="sm:hidden text-zinc-400 hover:text-zinc-600">
+                <a href="{{ route('dashboard.page', ['page' => 'messages']) }}" class="sm:hidden text-zinc-400 hover:text-zinc-600">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </a>
                 <div class="flex-1 min-w-0">

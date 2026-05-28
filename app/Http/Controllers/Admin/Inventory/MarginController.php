@@ -11,7 +11,7 @@ class MarginController extends DashboardController
 {
     public function index(Request $request, $page = 'dashboard')
     {
-        abort_unless(auth()->user() && auth()->user()->isSuperAdmin(), 403, 'Halaman ini khusus untuk Super Admin.');
+        abort_unless(auth()->user() && (auth()->user()->isSuperAdmin() || auth()->user()->isOwner()), 403, 'Akses ditolak.');
 
         $search = $request->query('search');
         
@@ -31,7 +31,7 @@ class MarginController extends DashboardController
         $totalMargin = $totalSellingValue - $totalHpp;
         $avgMarginPercentage = $totalHpp > 0 ? ($totalMargin / $totalHpp) * 100 : 0;
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'margin-management',
             'currentView'   => 'dashboard.admin.inventory.margins.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -51,11 +51,11 @@ class MarginController extends DashboardController
 
     public function create(Request $request)
     {
-        abort_unless(auth()->user() && auth()->user()->isSuperAdmin(), 403, 'Halaman ini khusus untuk Super Admin.');
+        abort_unless(auth()->user() && (auth()->user()->isSuperAdmin() || auth()->user()->isOwner()), 403, 'Akses ditolak.');
 
         $spareparts = Sparepart::select('id', 'name', 'part_number', 'cost_price', 'margin_percentage', 'price')->get();
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'margin-management',
             'currentView'   => 'dashboard.admin.inventory.margins.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -69,7 +69,7 @@ class MarginController extends DashboardController
 
     public function updateBulk(Request $request)
     {
-        abort_unless(auth()->user() && auth()->user()->isSuperAdmin(), 403, 'Hanya Super Admin yang dapat melakukan tindakan ini.');
+        abort_unless(auth()->user() && (auth()->user()->isSuperAdmin() || auth()->user()->isOwner()), 403, 'Akses ditolak.');
 
         $request->validate([
             'margins' => 'required|array',

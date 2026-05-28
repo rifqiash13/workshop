@@ -12,7 +12,7 @@ class VehicleModelController extends DashboardController
 {
     public function index(\Illuminate\Http\Request $request, $page = 'dashboard')
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'vehicle-models',
             'currentView'   => 'dashboard.admin.masterdata.vehicle-models.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -24,7 +24,7 @@ class VehicleModelController extends DashboardController
 
     public function create()
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'vehicle-models',
             'currentView'   => 'dashboard.admin.masterdata.vehicle-models.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -39,7 +39,7 @@ class VehicleModelController extends DashboardController
 
     public function edit(VehicleModel $model)
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'vehicle-models',
             'currentView'   => 'dashboard.admin.masterdata.vehicle-models.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),

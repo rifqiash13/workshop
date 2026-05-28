@@ -20,7 +20,7 @@ class SopController extends DashboardController
             ->paginate(15)
             ->withQueryString();
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'sops',
             'currentView'   => 'dashboard.admin.management.sops.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

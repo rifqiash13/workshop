@@ -32,7 +32,7 @@ class FeedbackController extends DashboardController
             ['label' => 'Total Ulasan', 'value' => $feedbacks->count(), 'sub' => 'Kepuasan pelanggan', 'tone' => 'blue'],
         ];
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'crm-feedback',
             'currentView'   => 'dashboard.admin.crm.feedback.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

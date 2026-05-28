@@ -57,7 +57,7 @@ class TransactionController extends DashboardController
             return $dayBookings->sum('grand_total');
         });
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'           => 'finance-transactions',
             'currentView'       => 'dashboard.admin.finance.transactions.index',
             'menuConfig'        => $this->getAdminMenuConfig(),

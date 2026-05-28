@@ -32,7 +32,7 @@ class HistoryController extends DashboardController
 
         $spareparts = \App\Models\Sparepart::orderBy('name')->get();
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'inventory-history',
             'currentView'   => 'dashboard.admin.inventory.history.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

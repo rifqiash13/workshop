@@ -221,7 +221,8 @@
                             <option value="mechanic" class="bg-[#111520] text-[#F0F2F7]">Montir / Teknisi</option>
                             <option value="management" class="bg-[#111520] text-[#F0F2F7]">Service Advisor (Management)</option>
                             <option value="admin" class="bg-[#111520] text-[#F0F2F7]">Admin Operasional</option>
-                            <option value="super_admin" class="bg-[#111520] text-[#F0F2F7]">Super Admin</option>
+                            <option value="owner" class="bg-[#111520] text-[#F0F2F7]">Owner</option>
+                            <option value="super_admin" class="bg-[#111520] text-[#F0F2F7]">Developer / Super Admin</option>
                         </select>
                         <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7A8099]">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -301,7 +302,8 @@
                                 <option value="mechanic" {{ (old('_type') === 'create' && old('role') === 'mechanic') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Montir / Teknisi</option>
                                 <option value="management" {{ (old('_type') === 'create' && old('role') === 'management') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Service Advisor (Management)</option>
                                 <option value="admin" {{ (!old('_type') || (old('_type') === 'create' && old('role') === 'admin')) ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Admin Operasional</option>
-                                <option value="super_admin" {{ (old('_type') === 'create' && old('role') === 'super_admin') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Pemilik / Super Admin</option>
+                                <option value="owner" {{ (old('_type') === 'create' && old('role') === 'owner') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Owner</option>
+                                <option value="super_admin" {{ (old('_type') === 'create' && old('role') === 'super_admin') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Developer / Super Admin</option>
                             </select>
                             <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7A8099]">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>

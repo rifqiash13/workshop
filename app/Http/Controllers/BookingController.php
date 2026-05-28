@@ -14,7 +14,7 @@ class BookingController extends Controller
     public function create()
     {
         if (auth()->check() && auth()->user()->isAdmin()) {
-            return redirect()->route('admin.dashboard');
+            return redirect()->route('dashboard');
         }
 
         $services = Service::active()->orderBy('sort_order')->get();
@@ -80,7 +80,7 @@ class BookingController extends Controller
             'updated_by' => Auth::user()->name,
         ]);
 
-        return redirect()->route('user.dashboard')->with('success', 'Booking berhasil dibuat! Kode booking Anda: ' . $booking->booking_code);
+        return redirect()->route('dashboard')->with('success', 'Booking berhasil dibuat! Kode booking Anda: ' . $booking->booking_code);
     }
 
     public function track($bookingCode)

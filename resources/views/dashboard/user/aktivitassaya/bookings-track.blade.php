@@ -17,7 +17,7 @@
                 </svg>
                 Cetak Struk
             </a>
-            <a href="{{ route('user.page', ['page' => 'messages', 'booking' => $booking->id]) }}" class="px-4 py-2 text-sm font-bold text-orange-600 border border-orange-200 bg-orange-50 hover:bg-orange-100 rounded-xl transition-colors">Pesan</a>
+            <a href="{{ route('dashboard.page', ['page' => 'messages', 'booking' => $booking->id]) }}" class="px-4 py-2 text-sm font-bold text-orange-600 border border-orange-200 bg-orange-50 hover:bg-orange-100 rounded-xl transition-colors">Pesan</a>
             @if($booking->status === 'pending')
                 <button type="button" @click="actionUrl = '{{ route('user.booking.cancel', $booking->id) }}'; showCancelModal = true" class="px-4 py-2 text-sm font-bold text-white bg-red-600 hover:bg-red-500 rounded-xl transition-colors border-none cursor-pointer">
                     Batalkan Booking

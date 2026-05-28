@@ -30,13 +30,21 @@ class DashboardController extends Controller
             ? "dashboard.admin.pages.profile.$page"
             : "dashboard.admin.pages.$page";
 
-        return view('components.dashboard.layouts.admin', [
+        $viewData = [
             'current'       => $page,
             'currentView'   => $viewPath,
             'menuConfig'    => $menuConfig,
             'pageMeta'      => $pageMeta,
             'statCards'     => $statCards,
-        ]);
+        ];
+
+        if ($page === 'dashboard') {
+            $viewData['financialData'] = $this->getFinancialData();
+            // Recent activities (latest 5 bookings)
+            $viewData['recentBookings'] = Booking::latest()->take(5)->get();
+        }
+
+        return view('components.dashboard.layouts.app', $viewData);
     }
 
     protected function getAdminMenuConfig(): array
@@ -53,9 +61,9 @@ class DashboardController extends Controller
             [
                 'title' => 'Transaksi',
                 'items' => [
-                    ['key' => 'bookings',  'label' => 'Booking',       'icon' => 'calendar'],
+                    ['key' => 'bookings',  'label' => 'Booking',       'icon' => 'calendar', 'route' => 'admin.bookings'],
                     ['key' => 'pos',       'label' => 'Kasir POS',     'icon' => 'shopping-cart', 'route' => 'admin.pos.index'],
-                    ['key' => 'messages',  'label' => 'Pesan Masuk',    'icon' => 'mail'],
+                    ['key' => 'messages',  'label' => 'Pesan Masuk',    'icon' => 'mail', 'route' => 'admin.messages'],
                     ['key' => 'rewards',   'label' => 'Klaim Reward',   'icon' => 'gift', 'route' => 'admin.rewards'],
                 ],
             ],
@@ -116,6 +124,7 @@ class DashboardController extends Controller
                     ['key' => 'owner-notes', 'label' => 'Catatan Owner', 'icon' => 'book-open', 'route' => 'admin.owner-notes.index'],
                     ['key' => 'margin-management', 'label' => 'Manajemen Margin', 'icon' => 'percent', 'route' => 'admin.inventory.margins.index'],
                     ['key' => 'commissions', 'label' => 'Manajemen Komisi', 'icon' => 'dollar-sign', 'route' => 'admin.management.commissions.index'],
+                    ['key' => 'sops',       'label' => 'SOP Perusahaan', 'icon' => 'book',      'route' => 'admin.management.sops.index'],
                     ['key' => 'users',      'label' => 'Pengguna',       'icon' => 'users',     'route' => 'admin.users.index'],
                     ['key' => 'permissions', 'label' => 'Hak Akses',     'icon' => 'lock',      'route' => 'admin.permissions.index'],
                     ['key' => 'workshop',   'label' => 'Profil Bengkel', 'icon' => 'building',  'route' => 'admin.workshop.index'],
@@ -124,7 +133,7 @@ class DashboardController extends Controller
             ],
         ];
 
-        if ($user && $user->role === 'super_admin') {
+        if ($user && in_array($user->role, ['super_admin', 'owner'])) {
             return $menu;
         }
 

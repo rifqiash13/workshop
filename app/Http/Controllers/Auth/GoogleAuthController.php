@@ -77,7 +77,7 @@ class GoogleAuthController extends Controller
 
             Auth::login($user);
             $request->session()->regenerate();
-            return redirect()->intended(route('mechanic.dashboard'));
+            return redirect()->intended(route('dashboard'));
         }
 
         if ($user) {
@@ -101,26 +101,26 @@ class GoogleAuthController extends Controller
 
         // ── Admin Login Flow ──────────────────────────────────────
         if ($isAdminLogin) {
-            if (! $user->isAdmin()) {
+            if (! $user->isStaff()) {
                 return redirect()->route('admin.login')
-                    ->with('error', 'Akun Google Anda tidak memiliki akses administrator.');
+                    ->with('error', 'Akun Google Anda tidak memiliki akses staf/administrator.');
             }
 
             Auth::login($user);
             $request->session()->regenerate();
-            return redirect()->intended(route('admin.dashboard'));
+            return redirect()->intended(route('dashboard'));
         }
 
         // ── Customer Login Flow ───────────────────────────────────
-        if ($user->isAdmin()) {
+        if ($user->isStaff()) {
             return redirect()->route('admin.login')
-                ->with('error', 'Akun Anda adalah Manajemen/Admin. Silakan masuk melalui portal masuk admin.');
+                ->with('error', 'Akun Anda adalah Staf/Manajemen. Silakan masuk melalui portal masuk staf.');
         }
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('user.dashboard'));
+        return redirect()->intended(route('dashboard'));
     }
 
     /**

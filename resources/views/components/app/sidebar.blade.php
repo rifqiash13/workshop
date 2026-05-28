@@ -39,7 +39,7 @@
                     <div class="rounded-3xl border border-zinc-200 bg-zinc-50/50 p-2 dark:border-white/8 dark:bg-white/[0.03]">
                         @foreach($group['items'] as $item)
                             <a
-                                href="{{ route('admin.page', $item['key']) }}"
+                                href="{{ route('dashboard.page', $item['key']) }}"
                                 class="mb-1 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-semibold transition {{ $current === $item['key'] ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/20' : 'text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-white' }}"
                             >
                                 <span class="flex w-[18px] shrink-0 items-center justify-center">

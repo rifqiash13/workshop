@@ -12,7 +12,7 @@ class SettingController extends DashboardController
 {
     public function index(Request $request, $page = 'dashboard')
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'settings',
             'currentView'   => 'dashboard.admin.management.pengaturan.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

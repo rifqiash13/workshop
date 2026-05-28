@@ -66,7 +66,7 @@ class DashboardController extends Controller
 
         $viewPath = $viewMap[$page] ?? 'dashboard.user.menuutama.dashboard';
 
-        return view('components.dashboard.layouts.user', [
+        return view('components.dashboard.layouts.app', [
             'current'       => $page,
             'currentView'   => $viewPath,
             'menuConfig'    => $menuConfig,

@@ -53,12 +53,22 @@ class User extends Authenticatable implements FilamentUser
 
     public function isSuperAdmin(): bool
     {
-        return $this->role === 'super_admin';
+        return in_array($this->role, ['super_admin', 'owner']);
     }
 
     public function isAdmin(): bool
     {
-        return in_array($this->role, ['super_admin', 'admin', 'management']);
+        return in_array($this->role, ['super_admin', 'admin', 'management', 'owner']);
+    }
+
+    public function isStaff(): bool
+    {
+        return $this->isAdmin() || $this->role === 'mechanic';
+    }
+
+    public function isOwner(): bool
+    {
+        return $this->role === 'owner';
     }
 
     public function mechanic()
@@ -73,7 +83,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function hasPermission(string $permission): bool
     {
-        if ($this->role === 'super_admin') {
+        if (in_array($this->role, ['super_admin', 'owner'])) {
             return true;
         }
 

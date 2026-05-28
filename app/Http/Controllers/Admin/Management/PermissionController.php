@@ -10,9 +10,9 @@ class PermissionController extends DashboardController
 {
     public function index(Request $request, $page = 'dashboard')
     {
-        // Only super_admin can manage permissions
-        if (auth()->user()->role !== 'super_admin') {
-            abort(403, 'Hanya Super Admin yang dapat mengelola hak akses.');
+        // Only super_admin and owner can manage permissions
+        if (!auth()->user()->isSuperAdmin()) {
+            abort(403, 'Hanya Super Admin atau Owner yang dapat mengelola hak akses.');
         }
 
         // List all management/admin users whose permissions can be configured
@@ -53,7 +53,7 @@ class PermissionController extends DashboardController
             ],
         ];
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'              => 'permissions',
             'currentView'          => 'dashboard.admin.management.hakakses.index',
             'menuConfig'           => $this->getAdminMenuConfig(),
@@ -66,14 +66,14 @@ class PermissionController extends DashboardController
 
     public function update(Request $request, User $user)
     {
-        // Only super_admin can update permissions
-        if (auth()->user()->role !== 'super_admin') {
+        // Only super_admin and owner can update permissions
+        if (!auth()->user()->isSuperAdmin()) {
             abort(403, 'Akses ditolak.');
         }
 
-        // Validate that we are not editing a super_admin
-        if ($user->role === 'super_admin') {
-            return back()->with('error', 'Hak akses Super Admin bersifat mutlak dan tidak dapat diubah.');
+        // Validate that we are not editing a super_admin or owner
+        if ($user->isSuperAdmin()) {
+            return back()->with('error', 'Hak akses Super Admin atau Owner bersifat mutlak dan tidak dapat diubah.');
         }
 
         $validated = $request->validate([

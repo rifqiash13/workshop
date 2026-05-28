@@ -10,7 +10,7 @@ class CommissionController extends DashboardController
 {
     public function index(Request $request, $page = 'dashboard')
     {
-        abort_unless(auth()->user() && auth()->user()->isSuperAdmin(), 403, 'Halaman ini khusus untuk Super Admin.');
+        abort_unless(auth()->user() && (auth()->user()->isSuperAdmin() || auth()->user()->isOwner()), 403, 'Akses ditolak.');
 
         $search = $request->query('search');
         
@@ -25,7 +25,7 @@ class CommissionController extends DashboardController
             ->paginate(15)
             ->withQueryString();
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'commissions',
             'currentView'   => 'dashboard.admin.management.commissions.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -40,7 +40,7 @@ class CommissionController extends DashboardController
 
     public function update(Request $request, \App\Models\User $user)
     {
-        abort_unless(auth()->user() && auth()->user()->isSuperAdmin(), 403, 'Halaman ini khusus untuk Super Admin.');
+        abort_unless(auth()->user() && (auth()->user()->isSuperAdmin() || auth()->user()->isOwner()), 403, 'Akses ditolak.');
 
         $validated = $request->validate([
             'commission_type' => 'nullable|in:percentage,fixed',
@@ -57,7 +57,7 @@ class CommissionController extends DashboardController
 
     public function destroy(Commission $commission)
     {
-        abort_unless(auth()->user() && auth()->user()->isSuperAdmin(), 403, 'Halaman ini khusus untuk Super Admin.');
+        abort_unless(auth()->user() && (auth()->user()->isSuperAdmin() || auth()->user()->isOwner()), 403, 'Akses ditolak.');
 
         $commission->delete();
 

@@ -170,7 +170,7 @@ class ContactFormSecurityTest extends TestCase
             'cf-turnstile-response' => 'fake-valid-token',
         ]);
 
-        $response->assertRedirect(route('admin.dashboard'));
+        $response->assertRedirect(route('dashboard'));
         $this->assertAuthenticatedAs($user);
     }
 }

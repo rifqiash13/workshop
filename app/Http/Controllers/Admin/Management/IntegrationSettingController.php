@@ -33,7 +33,7 @@ class IntegrationSettingController extends DashboardController
             'wa_sender_phone' => Setting::get('wa_sender_phone', ''),
         ];
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'integrations',
             'currentView'   => 'dashboard.admin.management.integrasi.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

@@ -11,7 +11,7 @@ class SparepartController extends DashboardController
 {
     public function index(\Illuminate\Http\Request $request, $page = 'dashboard')
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'spareparts',
             'currentView'   => 'dashboard.admin.inventory.spareparts.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -24,7 +24,7 @@ class SparepartController extends DashboardController
 
     public function create()
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'spareparts',
             'currentView'   => 'dashboard.admin.inventory.spareparts.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -38,7 +38,7 @@ class SparepartController extends DashboardController
 
     public function edit(Sparepart $sparepart)
     {
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'spareparts',
             'currentView'   => 'dashboard.admin.inventory.spareparts.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),

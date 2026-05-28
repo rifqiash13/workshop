@@ -27,12 +27,12 @@ return Application::configure(basePath: dirname(__DIR__))
             $user = $request->user();
             if ($user) {
                 if ($user->isAdmin()) {
-                    return route('admin.dashboard');
+                    return route('dashboard');
                 }
                 if ($user->role === 'mechanic') {
-                    return route('mechanic.dashboard');
+                    return route('dashboard');
                 }
-                return route('user.dashboard');
+                return route('dashboard');
             }
             return '/dashboard';
         });

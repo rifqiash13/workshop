@@ -17,7 +17,7 @@ class PhoneVerificationController extends Controller
 
         // Jika user sudah memiliki nomor telepon, langsung arahkan ke dashboard
         if ($user->phone) {
-            return redirect()->route('user.dashboard');
+            return redirect()->route('dashboard');
         }
 
         return view('authuser.verify-phone');
@@ -53,7 +53,7 @@ class PhoneVerificationController extends Controller
             'phone' => $cleanPhone
         ]);
 
-        return redirect()->route('user.dashboard')
+        return redirect()->route('dashboard')
             ->with('success', 'Nomor WhatsApp berhasil disimpan! Selamat datang di dashboard AriMotor.');
     }
 }

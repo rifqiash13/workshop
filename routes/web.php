@@ -34,18 +34,24 @@ Route::prefix('admin/auth/google')->name('admin.auth.google.')->group(function (
     Route::get('/callback', [GoogleAuthController::class, 'adminCallback'])->name('callback');
 });
 
+// ── Shared Dashboard Route ───────────────────────────────────────────
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [\App\Http\Controllers\MainDashboardController::class, 'index'])->name('dashboard');
+    
+    Route::get('/dashboard/{page}', [\App\Http\Controllers\MainDashboardController::class, 'page'])
+        ->where('page', 'profile|security|help|attendances|services|sops|settings|bookings|messages|rewards|vehicles')
+        ->name('dashboard.page');
+});
+
 // ── Mechanic Routes ───────────────────────────────────────────
 use App\Http\Controllers\Mechanic\DashboardController as MechanicDashboardController;
 use App\Http\Controllers\Mechanic\ProfileController as MechanicProfileController;
 
-Route::prefix('mechanic')->name('mechanic.')->middleware(['auth', 'role:mechanic'])->group(function () {
+Route::prefix('dashboard/mechanic')->name('mechanic.')->middleware(['auth', 'role:mechanic'])->group(function () {
     Route::get('/profile/setup', [MechanicProfileController::class, 'setup'])->name('profile.setup');
     Route::post('/profile/setup', [MechanicProfileController::class, 'storeSetup'])->name('profile.store');
     
-    Route::get('/dashboard', [MechanicDashboardController::class, 'index'])->name('dashboard');
-    Route::get('/dashboard/{page}', [MechanicDashboardController::class, 'index'])
-        ->where('page', 'dashboard|attendances|services|settings')
-        ->name('page');
+    
         
     Route::post('/settings/profile', [MechanicDashboardController::class, 'updateProfile'])->name('settings.profile.update');
     Route::delete('/settings/avatar', [MechanicDashboardController::class, 'deleteAvatar'])->name('settings.avatar.delete');
@@ -87,13 +93,7 @@ Route::middleware(['auth', 'verified', 'phone.filled'])->name('user.')->group(fu
 });
 
 // ── Admin Protected Routes ─────────────────────────────────────────
-Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
-
-    // Dashboard pages
-    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
-    Route::get('/{page}', [AdminDashboardController::class, 'index'])
-        ->where('page', 'dashboard|profile|security|help')
-        ->name('page');
+Route::middleware(['admin'])->prefix('dashboard/admin')->name('admin.')->group(function () {
 
     // Profile
     Route::post('/profile/update', [AdminDashboardController::class, 'updateProfile'])->name('profile.update');
@@ -106,6 +106,7 @@ Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function ()
     require __DIR__ . '/admin/manajemen/integrasi.php';
     require __DIR__ . '/admin/manajemen/ownernotes.php';
     require __DIR__ . '/admin/manajemen/komisi.php';
+    require __DIR__ . '/admin/manajemen/sop.php';
 
     // ── Master Data ────────────────────────────────────────────────
     require __DIR__ . '/admin/masterdata/layanan.php';

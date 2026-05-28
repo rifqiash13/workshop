@@ -42,7 +42,7 @@
         $totalNotifCount = $newMessages->count() + $statusChanges->count();
     }
 @endphp
-<header class="sticky top-0 z-20 border-b border-[rgba(255,255,255,0.07)] bg-[#0D1018]/90 backdrop-blur-xl">
+<header class="sticky top-0 z-20 border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018]/90 backdrop-blur-xl">
     <div class="flex h-20 items-center justify-between gap-4 px-6 lg:px-8">
 
         {{-- Left: mobile menu toggle + search --}}
@@ -50,7 +50,7 @@
             {{-- Hamburger (mobile) --}}
             <button
                 type="button"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] text-[#7A8099] hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A] lg:hidden transition-colors"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] text-zinc-500 dark:text-[#7A8099] hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A] lg:hidden transition-colors"
                 @click="mobileOpen = !mobileOpen"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -63,7 +63,7 @@
             {{-- Sidebar Toggle (desktop) --}}
             <button
                 type="button"
-                class="hidden lg:inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] text-[#7A8099] hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A] transition-colors"
+                class="hidden lg:inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] text-zinc-500 dark:text-[#7A8099] hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A] transition-colors"
                 @click="sidebarCollapsed = !sidebarCollapsed"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -75,7 +75,7 @@
 
             {{-- Search --}}
             <div class="relative hidden max-w-sm flex-1 sm:block">
-                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#7A8099]">
+                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-500 dark:text-[#7A8099]">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                     </svg>
@@ -83,7 +83,7 @@
                 <input
                     type="text"
                     placeholder="Cari..."
-                    class="h-10 w-full rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] pl-10 pr-4 text-[14px] text-[#F0F2F7] placeholder:text-[#4A5068] focus:border-[#FF5C1A] focus:outline-none focus:ring-1 focus:ring-[#FF5C1A] transition-all"
+                    class="h-10 w-full rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] pl-10 pr-4 text-[14px] text-zinc-900 dark:text-[#F0F2F7] placeholder:text-zinc-400 dark:text-[#4A5068] focus:border-[#FF5C1A] focus:outline-none focus:ring-1 focus:ring-[#FF5C1A] transition-all"
                 >
             </div>
         </div>
@@ -96,7 +96,7 @@
                 <button
                     type="button"
                     @click="notifOpen = !notifOpen"
-                    class="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] text-[#7A8099] hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A] transition-colors"
+                    class="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] text-zinc-500 dark:text-[#7A8099] hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A] transition-colors"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -116,12 +116,12 @@
                      x-transition:leave="transition ease-in duration-100"
                      x-transition:leave-start="opacity-100 translate-y-0"
                      x-transition:leave-end="opacity-0 translate-y-2"
-                     class="fixed left-4 right-4 sm:absolute sm:left-auto sm:right-0 mt-3 sm:w-80 z-50 overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.07)] bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+                     class="fixed left-4 right-4 sm:absolute sm:left-auto sm:right-0 mt-3 sm:w-80 z-50 overflow-hidden rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
                      style="display:none;"
                  >
-                     <div class="border-b border-[rgba(255,255,255,0.07)] px-5 py-4 bg-[#111520] flex items-center justify-between">
+                     <div class="border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)] px-5 py-4 bg-zinc-50 dark:bg-[#111520] flex items-center justify-between">
                          <div class="flex items-center gap-2">
-                             <span class="text-[14px] font-bold text-[#F0F2F7]">Notifikasi</span>
+                             <span class="text-[14px] font-bold text-zinc-900 dark:text-[#F0F2F7]">Notifikasi</span>
                              <span id="notif-header-count" class="text-[11px] font-bold text-[#FF5C1A] bg-[rgba(255,92,26,0.12)] px-2 py-0.5 rounded-full" style="{{ $totalNotifCount == 0 ? 'display: none;' : '' }}">{{ $totalNotifCount }} Baru</span>
                          </div>
                          <button
@@ -141,27 +141,27 @@
  
                      <div id="notif-items-container" class="max-h-80 overflow-y-auto custom-scrollbar">
                          @if($totalNotifCount == 0)
-                             <div class="px-5 py-6 text-center text-[13px] text-[#7A8099]">
+                             <div class="px-5 py-6 text-center text-[13px] text-zinc-500 dark:text-[#7A8099]">
                                  Tidak ada notifikasi baru.
                              </div>
                          @else
                              @if($isAdmin)
                                  @foreach($newBookings as $booking)
-                                     <a href="{{ route('admin.bookings.show', $booking->id) }}" id="notif-item-booking-{{ $booking->id }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                     <a href="{{ route('admin.bookings.show', $booking->id) }}" id="notif-item-booking-{{ $booking->id }}" class="block border-b border-zinc-100 dark:border-[rgba(255,255,255,0.03)] p-4 hover:bg-zinc-50 dark:hover:bg-[rgba(255,255,255,0.02)] transition-colors">
                                          <div class="flex items-center gap-3">
                                              <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(255,92,26,0.1)] text-[#FF5C1A]">
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                                              </div>
                                              <div class="flex-1 min-w-0">
-                                                 <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Booking Baru Masuk</div>
-                                                 <div class="text-[12px] text-[#7A8099] mt-0.5 truncate">{{ $booking->vehicle_brand }} ({{ $booking->license_plate }})</div>
+                                                 <div class="text-[13px] font-semibold text-zinc-900 dark:text-[#F0F2F7] leading-tight">Booking Baru Masuk</div>
+                                                 <div class="text-[12px] text-zinc-500 dark:text-[#7A8099] mt-0.5 truncate">{{ $booking->vehicle_brand }} ({{ $booking->license_plate }})</div>
                                                  <div class="text-[11px] font-semibold text-[#FF5C1A] mt-1">{{ $booking->created_at->diffForHumans() }}</div>
                                              </div>
                                              <button 
                                                  type="button" 
                                                  title="Tandai telah dibaca"
                                                  @click.stop.prevent="markAsRead($event, 'booking', '{{ $booking->id }}', '{{ route('admin.notifications.mark_booking_read', $booking->id) }}')" 
-                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(255,255,255,0.07)] text-[#7A8099] hover:bg-[#FF5C1A] hover:text-white hover:border-[#FF5C1A] transition-all"
+                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-500 dark:text-[#7A8099] hover:bg-[#FF5C1A] hover:text-white hover:border-[#FF5C1A] transition-all"
                                              >
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                                      <polyline points="20 6 9 17 4 12"/>
@@ -172,21 +172,21 @@
                                  @endforeach
  
                                  @foreach($newMessages as $msg)
-                                     <a href="{{ route('admin.messages', ['contact' => $msg->id]) }}" id="notif-item-message-{{ $msg->id }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                     <a href="{{ route('admin.messages', ['contact' => $msg->id]) }}" id="notif-item-message-{{ $msg->id }}" class="block border-b border-zinc-100 dark:border-[rgba(255,255,255,0.03)] p-4 hover:bg-zinc-50 dark:hover:bg-[rgba(255,255,255,0.02)] transition-colors">
                                          <div class="flex items-center gap-3">
                                              <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(74,222,128,0.1)] text-[#4ade80]">
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                                              </div>
                                              <div class="flex-1 min-w-0">
-                                                 <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Pesan Baru Masuk</div>
-                                                 <div class="text-[12px] text-[#7A8099] mt-0.5 truncate">Dari: {{ $msg->name }}</div>
+                                                 <div class="text-[13px] font-semibold text-zinc-900 dark:text-[#F0F2F7] leading-tight">Pesan Baru Masuk</div>
+                                                 <div class="text-[12px] text-zinc-500 dark:text-[#7A8099] mt-0.5 truncate">Dari: {{ $msg->name }}</div>
                                                  <div class="text-[11px] font-semibold text-[#4ade80] mt-1">{{ $msg->created_at->diffForHumans() }}</div>
                                              </div>
                                              <button 
                                                  type="button" 
                                                  title="Tandai telah dibaca"
                                                  @click.stop.prevent="markAsRead($event, 'message', '{{ $msg->id }}', '{{ route('admin.notifications.mark_message_read', $msg->id) }}')" 
-                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(255,255,255,0.07)] text-[#7A8099] hover:bg-[#4ade80] hover:text-white hover:border-[#4ade80] transition-all"
+                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-500 dark:text-[#7A8099] hover:bg-[#4ade80] hover:text-white hover:border-[#4ade80] transition-all"
                                              >
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                                      <polyline points="20 6 9 17 4 12"/>
@@ -197,22 +197,22 @@
                                  @endforeach
 
                                  @foreach($newBookingChats as $chat)
-                                     <a href="{{ route('admin.bookings.show', $chat->booking_id) }}" id="notif-item-bookingchat-{{ $chat->id }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                     <a href="{{ route('admin.bookings.show', $chat->booking_id) }}" id="notif-item-bookingchat-{{ $chat->id }}" class="block border-b border-zinc-100 dark:border-[rgba(255,255,255,0.03)] p-4 hover:bg-zinc-50 dark:hover:bg-[rgba(255,255,255,0.02)] transition-colors">
                                          <div class="flex items-center gap-3">
                                              <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(58,134,255,0.1)] text-[#3A86FF]">
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                                              </div>
                                              <div class="flex-1 min-w-0">
-                                                 <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Pesan Chat Booking</div>
-                                                 <div class="text-[12px] text-[#7A8099] mt-0.5 truncate">Dari: {{ $chat->sender->name }} ({{ $chat->booking->vehicle_brand }})</div>
-                                                 <div class="text-[12px] text-[#7A8099] italic truncate mt-0.5">"{{ $chat->message }}"</div>
+                                                 <div class="text-[13px] font-semibold text-zinc-900 dark:text-[#F0F2F7] leading-tight">Pesan Chat Booking</div>
+                                                 <div class="text-[12px] text-zinc-500 dark:text-[#7A8099] mt-0.5 truncate">Dari: {{ $chat->sender->name }} ({{ $chat->booking->vehicle_brand }})</div>
+                                                 <div class="text-[12px] text-zinc-500 dark:text-[#7A8099] italic truncate mt-0.5">"{{ $chat->message }}"</div>
                                                  <div class="text-[11px] font-semibold text-[#3A86FF] mt-1">{{ $chat->created_at->diffForHumans() }}</div>
                                              </div>
                                              <button 
                                                  type="button" 
                                                  title="Tandai telah dibaca"
                                                  @click.stop.prevent="markAsRead($event, 'bookingchat', '{{ $chat->id }}', '{{ route('admin.notifications.mark_booking_chat_read', $chat->id) }}')" 
-                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(255,255,255,0.07)] text-[#7A8099] hover:bg-[#3A86FF] hover:text-white hover:border-[#3A86FF] transition-all"
+                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-500 dark:text-[#7A8099] hover:bg-[#3A86FF] hover:text-white hover:border-[#3A86FF] transition-all"
                                              >
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                                      <polyline points="20 6 9 17 4 12"/>
@@ -223,21 +223,21 @@
                                  @endforeach
 
                                  @foreach($newUsers as $u)
-                                     <a href="#" id="notif-item-userreg-{{ $u->id }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                     <a href="#" id="notif-item-userreg-{{ $u->id }}" class="block border-b border-zinc-100 dark:border-[rgba(255,255,255,0.03)] p-4 hover:bg-zinc-50 dark:hover:bg-[rgba(255,255,255,0.02)] transition-colors">
                                          <div class="flex items-center gap-3">
                                              <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(244,63,94,0.1)] text-[#f43f5e]">
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M16 11h6"/></svg>
                                              </div>
                                              <div class="flex-1 min-w-0">
-                                                 <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Pengguna Baru Terdaftar</div>
-                                                 <div class="text-[12px] text-[#7A8099] mt-0.5 truncate">{{ $u->name }} ({{ $u->email }})</div>
+                                                 <div class="text-[13px] font-semibold text-zinc-900 dark:text-[#F0F2F7] leading-tight">Pengguna Baru Terdaftar</div>
+                                                 <div class="text-[12px] text-zinc-500 dark:text-[#7A8099] mt-0.5 truncate">{{ $u->name }} ({{ $u->email }})</div>
                                                  <div class="text-[11px] font-semibold text-[#f43f5e] mt-1">{{ $u->created_at->diffForHumans() }}</div>
                                              </div>
                                              <button 
                                                  type="button" 
                                                  title="Tandai telah dibaca"
                                                  @click.stop.prevent="markAsRead($event, 'userreg', '{{ $u->id }}', '{{ route('admin.notifications.mark_user_read', $u->id) }}')" 
-                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(255,255,255,0.07)] text-[#7A8099] hover:bg-[#f43f5e] hover:text-white hover:border-[#f43f5e] transition-all"
+                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-500 dark:text-[#7A8099] hover:bg-[#f43f5e] hover:text-white hover:border-[#f43f5e] transition-all"
                                              >
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                                      <polyline points="20 6 9 17 4 12"/>
@@ -249,21 +249,21 @@
                              @else
                                  {{-- User Notifications --}}
                                  @foreach($newMessages as $msg)
-                                     <a href="{{ route('user.booking.track', $msg->booking->booking_code) }}" id="notif-item-message-{{ $msg->id }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                     <a href="{{ route('user.booking.track', $msg->booking->booking_code) }}" id="notif-item-message-{{ $msg->id }}" class="block border-b border-zinc-100 dark:border-[rgba(255,255,255,0.03)] p-4 hover:bg-zinc-50 dark:hover:bg-[rgba(255,255,255,0.02)] transition-colors">
                                          <div class="flex items-center gap-3">
                                              <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(74,222,128,0.1)] text-[#4ade80]">
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                                              </div>
                                              <div class="flex-1 min-w-0">
-                                                 <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Pesan Baru dari Bengkel</div>
-                                                 <div class="text-[12px] text-[#7A8099] mt-0.5 truncate">{{ \Illuminate\Support\Str::limit($msg->message, 50) }}</div>
+                                                 <div class="text-[13px] font-semibold text-zinc-900 dark:text-[#F0F2F7] leading-tight">Pesan Baru dari Bengkel</div>
+                                                 <div class="text-[12px] text-zinc-500 dark:text-[#7A8099] mt-0.5 truncate">{{ \Illuminate\Support\Str::limit($msg->message, 50) }}</div>
                                                  <div class="text-[11px] font-semibold text-[#4ade80] mt-1">{{ $msg->created_at->diffForHumans() }}</div>
                                              </div>
                                              <button 
                                                  type="button" 
                                                  title="Tandai telah dibaca"
                                                  @click.stop.prevent="markAsRead($event, 'message', '{{ $msg->id }}', '{{ route('user.notifications.mark_message_read', $msg->id) }}')" 
-                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(255,255,255,0.07)] text-[#7A8099] hover:bg-[#4ade80] hover:text-white hover:border-[#4ade80] transition-all"
+                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-500 dark:text-[#7A8099] hover:bg-[#4ade80] hover:text-white hover:border-[#4ade80] transition-all"
                                              >
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                                      <polyline points="20 6 9 17 4 12"/>
@@ -290,14 +290,14 @@
                                          ];
                                          $st = $statusConfig[$booking->status] ?? ['text' => 'Status Diperbarui', 'color' => 'text-[#FF9F1C]'];
                                      @endphp
-                                     <a href="{{ route('user.booking.track', $booking->booking_code) }}" id="notif-item-booking-{{ $booking->id }}" class="block border-b border-[rgba(255,255,255,0.03)] p-4 hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                     <a href="{{ route('user.booking.track', $booking->booking_code) }}" id="notif-item-booking-{{ $booking->id }}" class="block border-b border-zinc-100 dark:border-[rgba(255,255,255,0.03)] p-4 hover:bg-zinc-50 dark:hover:bg-[rgba(255,255,255,0.02)] transition-colors">
                                          <div class="flex items-center gap-3">
                                              <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(255,92,26,0.1)] text-[#FF5C1A]">
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                                              </div>
                                              <div class="flex-1 min-w-0">
-                                                 <div class="text-[13px] font-semibold text-[#F0F2F7] leading-tight">Status Booking Diperbarui</div>
-                                                 <div class="text-[12px] text-[#7A8099] mt-0.5 truncate">Motor: {{ $booking->vehicle_brand }} ({{ $booking->license_plate }})</div>
+                                                 <div class="text-[13px] font-semibold text-zinc-900 dark:text-[#F0F2F7] leading-tight">Status Booking Diperbarui</div>
+                                                 <div class="text-[12px] text-zinc-500 dark:text-[#7A8099] mt-0.5 truncate">Motor: {{ $booking->vehicle_brand }} ({{ $booking->license_plate }})</div>
                                                  <div class="text-[12px] font-semibold {{ $st['color'] }} mt-0.5 truncate">Sekarang: {{ $st['text'] }}</div>
                                                  <div class="text-[11px] font-semibold text-[#FF5C1A] mt-1">{{ $booking->updated_at->diffForHumans() }}</div>
                                              </div>
@@ -305,7 +305,7 @@
                                                  type="button" 
                                                  title="Tandai telah dibaca"
                                                  @click.stop.prevent="markAsRead($event, 'booking', '{{ $booking->id }}', '{{ route('user.notifications.mark_booking_read', $booking->id) }}')" 
-                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(255,255,255,0.07)] text-[#7A8099] hover:bg-[#FF5C1A] hover:text-white hover:border-[#FF5C1A] transition-all"
+                                                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-500 dark:text-[#7A8099] hover:bg-[#FF5C1A] hover:text-white hover:border-[#FF5C1A] transition-all"
                                              >
                                                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                                                      <polyline points="20 6 9 17 4 12"/>
@@ -325,20 +325,20 @@
                 <button
                     type="button"
                     @click="profileOpen = !profileOpen"
-                    class="flex items-center gap-3 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] px-3 py-2 hover:border-[rgba(255,92,26,0.25)] transition-colors"
+                    class="flex items-center gap-3 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] px-3 py-2 hover:border-[rgba(255,92,26,0.25)] transition-colors"
                 >
                     @if(auth()->user()->avatar_url)
-                        <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="h-8 w-8 shrink-0 rounded-lg object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]">
+                        <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="h-8 w-8 shrink-0 rounded-lg object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                     @else
                         <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-[13px] font-bold text-white shadow-[0_2px_8px_rgba(255,92,26,0.3)]">
                             {{ auth()->user()?->initials() ?? '?' }}
                         </div>
                     @endif
                     <div class="hidden text-left md:block">
-                        <div class="text-[13px] font-bold text-[#F0F2F7] leading-tight">{{ auth()->user()?->name }}</div>
+                        <div class="text-[13px] font-bold text-zinc-900 dark:text-[#F0F2F7] leading-tight">{{ auth()->user()?->name }}</div>
                         <div class="text-[10px] font-bold text-[#FF5C1A] uppercase tracking-[0.1em] leading-tight mt-0.5">{{ str_replace('_', ' ', auth()->user()?->role) }}</div>
                     </div>
-                    <svg class="h-4 w-4 text-[#7A8099] hidden md:block transition-transform duration-200" :class="{'rotate-180': profileOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-4 w-4 text-zinc-500 dark:text-[#7A8099] hidden md:block transition-transform duration-200" :class="{'rotate-180': profileOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                     </svg>
                 </button>
@@ -352,48 +352,53 @@
                     x-transition:leave="transition ease-in duration-100"
                     x-transition:leave-start="opacity-100 translate-y-0"
                     x-transition:leave-end="opacity-0 translate-y-2"
-                    class="absolute right-0 mt-3 w-64 overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.07)] bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+                    class="absolute right-0 mt-3 w-64 overflow-hidden rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
                     style="display:none;"
                 >
-                    <div class="border-b border-[rgba(255,255,255,0.07)] px-5 py-4 bg-[#111520] flex items-center gap-4">
+                    <div class="border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)] px-5 py-4 bg-zinc-50 dark:bg-[#111520] flex items-center gap-4">
                         @if(auth()->user()->avatar_url)
-                            <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="h-10 w-10 shrink-0 rounded-xl object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-[rgba(255,255,255,0.07)]">
+                            <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="h-10 w-10 shrink-0 rounded-xl object-cover shadow-[0_2px_8px_rgba(0,0,0,0.3)] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                         @else
                             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-[15px] font-bold text-white shadow-[0_2px_8px_rgba(255,92,26,0.3)]">
                                 {{ auth()->user()?->initials() ?? '?' }}
                             </div>
                         @endif
                         <div class="overflow-hidden">
-                            <div class="text-[14px] font-bold text-[#F0F2F7] truncate">{{ auth()->user()->name }}</div>
-                            <div class="text-[12px] text-[#7A8099] truncate">{{ auth()->user()->email }}</div>
+                            <div class="text-[14px] font-bold text-zinc-900 dark:text-[#F0F2F7] truncate">{{ auth()->user()->name }}</div>
+                            <div class="text-[12px] text-zinc-500 dark:text-[#7A8099] truncate">{{ auth()->user()->email }}</div>
                         </div>
                     </div>
 
                     <div class="p-2">
                         @if(auth()->user()->isAdmin())
                             <a href="{{ route('admin.settings.index') }}"
-                               class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13px] font-semibold text-[#7A8099] hover:bg-[rgba(255,255,255,0.03)] hover:text-[#F0F2F7] transition-colors">
+                               class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13px] font-semibold text-zinc-500 dark:text-[#7A8099] hover:bg-zinc-100 dark:hover:bg-[rgba(255,255,255,0.03)] hover:text-zinc-900 dark:text-[#F0F2F7] transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                 <span>Pengaturan Akun</span>
                             </a>
                             <a href="{{ route('admin.workshop.index') }}"
-                               class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13px] font-semibold text-[#7A8099] hover:bg-[rgba(255,255,255,0.03)] hover:text-[#F0F2F7] transition-colors">
+                               class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13px] font-semibold text-zinc-500 dark:text-[#7A8099] hover:bg-zinc-100 dark:hover:bg-[rgba(255,255,255,0.03)] hover:text-zinc-900 dark:text-[#F0F2F7] transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
                                 <span>Profil Bengkel</span>
                             </a>
                         @else
-                            <a href="{{ route('user.page', 'settings') }}"
-                               class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13px] font-semibold text-[#7A8099] hover:bg-[rgba(255,255,255,0.03)] hover:text-[#F0F2F7] transition-colors">
+                            <a href="{{ route('dashboard.page', 'settings') }}"
+                               class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13px] font-semibold text-zinc-500 dark:text-[#7A8099] hover:bg-zinc-100 dark:hover:bg-[rgba(255,255,255,0.03)] hover:text-zinc-900 dark:text-[#F0F2F7] transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                 <span>Pengaturan Akun</span>
                             </a>
                         @endif
 
-                        <div class="my-1.5 border-t border-[rgba(255,255,255,0.05)]"></div>
+                        <div class="my-1.5 border-t border-zinc-100 dark:border-[rgba(255,255,255,0.05)]"></div>
 
                         {{-- Back to home --}}
+                        <a href="{{ route('home') }}"
+                           class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-[13px] font-semibold text-zinc-500 dark:text-[#7A8099] hover:bg-zinc-100 dark:hover:bg-[rgba(255,255,255,0.03)] hover:text-zinc-900 dark:text-[#F0F2F7] transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            <span>Kembali ke Website</span>
+                        </a>
 
-                        <div class="my-1.5 border-t border-[rgba(255,255,255,0.05)]"></div>
+                        <div class="my-1.5 border-t border-zinc-100 dark:border-[rgba(255,255,255,0.05)]"></div>
 
                         <form method="POST" action="{{ route('logout') }}" class="m-0">
                             @csrf
@@ -465,7 +470,7 @@ function markAsRead(event, type, id, url) {
                         if (markAllBtn) markAllBtn.remove();
                         if (container) {
                             container.innerHTML = `
-                                <div class="px-5 py-6 text-center text-[13px] text-[#7A8099]">
+                                <div class="px-5 py-6 text-center text-[13px] text-zinc-500 dark:text-[#7A8099]">
                                     Tidak ada notifikasi baru.
                                 </div>
                             `;
@@ -531,7 +536,7 @@ function markAllAsRead(event, url) {
         if (data.success) {
             setTimeout(() => {
                 container.innerHTML = `
-                    <div class="px-5 py-6 text-center text-[13px] text-[#7A8099]">
+                    <div class="px-5 py-6 text-center text-[13px] text-zinc-500 dark:text-[#7A8099]">
                         Tidak ada notifikasi baru.
                     </div>
                 `;

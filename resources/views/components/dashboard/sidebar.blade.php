@@ -72,11 +72,11 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
             }
         }
     }"
-    class="fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col border-r border-[rgba(255,255,255,0.07)] bg-[#0D1018] text-[#F0F2F7] transition-all duration-300 lg:sticky lg:top-0 lg:h-[100dvh] lg:translate-x-0"
+    class="fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col border-r border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] text-zinc-900 dark:text-[#F0F2F7] transition-all duration-300 lg:sticky lg:top-0 lg:h-[100dvh] lg:translate-x-0"
     :class="[mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0', sidebarCollapsed ? 'w-[84px]' : 'w-[260px]']"
 >
     {{-- Header --}}
-    <div class="flex h-20 items-center border-b border-[rgba(255,255,255,0.07)] transition-all" :class="sidebarCollapsed ? 'justify-center px-0' : 'justify-between px-6'">
+    <div class="flex h-20 items-center border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)] transition-all" :class="sidebarCollapsed ? 'justify-center px-0' : 'justify-between px-6'">
         <div class="flex items-center gap-3">
             @php
                 $workshopName = \App\Models\Setting::get('workshop_name', 'Ari Motor');
@@ -86,17 +86,17 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                 $restName = $nameParts[1] ?? '';
             @endphp
             @if($workshopLogo)
-                <img src="{{ Storage::url($workshopLogo) }}" alt="{{ $workshopName }}" class="h-10 w-auto shrink-0 rounded-xl object-contain border border-[rgba(255,255,255,0.07)] shadow-sm max-w-[48px]">
+                <img src="{{ Storage::url($workshopLogo) }}" alt="{{ $workshopName }}" class="h-10 w-auto shrink-0 rounded-xl object-contain border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] shadow-sm max-w-[48px]">
             @else
                 <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white shadow-[0_4px_16px_rgba(255,92,26,0.3)] shrink-0">
                     {!! $svgWrench !!}
                 </div>
             @endif
             <div x-show="!sidebarCollapsed" class="overflow-hidden transition-all whitespace-nowrap">
-                <div class="font-syne text-lg font-bold tracking-tight text-[#F0F2F7] leading-tight">
+                <div class="font-syne text-lg font-bold tracking-tight text-zinc-900 dark:text-[#F0F2F7] leading-tight">
                     {{ $firstName }}<span class="text-[#FF5C1A]">{{ $restName }}</span>
                 </div>
-                <div class="text-[10px] font-bold uppercase tracking-[0.15em] text-[#7A8099] leading-tight mt-0.5">
+                <div class="text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-500 dark:text-[#7A8099] leading-tight mt-0.5">
                     {{ $role === 'admin' ? 'Workshop Admin' : 'Member Area' }}
                 </div>
             </div>
@@ -104,7 +104,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
         {{-- Close button (mobile) --}}
         <button
             type="button"
-            class="flex h-8 w-8 items-center justify-center rounded-lg border border-[rgba(255,255,255,0.07)] text-[#7A8099] hover:bg-[#111520] hover:text-[#F0F2F7] lg:hidden"
+            class="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-500 dark:text-[#7A8099] hover:bg-zinc-100 dark:hover:bg-[#111520] hover:text-zinc-900 dark:hover:text-[#F0F2F7] lg:hidden"
             @click="mobileOpen = false"
         >{!! $svgClose !!}</button>
     </div>
@@ -120,7 +120,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
         <div class="space-y-6 px-4 pb-4 pt-6">
             @foreach($menuConfig as $group)
                 <div>
-                    <div class="mb-3 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#7A8099] whitespace-nowrap" x-show="!sidebarCollapsed">
+                    <div class="mb-3 px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-[#7A8099] whitespace-nowrap" x-show="!sidebarCollapsed">
                         {{ $group['title'] }}
                     </div>
                     <div class="space-y-1">
@@ -134,16 +134,16 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                                 } else {
                                     if ($role === 'admin') {
                                         $href = $item['key'] === 'dashboard'
-                                            ? route('admin.dashboard')
-                                            : route('admin.page', $item['key']);
+                                            ? route('dashboard')
+                                            : route('dashboard.page', $item['key']);
                                     } elseif ($role === 'mechanic') {
                                         $href = $item['key'] === 'dashboard'
-                                            ? route('mechanic.dashboard')
-                                            : route('mechanic.page', $item['key']);
+                                            ? route('dashboard')
+                                            : route('dashboard.page', $item['key']);
                                     } else {
                                         $href = $item['key'] === 'dashboard'
-                                            ? route('user.dashboard')
-                                            : route('user.page', $item['key']);
+                                            ? route('dashboard')
+                                            : route('dashboard.page', $item['key']);
                                     }
                                 }
                             @endphp
@@ -153,7 +153,7 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
                                 @if(isset($item['url'])) target="_blank" @else wire:navigate @endif
                                 class="sidebar-link relative flex items-center rounded-xl py-2.5 text-[14px] font-semibold transition-all border"
                                 :class="[
-                                    isRouteActive('{{ $href }}') ? 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border-[rgba(255,92,26,0.25)] sidebar-active-link' : 'text-[#7A8099] border-transparent hover:bg-[rgba(255,92,26,0.1)] hover:text-[#F0F2F7]',
+                                    isRouteActive('{{ $href }}') ? 'bg-[rgba(255,92,26,0.12)] text-[#FF5C1A] border-[rgba(255,92,26,0.25)] sidebar-active-link' : 'text-zinc-600 dark:text-[#7A8099] border-transparent hover:bg-orange-50 dark:hover:bg-[rgba(255,92,26,0.1)] hover:text-orange-600 dark:hover:text-[#F0F2F7]',
                                     sidebarCollapsed ? 'justify-center px-0 mx-2 gap-0' : 'gap-3 px-3'
                                 ]"
                             >
@@ -183,19 +183,30 @@ $svgWrench = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" vie
         </div>
     </div>
 
-    {{-- Footer: back to home --}}
-    <div class="border-t border-[rgba(255,255,255,0.07)] p-4">
-        <a
-            href="{{ route('home') }}"
-            title="Kembali ke Website"
-            class="flex items-center rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] py-3 text-[13px] font-semibold text-[#7A8099] transition-colors hover:border-[rgba(255,92,26,0.25)] hover:text-[#FF5C1A]"
-            :class="sidebarCollapsed ? 'justify-center px-0 mx-2 gap-0' : 'gap-3 px-4 mx-0'"
+    {{-- Footer: Theme Toggle --}}
+    <div class="border-t border-zinc-200 dark:border-[rgba(255,255,255,0.07)] p-4">
+        <button
+            type="button"
+            @click="toggleTheme()"
+            title="Ganti Tema"
+            class="w-full flex items-center justify-between rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] py-3 text-[13px] font-semibold text-zinc-600 dark:text-[#7A8099] transition-colors hover:border-orange-500 dark:hover:border-[rgba(255,92,26,0.25)] hover:text-orange-600 dark:hover:text-[#FF5C1A]"
+            :class="sidebarCollapsed ? 'px-0 mx-2 justify-center' : 'px-4'"
         >
-            <span class="flex w-[18px] shrink-0 items-center justify-center">
-                {!! $svgArrowLeft !!}
-            </span>
-            <span x-show="!sidebarCollapsed" class="whitespace-nowrap">Kembali ke Website</span>
-        </a>
+            <div class="flex items-center gap-3" :class="sidebarCollapsed ? 'justify-center w-full' : ''">
+                <span class="flex w-[18px] shrink-0 items-center justify-center">
+                    <template x-if="isDark">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </template>
+                    <template x-if="!isDark">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    </template>
+                </span>
+                <span x-show="!sidebarCollapsed" class="whitespace-nowrap" x-text="isDark ? 'Mode Gelap' : 'Mode Terang'"></span>
+            </div>
+            <div x-show="!sidebarCollapsed" class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors" :class="isDark ? 'bg-[#FF5C1A]' : 'bg-zinc-600'">
+                <span class="inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform" :class="isDark ? 'translate-x-4.5' : 'translate-x-1'"></span>
+            </div>
+        </button>
     </div>
 </aside>
 

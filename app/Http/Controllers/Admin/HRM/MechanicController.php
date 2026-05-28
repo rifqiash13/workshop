@@ -15,7 +15,7 @@ class MechanicController extends DashboardController
             abort(403, 'Akses ditolak.');
         }
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'hrm-mechanics',
             'currentView'   => 'dashboard.admin.hrm.mechanics.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -32,7 +32,7 @@ class MechanicController extends DashboardController
             abort(403, 'Akses ditolak.');
         }
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'hrm-mechanics',
             'currentView'   => 'dashboard.admin.hrm.mechanics.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -50,7 +50,7 @@ class MechanicController extends DashboardController
             abort(403, 'Akses ditolak.');
         }
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'hrm-mechanics',
             'currentView'   => 'dashboard.admin.hrm.mechanics.edit',
             'menuConfig'    => $this->getAdminMenuConfig(),

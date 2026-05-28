@@ -12,7 +12,7 @@ class ProfileController extends Controller
         $mechanic = auth()->user()->mechanic;
 
         if ($mechanic->name && $mechanic->phone && $mechanic->ktp_number && $mechanic->address) {
-            return redirect()->route('mechanic.dashboard');
+            return redirect()->route('dashboard');
         }
 
         return view('mechanic.profile.setup', compact('mechanic'));
@@ -33,6 +33,6 @@ class ProfileController extends Controller
         $mechanic = auth()->user()->mechanic;
         $mechanic->update($validated);
 
-        return redirect()->route('mechanic.dashboard')->with('success', 'Profil profesional berhasil dilengkapi.');
+        return redirect()->route('dashboard')->with('success', 'Profil profesional berhasil dilengkapi.');
     }
 }

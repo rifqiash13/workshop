@@ -41,7 +41,7 @@ class ExpenseController extends DashboardController
             ['label' => 'Jumlah Pencatatan', 'value' => $expenses->count() . ' Item', 'sub' => 'Pencatatan pengeluaran', 'tone' => 'emerald'],
         ];
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'finance-expenses',
             'currentView'   => 'dashboard.admin.finance.expenses.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -74,8 +74,8 @@ class ExpenseController extends DashboardController
             $validated['receipt_path'] = $request->file('receipt')->store('expenses/receipts', 'public');
         }
         
-        // Auto-approve if created by super_admin
-        if ($currentUser->role === 'super_admin') {
+        // Auto-approve if created by super_admin or owner
+        if (in_array($currentUser->role, ['super_admin', 'owner'])) {
             $validated['status'] = 'approved';
             $validated['approved_by_id'] = $currentUser->id;
         } else {
@@ -112,8 +112,8 @@ class ExpenseController extends DashboardController
         }
 
         // If amount/type changes and it was approved, maybe revert to pending unless super_admin?
-        // Let's keep it simple: super_admin auto-approves.
-        if ($currentUser->role === 'super_admin') {
+        // Let's keep it simple: super_admin or owner auto-approves.
+        if (in_array($currentUser->role, ['super_admin', 'owner'])) {
             $validated['status'] = 'approved';
             $validated['approved_by_id'] = $currentUser->id;
         }
@@ -126,8 +126,8 @@ class ExpenseController extends DashboardController
     public function updateStatus(Request $request, FinancialExpense $expense)
     {
         $currentUser = auth()->user();
-        if ($currentUser->role !== 'super_admin') {
-            abort(403, 'Hanya Super Admin yang dapat menyetujui pengeluaran.');
+        if (!in_array($currentUser->role, ['super_admin', 'owner'])) {
+            abort(403, 'Hanya Super Admin atau Owner yang dapat menyetujui pengeluaran.');
         }
 
         $request->validate([

@@ -548,7 +548,7 @@ class BookingController extends Controller
         $metaMethod = $reflection->getMethod('getPageMeta');
         $metaMethod->setAccessible(true);
 
-        return view('components.dashboard.layouts.admin', array_merge($data, [
+        return view('components.dashboard.layouts.app', array_merge($data, [
             'current'     => $page === 'booking-detail' ? 'bookings' : $page,
             'currentView' => "dashboard.admin.pages.$page",
             'menuConfig'  => $menuMethod->invoke($dashController),

@@ -51,7 +51,7 @@ class POSController extends DashboardController
         $pageMeta   = $this->getPageMeta();
         $statCards  = $this->getStatCards();
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'pos',
             'currentView'   => 'dashboard.admin.pages.pos',
             'menuConfig'    => $menuConfig,

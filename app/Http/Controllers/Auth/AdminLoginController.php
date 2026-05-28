@@ -23,7 +23,7 @@ class AdminLoginController extends Controller
     {
         // Already authenticated admins go directly to dashboard
         if (Auth::check() && Auth::user()->isAdmin()) {
-            return redirect()->route('admin.dashboard');
+            return redirect()->route('dashboard');
         }
 
         return view('authadmin.login');
@@ -62,7 +62,7 @@ class AdminLoginController extends Controller
         if (
             ! $user ||
             ! Hash::check($request->password, $user->password) ||
-            ! $user->isAdmin()
+            ! $user->isStaff()
         ) {
             RateLimiter::hit($throttleKey, self::DECAY_SECONDS);
 
@@ -86,7 +86,7 @@ class AdminLoginController extends Controller
             'user_agent' => $request->userAgent(),
         ]);
 
-        return redirect()->intended(route('admin.dashboard'));
+        return redirect()->intended(route('dashboard'));
     }
 
     /**

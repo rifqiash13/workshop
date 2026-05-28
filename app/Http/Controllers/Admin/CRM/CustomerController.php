@@ -59,7 +59,7 @@ class CustomerController extends DashboardController
             };
         })->values();
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'crm-customers',
             'currentView'   => 'dashboard.admin.crm.customers.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

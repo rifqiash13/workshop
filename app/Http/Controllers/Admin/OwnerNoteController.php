@@ -12,8 +12,8 @@ class OwnerNoteController extends DashboardController
      */
     protected function checkSuperAdmin()
     {
-        if (auth()->user()->role !== 'super_admin') {
-            abort(403, 'Akses ditolak. Fitur ini khusus untuk Owner (Super Admin).');
+        if (!in_array(auth()->user()->role, ['super_admin', 'owner'])) {
+            abort(403, 'Akses ditolak. Fitur ini khusus untuk Owner dan Super Admin.');
         }
     }
 
@@ -51,7 +51,7 @@ class OwnerNoteController extends DashboardController
             'violet'  => 'Ungu',
         ];
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'owner-notes',
             'currentView'   => 'dashboard.admin.management.ownernotes.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

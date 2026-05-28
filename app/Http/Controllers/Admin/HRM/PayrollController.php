@@ -37,7 +37,7 @@ class PayrollController extends DashboardController
             ['label' => 'Gaji Periode Ini', 'value' => 'Rp ' . number_format($salaries->where('period', now()->format('Y-m'))->sum('net_salary'), 0, ',', '.'), 'sub' => 'Bulan: ' . now()->format('F Y'), 'tone' => 'orange'],
         ];
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'hrm-payroll',
             'currentView'   => 'dashboard.admin.hrm.payroll.index',
             'menuConfig'    => $this->getAdminMenuConfig(),

@@ -17,7 +17,7 @@ class OpnameController extends DashboardController
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'inventory-opname',
             'currentView'   => 'dashboard.admin.inventory.opname.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -30,7 +30,7 @@ class OpnameController extends DashboardController
     public function create(Request $request)
     {
         $spareparts = Sparepart::where('is_active', true)->orderBy('name')->get();
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'inventory-opname',
             'currentView'   => 'dashboard.admin.inventory.opname.create',
             'menuConfig'    => $this->getAdminMenuConfig(),

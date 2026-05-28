@@ -95,7 +95,7 @@ class ReportController extends DashboardController
 
         $commissionRate = \App\Models\Setting::get('mechanic_commission_rate', 20);
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'                  => 'finance-reports',
             'currentView'              => 'dashboard.admin.finance.reports.index',
             'menuConfig'               => $this->getAdminMenuConfig(),

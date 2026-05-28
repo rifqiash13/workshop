@@ -13,7 +13,7 @@
                     Kelola booking dan aktivitas motor Anda dari sini.
                 </p>
             </div>
-            <a href="{{ route('user.page', 'rewards') }}" class="shrink-0 flex items-center gap-2 rounded-xl bg-orange-500/10 border border-orange-500/20 px-3 py-1.5 text-xs font-bold text-[#FF5C1A] hover:bg-orange-500 hover:text-white active:scale-95 transition-all">
+            <a href="{{ route('dashboard.page', 'rewards') }}" class="shrink-0 flex items-center gap-2 rounded-xl bg-orange-500/10 border border-orange-500/20 px-3 py-1.5 text-xs font-bold text-[#FF5C1A] hover:bg-orange-500 hover:text-white active:scale-95 transition-all">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                 </svg>
@@ -48,7 +48,7 @@
     <div class="col-span-full rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden">
         <div class="border-b border-zinc-100 px-4 py-3.5 sm:px-5 sm:py-4 dark:border-zinc-800 flex items-center justify-between">
             <h3 class="dash-card-title text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">Booking Terbaru</h3>
-            <a href="{{ route('user.page', 'bookings') }}" class="text-[11px] sm:text-xs font-semibold text-orange-500 hover:underline">Lihat semua</a>
+            <a href="{{ route('dashboard.page', 'bookings') }}" class="text-[11px] sm:text-xs font-semibold text-orange-500 hover:underline">Lihat semua</a>
         </div>
         @if($myBookings->isEmpty())
             <div class="p-8 text-center text-sm text-zinc-400">

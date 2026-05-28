@@ -15,7 +15,7 @@ class BookingController extends Controller
     public function create()
     {
         if (auth()->check() && auth()->user()->isAdmin()) {
-            return redirect()->route('admin.dashboard');
+            return redirect()->route('dashboard');
         }
 
         $services        = Service::active()->orderBy('sort_order')->get();
@@ -47,7 +47,7 @@ class BookingController extends Controller
         $featureServices = (bool) Setting::get('feature_services', true);
         $featurePickup   = (bool) Setting::get('feature_pickup_dropoff', true);
 
-        return view('components.dashboard.layouts.user', [
+        return view('components.dashboard.layouts.app', [
             'current'         => 'bookings', // Keep active menu on bookings
             'currentView'     => 'dashboard.user.aktivitassaya.bookings-create',
             'menuConfig'      => $menuConfig,
@@ -157,7 +157,7 @@ class BookingController extends Controller
             'updated_by'  => Auth::user()->name,
         ]);
 
-        return redirect()->route('user.page', 'bookings')
+        return redirect()->route('dashboard.page', 'bookings')
                          ->with('success', 'Booking berhasil dibuat! Kode Booking Anda: ' . $booking->booking_code);
     }
 
@@ -187,7 +187,7 @@ class BookingController extends Controller
             'desc'  => 'Detail dan riwayat status kendaraan Anda.'
         ];
 
-        return view('components.dashboard.layouts.user', [
+        return view('components.dashboard.layouts.app', [
             'current'     => 'bookings',
             'currentView' => 'dashboard.user.aktivitassaya.bookings-track',
             'menuConfig'  => $menuConfig,

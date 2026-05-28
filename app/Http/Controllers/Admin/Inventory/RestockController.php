@@ -17,7 +17,7 @@ class RestockController extends DashboardController
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'inventory-restock',
             'currentView'   => 'dashboard.admin.inventory.restock.index',
             'menuConfig'    => $this->getAdminMenuConfig(),
@@ -30,7 +30,7 @@ class RestockController extends DashboardController
     public function create(Request $request)
     {
         $spareparts = Sparepart::where('is_active', true)->orderBy('name')->get();
-        return view('components.dashboard.layouts.admin', [
+        return view('components.dashboard.layouts.app', [
             'current'       => 'inventory-restock',
             'currentView'   => 'dashboard.admin.inventory.restock.create',
             'menuConfig'    => $this->getAdminMenuConfig(),
