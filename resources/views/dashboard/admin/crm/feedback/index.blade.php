@@ -49,7 +49,7 @@
                                 @if($f->booking)
                                     <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Booking Code: <span class="font-semibold text-zinc-700 dark:text-zinc-300">{{ $f->booking->booking_code }}</span></div>
                                 @endif
-                                <div class="text-[10px] text-zinc-400 dark:text-zinc-500 mt-1">{{ $f->created_at->format('d M Y - H:i') }}</div>
+                                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 mt-1">{{ $f->created_at->format('d M Y - H:i') }}</div>
                             </td>
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-1">
@@ -79,7 +79,7 @@
                             </td>
                             <td class="px-6 py-4">
                                 @if(!$f->complaint)
-                                    <span class="text-xs text-zinc-400 dark:text-zinc-600">Tidak ada komplain</span>
+                                    <span class="text-xs text-zinc-500 dark:text-zinc-400 dark:text-zinc-600">Tidak ada komplain</span>
                                 @else
                                     @php
                                         $statusClass = match($f->status) {
@@ -121,7 +121,7 @@
                         <tr>
                             <td colspan="5" class="px-6 py-8 text-center text-zinc-450 dark:text-zinc-600">
                                 <div class="flex flex-col items-center justify-center gap-2">
-                                    <svg class="h-8 w-8 text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <svg class="h-8 w-8 text-zinc-600 dark:text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499c-1.072-1.1-2.825-1.139-3.92-.094l-3.3 3.13a2.91 2.91 0 00-.916 2.09c0 1.58.742 3.037 2.016 3.968a3.784 3.784 0 011.084 1.156L8.5 17h5l2.036-3.23a3.784 3.784 0 011.084-1.156c1.274-.93 2.016-2.387 2.016-3.967 0-.8-.329-1.573-.916-2.091l-3.3-3.13a2.909 2.909 0 00-3.92.094L11.48 3.5z" />
                                     </svg>
                                     <span class="text-sm font-semibold">Belum ada ulasan atau keluhan pelanggan</span>
@@ -136,7 +136,7 @@
         {{-- Mobile View --}}
         <div class="block md:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
             @forelse($feedbacks as $f)
-                <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-850/10 transition-colors">
+                <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-50 dark:bg-zinc-850/10 transition-colors">
                     <div class="flex items-start justify-between gap-3">
                         <div>
                             <div class="font-extrabold text-sm text-zinc-900 dark:text-white">{{ $f->customer_name }}</div>
@@ -193,7 +193,7 @@
                                     {{ $statusLabel }}
                                 </span>
                             @else
-                                <span class="text-[10px] text-zinc-400">Tidak ada komplain</span>
+                                <span class="text-[10px] text-zinc-500 dark:text-zinc-400">Tidak ada komplain</span>
                             @endif
                         </div>
                         <button 
@@ -313,11 +313,11 @@
                     <button 
                         type="button" 
                         @click="replyOpen = false"
-                        class="flex-1 px-5 py-3 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent"
+                        class="flex-1 px-5 py-3 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white dark:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent"
                     >Batal</button>
                     <button 
                         type="submit" 
-                        class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]"
+                        class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-zinc-900 dark:text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]"
                     >Simpan Tanggapan</button>
                 </div>
             </form>

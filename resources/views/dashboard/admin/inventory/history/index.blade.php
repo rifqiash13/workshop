@@ -47,7 +47,7 @@
             </div>
 
             <div class="w-full sm:w-auto flex gap-2">
-                <button type="submit" class="rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-orange-750 active:scale-95 shadow-sm shadow-orange-600/20">
+                <button type="submit" class="rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-bold text-zinc-900 dark:text-white transition hover:bg-orange-750 active:scale-95 shadow-sm shadow-orange-600/20">
                     Terapkan
                 </button>
                 <a href="{{ route('admin.inventory.history.index') }}" class="flex items-center justify-center rounded-xl bg-zinc-100 px-5 py-2.5 text-xs font-bold text-zinc-600 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700">
@@ -62,7 +62,7 @@
         <div class="overflow-x-auto custom-scrollbar">
             <table class="w-full text-left text-sm min-w-[900px]">
                 <thead>
-                    <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 dark:bg-zinc-800/50">
+                    <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 dark:bg-zinc-800/50">
                         <th class="px-6 py-4">Tanggal</th>
                         <th class="px-6 py-4">Barang</th>
                         <th class="px-6 py-4 text-center">Tipe</th>
@@ -74,7 +74,7 @@
                 </thead>
                 <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
                     @forelse($transactions as $txn)
-                    <tr class="transition-all hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40">
+                    <tr class="transition-all hover:bg-zinc-50/80 dark:hover:bg-white dark:bg-zinc-800/40">
                         <td class="px-6 py-4">
                             <div class="font-bold text-zinc-900 dark:text-white whitespace-nowrap">{{ $txn->created_at->format('d M Y') }}</div>
                             <div class="text-[10px] font-medium text-zinc-500">{{ $txn->created_at->format('H:i') }}</div>

@@ -6,7 +6,7 @@
             <h2 class="text-base sm:text-lg md:text-xl font-black tracking-tight text-zinc-900 dark:text-white">Daftar Montir & Teknisi</h2>
             <p class="text-xs sm:text-sm text-zinc-505">{{ $mechanics->count() }} montir terdaftar dalam tim</p>
         </div>
-        <a href="{{ route('admin.hrm.mechanics.create') }}" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-2xl text-xs font-bold transition-all active:scale-95 no-underline w-fit shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
+        <a href="{{ route('admin.hrm.mechanics.create') }}" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-zinc-900 dark:text-white rounded-2xl text-xs font-bold transition-all active:scale-95 no-underline w-fit shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
             Tambah Montir
         </a>
@@ -28,14 +28,14 @@
                 <div>
                     <div class="flex items-start justify-between gap-3 mb-3.5">
                         <div class="flex items-center gap-3 min-w-0">
-                            <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white flex items-center justify-center font-black text-xl shadow-lg shadow-[#FF5C1A]/20">
+                            <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-zinc-900 dark:text-white flex items-center justify-center font-black text-xl shadow-lg shadow-[#FF5C1A]/20">
                                 {{ substr($mechanic->name ?: $mechanic->email, 0, 1) }}
                             </div>
                             <div class="min-w-0">
                                 <h3 class="font-black text-sm sm:text-base text-zinc-900 dark:text-white truncate pr-2">
                                     {{ $mechanic->name ?: $mechanic->email }}
                                 </h3>
-                                <div class="text-[11px] sm:text-xs text-zinc-400 truncate">{{ $mechanic->specialization ?? 'Montir Umum' }}</div>
+                                <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate">{{ $mechanic->specialization ?? 'Montir Umum' }}</div>
                             </div>
                         </div>
                         <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider shrink-0 {{ $mechanic->is_active ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-450' : 'bg-zinc-150 text-zinc-500 dark:bg-zinc-800' }}">
@@ -45,12 +45,12 @@
                     <div class="space-y-2 text-xs sm:text-sm text-zinc-505/90 dark:text-zinc-400/90 pt-1">
                         @if($mechanic->phone)
                             <div class="flex items-center gap-2">
-                                <svg class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                <svg class="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                                 <span class="font-medium">{{ $mechanic->phone }}</span>
                             </div>
                         @endif
                         <div class="flex items-center gap-2">
-                            <svg class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                            <svg class="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                             <span class="font-medium">{{ $mechanic->bookings_count }} Booking Dikerjakan</span>
                         </div>
                     </div>

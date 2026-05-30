@@ -9,7 +9,7 @@
 
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-3 sm:gap-4">
-            <a href="{{ route('dashboard.page', 'bookings') }}" class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800">
+            <a href="{{ route('dashboard.page', 'bookings') }}" class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-white dark:bg-zinc-800">
                 <svg class="h-4.5 w-4.5 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             </a>
             <div>
@@ -84,8 +84,8 @@
             
             <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
                 <div x-show="!selectedGarageVehicle">
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Merek Motor <span x-show="!selectedGarageVehicle" class="text-red-500">*</span></label>
-                    <select name="vehicle_brand" x-model="selectedBrand" @change="selectedModel = ''" :required="!selectedGarageVehicle" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Merek Motor <span x-show="!selectedGarageVehicle" class="text-red-500">*</span></label>
+                    <select name="vehicle_brand" x-model="selectedBrand" @change="selectedModel = ''" :required="!selectedGarageVehicle" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
                         <option value="">— Pilih Merek —</option>
                         @foreach($vehicleBrands as $brand)
                             <option value="{{ $brand->name }}">{{ $brand->name }}</option>
@@ -93,8 +93,8 @@
                     </select>
                 </div>
                 <div x-show="!selectedGarageVehicle">
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Model Motor <span x-show="!selectedGarageVehicle" class="text-red-500">*</span></label>
-                    <select name="vehicle_type" x-model="selectedModel" :required="!selectedGarageVehicle" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Model Motor <span x-show="!selectedGarageVehicle" class="text-red-500">*</span></label>
+                    <select name="vehicle_type" x-model="selectedModel" :required="!selectedGarageVehicle" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white appearance-none">
                         <option value="">— Pilih Model —</option>
                         <template x-for="model in filteredModels" :key="model.id">
                             <option :value="model.name" x-text="model.name"></option>
@@ -102,16 +102,16 @@
                     </select>
                 </div>
                 <div x-show="!selectedGarageVehicle">
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Tahun Kendaraan</label>
-                    <input type="text" name="vehicle_year" x-model="selectedYear" placeholder="Contoh: 2024" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Tahun Kendaraan</label>
+                    <input type="text" name="vehicle_year" x-model="selectedYear" placeholder="Contoh: 2024" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
                 </div>
                 <div x-show="!selectedGarageVehicle">
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Plat Nomor <span x-show="!selectedGarageVehicle" class="text-red-500">*</span></label>
-                    <input type="text" name="license_plate" x-model="selectedPlate" placeholder="B 1234 ABC" :required="!selectedGarageVehicle" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white uppercase">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Plat Nomor <span x-show="!selectedGarageVehicle" class="text-red-500">*</span></label>
+                    <input type="text" name="license_plate" x-model="selectedPlate" placeholder="B 1234 ABC" :required="!selectedGarageVehicle" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white uppercase">
                 </div>
                 <div class="md:col-span-2">
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Keluhan / Masalah *</label>
-                    <textarea name="complaint" rows="3" required placeholder="Deskripsikan keluhan motor Anda..." class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">{{ old('complaint') }}</textarea>
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Keluhan / Masalah *</label>
+                    <textarea name="complaint" rows="3" required placeholder="Deskripsikan keluhan motor Anda..." class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">{{ old('complaint') }}</textarea>
                 </div>
             </div>
         </div>
@@ -160,12 +160,12 @@
             
             <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
                 <div>
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Tanggal Booking *</label>
-                    <input type="date" name="booking_date" min="{{ date('Y-m-d') }}" value="{{ old('booking_date') }}" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Tanggal Booking *</label>
+                    <input type="date" name="booking_date" min="{{ date('Y-m-d') }}" value="{{ old('booking_date') }}" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
                 </div>
                 <div>
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Jam Booking *</label>
-                    <input type="time" name="booking_time" value="{{ old('booking_time', '09:00') }}" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Jam Booking *</label>
+                    <input type="time" name="booking_time" value="{{ old('booking_time', '09:00') }}" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
                 </div>
             </div>
         </div>
@@ -215,21 +215,21 @@
  
                 {{-- Map Area --}}
                 <div class="mt-4">
-                    <label class="mb-1 block text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400">Tentukan Titik Lokasi Anda</label>
+                    <label class="mb-1 block text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Tentukan Titik Lokasi Anda</label>
                     <p class="text-[10px] sm:text-xs text-zinc-500 mb-2 leading-relaxed">Geser dan klik pada peta untuk menentukan lokasi Anda. Jarak akan dihitung otomatis secara presisi menggunakan rute berkendara.</p>
                     <div id="pickupMap" class="w-full h-48 sm:h-64 md:h-80 rounded-xl border-2 border-zinc-200 bg-zinc-100 dark:border-zinc-700 overflow-hidden relative z-0"></div>
                 </div>
                 
                 {{-- Address Field --}}
                 <div>
-                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-400">Alamat Lengkap *</label>
-                    <textarea name="pickup_address" rows="2" placeholder="Detail alamat, RT/RW, patokan rumah..." required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">{{ old('pickup_address') }}</textarea>
+                    <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Alamat Lengkap *</label>
+                    <textarea name="pickup_address" rows="2" placeholder="Detail alamat, RT/RW, patokan rumah..." required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">{{ old('pickup_address') }}</textarea>
                 </div>
                 
                 {{-- Calculations display --}}
                 <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3 bg-white dark:bg-zinc-900 p-3 sm:p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
                     <div>
-                        <label class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Jarak Rute (Motor)</label>
+                        <label class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Jarak Rute (Motor)</label>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <span class="text-lg sm:text-xl font-black text-zinc-900 dark:text-white" x-text="distance">0</span>
                             <span class="text-xs sm:text-sm font-bold text-zinc-500">KM</span>
@@ -237,13 +237,13 @@
                         <input type="hidden" name="pickup_distance_km" x-model="distance">
                     </div>
                     <div>
-                        <label class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Tarif / KM</label>
+                        <label class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Tarif / KM</label>
                         <div class="text-base sm:text-lg font-bold text-zinc-600 dark:text-zinc-400 mt-0.5">
                             Rp {{ number_format($pickupCostPerKm, 0, ',', '.') }}
                         </div>
                     </div>
                     <div>
-                        <label class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Estimasi Biaya Antar Jemput</label>
+                        <label class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Estimasi Biaya Antar Jemput</label>
                         <div class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5" x-text="formatRupiah(pickupCost)">
                             Rp 0
                         </div>

@@ -7,7 +7,7 @@
                 @if(auth()->user()->avatar_url)
                     <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" referrerpolicy="no-referrer" class="h-full w-full rounded-[32px] object-cover border border-zinc-200 dark:border-zinc-800 shadow-md">
                 @else
-                    <div class="flex h-full w-full items-center justify-center rounded-[32px] bg-zinc-900 text-3xl font-bold text-white dark:bg-zinc-800 md:text-4xl">
+                    <div class="flex h-full w-full items-center justify-center rounded-[32px] bg-zinc-100 dark:bg-zinc-900 text-3xl font-bold text-zinc-900 dark:text-white dark:bg-zinc-800 md:text-4xl">
                         {{ auth()->user()->initials() }}
                     </div>
                 @endif
@@ -30,8 +30,8 @@
                 </div>
                 <div class="space-y-2">
                     <label class="text-xs font-bold uppercase tracking-wider text-zinc-500">Alamat Email</label>
-                    <input type="email" value="{{ auth()->user()->email }}" disabled class="h-12 w-full rounded-2xl border border-zinc-200 bg-zinc-100 px-4 text-sm font-semibold text-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/50">
-                    <p class="text-[10px] text-zinc-400 italic">* Email tidak dapat diubah secara mandiri.</p>
+                    <input type="email" value="{{ auth()->user()->email }}" disabled class="h-12 w-full rounded-2xl border border-zinc-200 bg-zinc-100 px-4 text-sm font-semibold text-zinc-500 dark:text-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/50">
+                    <p class="text-[10px] text-zinc-500 dark:text-zinc-400 italic">* Email tidak dapat diubah secara mandiri.</p>
                 </div>
             </div>
 

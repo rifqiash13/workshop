@@ -20,11 +20,11 @@
                         <option value="{{ $y }}" {{ $filterYear == $y ? 'selected' : '' }}>{{ $y }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="p-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl dark:bg-zinc-800 dark:hover:bg-zinc-800 transition-colors">
+                <button type="submit" class="p-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl dark:bg-zinc-800 dark:hover:bg-white dark:bg-zinc-800 transition-colors">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </button>
             </form>
-            <button onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#111520] hover:bg-zinc-800 border border-zinc-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm">
+            <button onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-zinc-50 dark:bg-[#111520] hover:bg-white dark:bg-zinc-800 border border-zinc-700 text-zinc-900 dark:text-white rounded-xl text-xs font-bold transition-all shadow-sm">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                 Cetak Laporan
             </button>
@@ -39,7 +39,7 @@
             <div class="flex items-center justify-between border-b border-dashed border-zinc-200 dark:border-zinc-800 pb-4">
                 <div>
                     <h3 class="font-extrabold text-base text-zinc-900 dark:text-white">Laporan Laba Rugi</h3>
-                    <p class="text-[11px] sm:text-xs text-zinc-400">Bulan: {{ Carbon\Carbon::create($filterYear, $filterMonth, 1)->format('F Y') }} • {{ $completedBookingsCount }} Servis Selesai</p>
+                    <p class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400">Bulan: {{ Carbon\Carbon::create($filterYear, $filterMonth, 1)->format('F Y') }} • {{ $completedBookingsCount }} Servis Selesai</p>
                 </div>
                 <span class="px-2.5 py-1 text-[10px] font-black uppercase bg-[#FF5C1A]/10 text-[#FF5C1A] rounded-full">
                     Sistem Bengkel
@@ -126,7 +126,7 @@
                                 <span>Total Penggajian & Komisi Montir (HRM)</span>
                                 <span>Rp {{ number_format($totalMechanicPayroll, 0, ',', '.') }}</span>
                             </div>
-                            <div class="pl-3 space-y-0.5 text-[11px] text-zinc-400">
+                            <div class="pl-3 space-y-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
                                 <div class="flex justify-between">
                                     <span>- Gaji Pokok Montir</span>
                                     <span>Rp {{ number_format($mechanicBasicPayroll, 0, ',', '.') }}</span>
@@ -170,12 +170,12 @@
         <div class="rounded-[32px] border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 space-y-5">
             <div>
                 <h3 class="font-extrabold text-sm text-zinc-900 dark:text-white">Analisis Kategori Biaya</h3>
-                <p class="text-[11px] text-zinc-400 mt-0.5">Pengeluaran operasional di luar HPP sparepart & gaji montir</p>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Pengeluaran operasional di luar HPP sparepart & gaji montir</p>
             </div>
 
             @if(empty($customExpensesByCategory))
                 <div class="py-16 text-center">
-                    <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-50 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-600">
+                    <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-50 text-zinc-500 dark:text-zinc-400 dark:bg-zinc-800 dark:text-zinc-600">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z"/></svg>
                     </div>
                     <p class="font-bold text-xs text-zinc-600 dark:text-zinc-400">Belum ada rincian biaya dicatat</p>
@@ -188,7 +188,7 @@
                                 <span class="font-extrabold text-xs text-zinc-800 dark:text-zinc-200">{{ $cat['category'] }}</span>
                                 <span class="font-black text-xs text-zinc-900 dark:text-white">Rp {{ number_format($cat['total'], 0, ',', '.') }}</span>
                             </div>
-                            <div class="flex items-center justify-between text-[10px] text-zinc-400">
+                            <div class="flex items-center justify-between text-[10px] text-zinc-500 dark:text-zinc-400">
                                 <span>Fixed: Rp {{ number_format($cat['fixed'], 0, ',', '.') }}</span>
                                 <span>Variable: Rp {{ number_format($cat['variable'], 0, ',', '.') }}</span>
                             </div>

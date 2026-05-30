@@ -25,7 +25,7 @@
                     </div>
                 </div>
             </div>
-            <button class="rounded-2xl bg-zinc-900 px-8 py-3 text-sm font-bold text-white transition hover:bg-orange-500 dark:bg-white/10 dark:hover:bg-orange-500">
+            <button class="rounded-2xl bg-zinc-100 dark:bg-zinc-900 px-8 py-3 text-sm font-bold text-zinc-900 dark:text-white transition hover:bg-orange-500 dark:bg-white/10 dark:hover:bg-orange-500">
                 Perbarui Kata Sandi
             </button>
         </div>

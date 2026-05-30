@@ -38,7 +38,7 @@
             @empty
                 <div class="p-8 text-center text-zinc-450 dark:text-zinc-650">
                     <div class="flex flex-col items-center justify-center gap-2">
-                        <svg class="h-8 w-8 text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <svg class="h-8 w-8 text-zinc-600 dark:text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
                         <span class="text-sm font-semibold">Belum ada dokumen SOP untuk saat ini.</span>
@@ -64,7 +64,7 @@
             <div class="overflow-y-auto pr-2 flex-1 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-wrap font-medium" x-text="viewData.content"></div>
 
             <div class="pt-6 mt-6 border-t border-zinc-100 dark:border-white/5 shrink-0 text-center">
-                <button type="button" @click="viewOpen = false" class="w-full sm:w-auto px-8 py-3 rounded-2xl bg-[#FF5C1A] text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
+                <button type="button" @click="viewOpen = false" class="w-full sm:w-auto px-8 py-3 rounded-2xl bg-[#FF5C1A] text-zinc-900 dark:text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
                     Tutup Dokumen
                 </button>
             </div>

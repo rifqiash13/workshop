@@ -17,7 +17,7 @@
         
         <div class="flex-1 overflow-y-auto custom-scrollbar">
             @if($bookingsWithChat->isEmpty())
-                <div class="p-8 text-center text-zinc-400 text-sm">
+                <div class="p-8 text-center text-zinc-500 dark:text-zinc-400 text-sm">
                     Belum ada chat.
                 </div>
             @else
@@ -27,13 +27,13 @@
                         $lastMessage = $b->messages->first();
                         $hasUnread = $b->messages->where('sender_type', 'admin')->whereNull('read_at')->count() > 0;
                     @endphp
-                    <a href="{{ route('dashboard.page', ['page' => 'messages', 'booking' => $b->id]) }}" class="block p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
+                    <a href="{{ route('dashboard.page', ['page' => 'messages', 'booking' => $b->id]) }}" class="block p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
                         <div class="flex items-start justify-between mb-1">
                             <span class="font-bold text-sm text-zinc-900 dark:text-white line-clamp-1">Booking #{{ $b->booking_code }}</span>
-                            <span class="text-xs text-zinc-400 whitespace-nowrap ml-2">{{ $lastMessage ? $lastMessage->created_at->format('H:i') : '' }}</span>
+                            <span class="text-xs text-zinc-500 dark:text-zinc-400 whitespace-nowrap ml-2">{{ $lastMessage ? $lastMessage->created_at->format('H:i') : '' }}</span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold text-white px-2 py-0.5 rounded" style="background: {{ $b->status_color }}">{{ $b->status_label }}</span>
+                            <span class="text-[10px] font-bold text-zinc-900 dark:text-white px-2 py-0.5 rounded" style="background: {{ $b->status_color }}">{{ $b->status_label }}</span>
                             @if($hasUnread)
                                 <span class="w-2.5 h-2.5 bg-orange-500 rounded-full"></span>
                             @endif
@@ -52,14 +52,14 @@
         @if($activeBooking)
             {{-- Chat Header --}}
             <div class="p-3.5 sm:p-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center gap-3 sm:gap-4">
-                <a href="{{ route('dashboard.page', ['page' => 'messages']) }}" class="sm:hidden text-zinc-400 hover:text-zinc-600">
+                <a href="{{ route('dashboard.page', ['page' => 'messages']) }}" class="sm:hidden text-zinc-500 dark:text-zinc-400 hover:text-zinc-600">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </a>
                 <div class="flex-1 min-w-0">
                     <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white leading-tight">Admin Bengkel</h3>
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1">
                         <span class="text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 font-medium">Booking: <a href="{{ route('user.booking.track', $activeBooking->booking_code) }}" class="text-orange-500 hover:underline">{{ $activeBooking->booking_code }}</a></span>
-                        <span class="text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded text-white font-bold" style="background: {{ $activeBooking->status_color }}">{{ $activeBooking->status_label }}</span>
+                        <span class="text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded text-zinc-900 dark:text-white font-bold" style="background: {{ $activeBooking->status_color }}">{{ $activeBooking->status_label }}</span>
                     </div>
                 </div>
 
@@ -84,8 +84,8 @@
                             <div class="max-w-full flex-1 {{ $msg->isFromUser() ? 'bg-orange-500 text-white' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-100 border border-zinc-200/80 dark:border-zinc-700/50' }} rounded-2xl px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm shadow-sm relative">
                                 @if($msg->replyTo)
                                     <div class="mb-2 p-2 rounded {{ $msg->isFromUser() ? 'bg-black/15 border-l-2 border-white text-orange-100' : 'bg-zinc-200/50 dark:bg-zinc-900/50 border-l-2 border-orange-500 text-zinc-500 dark:text-zinc-400' }} text-xs">
-                                        <div class="font-bold text-[10px] mb-0.5 {{ $msg->isFromUser() ? 'text-white' : 'text-orange-500' }}">{{ $msg->replyTo->isFromUser() ? 'Anda' : 'Admin' }}</div>
-                                        <p class="truncate {{ $msg->isFromUser() ? 'text-white/80' : '' }}">{{ $msg->replyTo->message ?: ($msg->replyTo->attachment_name ?: 'Lampiran') }}</p>
+                                        <div class="font-bold text-[10px] mb-0.5 {{ $msg->isFromUser() ? 'text-zinc-900 dark:text-white' : 'text-orange-500' }}">{{ $msg->replyTo->isFromUser() ? 'Anda' : 'Admin' }}</div>
+                                        <p class="truncate {{ $msg->isFromUser() ? 'text-zinc-900 dark:text-white/80' : '' }}">{{ $msg->replyTo->message ?: ($msg->replyTo->attachment_name ?: 'Lampiran') }}</p>
                                     </div>
                                 @endif
 
@@ -108,7 +108,7 @@
                                 @if($msg->message)
                                     <p class="leading-relaxed">{{ $msg->message }}</p>
                                 @endif
-                                <p class="text-[9px] sm:text-[10px] mt-1 text-right {{ $msg->isFromUser() ? 'text-orange-200' : 'text-zinc-400' }}">{{ $msg->created_at->format('H:i') }}</p>
+                                <p class="text-[9px] sm:text-[10px] mt-1 text-right {{ $msg->isFromUser() ? 'text-orange-200' : 'text-zinc-500 dark:text-zinc-400' }}">{{ $msg->created_at->format('H:i') }}</p>
                             </div>
 
                             {{-- Desktop Hover Reply Button next to bubble --}}
@@ -131,7 +131,7 @@
                         <div class="text-[10px] font-bold text-orange-500" x-text="'Membalas ' + (replyTo ? replyTo.sender : '')"></div>
                         <div class="text-xs text-zinc-600 dark:text-zinc-400 truncate" x-text="replyTo ? replyTo.text : ''"></div>
                     </div>
-                    <button type="button" @click="replyTo = null" class="text-zinc-400 hover:text-red-500 cursor-pointer border-none bg-transparent p-1">
+                    <button type="button" @click="replyTo = null" class="text-zinc-500 dark:text-zinc-400 hover:text-red-500 cursor-pointer border-none bg-transparent p-1">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l18 18"/></svg>
                     </button>
                 </div>
@@ -152,7 +152,7 @@
                         </span>
                         <span x-text="selectedFile" class="text-xs font-bold text-zinc-700 dark:text-zinc-300 truncate"></span>
                     </div>
-                    <button type="button" @click="selectedFile = null; fileType = null; document.getElementById('attachmentInput').value = ''" class="text-zinc-400 hover:text-red-500 cursor-pointer border-none bg-transparent p-1">
+                    <button type="button" @click="selectedFile = null; fileType = null; document.getElementById('attachmentInput').value = ''" class="text-zinc-500 dark:text-zinc-400 hover:text-red-500 cursor-pointer border-none bg-transparent p-1">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l18 18"/></svg>
                     </button>
                 </div>
@@ -185,8 +185,8 @@
                 </form>
             </div>
         @else
-            <div class="flex-1 flex flex-col items-center justify-center text-zinc-400 bg-zinc-50 dark:bg-zinc-950">
-                <svg class="w-16 h-16 mb-4 text-zinc-300 dark:text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            <div class="flex-1 flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-950">
+                <svg class="w-16 h-16 mb-4 text-zinc-600 dark:text-zinc-300 dark:text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                 <p class="font-medium">Pilih obrolan untuk mulai membalas pesan.</p>
             </div>
         @endif
@@ -281,8 +281,8 @@
                     if (data.reply_to) {
                         actualHTML += `
                             <div class="mb-2 p-2 rounded bg-black/15 border-l-2 border-white text-xs text-orange-100">
-                                <div class="font-bold text-[10px] mb-0.5 text-white">${data.reply_to.sender_name === 'Admin' ? 'Admin' : 'Anda'}</div>
-                                <p class="truncate text-white/80">${data.reply_to.message || data.reply_to.attachment_name || 'Lampiran'}</p>
+                                <div class="font-bold text-[10px] mb-0.5 text-zinc-900 dark:text-white">${data.reply_to.sender_name === 'Admin' ? 'Admin' : 'Anda'}</div>
+                                <p class="truncate text-zinc-900 dark:text-white/80">${data.reply_to.message || data.reply_to.attachment_name || 'Lampiran'}</p>
                             </div>
                         `;
                     }

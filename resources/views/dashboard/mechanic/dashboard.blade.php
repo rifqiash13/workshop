@@ -2,7 +2,7 @@
 
     <!-- Estimasi Gaji -->
     <section>
-        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-[2rem] p-6 text-white shadow-lg shadow-emerald-500/20">
+        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-[2rem] p-6 text-zinc-900 dark:text-white shadow-lg shadow-emerald-500/20">
             <p class="text-emerald-100 text-xs font-semibold uppercase tracking-widest mb-1">Estimasi Gaji Bulan Ini</p>
             <h2 class="text-3xl font-black mb-4 tracking-tight">Rp {{ number_format($estimatedTotal, 0, ',', '.') }}</h2>
             
@@ -28,8 +28,8 @@
                 </svg>
             </div>
             <div>
-                <h3 class="text-2xl font-black text-[#F0F2F7]">{{ $completedCount }}</h3>
-                <p class="text-[11px] font-bold text-[#7A8099] uppercase tracking-wider mt-1">Servis Selesai</p>
+                <h3 class="text-2xl font-black text-zinc-900 dark:text-[#F0F2F7]">{{ $completedCount }}</h3>
+                <p class="text-[11px] font-bold text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider mt-1">Servis Selesai</p>
             </div>
         </div>
 
@@ -40,8 +40,8 @@
                 </svg>
             </div>
             <div>
-                <h3 class="text-2xl font-black text-[#F0F2F7]">{{ $presentCount }}</h3>
-                <p class="text-[11px] font-bold text-[#7A8099] uppercase tracking-wider mt-1">Hari Hadir</p>
+                <h3 class="text-2xl font-black text-zinc-900 dark:text-[#F0F2F7]">{{ $presentCount }}</h3>
+                <p class="text-[11px] font-bold text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider mt-1">Hari Hadir</p>
             </div>
         </div>
     </section>

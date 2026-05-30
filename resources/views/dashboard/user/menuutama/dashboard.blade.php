@@ -30,17 +30,17 @@
     @endphp
 
     <div class="rounded-xl sm:rounded-2xl border border-zinc-200 bg-white p-2.5 sm:p-4 md:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
-        <div class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1 truncate">Total Booking</div>
+        <div class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-semibold text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1 truncate">Total Booking</div>
         <div class="dash-stat-value text-base sm:text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-white">{{ $totalBookings }}</div>
     </div>
 
     <div class="rounded-xl sm:rounded-2xl border border-zinc-200 bg-white p-2.5 sm:p-4 md:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
-        <div class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1 truncate">Sedang Aktif</div>
+        <div class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-semibold text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1 truncate">Sedang Aktif</div>
         <div class="dash-stat-value text-base sm:text-2xl md:text-3xl font-extrabold text-orange-500">{{ $activeBookings }}</div>
     </div>
 
     <div class="rounded-xl sm:rounded-2xl border border-zinc-200 bg-white p-2.5 sm:p-4 md:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
-        <div class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-semibold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1 truncate">Selesai</div>
+        <div class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-semibold text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1 truncate">Selesai</div>
         <div class="dash-stat-value text-base sm:text-2xl md:text-3xl font-extrabold text-emerald-500 dark:text-emerald-400">{{ $doneBookings }}</div>
     </div>
 
@@ -51,7 +51,7 @@
             <a href="{{ route('dashboard.page', 'bookings') }}" class="text-[11px] sm:text-xs font-semibold text-orange-500 hover:underline">Lihat semua</a>
         </div>
         @if($myBookings->isEmpty())
-            <div class="p-8 text-center text-sm text-zinc-400">
+            <div class="p-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
                 Belum ada booking. <a href="{{ route('user.booking.create') }}" class="text-orange-500 hover:underline font-medium">Buat booking sekarang</a>
             </div>
         @else
@@ -116,11 +116,11 @@
                         <div class="shrink-0 flex items-center gap-2">
                             <span class="inline-flex rounded-lg px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider
                                 {{ $b->status === 'completed' ? 'bg-emerald-500/10 text-emerald-500' :
-                                   ($b->status === 'pending' ? 'bg-zinc-500/10 text-zinc-400' :
+                                   ($b->status === 'pending' ? 'bg-zinc-500/10 text-zinc-500 dark:text-zinc-400' :
                                    'bg-orange-500/10 text-orange-500') }}">
                                 {{ $b->status }}
                             </span>
-                            <svg class="w-4 h-4 text-zinc-400 dark:text-zinc-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-zinc-500 dark:text-zinc-400 dark:text-zinc-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                             </svg>
                         </div>

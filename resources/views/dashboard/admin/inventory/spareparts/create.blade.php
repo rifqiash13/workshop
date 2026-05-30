@@ -117,7 +117,7 @@
 }" class="space-y-6 sm:space-y-8 animate-in fade-in duration-700 w-full max-w-full overflow-hidden">
 
     <div class="flex items-center gap-3 sm:gap-4 w-full">
-        <a href="{{ route('admin.spareparts.index') }}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-white no-underline">
+        <a href="{{ route('admin.spareparts.index') }}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-900 dark:text-white no-underline">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         </a>
         <h2 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white truncate">Daftarkan Sparepart Baru</h2>
@@ -145,16 +145,16 @@
                 <div class="md:col-span-2">
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Nama Barang *</label>
                     <input type="text" name="name" value="{{ old('name') }}" required placeholder="Contoh: Kampas Rem Depan Vario"
-                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 box-border">
+                        class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 box-border">
                 </div>
                 
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Part Number / SKU (Unik) (Opsional)</label>
                     <div class="relative w-full">
                         <input type="text" id="part_number_input" name="sku" value="{{ old('sku') }}" placeholder="Contoh: 06455-KVB-T01"
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 pl-4 pr-12 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 box-border">
+                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 pl-4 pr-12 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 box-border">
                         {{-- Scan Button (Mobile Camera) --}}
-                        <button type="button" @click="$dispatch('open-modal', 'camera-scanner-modal')" class="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600 transition hover:bg-orange-650 hover:text-white dark:bg-orange-950/40 dark:text-orange-400 border-none cursor-pointer">
+                        <button type="button" @click="$dispatch('open-modal', 'camera-scanner-modal')" class="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600 transition hover:bg-orange-650 hover:text-zinc-900 dark:text-white dark:bg-orange-950/40 dark:text-orange-400 border-none cursor-pointer">
                             <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -167,7 +167,7 @@
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Satuan (Unit) *</label>
                     <div class="relative w-full">
                         <select name="unit" required
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border">
+                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border">
                             @php $oldUnit = old('unit', 'Pcs'); @endphp
                             <option value="Pcs" {{ $oldUnit == 'Pcs' ? 'selected' : '' }}>Pcs (Pieces)</option>
                             <option value="Set" {{ $oldUnit == 'Set' ? 'selected' : '' }}>Set</option>
@@ -185,7 +185,7 @@
                     <div>
                         <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Harga Modal (HPP) *</label>
                         <div class="relative w-full">
-                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-400">Rp</span>
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-500 dark:text-zinc-400">Rp</span>
                             <input type="text" inputmode="numeric" :value="costPriceDisplay" @input="onCostPriceChange($event)" @focus="$event.target.select()" required placeholder="0" autocomplete="off"
                                 class="w-full rounded-xl border border-zinc-200 bg-white py-3 pl-11 pr-4 text-sm font-bold outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:focus:border-orange-500 box-border">
                             <input type="hidden" name="cost_price" :value="costPrice">
@@ -196,14 +196,14 @@
                         <div class="relative w-full">
                             <input type="text" inputmode="decimal" x-model="marginPercentage" @input="onMarginChange($event)" @focus="$event.target.select()" placeholder="0" autocomplete="off"
                                 class="w-full rounded-xl border border-zinc-200 bg-white py-3 pl-4 pr-10 text-sm font-bold text-blue-600 outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-900 dark:text-blue-400 dark:focus:border-orange-500 box-border">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-400">%</span>
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-500 dark:text-zinc-400">%</span>
                             <input type="hidden" name="margin_percentage" :value="marginPercentage">
                         </div>
                     </div>
                     <div>
                         <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Harga Jual *</label>
                         <div class="relative w-full">
-                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-400">Rp</span>
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-500 dark:text-zinc-400">Rp</span>
                             <input type="text" inputmode="numeric" :value="priceDisplay" @input="onPriceChange($event)" @focus="$event.target.select()" required placeholder="0" autocomplete="off"
                                 class="w-full rounded-xl border border-zinc-200 bg-white py-3 pl-11 pr-4 text-sm font-bold text-emerald-600 outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-900 dark:focus:border-orange-500 box-border">
                             <input type="hidden" name="price" :value="price">
@@ -223,12 +223,12 @@
                     <div>
                         <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Stok Awal *</label>
                         <input type="number" name="stock" value="{{ old('stock', 0) }}" required min="0"
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 box-border">
+                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 box-border">
                     </div>
                     <div>
                         <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Min. Stok *</label>
                         <input type="number" name="min_stock" value="{{ old('min_stock', 5) }}" required min="0"
-                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 box-border">
+                            class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 box-border">
                     </div>
                 </div>
 
@@ -245,7 +245,7 @@
                         <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Nama Rak</label>
                         <div class="relative w-full">
                             <select x-model="selectedRackName" @change="onRackNameChange()"
-                                class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border">
+                                class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border">
                                 <option value="">— Pilih Rak —</option>
                                 <template x-for="name in uniqueRackNames" :key="name">
                                     <option :value="name" x-text="name"></option>
@@ -257,7 +257,7 @@
                         <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Tingkat</label>
                         <div class="relative w-full">
                             <select x-model="selectedRackLevel" @change="onRackLevelChange()" :disabled="!selectedRackName"
-                                class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition disabled:opacity-50 focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border">
+                                class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition disabled:opacity-50 focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border">
                                 <option value="">— Tingkat —</option>
                                 <template x-for="lvl in availableLevels" :key="lvl">
                                     <option :value="lvl" x-text="'L' + lvl"></option>
@@ -269,7 +269,7 @@
                         <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Kolom</label>
                         <div class="relative w-full">
                             <select x-model="selectedRackColumn" @change="updateRackId()" :disabled="!selectedRackLevel"
-                                class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition disabled:opacity-50 focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border">
+                                class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition disabled:opacity-50 focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border">
                                 <option value="">— Kolom —</option>
                                 <template x-for="col in availableColumns" :key="col">
                                     <option :value="col" x-text="col"></option>
@@ -281,7 +281,7 @@
 
                 <div class="md:col-span-2 w-full">
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Keterangan / Deskripsi</label>
-                    <textarea name="description" rows="3" class="w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 box-border">{{ old('description') }}</textarea>
+                    <textarea name="description" rows="3" class="w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 box-border">{{ old('description') }}</textarea>
                 </div>
                 
                 <div class="md:col-span-2 flex items-center gap-3 bg-zinc-50 dark:bg-zinc-800/50 p-4 rounded-xl w-full box-border">
@@ -299,7 +299,7 @@
                     Batal
                 </a>
                 <button type="submit"
-                    class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-orange-600 px-8 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700 active:scale-95 cursor-pointer border-none box-border">
+                    class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-orange-600 px-8 py-3 text-sm font-bold text-zinc-900 dark:text-white shadow-sm transition hover:bg-orange-700 active:scale-95 cursor-pointer border-none box-border">
                     Daftarkan Barang
                 </button>
             </div>
@@ -325,7 +325,7 @@
             {{-- Camera Switch Button (WhatsApp style) --}}
             <div class="mb-4 flex items-center justify-between bg-zinc-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-zinc-200/50 dark:border-zinc-700/50">
                 <span class="text-xs font-bold text-zinc-500 dark:text-zinc-400">Arahkan ke Barcode / SKU</span>
-                <button type="button" id="camera-switch-btn" onclick="toggleCamera()" class="flex items-center gap-2 rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-orange-700 active:scale-95 cursor-pointer border-none">
+                <button type="button" id="camera-switch-btn" onclick="toggleCamera()" class="flex items-center gap-2 rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-bold text-zinc-900 dark:text-white shadow-sm transition hover:bg-orange-700 active:scale-95 cursor-pointer border-none">
                     <svg class="h-3.5 w-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3-3 3 3m-3-3v12"/></svg>
                     Balik Kamera
                 </button>
@@ -343,7 +343,7 @@
             </div>
             
             <div id="scanner-success" class="mt-4 p-3.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-2xl text-center hidden">
-                ✓ SKU Terdeteksi: <span id="scanned-sku-val" class="font-bold text-white underline"></span>
+                ✓ SKU Terdeteksi: <span id="scanned-sku-val" class="font-bold text-zinc-900 dark:text-white underline"></span>
             </div>
             
             <div id="scanner-error" class="mt-2 text-xs text-red-500 hidden text-center"></div>

@@ -16,7 +16,7 @@
 
     <div class="flex items-center justify-between mb-5">
         <div class="text-sm font-bold text-zinc-550 dark:text-zinc-400">Total Pengguna: {{ $users->count() }}</div>
-        <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
+        <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-zinc-900 dark:text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
@@ -73,16 +73,16 @@
                             </td>
                             <td class="px-6 py-4 text-right">
                                 @if($u->id === auth()->id())
-                                    <span class="text-xs font-bold text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Anda tidak dapat mengubah akun Anda sendiri">-</span>
+                                    <span class="text-xs font-bold text-zinc-500 dark:text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Anda tidak dapat mengubah akun Anda sendiri">-</span>
                                 @elseif($u->role === 'super_admin')
-                                    <span class="text-xs font-bold text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Akun Super Admin tidak dapat dimodifikasi">-</span>
+                                    <span class="text-xs font-bold text-zinc-500 dark:text-zinc-400 dark:text-zinc-650 cursor-not-allowed" title="Akun Super Admin tidak dapat dimodifikasi">-</span>
                                 @else
                                     <div class="flex items-center justify-end gap-3">
                                         <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="text-xs font-bold text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">Edit</button>
                                         
                                         <form action="{{ route('admin.users.suspend', $u->id) }}" method="POST" class="inline m-0">
                                             @csrf
-                                            <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $u->is_suspended ? 'Aktifkan kembali pengguna ini?' : 'Tangguhkan (suspend) pengguna ini?' }}', form: $el.closest('form') })" class="text-xs font-bold {{ $u->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}">
+                                            <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $u->is_suspended ? 'Aktifkan kembali pengguna ini?' : 'Tangguhkan (suspend) pengguna ini?' }}', form: $el.closest('form') })" class="text-xs font-bold {{ $u->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-500 dark:text-zinc-400' }}">
                                                 {{ $u->is_suspended ? 'Aktifkan' : 'Suspend' }}
                                             </button>
                                         </form>
@@ -104,7 +104,7 @@
         {{-- Mobile High Density Cards List --}}
         <div class="block md:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
             @foreach($users as $u)
-                <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-850/10 transition-colors">
+                <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-50 dark:bg-zinc-850/10 transition-colors">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
                             @if($u->avatar_url)
@@ -138,9 +138,9 @@
                             {{ $u->email }}
                         </div>
                         @if($u->id === auth()->id())
-                            <span class="shrink-0 text-xs font-black text-zinc-400 dark:text-zinc-650 cursor-not-allowed">-</span>
+                            <span class="shrink-0 text-xs font-black text-zinc-500 dark:text-zinc-400 dark:text-zinc-650 cursor-not-allowed">-</span>
                         @elseif($u->role === 'super_admin')
-                            <span class="shrink-0 text-xs font-black text-zinc-400 dark:text-zinc-650 cursor-not-allowed">-</span>
+                            <span class="shrink-0 text-xs font-black text-zinc-500 dark:text-zinc-400 dark:text-zinc-650 cursor-not-allowed">-</span>
                         @else
                             <div class="flex items-center gap-3">
                                 <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
@@ -148,7 +148,7 @@
                                 </button>
                                 <form action="{{ route('admin.users.suspend', $u->id) }}" method="POST" class="inline m-0">
                                     @csrf
-                                    <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $u->is_suspended ? 'Aktifkan kembali pengguna ini?' : 'Tangguhkan pengguna ini?' }}', form: $el.closest('form') })" class="shrink-0 text-xs font-black {{ $u->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-400' }}">
+                                    <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $u->is_suspended ? 'Aktifkan kembali pengguna ini?' : 'Tangguhkan pengguna ini?' }}', form: $el.closest('form') })" class="shrink-0 text-xs font-black {{ $u->is_suspended ? 'text-emerald-500 hover:text-emerald-400' : 'text-zinc-500 hover:text-zinc-500 dark:text-zinc-400' }}">
                                         {{ $u->is_suspended ? 'Aktifkan' : 'Suspend' }}
                                     </button>
                                 </form>
@@ -195,11 +195,11 @@
             x-transition:leave="ease-in duration-200"
             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            class="relative w-full max-w-md overflow-hidden rounded-[24px] border border-[rgba(255,255,255,0.07)] bg-[#0D1018] p-6 shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10"
+            class="relative w-full max-w-md overflow-hidden rounded-[24px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] p-6 shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10"
         >
             <div class="flex items-center justify-between mb-5">
-                <h3 class="text-lg font-bold text-[#F0F2F7]">Ubah Peran Pengguna</h3>
-                <button @click="editOpen = false" class="text-[#7A8099] hover:text-[#FF5C1A] transition-colors">
+                <h3 class="text-lg font-bold text-zinc-900 dark:text-[#F0F2F7]">Ubah Peran Pengguna</h3>
+                <button @click="editOpen = false" class="text-zinc-500 dark:text-[#7A8099] hover:text-[#FF5C1A] transition-colors">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -209,32 +209,32 @@
                 @method('PUT')
                 
                 <div>
-                    <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Nama Pengguna</label>
-                    <div class="px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm font-bold text-[#F0F2F7]" x-text="userName"></div>
+                    <label class="block text-[11px] font-bold text-zinc-500 dark:text-[#7A8099] mb-1.5 uppercase tracking-wider">Nama Pengguna</label>
+                    <div class="px-4 py-3 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl text-sm font-bold text-zinc-900 dark:text-[#F0F2F7]" x-text="userName"></div>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Pilih Peran (Role)</label>
+                    <label class="block text-[11px] font-bold text-zinc-500 dark:text-[#7A8099] mb-1.5 uppercase tracking-wider">Pilih Peran (Role)</label>
                     <div class="relative w-full">
-                        <select name="role" x-model="userRole" required class="w-full appearance-none px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] outline-none transition cursor-pointer pr-10">
-                            <option value="user" class="bg-[#111520] text-[#F0F2F7]">User Biasa (Pelanggan)</option>
-                            <option value="mechanic" class="bg-[#111520] text-[#F0F2F7]">Montir / Teknisi</option>
-                            <option value="management" class="bg-[#111520] text-[#F0F2F7]">Service Advisor (Management)</option>
-                            <option value="admin" class="bg-[#111520] text-[#F0F2F7]">Admin Operasional</option>
-                            <option value="owner" class="bg-[#111520] text-[#F0F2F7]">Owner</option>
-                            <option value="super_admin" class="bg-[#111520] text-[#F0F2F7]">Developer / Super Admin</option>
+                        <select name="role" x-model="userRole" required class="w-full appearance-none px-4 py-3 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-zinc-900 dark:text-[#F0F2F7] focus:ring-4 focus:ring-[#FF5C1A]/10 focus:border-[#FF5C1A] outline-none transition cursor-pointer pr-10">
+                            <option value="user" class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">User Biasa (Pelanggan)</option>
+                            <option value="mechanic" class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">Montir / Teknisi</option>
+                            <option value="management" class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">Service Advisor (Management)</option>
+                            <option value="admin" class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">Admin Operasional</option>
+                            <option value="owner" class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">Owner</option>
+                            <option value="super_admin" class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">Developer / Super Admin</option>
                         </select>
-                        <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7A8099]">
+                        <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-[#7A8099]">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </span>
                     </div>
                 </div>
 
-                <div class="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4 border-t border-[rgba(255,255,255,0.07)]">
-                    <button type="button" @click="editOpen = false" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] text-sm font-bold text-[#7A8099] hover:bg-[#151a28] transition">
+                <div class="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4 border-t border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
+                    <button type="button" @click="editOpen = false" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] text-sm font-bold text-zinc-500 dark:text-[#7A8099] hover:bg-[#151a28] transition">
                         Batal
                     </button>
-                    <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FF5C1A] text-sm font-bold text-white hover:bg-[#FF7A3D] shadow-md transition">
+                    <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FF5C1A] text-sm font-bold text-zinc-900 dark:text-white hover:bg-[#FF7A3D] shadow-md transition">
                         Simpan Perubahan
                     </button>
                 </div>
@@ -270,11 +270,11 @@
             x-transition:leave="ease-in duration-200"
             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            class="relative w-full max-w-xl overflow-hidden rounded-[24px] border border-[rgba(255,255,255,0.07)] bg-[#0D1018] p-6 shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10 max-h-[90vh] flex flex-col"
+            class="relative w-full max-w-xl overflow-hidden rounded-[24px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] p-6 shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10 max-h-[90vh] flex flex-col"
         >
             <div class="flex items-center justify-between mb-4 shrink-0">
-                <h3 class="text-lg font-bold text-[#F0F2F7]">Tambah Pengguna / Staff</h3>
-                <button @click="createOpen = false" class="text-[#7A8099] hover:text-[#FF5C1A] transition-colors border-none bg-transparent cursor-pointer outline-none">
+                <h3 class="text-lg font-bold text-zinc-900 dark:text-[#F0F2F7]">Tambah Pengguna / Staff</h3>
+                <button @click="createOpen = false" class="text-zinc-500 dark:text-[#7A8099] hover:text-[#FF5C1A] transition-colors border-none bg-transparent cursor-pointer outline-none">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -286,26 +286,26 @@
                 <div class="space-y-4">
                     {{-- Email --}}
                     <div>
-                        <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Alamat Email Karyawan (Gmail) *</label>
-                        <input type="email" name="email" value="{{ old('_type') === 'create' ? old('email') : '' }}" required placeholder="staff@arimotor.com atau staff@gmail.com" class="w-full px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition">
+                        <label class="block text-[11px] font-bold text-zinc-500 dark:text-[#7A8099] mb-1.5 uppercase tracking-wider">Alamat Email Karyawan (Gmail) *</label>
+                        <input type="email" name="email" value="{{ old('_type') === 'create' ? old('email') : '' }}" required placeholder="staff@arimotor.com atau staff@gmail.com" class="w-full px-4 py-3 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-zinc-900 dark:text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition">
                         @if($errors->any() && old('_type') === 'create')
                             @error('email') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                         @endif
-                        <p class="mt-2 text-xs text-[#7A8099]">Kami akan mengirimkan akses masuk melalui email ini. Karyawan wajib menggunakan akun Google ini saat pertama kali login.</p>
+                        <p class="mt-2 text-xs text-zinc-500 dark:text-[#7A8099]">Kami akan mengirimkan akses masuk melalui email ini. Karyawan wajib menggunakan akun Google ini saat pertama kali login.</p>
                     </div>
 
                     {{-- Role --}}
                     <div>
-                        <label class="block text-[11px] font-bold text-[#7A8099] mb-1.5 uppercase tracking-wider">Peran & Posisi Karyawan *</label>
+                        <label class="block text-[11px] font-bold text-zinc-500 dark:text-[#7A8099] mb-1.5 uppercase tracking-wider">Peran & Posisi Karyawan *</label>
                         <div class="relative w-full">
-                            <select name="role" required class="w-full appearance-none px-4 py-3 bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition cursor-pointer pr-10">
-                                <option value="mechanic" {{ (old('_type') === 'create' && old('role') === 'mechanic') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Montir / Teknisi</option>
-                                <option value="management" {{ (old('_type') === 'create' && old('role') === 'management') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Service Advisor (Management)</option>
-                                <option value="admin" {{ (!old('_type') || (old('_type') === 'create' && old('role') === 'admin')) ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Admin Operasional</option>
-                                <option value="owner" {{ (old('_type') === 'create' && old('role') === 'owner') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Owner</option>
-                                <option value="super_admin" {{ (old('_type') === 'create' && old('role') === 'super_admin') ? 'selected' : '' }} class="bg-[#111520] text-[#F0F2F7]">Developer / Super Admin</option>
+                            <select name="role" required class="w-full appearance-none px-4 py-3 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl text-sm text-zinc-900 dark:text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition cursor-pointer pr-10">
+                                <option value="mechanic" {{ (old('_type') === 'create' && old('role') === 'mechanic') ? 'selected' : '' }} class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">Montir / Teknisi</option>
+                                <option value="management" {{ (old('_type') === 'create' && old('role') === 'management') ? 'selected' : '' }} class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">Service Advisor (Management)</option>
+                                <option value="admin" {{ (!old('_type') || (old('_type') === 'create' && old('role') === 'admin')) ? 'selected' : '' }} class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">Admin Operasional</option>
+                                <option value="owner" {{ (old('_type') === 'create' && old('role') === 'owner') ? 'selected' : '' }} class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">Owner</option>
+                                <option value="super_admin" {{ (old('_type') === 'create' && old('role') === 'super_admin') ? 'selected' : '' }} class="bg-zinc-50 dark:bg-[#111520] text-zinc-900 dark:text-[#F0F2F7]">Developer / Super Admin</option>
                             </select>
-                            <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#7A8099]">
+                            <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-[#7A8099]">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </span>
                         </div>
@@ -315,11 +315,11 @@
                     </div>
                 </div>
 
-                <div class="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4 border-t border-[rgba(255,255,255,0.07)] shrink-0">
-                    <button type="button" @click="createOpen = false" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] text-sm font-bold text-[#7A8099] hover:bg-[#151a28] transition border-none cursor-pointer">
+                <div class="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4 border-t border-zinc-200 dark:border-[rgba(255,255,255,0.07)] shrink-0">
+                    <button type="button" @click="createOpen = false" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] text-sm font-bold text-zinc-500 dark:text-[#7A8099] hover:bg-[#151a28] transition border-none cursor-pointer">
                         Batal
                     </button>
-                    <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FF5C1A] text-sm font-bold text-white hover:bg-[#FF7A3D] shadow-md transition border-none cursor-pointer">
+                    <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FF5C1A] text-sm font-bold text-zinc-900 dark:text-white hover:bg-[#FF7A3D] shadow-md transition border-none cursor-pointer">
                         Tambah Pengguna
                     </button>
                 </div>

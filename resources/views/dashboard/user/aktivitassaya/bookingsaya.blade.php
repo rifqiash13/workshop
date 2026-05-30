@@ -38,7 +38,7 @@
                     </thead>
                     <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
                         @foreach($myBookings as $booking)
-                            <tr class="transition hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+                            <tr class="transition hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800/50">
                                 <td class="px-6 py-4">
                                     <div class="font-bold text-zinc-900 dark:text-white">{{ $booking->booking_code }}</div>
                                     <div class="text-xs text-zinc-500">{{ $booking->created_at->diffForHumans() }}</div>
@@ -70,7 +70,7 @@
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 text-center whitespace-nowrap">
-                                    <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold text-white shadow-sm" style="background: {{ $booking->status_color }}">
+                                    <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold text-zinc-900 dark:text-white shadow-sm" style="background: {{ $booking->status_color }}">
                                         {{ $booking->status_label }}
                                     </span>
                                 </td>
@@ -81,7 +81,7 @@
                                             <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
                                         </a>
                                         @if($booking->status === 'completed')
-                                            <a href="{{ route('bookings.invoice', $booking->booking_code) }}" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors bg-white/5 border border-white/10 px-2 py-1.5 rounded-lg">
+                                            <a href="{{ route('bookings.invoice', $booking->booking_code) }}" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 px-2 py-1.5 rounded-lg">
                                                 Invoice Digital
                                                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2m2 4h6a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2zm6-12V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4"/></svg>
                                             </a>
@@ -116,7 +116,7 @@
         <!-- Modal Content Box -->
         <div 
             @click.outside="showCancelModal = false"
-            class="w-full max-w-md rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0D1018]/90 backdrop-blur-2xl p-6 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7)] text-center transform transition-all"
+            class="w-full max-w-md rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.08)] bg-white dark:bg-[#0D1018]/90 backdrop-blur-2xl p-6 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7)] text-center transform transition-all"
             x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0 scale-95 translate-y-4"
             x-transition:enter-end="opacity-100 scale-100 translate-y-0"
@@ -134,8 +134,8 @@
             </div>
 
             <!-- Header -->
-            <h3 class="text-lg font-extrabold text-[#F0F2F7] tracking-tight">Batalkan Booking?</h3>
-            <p class="mt-2 text-sm text-[#7A8099] leading-relaxed">
+            <h3 class="text-lg font-extrabold text-zinc-900 dark:text-[#F0F2F7] tracking-tight">Batalkan Booking?</h3>
+            <p class="mt-2 text-sm text-zinc-500 dark:text-[#7A8099] leading-relaxed">
                 Apakah Anda yakin ingin membatalkan booking service ini? Tindakan ini tidak dapat dibatalkan kembali setelah dikonfirmasi.
             </p>
 
@@ -144,7 +144,7 @@
                 <button 
                     @click="showCancelModal = false" 
                     type="button" 
-                    class="flex-1 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] hover:bg-[#161a29] px-4 py-3.5 text-sm font-bold text-[#7A8099] hover:text-[#F0F2F7] transition-all cursor-pointer"
+                    class="flex-1 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] hover:bg-[#161a29] px-4 py-3.5 text-sm font-bold text-zinc-500 dark:text-[#7A8099] hover:text-zinc-900 dark:text-[#F0F2F7] transition-all cursor-pointer"
                 >
                     Kembali
                 </button>
@@ -152,7 +152,7 @@
                     @csrf
                     <button 
                         type="submit" 
-                        class="w-full rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 px-4 py-3.5 text-sm font-bold text-white shadow-[0_4px_16px_rgba(239,68,68,0.2)] transition-all cursor-pointer border-none"
+                        class="w-full rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 px-4 py-3.5 text-sm font-bold text-zinc-900 dark:text-white shadow-[0_4px_16px_rgba(239,68,68,0.2)] transition-all cursor-pointer border-none"
                     >
                         Ya, Batalkan
                     </button>

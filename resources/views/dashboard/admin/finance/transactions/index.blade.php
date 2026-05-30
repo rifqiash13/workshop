@@ -21,7 +21,7 @@
                     @endforeach
                 </select>
             </form>
-            <button onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#111520] hover:bg-zinc-800 border border-zinc-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm">
+            <button onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-zinc-50 dark:bg-[#111520] hover:bg-white dark:bg-zinc-800 border border-zinc-700 text-zinc-900 dark:text-white rounded-xl text-xs font-bold transition-all shadow-sm">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                 Cetak
             </button>
@@ -35,7 +35,7 @@
             <div class="relative z-10">
                 <p class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Total Omzet</p>
                 <div class="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1">Rp {{ number_format($grossRevenue, 0, ',', '.') }}</div>
-                <p class="text-[10px] text-zinc-400 mt-1">{{ Carbon\Carbon::create(null, $filterMonth, 1)->format('F') }} {{ $filterYear }}</p>
+                <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">{{ Carbon\Carbon::create(null, $filterMonth, 1)->format('F') }} {{ $filterYear }}</p>
             </div>
         </div>
         <div class="rounded-[20px] border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 relative overflow-hidden group">
@@ -43,7 +43,7 @@
             <div class="relative z-10">
                 <p class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Jasa Servis</p>
                 <div class="text-xl font-black text-blue-600 dark:text-blue-400 mt-1">Rp {{ number_format($revenueService, 0, ',', '.') }}</div>
-                <p class="text-[10px] text-zinc-400 mt-1">Pendapatan jasa</p>
+                <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">Pendapatan jasa</p>
             </div>
         </div>
         <div class="rounded-[20px] border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 relative overflow-hidden group">
@@ -51,7 +51,7 @@
             <div class="relative z-10">
                 <p class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Kasir POS</p>
                 <div class="text-xl font-black text-orange-600 dark:text-orange-400 mt-1">Rp {{ number_format($posRevenue, 0, ',', '.') }}</div>
-                <p class="text-[10px] text-zinc-400 mt-1">{{ $posTransactions->count() }} transaksi walk-in</p>
+                <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">{{ $posTransactions->count() }} transaksi walk-in</p>
             </div>
         </div>
         <div class="rounded-[20px] border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 relative overflow-hidden group">
@@ -59,7 +59,7 @@
             <div class="relative z-10">
                 <p class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Booking Online</p>
                 <div class="text-xl font-black text-purple-600 dark:text-purple-400 mt-1">Rp {{ number_format($onlineRevenue, 0, ',', '.') }}</div>
-                <p class="text-[10px] text-zinc-400 mt-1">{{ $onlineBookings->count() }} booking masuk</p>
+                <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1">{{ $onlineBookings->count() }} booking masuk</p>
             </div>
         </div>
     </div>
@@ -86,7 +86,7 @@
 
         @if($posTransactions->isEmpty())
             <div class="p-12 text-center">
-                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-50 dark:bg-zinc-800 text-zinc-400">
+                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-50 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                 </div>
                 <p class="font-bold text-sm text-zinc-600 dark:text-zinc-400">Belum ada transaksi POS bulan ini</p>
@@ -173,7 +173,7 @@
 
         @if($onlineBookings->isEmpty())
             <div class="p-12 text-center">
-                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-50 dark:bg-zinc-800 text-zinc-400">
+                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-50 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 </div>
                 <p class="font-bold text-sm text-zinc-600 dark:text-zinc-400">Belum ada booking online yang selesai bulan ini</p>
@@ -242,9 +242,9 @@
     <div class="rounded-[20px] bg-gradient-to-r from-emerald-600 to-emerald-500 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_8px_24px_rgba(16,185,129,0.25)]">
         <div>
             <p class="text-emerald-100 text-xs font-bold uppercase tracking-wider">Grand Total Omzet Bulan {{ Carbon\Carbon::create(null, $filterMonth, 1)->format('F') }} {{ $filterYear }}</p>
-            <p class="text-white text-[11px] mt-0.5 opacity-80">POS Walk-In + Booking Online</p>
+            <p class="text-zinc-900 dark:text-white text-[11px] mt-0.5 opacity-80">POS Walk-In + Booking Online</p>
         </div>
-        <div class="text-2xl sm:text-3xl font-black text-white">Rp {{ number_format($grossRevenue, 0, ',', '.') }}</div>
+        <div class="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-white">Rp {{ number_format($grossRevenue, 0, ',', '.') }}</div>
     </div>
 
 </div>

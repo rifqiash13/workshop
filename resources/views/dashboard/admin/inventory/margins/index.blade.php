@@ -4,7 +4,7 @@
     <div class="grid grid-cols-1 gap-3.5 md:gap-5 lg:grid-cols-4">
         <div class="relative overflow-hidden rounded-2xl md:rounded-[28px] border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
             <div>
-                <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-400">Total HPP Barang</p>
+                <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Total HPP Barang</p>
                 <h3 class="mt-1 text-lg sm:text-xl font-bold text-zinc-900 dark:text-white truncate">Rp {{ number_format($statCards['totalHpp'] ?? 0, 0, ',', '.') }}</h3>
             </div>
             <div class="mt-2 text-[10px] sm:text-xs font-bold text-zinc-500">Total modal keseluruhan stok saat ini</div>
@@ -39,13 +39,13 @@
     <div class="flex flex-col sm:flex-row justify-between gap-4">
         {{-- Search --}}
         <form action="{{ route('admin.inventory.margins.index') }}" method="GET" class="relative w-full sm:max-w-md shrink-0">
-            <svg class="absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <svg class="absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama atau part number..." class="w-full rounded-2xl border border-zinc-200 bg-white py-3 pl-10 pr-4 text-sm font-medium outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-orange-500" autocomplete="off">
         </form>
 
         {{-- Actions --}}
         <div class="flex gap-3">
-            <a href="{{ route('admin.inventory.margins.create') }}" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700 focus:outline-none focus:ring-4 focus:ring-orange-500/20 active:scale-95 no-underline">
+            <a href="{{ route('admin.inventory.margins.create') }}" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-orange-600 px-6 py-3 text-sm font-bold text-zinc-900 dark:text-white shadow-sm transition hover:bg-orange-700 focus:outline-none focus:ring-4 focus:ring-orange-500/20 active:scale-95 no-underline">
                 <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 Set Margin
             </a>
@@ -56,7 +56,7 @@
     <div class="overflow-hidden rounded-[32px] border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm text-zinc-600 dark:text-zinc-400">
-                <thead class="bg-zinc-50/80 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 dark:bg-zinc-800/50">
+                <thead class="bg-zinc-50/80 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 dark:bg-zinc-800/50">
                     <tr>
                         <th class="px-6 py-5">Barang</th>
                         <th class="px-6 py-5">Harga Modal (HPP)</th>
@@ -66,7 +66,7 @@
                 </thead>
                 <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
                     @forelse($spareparts as $sp)
-                        <tr class="transition hover:bg-zinc-50 dark:hover:bg-zinc-800/30">
+                        <tr class="transition hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800/30">
                             <td class="px-6 py-4">
                                 <p class="font-extrabold text-zinc-900 dark:text-white">{{ $sp->name }}</p>
                                 <code class="mt-1 inline-block rounded-lg bg-zinc-100 px-2 py-0.5 text-[10px] font-bold text-zinc-500 dark:bg-zinc-800">{{ $sp->sku ?? $sp->part_number }}</code>

@@ -9,7 +9,7 @@
     <div class="flex items-center justify-between mb-5">
         <div class="text-sm font-bold text-zinc-550 dark:text-zinc-400">Total SOP: {{ $sops->total() }}</div>
         @if(in_array(auth()->user()->role, ['super_admin', 'owner']))
-            <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
+            <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-zinc-900 dark:text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
                 </svg>
@@ -135,7 +135,7 @@
             <div class="overflow-y-auto pr-2 flex-1 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-wrap font-medium" x-text="viewData.content"></div>
 
             <div class="pt-6 mt-6 border-t border-zinc-100 dark:border-white/5 shrink-0 text-center">
-                <button type="button" @click="viewOpen = false" class="w-full sm:w-auto px-8 py-3 rounded-2xl bg-[#FF5C1A] text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
+                <button type="button" @click="viewOpen = false" class="w-full sm:w-auto px-8 py-3 rounded-2xl bg-[#FF5C1A] text-zinc-900 dark:text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
                     Tutup Dokumen
                 </button>
             </div>
@@ -184,8 +184,8 @@
                 </div>
 
                 <div class="flex items-center gap-3 pt-4 mt-4 border-t border-zinc-100 dark:border-white/5 shrink-0">
-                    <button type="button" @click="createOpen = false" class="flex-1 px-5 py-3 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent">Batal</button>
-                    <button type="submit" class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]">Simpan SOP</button>
+                    <button type="button" @click="createOpen = false" class="flex-1 px-5 py-3 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white dark:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent">Batal</button>
+                    <button type="submit" class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-zinc-900 dark:text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]">Simpan SOP</button>
                 </div>
             </form>
         </div>
@@ -234,8 +234,8 @@
                 </div>
 
                 <div class="flex items-center gap-3 pt-4 mt-4 border-t border-zinc-100 dark:border-white/5 shrink-0">
-                    <button type="button" @click="editOpen = false" class="flex-1 px-5 py-3 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent">Batal</button>
-                    <button type="submit" class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]">Simpan Perubahan</button>
+                    <button type="button" @click="editOpen = false" class="flex-1 px-5 py-3 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white dark:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent">Batal</button>
+                    <button type="submit" class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-zinc-900 dark:text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]">Simpan Perubahan</button>
                 </div>
             </form>
         </div>

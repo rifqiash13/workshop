@@ -1,7 +1,7 @@
 <div x-data="{ createOpen: false }" class="w-full max-w-full box-border">
     <div class="flex items-center justify-between mb-5">
         <div class="text-sm font-bold text-zinc-550 dark:text-zinc-400">Total Siaran Promo: {{ $broadcasts->count() }}</div>
-        <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
+        <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-zinc-900 dark:text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
@@ -73,7 +73,7 @@
                         <tr>
                             <td colspan="5" class="px-6 py-8 text-center text-zinc-450 dark:text-zinc-600">
                                 <div class="flex flex-col items-center justify-center gap-2">
-                                    <svg class="h-8 w-8 text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <svg class="h-8 w-8 text-zinc-600 dark:text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
                                     </svg>
                                     <span class="text-sm font-semibold">Belum ada riwayat siaran dikirim</span>
@@ -88,7 +88,7 @@
         {{-- Mobile View --}}
         <div class="block md:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
             @forelse($broadcasts as $b)
-                <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-850/10 transition-colors">
+                <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-50 dark:bg-zinc-850/10 transition-colors">
                     <div class="flex items-start justify-between gap-3">
                         <div>
                             <div class="font-extrabold text-sm text-zinc-900 dark:text-white">{{ $b->title }}</div>
@@ -212,11 +212,11 @@
                     <button 
                         type="button" 
                         @click="createOpen = false"
-                        class="flex-1 px-5 py-3 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent"
+                        class="flex-1 px-5 py-3 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white dark:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent"
                     >Batal</button>
                     <button 
                         type="submit" 
-                        class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]"
+                        class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-zinc-900 dark:text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]"
                     >Kirim & Siarkan</button>
                 </div>
             </form>

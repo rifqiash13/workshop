@@ -82,16 +82,16 @@
     }
 }">
     {{-- Tab Navigation --}}
-    <div class="flex border-b border-zinc-800 bg-[#0d1018] rounded-xl p-1 gap-2">
+    <div class="flex border-b border-zinc-800 bg-white dark:bg-[#0D1018] rounded-xl p-1 gap-2">
         <button type="button"
                 @click="activeTab = 'claims'"
-                :class="activeTab === 'claims' ? 'bg-[#FF5C1A] text-white shadow-lg' : 'text-zinc-400 hover:text-white hover:bg-zinc-900/50'"
+                :class="activeTab === 'claims' ? 'bg-[#FF5C1A] text-zinc-900 dark:text-white shadow-lg' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:text-white hover:bg-zinc-100 dark:bg-zinc-900/50'"
                 class="flex-1 py-2.5 text-xs font-bold rounded-lg transition-all duration-300">
             Daftar Klaim Voucher
         </button>
         <button type="button"
                 @click="activeTab = 'catalog'"
-                :class="activeTab === 'catalog' ? 'bg-[#FF5C1A] text-white shadow-lg' : 'text-zinc-400 hover:text-white hover:bg-zinc-900/50'"
+                :class="activeTab === 'catalog' ? 'bg-[#FF5C1A] text-zinc-900 dark:text-white shadow-lg' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:text-white hover:bg-zinc-100 dark:bg-zinc-900/50'"
                 class="flex-1 py-2.5 text-xs font-bold rounded-lg transition-all duration-300">
             Katalog Poin Reward
         </button>
@@ -99,44 +99,44 @@
 
     {{-- TAB 1: CLAIMS LIST --}}
     <div x-show="activeTab === 'claims'" class="space-y-6">
-        <div class="rounded-2xl border border-zinc-800 bg-[#0d1018] p-5">
+        <div class="rounded-2xl border border-zinc-800 bg-white dark:bg-[#0D1018] p-5">
             <form action="{{ route('admin.rewards') }}" method="GET" class="flex flex-col md:flex-row gap-4">
                 <div class="flex-1 relative">
                     <input type="text" name="search" value="{{ request('search') }}"
                            placeholder="Cari Kode Klaim atau Nama Pelanggan..."
-                           class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-white placeholder-zinc-500 text-sm focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
+                           class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white placeholder-zinc-500 text-sm focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
                 </div>
                 <div class="w-full md:w-48">
                     <select name="status" onchange="this.form.submit()"
-                            class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-white text-sm focus:border-[#FF5C1A] transition-colors">
+                            class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white text-sm focus:border-[#FF5C1A] transition-colors">
                         <option value="">Semua Status</option>
                         <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Aktif / Belum Digunakan</option>
                         <option value="used" {{ request('status') === 'used' ? 'selected' : '' }}>Sudah Digunakan</option>
                     </select>
                 </div>
-                <button type="submit" class="rounded-xl bg-gradient-to-r from-[#FF5C1A] to-[#FF7A3D] text-white px-5 py-2.5 text-sm font-bold transition-all hover:opacity-90 active:scale-95">Cari</button>
+                <button type="submit" class="rounded-xl bg-gradient-to-r from-[#FF5C1A] to-[#FF7A3D] text-zinc-900 dark:text-white px-5 py-2.5 text-sm font-bold transition-all hover:opacity-90 active:scale-95">Cari</button>
                 @if(request()->anyFilled(['search', 'status']))
-                    <a href="{{ route('admin.rewards') }}" class="rounded-xl border border-zinc-800 hover:bg-zinc-900 text-zinc-400 px-4 py-2.5 text-sm font-bold flex items-center justify-center transition-all">Reset</a>
+                    <a href="{{ route('admin.rewards') }}" class="rounded-xl border border-zinc-800 hover:bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 px-4 py-2.5 text-sm font-bold flex items-center justify-center transition-all">Reset</a>
                 @endif
             </form>
         </div>
 
-        <div class="rounded-2xl border border-zinc-800 bg-[#0d1018] overflow-hidden">
+        <div class="rounded-2xl border border-zinc-800 bg-white dark:bg-[#0D1018] overflow-hidden">
             <div class="border-b border-zinc-800/80 px-5 py-4">
-                <h3 class="font-bold text-white text-sm">Daftar Klaim dan Penukaran Voucher</h3>
-                <p class="text-[11px] text-zinc-400 mt-1">Voucher dengan status Aktif siap digunakan oleh pelanggan di Kasir POS. Status akan berubah otomatis menjadi Sudah Digunakan setelah diproses di POS.</p>
+                <h3 class="font-bold text-zinc-900 dark:text-white text-sm">Daftar Klaim dan Penukaran Voucher</h3>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">Voucher dengan status Aktif siap digunakan oleh pelanggan di Kasir POS. Status akan berubah otomatis menjadi Sudah Digunakan setelah diproses di POS.</p>
             </div>
 
             @if($claims->isEmpty())
                 <div class="flex flex-col items-center justify-center p-12 text-center">
-                    <span class="text-xs text-zinc-400 mt-3 font-semibold">Tidak Ada Data Penukaran</span>
+                    <span class="text-xs text-zinc-500 dark:text-zinc-400 mt-3 font-semibold">Tidak Ada Data Penukaran</span>
                     <span class="text-[10px] text-zinc-500 mt-1">Data penukaran poin pelanggan akan muncul di sini.</span>
                 </div>
             @else
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-zinc-800 bg-zinc-900/40 text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
+                            <tr class="border-b border-zinc-800 bg-zinc-100 dark:bg-zinc-900/40 text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                                 <th class="px-5 py-3">Pelanggan</th>
                                 <th class="px-5 py-3">Jenis Hadiah</th>
                                 <th class="px-5 py-3">Poin Ditukar</th>
@@ -147,23 +147,23 @@
                         </thead>
                         <tbody class="divide-y divide-zinc-800/60 text-xs">
                             @foreach($claims as $item)
-                                <tr class="hover:bg-zinc-900/20 transition-colors">
+                                <tr class="hover:bg-zinc-100 dark:bg-zinc-900/20 transition-colors">
                                     <td class="px-5 py-4">
-                                        <div class="font-bold text-white">{{ $item->user_name }}</div>
+                                        <div class="font-bold text-zinc-900 dark:text-white">{{ $item->user_name }}</div>
                                         <div class="text-[10px] text-zinc-500 mt-0.5">{{ $item->user_email }}</div>
                                     </td>
-                                    <td class="px-5 py-4 font-bold text-zinc-300">
+                                    <td class="px-5 py-4 font-bold text-zinc-600 dark:text-zinc-300">
                                         {{ $item->reward_type ?? \App\Models\Reward::find($item->reward_id)?->name ?? 'Reward' }}
                                     </td>
                                     <td class="px-5 py-4 font-mono font-bold text-[#FF5C1A]">
                                         -{{ number_format($item->points_redeemed) }} Poin
                                     </td>
                                     <td class="px-5 py-4">
-                                        <span class="inline-flex items-center rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-1 text-xs font-bold text-white font-mono uppercase shadow-sm">
+                                        <span class="inline-flex items-center rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-800 px-3 py-1 text-xs font-bold text-zinc-900 dark:text-white font-mono uppercase shadow-sm">
                                             {{ $item->claim_code }}
                                         </span>
                                     </td>
-                                    <td class="px-5 py-4 text-zinc-400 whitespace-nowrap">
+                                    <td class="px-5 py-4 text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
                                         {{ \Carbon\Carbon::parse($item->created_at)->format('d M Y, H:i') }}
                                     </td>
                                     <td class="px-5 py-4 text-right">
@@ -191,7 +191,7 @@
                     </table>
                 </div>
                 @if($claims->hasPages())
-                    <div class="border-t border-zinc-800/80 px-5 py-4 bg-zinc-900/10">
+                    <div class="border-t border-zinc-800/80 px-5 py-4 bg-zinc-100 dark:bg-zinc-900/10">
                         {{ $claims->links() }}
                     </div>
                 @endif
@@ -203,40 +203,40 @@
     <div x-show="activeTab === 'catalog'" class="space-y-6" style="display: none;">
         <div class="flex justify-between items-center">
             <div>
-                <h3 class="font-bold text-white text-base">Katalog Pilihan Reward</h3>
-                <p class="text-xs text-zinc-400 mt-1">Daftarkan reward yang bisa ditukarkan pelanggan beserta jumlah poin minimum dan item hadiah yang terhubung.</p>
+                <h3 class="font-bold text-zinc-900 dark:text-white text-base">Katalog Pilihan Reward</h3>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Daftarkan reward yang bisa ditukarkan pelanggan beserta jumlah poin minimum dan item hadiah yang terhubung.</p>
             </div>
             <button type="button"
                     @click="showAddForm = !showAddForm; editingRewardId = null; addLinkedItems = []; addSearch = '';"
-                    class="rounded-xl bg-[#FF5C1A] hover:bg-[#e04b0f] text-white px-4 py-2 text-xs font-bold transition-all active:scale-95">
+                    class="rounded-xl bg-[#FF5C1A] hover:bg-[#e04b0f] text-zinc-900 dark:text-white px-4 py-2 text-xs font-bold transition-all active:scale-95">
                 Tambah Reward
             </button>
         </div>
 
         <div id="editFormContainer">
             {{-- ADD FORM --}}
-            <div x-show="showAddForm" x-collapse class="rounded-2xl border border-zinc-800 bg-[#0d1018] p-5 mb-6">
-                <h4 class="text-sm font-bold text-white mb-4">Tambah Hadiah Baru</h4>
+            <div x-show="showAddForm" x-collapse class="rounded-2xl border border-zinc-800 bg-white dark:bg-[#0D1018] p-5 mb-6">
+                <h4 class="text-sm font-bold text-zinc-900 dark:text-white mb-4">Tambah Hadiah Baru</h4>
                 <form action="{{ route('admin.rewards.catalog.store') }}" method="POST" class="space-y-4">
                     @csrf
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Nama Reward / Hadiah <span class="text-red-500">*</span></label>
-                            <input type="text" name="name" required placeholder="Contoh: Gratis Ganti Oli Mesin" class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
+                            <label class="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1.5">Nama Reward / Hadiah <span class="text-red-500">*</span></label>
+                            <input type="text" name="name" required placeholder="Contoh: Gratis Ganti Oli Mesin" class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Jumlah Syarat Poin <span class="text-red-500">*</span></label>
-                            <input type="number" name="points_required" required min="1" placeholder="Contoh: 1200" class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
+                            <label class="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1.5">Jumlah Syarat Poin <span class="text-red-500">*</span></label>
+                            <input type="number" name="points_required" required min="1" placeholder="Contoh: 1200" class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Deskripsi Singkat</label>
-                        <textarea name="description" rows="2" placeholder="Tuliskan syarat, ketentuan, atau kecocokan motor..." class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors resize-none"></textarea>
+                        <label class="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1.5">Deskripsi Singkat</label>
+                        <textarea name="description" rows="2" placeholder="Tuliskan syarat, ketentuan, atau kecocokan motor..." class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors resize-none"></textarea>
                     </div>
 
                     {{-- Linked Items Multi-select with search --}}
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-400 mb-1.5">
+                        <label class="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1.5">
                             Item Hadiah Terkait (Sparepart / Jasa)
                             <span class="text-zinc-500 normal-case font-normal ml-1">— otomatis masuk keranjang POS saat voucher digunakan</span>
                         </label>
@@ -244,8 +244,7 @@
                         {{-- Selected items tags --}}
                         <div class="flex flex-wrap gap-2 mb-2">
                             <template x-for="item in addLinkedItems" :key="item.value">
-                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold"
-                                     style="background:#111520;border:1px solid rgba(255,92,26,0.3);color:#FF7A3D">
+                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 dark:bg-[#111520] border-orange-200 dark:border-[rgba(255,92,26,0.3)] text-orange-600 dark:text-[#FF7A3D]">
                                     <span x-text="item.label"></span>
                                     <span class="text-orange-400 font-mono" x-text="formatPrice(item.price)"></span>
                                     <input type="hidden" name="linked_items[]" :value="item.value">
@@ -261,14 +260,14 @@
                                    @focus="addShowDropdown = true"
                                    @input="addShowDropdown = true"
                                    placeholder="Cari jasa atau sparepart..."
-                                   class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
+                                   class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
 
                             <div x-show="addShowDropdown && addFilteredItems.length > 0"
-                                 class="absolute z-20 w-full mt-1 rounded-xl border border-zinc-800 bg-[#0d1018] shadow-2xl max-h-48 overflow-y-auto">
+                                 class="absolute z-20 w-full mt-1 rounded-xl border border-zinc-800 bg-white dark:bg-[#0D1018] shadow-2xl max-h-48 overflow-y-auto">
                                 <template x-for="item in addFilteredItems.slice(0,30)" :key="item.value">
                                     <button type="button" @click="addItemToAdd(item)"
-                                            class="w-full text-left px-4 py-2.5 text-xs hover:bg-zinc-900/60 transition-colors flex items-center justify-between gap-2"
-                                            :class="addLinkedItems.find(i=>i.value===item.value) ? 'text-orange-400' : 'text-zinc-300'">
+                                            class="w-full text-left px-4 py-2.5 text-xs hover:bg-zinc-100 dark:bg-zinc-900/60 transition-colors flex items-center justify-between gap-2"
+                                            :class="addLinkedItems.find(i=>i.value===item.value) ? 'text-orange-400' : 'text-zinc-600 dark:text-zinc-300'">
                                         <span x-text="item.label"></span>
                                         <span class="text-zinc-500 font-mono shrink-0" x-text="formatPrice(item.price)"></span>
                                     </button>
@@ -278,47 +277,46 @@
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <input type="checkbox" name="is_active" id="add_active" checked value="1" class="rounded border-zinc-800 bg-zinc-950 text-[#FF5C1A] focus:ring-[#FF5C1A]">
-                        <label for="add_active" class="text-xs font-semibold text-zinc-300 select-none">Aktifkan Langsung (Bisa langsung ditukar oleh pelanggan)</label>
+                        <input type="checkbox" name="is_active" id="add_active" checked value="1" class="rounded border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-[#FF5C1A] focus:ring-[#FF5C1A]">
+                        <label for="add_active" class="text-xs font-semibold text-zinc-600 dark:text-zinc-300 select-none">Aktifkan Langsung (Bisa langsung ditukar oleh pelanggan)</label>
                     </div>
                     <div class="flex gap-3 justify-end pt-2">
-                        <button type="button" @click="showAddForm = false" class="rounded-xl border border-zinc-800 hover:bg-zinc-900 text-zinc-400 px-4 py-2 text-xs font-bold transition-all">Batal</button>
-                        <button type="submit" class="rounded-xl bg-[#FF5C1A] hover:bg-[#e04b0f] text-white px-5 py-2 text-xs font-bold transition-all">Simpan Hadiah</button>
+                        <button type="button" @click="showAddForm = false" class="rounded-xl border border-zinc-800 hover:bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 px-4 py-2 text-xs font-bold transition-all">Batal</button>
+                        <button type="submit" class="rounded-xl bg-[#FF5C1A] hover:bg-[#e04b0f] text-zinc-900 dark:text-white px-5 py-2 text-xs font-bold transition-all">Simpan Hadiah</button>
                     </div>
                 </form>
             </div>
 
             {{-- EDIT FORM --}}
-            <div x-show="editingRewardId !== null" x-collapse class="rounded-2xl border border-zinc-800 bg-[#0d1018] p-5 mb-6">
-                <h4 class="text-sm font-bold text-white mb-4">Edit Detail Hadiah</h4>
+            <div x-show="editingRewardId !== null" x-collapse class="rounded-2xl border border-zinc-800 bg-white dark:bg-[#0D1018] p-5 mb-6">
+                <h4 class="text-sm font-bold text-zinc-900 dark:text-white mb-4">Edit Detail Hadiah</h4>
                 <form :action="'{{ url('admin/rewards/catalog') }}' + '/' + editingRewardId" method="POST" class="space-y-4">
                     @csrf
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Nama Reward / Hadiah <span class="text-red-500">*</span></label>
-                            <input type="text" name="name" required x-model="editingRewardName" class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
+                            <label class="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1.5">Nama Reward / Hadiah <span class="text-red-500">*</span></label>
+                            <input type="text" name="name" required x-model="editingRewardName" class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Jumlah Syarat Poin <span class="text-red-500">*</span></label>
-                            <input type="number" name="points_required" required min="1" x-model="editingRewardPoints" class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
+                            <label class="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1.5">Jumlah Syarat Poin <span class="text-red-500">*</span></label>
+                            <input type="number" name="points_required" required min="1" x-model="editingRewardPoints" class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Deskripsi Singkat</label>
-                        <textarea name="description" rows="2" x-model="editingRewardDesc" class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors resize-none"></textarea>
+                        <label class="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1.5">Deskripsi Singkat</label>
+                        <textarea name="description" rows="2" x-model="editingRewardDesc" class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors resize-none"></textarea>
                     </div>
 
                     {{-- Linked Items Multi-select with search --}}
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-400 mb-1.5">
+                        <label class="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 mb-1.5">
                             Item Hadiah Terkait (Sparepart / Jasa)
                             <span class="text-zinc-500 normal-case font-normal ml-1">— otomatis masuk keranjang POS saat voucher digunakan</span>
                         </label>
 
                         <div class="flex flex-wrap gap-2 mb-2">
                             <template x-for="item in editLinkedItems" :key="item.value">
-                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold"
-                                     style="background:#111520;border:1px solid rgba(255,92,26,0.3);color:#FF7A3D">
+                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 dark:bg-[#111520] border-orange-200 dark:border-[rgba(255,92,26,0.3)] text-orange-600 dark:text-[#FF7A3D]">
                                     <span x-text="item.label"></span>
                                     <span class="text-orange-400 font-mono" x-text="formatPrice(item.price)"></span>
                                     <input type="hidden" name="linked_items[]" :value="item.value">
@@ -333,14 +331,14 @@
                                    @focus="editShowDropdown = true"
                                    @input="editShowDropdown = true"
                                    placeholder="Cari jasa atau sparepart..."
-                                   class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
+                                   class="block w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
 
                             <div x-show="editShowDropdown && editFilteredItems.length > 0"
-                                 class="absolute z-20 w-full mt-1 rounded-xl border border-zinc-800 bg-[#0d1018] shadow-2xl max-h-48 overflow-y-auto">
+                                 class="absolute z-20 w-full mt-1 rounded-xl border border-zinc-800 bg-white dark:bg-[#0D1018] shadow-2xl max-h-48 overflow-y-auto">
                                 <template x-for="item in editFilteredItems.slice(0,30)" :key="item.value">
                                     <button type="button" @click="addItemToEdit(item)"
-                                            class="w-full text-left px-4 py-2.5 text-xs hover:bg-zinc-900/60 transition-colors flex items-center justify-between gap-2"
-                                            :class="editLinkedItems.find(i=>i.value===item.value) ? 'text-orange-400' : 'text-zinc-300'">
+                                            class="w-full text-left px-4 py-2.5 text-xs hover:bg-zinc-100 dark:bg-zinc-900/60 transition-colors flex items-center justify-between gap-2"
+                                            :class="editLinkedItems.find(i=>i.value===item.value) ? 'text-orange-400' : 'text-zinc-600 dark:text-zinc-300'">
                                         <span x-text="item.label"></span>
                                         <span class="text-zinc-500 font-mono shrink-0" x-text="formatPrice(item.price)"></span>
                                     </button>
@@ -350,12 +348,12 @@
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <input type="checkbox" name="is_active" id="edit_active" value="1" :checked="editingRewardActive" @change="editingRewardActive = $event.target.checked" class="rounded border-zinc-800 bg-zinc-950 text-[#FF5C1A] focus:ring-[#FF5C1A]">
-                        <label for="edit_active" class="text-xs font-semibold text-zinc-300 select-none">Aktif (Tampilkan pilihan di menu pelanggan)</label>
+                        <input type="checkbox" name="is_active" id="edit_active" value="1" :checked="editingRewardActive" @change="editingRewardActive = $event.target.checked" class="rounded border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-[#FF5C1A] focus:ring-[#FF5C1A]">
+                        <label for="edit_active" class="text-xs font-semibold text-zinc-600 dark:text-zinc-300 select-none">Aktif (Tampilkan pilihan di menu pelanggan)</label>
                     </div>
                     <div class="flex gap-3 justify-end pt-2">
-                        <button type="button" @click="closeEdit()" class="rounded-xl border border-zinc-800 hover:bg-zinc-900 text-zinc-400 px-4 py-2 text-xs font-bold transition-all">Batal</button>
-                        <button type="submit" class="rounded-xl bg-[#FF5C1A] hover:bg-[#e04b0f] text-white px-5 py-2 text-xs font-bold transition-all">Simpan Perubahan</button>
+                        <button type="button" @click="closeEdit()" class="rounded-xl border border-zinc-800 hover:bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 px-4 py-2 text-xs font-bold transition-all">Batal</button>
+                        <button type="submit" class="rounded-xl bg-[#FF5C1A] hover:bg-[#e04b0f] text-zinc-900 dark:text-white px-5 py-2 text-xs font-bold transition-all">Simpan Perubahan</button>
                     </div>
                 </form>
             </div>
@@ -385,24 +383,24 @@
                         ];
                     })->filter()->values()->toArray();
                 @endphp
-                <div class="rounded-2xl border border-zinc-800 bg-[#0d1018] p-5 flex flex-col justify-between hover:border-[#FF5C1A]/20 transition-all duration-300">
+                <div class="rounded-2xl border border-zinc-800 bg-white dark:bg-[#0D1018] p-5 flex flex-col justify-between hover:border-[#FF5C1A]/20 transition-all duration-300">
                     <div>
                         <div class="flex justify-between items-start gap-4">
                             <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider
-                                {{ $reward->is_active ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-zinc-800 text-zinc-500 border border-zinc-700/50' }}">
+                                {{ $reward->is_active ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-white dark:bg-zinc-800 text-zinc-500 border border-zinc-700/50' }}">
                                 {{ $reward->is_active ? 'Aktif' : 'Non-Aktif' }}
                             </span>
                             <span class="font-extrabold text-[#FF5C1A] text-sm font-mono">{{ number_format($reward->points_required, 0, ',', '.') }} Poin</span>
                         </div>
-                        <h4 class="text-base font-bold text-white mt-3">{{ $reward->name }}</h4>
-                        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">{{ $reward->description ?: 'Tidak ada deskripsi.' }}</p>
+                        <h4 class="text-base font-bold text-zinc-900 dark:text-white mt-3">{{ $reward->name }}</h4>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">{{ $reward->description ?: 'Tidak ada deskripsi.' }}</p>
 
                         @if($reward->linkedItems->isNotEmpty())
                             <div class="mt-4">
                                 <p class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-2">Item Hadiah Terkait</p>
                                 <div class="flex flex-wrap gap-1.5">
                                     @foreach($linkedItemsData as $li)
-                                        <span class="inline-flex items-center rounded-md bg-[#111520] border border-orange-500/20 px-2 py-1 text-[10px] font-semibold text-orange-400 max-w-full leading-tight">
+                                        <span class="inline-flex items-center rounded-md bg-zinc-50 dark:bg-[#111520] border border-orange-500/20 px-2 py-1 text-[10px] font-semibold text-orange-400 max-w-full leading-tight">
                                             {{ $li['label'] }}
                                         </span>
                                     @endforeach
@@ -414,7 +412,7 @@
                     <div class="flex gap-2.5 mt-5 pt-4 border-t border-zinc-800/80">
                         <button type="button"
                                 @click="openEdit({{ json_encode(array_merge($reward->toArray(), ['linked_items_data' => $linkedItemsData])) }})"
-                                class="flex-1 flex items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 hover:text-white hover:bg-zinc-900 py-2 text-xs font-bold transition-all">
+                                class="flex-1 flex items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:text-white hover:bg-zinc-100 dark:bg-zinc-900 py-2 text-xs font-bold transition-all">
                             Edit
                         </button>
                         <form action="{{ route('admin.rewards.catalog.destroy', $reward->id) }}" method="POST" class="flex-1"
@@ -428,7 +426,7 @@
                     </div>
                 </div>
             @empty
-                <div class="col-span-full text-center py-12 rounded-2xl border border-zinc-800 bg-[#0d1018] text-zinc-500 text-sm">
+                <div class="col-span-full text-center py-12 rounded-2xl border border-zinc-800 bg-white dark:bg-[#0D1018] text-zinc-500 text-sm">
                     Katalog reward masih kosong. Klik tombol Tambah Reward untuk menambahkan item pertama.
                 </div>
             @endforelse

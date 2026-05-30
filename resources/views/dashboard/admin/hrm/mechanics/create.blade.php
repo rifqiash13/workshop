@@ -1,7 +1,7 @@
 <div class="space-y-6 sm:space-y-8 animate-in fade-in duration-700 w-full max-w-2xl overflow-hidden box-border">
 
     <div class="flex items-center gap-3 sm:gap-4 w-full">
-        <a href="{{ route('admin.hrm.mechanics.index') }}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-white no-underline">
+        <a href="{{ route('admin.hrm.mechanics.index') }}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-900 dark:text-white no-underline">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         </a>
         <h2 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white truncate">Tambah Montir Baru</h2>
@@ -48,7 +48,7 @@
                     Batal
                 </a>
                 <button type="submit"
-                    class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-[#FF5C1A] px-8 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#FF7A3D] active:scale-95 cursor-pointer border-none box-border">
+                    class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-[#FF5C1A] px-8 py-3 text-sm font-bold text-zinc-900 dark:text-white shadow-sm transition hover:bg-[#FF7A3D] active:scale-95 cursor-pointer border-none box-border">
                     Simpan Montir
                 </button>
             </div>

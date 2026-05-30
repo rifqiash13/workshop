@@ -4,7 +4,7 @@
     <div class="flex flex-col sm:flex-row justify-between gap-4">
         {{-- Search --}}
         <form action="{{ route('admin.management.commissions.index') }}" method="GET" class="relative w-full sm:max-w-md shrink-0">
-            <svg class="absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <svg class="absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama karyawan..." class="w-full rounded-2xl border border-zinc-200 bg-white py-3 pl-10 pr-4 text-sm font-medium outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:border-orange-500" autocomplete="off">
         </form>
     </div>
@@ -19,7 +19,7 @@
     <div class="overflow-hidden rounded-[32px] border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm text-zinc-600 dark:text-zinc-400">
-                <thead class="bg-zinc-50/80 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 dark:bg-zinc-800/50">
+                <thead class="bg-zinc-50/80 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 dark:bg-zinc-800/50">
                     <tr>
                         <th class="px-6 py-5">Nama Karyawan</th>
                         <th class="px-6 py-5">Role</th>
@@ -28,7 +28,7 @@
                 </thead>
                 <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
                     @forelse($users as $user)
-                        <tr class="transition hover:bg-zinc-50 dark:hover:bg-zinc-800/30">
+                        <tr class="transition hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800/30">
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-3">
                                     <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400">
@@ -59,7 +59,7 @@
                                     
                                     <input type="number" step="0.01" min="0" name="commission_amount" value="{{ floatval($user->commission_amount) }}" class="w-full sm:w-28 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-orange-500 text-right" placeholder="0">
                                     
-                                    <button type="submit" class="shrink-0 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-orange-700 focus:ring-2 focus:ring-orange-500/20 active:scale-95">
+                                    <button type="submit" class="shrink-0 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-zinc-900 dark:text-white transition hover:bg-orange-700 focus:ring-2 focus:ring-orange-500/20 active:scale-95">
                                         Simpan
                                     </button>
                                 </form>

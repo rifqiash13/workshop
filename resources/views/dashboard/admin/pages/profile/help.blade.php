@@ -29,7 +29,7 @@
                     <button class="rounded-2xl bg-white px-6 py-3 text-sm font-bold text-orange-600 transition hover:bg-zinc-100">
                         Chat WhatsApp
                     </button>
-                    <button class="rounded-2xl bg-orange-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-700">
+                    <button class="rounded-2xl bg-orange-600 px-6 py-3 text-sm font-bold text-zinc-900 dark:text-white transition hover:bg-orange-700">
                         Kirim Email
                     </button>
                 </div>

@@ -6,7 +6,7 @@
             <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Ringkasan performa bengkel, keuangan, dan operasional Anda hari ini.</p>
         </div>
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.bookings') }}" class="inline-flex items-center justify-center rounded-xl bg-zinc-950 px-4 py-2.5 text-sm font-bold text-white transition-all hover:bg-orange-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-orange-500 dark:hover:text-white shadow-sm">
+            <a href="{{ route('admin.bookings') }}" class="inline-flex items-center justify-center rounded-xl bg-zinc-50 dark:bg-zinc-950 px-4 py-2.5 text-sm font-bold text-zinc-900 dark:text-white transition-all hover:bg-orange-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-orange-500 dark:hover:text-white shadow-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                 Booking Baru
             </a>
@@ -62,7 +62,7 @@
                 <div>
                     <div class="mb-3 flex items-start justify-between gap-4">
                         <h2 class="text-xs sm:text-sm font-bold tracking-tight text-zinc-500 dark:text-zinc-400">{{ $stat['label'] }}</h2>
-                        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-zinc-50 text-zinc-400 dark:bg-zinc-800/50 dark:text-zinc-500 group-hover:text-orange-500 group-hover:bg-orange-50 dark:group-hover:bg-orange-500/10 transition-colors">
+                        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-zinc-50 text-zinc-500 dark:text-zinc-400 dark:bg-zinc-800/50 dark:text-zinc-500 group-hover:text-orange-500 group-hover:bg-orange-50 dark:group-hover:bg-orange-500/10 transition-colors">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
                         </div>
                     </div>
@@ -89,7 +89,7 @@
             @if(isset($recentBookings) && $recentBookings->count() > 0)
                 <div class="space-y-3">
                     @foreach($recentBookings as $booking)
-                        <a href="{{ route('admin.bookings.show', $booking) }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700">
+                        <a href="{{ route('admin.bookings.show', $booking) }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800/50 transition-colors border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700">
                             <div class="flex items-center gap-3">
                                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>

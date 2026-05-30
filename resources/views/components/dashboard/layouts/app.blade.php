@@ -15,10 +15,23 @@
 }" x-init="$watch('isDark', val => {
     if (val) document.documentElement.classList.add('dark');
     else document.documentElement.classList.remove('dark');
-})" :class="isDark ? 'dark' : ''">
+})">
 <head>
     <meta charset="UTF-8">
     <script>
+        // Apply theme immediately to prevent flash and on Livewire navigation
+        function applyTheme() {
+            const theme = localStorage.getItem('theme');
+            const isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+        applyTheme();
+        document.addEventListener('livewire:navigated', applyTheme);
+
         // Suppress browser extension and external content.js errors from console
         window.addEventListener('error', function(e) {
             if (e.filename && (e.filename.includes('content.js') || e.filename.includes('chrome-extension:'))) {

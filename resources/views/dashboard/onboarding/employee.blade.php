@@ -17,14 +17,14 @@
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4 sm:p-8">
-    <div class="w-full max-w-3xl bg-[#111520] border border-[rgba(255,255,255,0.07)] rounded-[24px] shadow-2xl overflow-hidden">
+    <div class="w-full max-w-3xl bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-[24px] shadow-2xl overflow-hidden">
         
         <!-- Header -->
         <div class="bg-gradient-to-r from-[#FF5C1A] to-[#FF7A3D] px-8 py-10 text-center relative overflow-hidden">
             <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
             <div class="relative z-10">
-                <h1 class="text-3xl font-extrabold text-white mb-2 tracking-tight">Selamat Bergabung!</h1>
-                <p class="text-white/80 font-medium">Lengkapi profil data diri Anda sebagai karyawan AriMotor sebelum melanjutkan ke Dashboard.</p>
+                <h1 class="text-3xl font-extrabold text-zinc-900 dark:text-white mb-2 tracking-tight">Selamat Bergabung!</h1>
+                <p class="text-zinc-900 dark:text-white/80 font-medium">Lengkapi profil data diri Anda sebagai karyawan AriMotor sebelum melanjutkan ke Dashboard.</p>
             </div>
         </div>
 
@@ -45,7 +45,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Kolom Kiri -->
                 <div class="space-y-5">
-                    <h3 class="text-sm font-extrabold text-[#FF5C1A] uppercase tracking-wider mb-2 border-b border-[rgba(255,255,255,0.05)] pb-2">Informasi Pribadi</h3>
+                    <h3 class="text-sm font-extrabold text-[#FF5C1A] uppercase tracking-wider mb-2 border-b border-zinc-100 dark:border-[rgba(255,255,255,0.05)] pb-2">Informasi Pribadi</h3>
                     
                     <div>
                         <label class="input-label">Nama Lengkap Sesuai KTP *</label>
@@ -77,7 +77,7 @@
 
                 <!-- Kolom Kanan -->
                 <div class="space-y-5">
-                    <h3 class="text-sm font-extrabold text-[#FF5C1A] uppercase tracking-wider mb-2 border-b border-[rgba(255,255,255,0.05)] pb-2">Kontak Darurat & Rekening</h3>
+                    <h3 class="text-sm font-extrabold text-[#FF5C1A] uppercase tracking-wider mb-2 border-b border-zinc-100 dark:border-[rgba(255,255,255,0.05)] pb-2">Kontak Darurat & Rekening</h3>
                     
                     <div>
                         <label class="input-label">Nama Kontak Darurat *</label>
@@ -93,7 +93,7 @@
                     </div>
 
                     <div class="pt-2"></div>
-                    <h3 class="text-sm font-extrabold text-[#FF5C1A] uppercase tracking-wider mb-2 border-b border-[rgba(255,255,255,0.05)] pb-2">Informasi Pembayaran Gaji</h3>
+                    <h3 class="text-sm font-extrabold text-[#FF5C1A] uppercase tracking-wider mb-2 border-b border-zinc-100 dark:border-[rgba(255,255,255,0.05)] pb-2">Informasi Pembayaran Gaji</h3>
                     
                     <div class="grid grid-cols-3 gap-4">
                         <div class="col-span-1">
@@ -109,8 +109,8 @@
             </div>
 
             <!-- Submit Button -->
-            <div class="mt-8 pt-6 border-t border-[rgba(255,255,255,0.07)] flex items-center justify-end">
-                <button type="submit" class="px-8 py-3.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white text-sm font-extrabold rounded-xl shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all hover:-translate-y-0.5">
+            <div class="mt-8 pt-6 border-t border-zinc-200 dark:border-[rgba(255,255,255,0.07)] flex items-center justify-end">
+                <button type="submit" class="px-8 py-3.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-zinc-900 dark:text-white text-sm font-extrabold rounded-xl shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all hover:-translate-y-0.5">
                     Simpan & Lanjutkan
                 </button>
             </div>

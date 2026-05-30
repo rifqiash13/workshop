@@ -3,7 +3,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <div class="flex items-center gap-3 mb-1">
-                <a href="{{ route('user.dashboard', ['page' => 'bookings']) }}" class="text-zinc-400 hover:text-orange-500 transition-colors">
+                <a href="{{ route('user.dashboard', ['page' => 'bookings']) }}" class="text-zinc-500 dark:text-zinc-400 hover:text-orange-500 transition-colors">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 </a>
                 <h2 class="text-lg font-bold text-zinc-900 dark:text-white">{{ Str::startsWith($booking->booking_code, ['INV-', 'POS-']) ? 'Lacak Status Servis' : 'Lacak Status Booking' }}</h2>
@@ -19,7 +19,7 @@
             </a>
             <a href="{{ route('dashboard.page', ['page' => 'messages', 'booking' => $booking->id]) }}" class="px-4 py-2 text-sm font-bold text-orange-600 border border-orange-200 bg-orange-50 hover:bg-orange-100 rounded-xl transition-colors">Pesan</a>
             @if($booking->status === 'pending')
-                <button type="button" @click="actionUrl = '{{ route('user.booking.cancel', $booking->id) }}'; showCancelModal = true" class="px-4 py-2 text-sm font-bold text-white bg-red-600 hover:bg-red-500 rounded-xl transition-colors border-none cursor-pointer">
+                <button type="button" @click="actionUrl = '{{ route('user.booking.cancel', $booking->id) }}'; showCancelModal = true" class="px-4 py-2 text-sm font-bold text-zinc-900 dark:text-white bg-red-600 hover:bg-red-500 rounded-xl transition-colors border-none cursor-pointer">
                     Batalkan Booking
                 </button>
             @endif
@@ -30,7 +30,7 @@
     <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div class="flex items-center justify-between mb-4">
             <h3 class="font-bold text-zinc-900 dark:text-white">Progress Service</h3>
-            <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold text-white shadow-sm" style="background-color: {{ $booking->status_color }}">
+            <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold text-zinc-900 dark:text-white shadow-sm" style="background-color: {{ $booking->status_color }}">
                 {{ $booking->status_label }}
             </span>
         </div>
@@ -130,7 +130,7 @@
             <div class="space-y-3">
                 @foreach($booking->spareparts as $sparepart)
                 <div class="flex justify-between items-center text-sm pb-2 border-b border-zinc-50 dark:border-zinc-800/50 last:border-0 last:pb-0">
-                    <span class="text-zinc-600 dark:text-zinc-400">{{ $sparepart->name }} <span class="text-xs text-zinc-400">(x{{ $sparepart->pivot->quantity }})</span></span>
+                    <span class="text-zinc-600 dark:text-zinc-400">{{ $sparepart->name }} <span class="text-xs text-zinc-500 dark:text-zinc-400">(x{{ $sparepart->pivot->quantity }})</span></span>
                     <span class="font-semibold text-zinc-900 dark:text-white">Rp {{ number_format($sparepart->pivot->subtotal, 0, ',', '.') }}</span>
                 </div>
                 @endforeach
@@ -184,9 +184,9 @@
                                 @endforeach
                             </div>
                         @endif
-                        <div class="text-xs text-zinc-400 mt-2 font-medium">Diperbarui oleh: {{ $track->updated_by }}</div>
+                        <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 font-medium">Diperbarui oleh: {{ $track->updated_by }}</div>
                     </div>
-                    <div class="text-xs font-semibold text-zinc-400 bg-zinc-50 dark:bg-zinc-800/50 px-2.5 py-1 rounded-md self-start">
+                    <div class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800/50 px-2.5 py-1 rounded-md self-start">
                         {{ $track->created_at->locale('id')->translatedFormat('d M Y, H:i') }}
                     </div>
                 </div>
@@ -209,7 +209,7 @@
         <!-- Modal Content Box -->
         <div 
             @click.outside="showCancelModal = false"
-            class="w-full max-w-md rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0D1018]/90 backdrop-blur-2xl p-6 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7)] text-center transform transition-all"
+            class="w-full max-w-md rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.08)] bg-white dark:bg-[#0D1018]/90 backdrop-blur-2xl p-6 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7)] text-center transform transition-all"
             x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0 scale-95 translate-y-4"
             x-transition:enter-end="opacity-100 scale-100 translate-y-0"
@@ -227,8 +227,8 @@
             </div>
 
             <!-- Header -->
-            <h3 class="text-lg font-extrabold text-[#F0F2F7] tracking-tight">Batalkan Booking?</h3>
-            <p class="mt-2 text-sm text-[#7A8099] leading-relaxed">
+            <h3 class="text-lg font-extrabold text-zinc-900 dark:text-[#F0F2F7] tracking-tight">Batalkan Booking?</h3>
+            <p class="mt-2 text-sm text-zinc-500 dark:text-[#7A8099] leading-relaxed">
                 Apakah Anda yakin ingin membatalkan booking service ini? Tindakan ini tidak dapat dibatalkan kembali setelah dikonfirmasi.
             </p>
 
@@ -237,7 +237,7 @@
                 <button 
                     @click="showCancelModal = false" 
                     type="button" 
-                    class="flex-1 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#111520] hover:bg-[#161a29] px-4 py-3.5 text-sm font-bold text-[#7A8099] hover:text-[#F0F2F7] transition-all cursor-pointer"
+                    class="flex-1 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] hover:bg-[#161a29] px-4 py-3.5 text-sm font-bold text-zinc-500 dark:text-[#7A8099] hover:text-zinc-900 dark:text-[#F0F2F7] transition-all cursor-pointer"
                 >
                     Kembali
                 </button>
@@ -245,7 +245,7 @@
                     @csrf
                     <button 
                         type="submit" 
-                        class="w-full rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 px-4 py-3.5 text-sm font-bold text-white shadow-[0_4px_16px_rgba(239,68,68,0.2)] transition-all cursor-pointer border-none"
+                        class="w-full rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 px-4 py-3.5 text-sm font-bold text-zinc-900 dark:text-white shadow-[0_4px_16px_rgba(239,68,68,0.2)] transition-all cursor-pointer border-none"
                     >
                         Ya, Batalkan
                     </button>

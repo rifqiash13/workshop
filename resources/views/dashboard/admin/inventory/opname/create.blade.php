@@ -38,7 +38,7 @@
     }
 }">
     <div class="flex items-center gap-3 sm:gap-4 w-full">
-        <a href="{{ route('admin.inventory.opname.index') }}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-white no-underline">
+        <a href="{{ route('admin.inventory.opname.index') }}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-900 dark:text-white no-underline">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </a>
         <div>
@@ -74,9 +74,9 @@
                 <div class="relative w-full" @click.away="showDropdown = false">
                     <input type="hidden" name="sparepart_id" :value="selectedId" required>
                     
-                    <button type="button" @click="showDropdown = !showDropdown; $nextTick(() => { if(showDropdown) $refs.searchInput.focus(); })" class="w-full text-left rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border flex justify-between items-center">
+                    <button type="button" @click="showDropdown = !showDropdown; $nextTick(() => { if(showDropdown) $refs.searchInput.focus(); })" class="w-full text-left rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border flex justify-between items-center">
                         <span x-text="selectedName || '— Cari dan Pilih Barang —'" :class="!selectedName ? 'text-zinc-500' : ''"></span>
-                        <svg class="h-4 w-4 text-zinc-400 transition-transform" :class="showDropdown ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        <svg class="h-4 w-4 text-zinc-500 dark:text-zinc-400 transition-transform" :class="showDropdown ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </button>
 
                     <div x-show="showDropdown" x-transition class="absolute z-50 w-full mt-2 bg-white rounded-xl shadow-lg border border-zinc-200 overflow-hidden dark:bg-zinc-800 dark:border-zinc-700" style="display: none;">
@@ -112,7 +112,7 @@
                 <div class="md:col-span-1">
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Stok Fisik Asli *</label>
                     <div class="flex items-center gap-2">
-                        <input type="number" name="actual_stock" x-model="actualStock" required min="0" placeholder="0" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border">
+                        <input type="number" name="actual_stock" x-model="actualStock" required min="0" placeholder="0" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border">
                     </div>
                 </div>
 
@@ -129,7 +129,7 @@
                         <span x-show="selectedId && difference === 0" class="inline-flex items-center rounded-lg bg-zinc-100 px-3 py-1.5 text-sm font-bold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
                             Sama (0)
                         </span>
-                        <span x-show="!selectedId" class="text-sm text-zinc-400">-</span>
+                        <span x-show="!selectedId" class="text-sm text-zinc-500 dark:text-zinc-400">-</span>
                     </div>
                 </div>
             </div>
@@ -137,13 +137,13 @@
             {{-- Notes --}}
             <div>
                 <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Alasan Penyesuaian *</label>
-                <textarea name="notes" required rows="3" placeholder="Contoh: 2 botol tumpah saat dipindahkan, atau Ditemukan 1 box lebih di rak belakang." class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border custom-scrollbar resize-none">{{ old('notes') }}</textarea>
+                <textarea name="notes" required rows="3" placeholder="Contoh: 2 botol tumpah saat dipindahkan, atau Ditemukan 1 box lebih di rak belakang." class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white box-border custom-scrollbar resize-none">{{ old('notes') }}</textarea>
             </div>
         </div>
 
         <div class="mt-8 flex items-center justify-end gap-3 pt-6 border-t border-zinc-150/70 dark:border-zinc-800/80">
-            <a href="{{ route('admin.inventory.opname.index') }}" class="rounded-xl px-5 py-2.5 text-sm font-bold text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white">Batal</a>
-            <button type="submit" class="rounded-xl bg-orange-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-750 active:scale-95 shadow-orange-600/20">Simpan Penyesuaian</button>
+            <a href="{{ route('admin.inventory.opname.index') }}" class="rounded-xl px-5 py-2.5 text-sm font-bold text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white dark:bg-zinc-800 dark:hover:text-zinc-900 dark:text-white">Batal</a>
+            <button type="submit" class="rounded-xl bg-orange-600 px-6 py-2.5 text-sm font-bold text-zinc-900 dark:text-white shadow-sm transition hover:bg-orange-750 active:scale-95 shadow-orange-600/20">Simpan Penyesuaian</button>
         </div>
     </form>
 </div>

@@ -1,10 +1,10 @@
 <div class="dash-card rounded-[2rem] p-2 shadow-sm">
     @forelse($attendances->sortByDesc('date') as $att)
-        <div class="flex items-center justify-between p-4 border-b border-[rgba(255,255,255,0.05)] last:border-0">
+        <div class="flex items-center justify-between p-4 border-b border-zinc-100 dark:border-[rgba(255,255,255,0.05)] last:border-0">
             <div>
-                <p class="font-bold text-sm text-[#F0F2F7]">{{ \Carbon\Carbon::parse($att->date)->translatedFormat('l, d F Y') }}</p>
+                <p class="font-bold text-sm text-zinc-900 dark:text-[#F0F2F7]">{{ \Carbon\Carbon::parse($att->date)->translatedFormat('l, d F Y') }}</p>
                 @if($att->notes)
-                    <p class="text-xs text-[#7A8099] mt-0.5">{{ $att->notes }}</p>
+                    <p class="text-xs text-zinc-500 dark:text-[#7A8099] mt-0.5">{{ $att->notes }}</p>
                 @endif
             </div>
             <div>
@@ -20,7 +20,7 @@
             </div>
         </div>
     @empty
-        <div class="p-6 text-center text-sm font-semibold text-[#7A8099]">
+        <div class="p-6 text-center text-sm font-semibold text-zinc-500 dark:text-[#7A8099]">
             Belum ada data kehadiran bulan ini.
         </div>
     @endforelse

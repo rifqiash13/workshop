@@ -4,7 +4,7 @@
             <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white tracking-tight">Barang Masuk (Restock)</h2>
             <p class="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 font-medium">Catat penambahan stok dari supplier untuk memastikan HPP dan ketersediaan barang.</p>
         </div>
-        <a href="{{ route('admin.inventory.restock.create') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-bold text-white transition-all hover:bg-orange-750 active:scale-95 no-underline whitespace-nowrap shadow-sm shadow-orange-600/20">
+        <a href="{{ route('admin.inventory.restock.create') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-bold text-zinc-900 dark:text-white transition-all hover:bg-orange-750 active:scale-95 no-underline whitespace-nowrap shadow-sm shadow-orange-600/20">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
             Catat Barang Masuk
         </a>
@@ -14,7 +14,7 @@
         <div class="overflow-x-auto custom-scrollbar">
             <table class="w-full text-left text-sm min-w-[800px]">
                 <thead>
-                    <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 dark:bg-zinc-800/50">
+                    <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 dark:bg-zinc-800/50">
                         <th class="px-6 py-4">Tanggal & Waktu</th>
                         <th class="px-6 py-4">Barang</th>
                         <th class="px-6 py-4 text-center">Jml Masuk</th>
@@ -25,7 +25,7 @@
                 </thead>
                 <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
                     @forelse($transactions as $txn)
-                    <tr class="transition-all hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40">
+                    <tr class="transition-all hover:bg-zinc-50/80 dark:hover:bg-white dark:bg-zinc-800/40">
                         <td class="px-6 py-4">
                             <div class="font-bold text-zinc-900 dark:text-white">{{ $txn->created_at->format('d M Y') }}</div>
                             <div class="text-[10px] font-medium text-zinc-500">{{ $txn->created_at->format('H:i') }}</div>

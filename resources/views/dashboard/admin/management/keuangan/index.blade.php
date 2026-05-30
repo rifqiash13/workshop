@@ -6,7 +6,7 @@
             <div class="relative overflow-hidden rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-5 sm:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                 <div class="relative z-10">
                     <div class="flex items-center justify-between">
-                        <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-400">{{ $title }}</p>
+                        <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{{ $title }}</p>
                         <span class="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-zinc-650 dark:bg-zinc-800 dark:text-zinc-400">{{ $financialData['stats'][$key]['count'] }} Transaksi</span>
                     </div>
                     
@@ -45,7 +45,7 @@
         <div class="rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-1.5 sm:p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
             <div class="p-4 sm:p-6">
                 <h3 class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">Top 5 Performa Layanan</h3>
-                <p class="mt-1 text-xs sm:text-sm text-zinc-400">Berdasarkan total pendapatan jasa yang masuk.</p>
+                <p class="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Berdasarkan total pendapatan jasa yang masuk.</p>
             </div>
             
             <div class="space-y-2 p-2 sm:p-4">
@@ -68,7 +68,7 @@
                         </div>
                     </div>
                 @empty
-                    <div class="py-8 text-center text-xs text-zinc-400">Belum ada transaksi selesai.</div>
+                    <div class="py-8 text-center text-xs text-zinc-500 dark:text-zinc-400">Belum ada transaksi selesai.</div>
                 @endforelse
             </div>
         </div>
@@ -77,7 +77,7 @@
         <div class="rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-1.5 sm:p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
             <div class="p-4 sm:p-6">
                 <h3 class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">Top 5 Penjualan Sparepart</h3>
-                <p class="mt-1 text-xs sm:text-sm text-zinc-400">Berdasarkan kuantitas barang yang paling laku.</p>
+                <p class="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Berdasarkan kuantitas barang yang paling laku.</p>
             </div>
             
             <div class="space-y-2 p-2 sm:p-4">
@@ -100,7 +100,7 @@
                         </div>
                     </div>
                 @empty
-                    <div class="py-8 text-center text-xs text-zinc-400">Belum ada sparepart terjual.</div>
+                    <div class="py-8 text-center text-xs text-zinc-500 dark:text-zinc-400">Belum ada sparepart terjual.</div>
                 @endforelse
             </div>
         </div>
@@ -108,16 +108,16 @@
     </div>
 
     <!-- Analysis Banner -->
-    <div class="relative overflow-hidden rounded-[32px] sm:rounded-[48px] bg-zinc-900 p-6 sm:p-10 md:p-12 text-white dark:bg-white dark:text-zinc-900">
+    <div class="relative overflow-hidden rounded-[32px] sm:rounded-[48px] bg-zinc-100 dark:bg-zinc-900 p-6 sm:p-10 md:p-12 text-zinc-900 dark:text-white dark:bg-white dark:text-zinc-900">
         <div class="relative z-10 flex flex-col items-center justify-between gap-6 md:flex-row">
             <div class="max-w-xl">
                 <h3 class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight">Analisis Pertumbuhan Bengkel</h3>
-                <p class="mt-3 text-xs sm:text-sm text-zinc-400 dark:text-zinc-500 font-medium leading-relaxed">
+                <p class="mt-3 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 font-medium leading-relaxed">
                     Data menunjukkan bahwa **{{ $financialData['topServices'][0]->name ?? 'Layanan Utama' }}** merupakan penyumbang omzet terbesar bulan ini. 
                     Pastikan stok sparepart pendukung tetap terjaga untuk memaksimalkan profit margin.
                 </p>
                 <div class="mt-6 flex gap-3.5">
-                    <div class="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur dark:border-zinc-200 dark:bg-zinc-50">
+                    <div class="rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-white/5 p-3.5 backdrop-blur dark:border-zinc-200 dark:bg-zinc-50">
                         <p class="text-[9px] font-black uppercase tracking-widest opacity-50">Avg per Transaksi</p>
                         <p class="mt-0.5 text-base sm:text-lg font-black">Rp {{ $financialData['stats']['monthly']['count'] > 0 ? number_format($financialData['stats']['monthly']['omzet'] / $financialData['stats']['monthly']['count'], 0, ',', '.') : 0 }}</p>
                     </div>

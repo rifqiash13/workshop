@@ -10,17 +10,17 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
         <div class="flex items-center justify-between w-full sm:w-auto">
             <h3 class="text-base sm:text-lg md:text-xl font-black text-zinc-900 dark:text-white">Daftar Model Motor</h3>
-            <a href="{{ route('admin.vehicle-models.create') }}" class="sm:hidden rounded-xl bg-orange-600 px-3.5 py-2 text-[11px] font-extrabold text-white transition hover:bg-orange-700 no-underline">+ Tambah Model</a>
+            <a href="{{ route('admin.vehicle-models.create') }}" class="sm:hidden rounded-xl bg-orange-600 px-3.5 py-2 text-[11px] font-extrabold text-zinc-900 dark:text-white transition hover:bg-orange-700 no-underline">+ Tambah Model</a>
         </div>
-        <a href="{{ route('admin.vehicle-models.create') }}" class="hidden sm:inline-block rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-700 no-underline">+ Tambah Model</a>
+        <a href="{{ route('admin.vehicle-models.create') }}" class="hidden sm:inline-block rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-bold text-zinc-900 dark:text-white transition hover:bg-orange-700 no-underline">+ Tambah Model</a>
     </div>
 
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="relative w-full sm:max-w-xs">
-            <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             <input type="text" x-model="searchQuery" placeholder="Cari model..." class="w-full rounded-xl border border-zinc-200 bg-white py-2 pl-9 pr-4 text-xs sm:text-sm font-medium outline-none focus:border-orange-500 dark:border-zinc-700 dark:bg-zinc-900">
         </div>
-        <span class="text-xs sm:text-sm text-zinc-400">{{ $models->count() }} model terdaftar</span>
+        <span class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">{{ $models->count() }} model terdaftar</span>
     </div>
 
     <div class="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -58,7 +58,7 @@
             <button type="button" @click="$dispatch('close-modal','delete-confirm')" class="rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-650 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">Batal</button>
             <form :action="`/admin/vehicle-models/${deleteTarget?.id}`" method="POST">
                 @csrf @method('DELETE')
-                <button type="submit" class="flex items-center gap-2 rounded-xl bg-red-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 active:scale-95">
+                <button type="submit" class="flex items-center gap-2 rounded-xl bg-red-600 px-6 py-2.5 text-sm font-semibold text-zinc-900 dark:text-white transition hover:bg-red-700 active:scale-95">
                     Ya, Hapus
                 </button>
             </form>

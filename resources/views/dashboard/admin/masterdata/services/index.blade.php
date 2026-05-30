@@ -13,7 +13,7 @@
         {{-- Card 1: Total --}}
         <div class="relative overflow-hidden rounded-2xl md:rounded-[32px] border border-zinc-200 bg-white p-3.5 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:p-6 flex flex-col justify-between">
             <div class="relative z-10">
-                <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-400">Total Layanan</p>
+                <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Total Layanan</p>
                 <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ count($services) }}</h3>
             </div>
             <div class="mt-2.5 sm:mt-4 text-[9px] min-[360px]:text-[10px] sm:text-xs font-bold text-zinc-500">
@@ -46,13 +46,13 @@
         </div>
 
         {{-- Card 4: Action Button Card --}}
-        <a href="{{ route('admin.services.create') }}" class="group relative flex flex-col justify-between rounded-2xl md:rounded-[32px] bg-zinc-950 p-3.5 sm:p-5 shadow-sm transition-all hover:bg-orange-600 active:scale-95 dark:bg-white no-underline">
-            <div class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-white/10 dark:bg-zinc-150 text-white dark:text-zinc-900 group-hover:bg-white/20">
+        <a href="{{ route('admin.services.create') }}" class="group relative flex flex-col justify-between rounded-2xl md:rounded-[32px] bg-zinc-50 dark:bg-zinc-950 p-3.5 sm:p-5 shadow-sm transition-all hover:bg-orange-600 active:scale-95 dark:bg-white no-underline">
+            <div class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-white/10 dark:bg-zinc-150 text-zinc-900 dark:text-white dark:text-zinc-900 group-hover:bg-white/20">
                 <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
             </div>
             <div class="mt-4 sm:mt-6">
-                <span class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-white/50 dark:text-zinc-500 group-hover:text-white/80">Layanan Baru</span>
-                <div class="text-xs sm:text-sm font-extrabold text-white dark:text-zinc-900 group-hover:text-white mt-0.5">Tambah Layanan</div>
+                <span class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-900 dark:text-white/50 dark:text-zinc-500 group-hover:text-zinc-900 dark:text-white/80">Layanan Baru</span>
+                <div class="text-xs sm:text-sm font-extrabold text-zinc-900 dark:text-white dark:text-zinc-900 group-hover:text-zinc-900 dark:text-white mt-0.5">Tambah Layanan</div>
             </div>
         </a>
     </div>
@@ -66,16 +66,16 @@
                 <h2 class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-zinc-900 dark:text-white">Semua Layanan</h2>
                 
                 <div class="relative w-full max-w-xs md:w-72">
-                    <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     <input type="text" x-model="searchQuery" placeholder="Cari layanan..." class="w-full rounded-xl border border-zinc-150 bg-zinc-50 py-2 pl-9 pr-4 text-xs font-medium outline-none focus:border-orange-500 dark:border-zinc-800 dark:bg-zinc-850">
                 </div>
             </div>
             
             {{-- Swipable Categories List --}}
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 border-t border-zinc-100 dark:border-zinc-800/40 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
-                <button @click="categoryFilter = 'all'" :class="categoryFilter === 'all' ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-sm' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 bg-zinc-50 dark:bg-zinc-900/50'" class="rounded-lg px-3.5 py-1.5 text-[11px] font-bold transition shrink-0">Semua</button>
+                <button @click="categoryFilter = 'all'" :class="categoryFilter === 'all' ? 'bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-white dark:bg-white dark:text-zinc-900 shadow-sm' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white dark:bg-zinc-800 bg-zinc-50 dark:bg-zinc-900/50'" class="rounded-lg px-3.5 py-1.5 text-[11px] font-bold transition shrink-0">Semua</button>
                 @foreach(\App\Models\ServiceCategory::orderBy('name')->get() as $cat)
-                    <button @click="categoryFilter = '{{ $cat->slug }}'" :class="categoryFilter === '{{ $cat->slug }}' ? 'bg-orange-600 text-white shadow-sm' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 bg-zinc-50 dark:bg-zinc-900/50'" class="rounded-lg px-3.5 py-1.5 text-[11px] font-bold transition shrink-0">{{ $cat->name }}</button>
+                    <button @click="categoryFilter = '{{ $cat->slug }}'" :class="categoryFilter === '{{ $cat->slug }}' ? 'bg-orange-600 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-white dark:bg-zinc-800 bg-zinc-50 dark:bg-zinc-900/50'" class="rounded-lg px-3.5 py-1.5 text-[11px] font-bold transition shrink-0">{{ $cat->name }}</button>
                 @endforeach
             </div>
         </div>
@@ -85,7 +85,7 @@
             {{-- Desktop View Table --}}
             <table class="hidden md:table w-full text-left text-sm min-w-[900px]">
                 <thead>
-                    <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 dark:bg-zinc-800/50">
+                    <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 dark:bg-zinc-800/50">
                         <th class="px-8 py-5">Info Layanan</th>
                         <th class="px-8 py-5 text-center">Estimasi</th>
                         <th class="px-8 py-5">Harga Jasa</th>
@@ -96,7 +96,7 @@
                 <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
                     @foreach($services as $service)
                         <tr x-show="(categoryFilter === 'all' || categoryFilter === '{{ $service->category }}') && ('{{ strtolower($service->name) }}'.includes(searchQuery.toLowerCase()))" 
-                            class="group transition-all hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40">
+                            class="group transition-all hover:bg-zinc-50/80 dark:hover:bg-white dark:bg-zinc-800/40">
                             <td class="px-8 py-6">
                                 <div class="flex items-center gap-4">
                                     <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-600 transition-colors group-hover:bg-orange-100 group-hover:text-orange-600 dark:bg-zinc-800 dark:text-zinc-400 shrink-0">
@@ -105,9 +105,9 @@
                                     <div>
                                         <div class="font-black text-zinc-900 dark:text-white">{{ $service->name }}</div>
                                         <div class="mt-1 flex items-center gap-2 flex-wrap">
-                                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{{ \App\Models\ServiceCategory::where('slug', $service->category)->value('name') ?? $service->category }}</span>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{{ \App\Models\ServiceCategory::where('slug', $service->category)->value('name') ?? $service->category }}</span>
                                             <span class="h-1 w-1 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
-                                            <span class="text-[10px] font-bold text-zinc-400 italic">Order #{{ $service->sort_order }}</span>
+                                            <span class="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 italic">Order #{{ $service->sort_order }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -135,7 +135,7 @@
                                             <div class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></div> Booking Aktif
                                         </div>
                                     @else
-                                        <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-zinc-400">
+                                        <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                                             <div class="h-2 w-2 rounded-full bg-zinc-300"></div> Nonaktif
                                         </div>
                                     @endif
@@ -149,10 +149,10 @@
                             </td>
                             <td class="px-8 py-6 text-right">
                                 <div class="flex items-center justify-end gap-2 md:opacity-0 transition-opacity group-hover:opacity-100">
-                                    <a href="{{ route('admin.services.edit', $service->id) }}" class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors hover:bg-blue-600 hover:text-white dark:bg-blue-900/20 dark:text-blue-400 no-underline">
+                                    <a href="{{ route('admin.services.edit', $service->id) }}" class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors hover:bg-blue-600 hover:text-zinc-900 dark:text-white dark:bg-blue-900/20 dark:text-blue-400 no-underline">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                                     </a>
-                                    <button @click="confirmDelete({{ $service->id }}, '{{ addslashes($service->name) }}')" class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-50 text-red-600 transition-colors hover:bg-red-600 hover:text-white dark:bg-red-900/20 dark:text-red-400">
+                                    <button @click="confirmDelete({{ $service->id }}, '{{ addslashes($service->name) }}')" class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-50 text-red-600 transition-colors hover:bg-red-600 hover:text-zinc-900 dark:text-white dark:bg-red-900/20 dark:text-red-400">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                     </button>
                                 </div>
@@ -166,7 +166,7 @@
             <div class="block md:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
                 @foreach($services as $service)
                     <div x-show="(categoryFilter === 'all' || categoryFilter === '{{ $service->category }}') && ('{{ strtolower($service->name) }}'.includes(searchQuery.toLowerCase()))"
-                        class="p-4 flex flex-col justify-between gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-850/10 transition-colors">
+                        class="p-4 flex flex-col justify-between gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-50 dark:bg-zinc-850/10 transition-colors">
                         
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex items-center gap-3">
@@ -176,9 +176,9 @@
                                 <div class="min-w-0">
                                     <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $service->name }}</div>
                                     <div class="mt-0.5 flex items-center gap-1.5 flex-wrap">
-                                        <span class="text-[9px] font-bold uppercase tracking-wider text-zinc-400">{{ \App\Models\ServiceCategory::where('slug', $service->category)->value('name') ?? $service->category }}</span>
+                                        <span class="text-[9px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{{ \App\Models\ServiceCategory::where('slug', $service->category)->value('name') ?? $service->category }}</span>
                                         <span class="h-0.5 w-0.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
-                                        <span class="text-[9px] font-bold text-zinc-400 italic">Order #{{ $service->sort_order }}</span>
+                                        <span class="text-[9px] font-bold text-zinc-500 dark:text-zinc-400 italic">Order #{{ $service->sort_order }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -190,7 +190,7 @@
                         
                         <div class="flex items-center justify-between border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-2.5 mt-0.5">
                             <div>
-                                <div class="text-[9px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Harga Jasa</div>
+                                <div class="text-[9px] font-bold text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">Harga Jasa</div>
                                 <div class="font-mono text-base font-extrabold text-orange-600 mt-0.5">
                                     Rp {{ number_format($service->price, 0, ',', '.') }}
                                 </div>
@@ -216,10 +216,10 @@
                                 </div>
                                 
                                 <div class="flex items-center gap-1.5 ml-1">
-                                    <a href="{{ route('admin.services.edit', $service->id) }}" class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition-colors hover:bg-blue-600 hover:text-white dark:bg-blue-900/20 dark:text-blue-400">
+                                    <a href="{{ route('admin.services.edit', $service->id) }}" class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition-colors hover:bg-blue-600 hover:text-zinc-900 dark:text-white dark:bg-blue-900/20 dark:text-blue-400">
                                         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                                     </a>
-                                    <button @click="confirmDelete({{ $service->id }}, '{{ addslashes($service->name) }}')" class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600 transition-colors hover:bg-red-600 hover:text-white dark:bg-red-900/20 dark:text-red-400">
+                                    <button @click="confirmDelete({{ $service->id }}, '{{ addslashes($service->name) }}')" class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600 transition-colors hover:bg-red-600 hover:text-zinc-900 dark:text-white dark:bg-red-900/20 dark:text-red-400">
                                         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                     </button>
                                 </div>
@@ -254,7 +254,7 @@
                 @csrf
                 @method('DELETE')
                 <button type="submit"
-                    class="flex items-center gap-2 rounded-xl bg-red-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-95">
+                    class="flex items-center gap-2 rounded-xl bg-red-600 px-6 py-2.5 text-sm font-semibold text-zinc-900 dark:text-white shadow-sm transition hover:bg-red-700 active:scale-95">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                     Ya, Hapus Permanen
                 </button>
