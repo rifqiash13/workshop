@@ -53,7 +53,7 @@ class POSController extends DashboardController
 
         return view('components.dashboard.layouts.app', [
             'current'       => 'pos',
-            'currentView'   => 'dashboard.admin.pages.pos',
+            'currentView'   => 'dashboard.admin.transaksi.kasirPOS.index',
             'menuConfig'    => $menuConfig,
             'pageMeta'      => $pageMeta,
             'statCards'     => $statCards,
@@ -191,7 +191,6 @@ class POSController extends DashboardController
             }
 
             // Award loyalty points to the customer
-            $booking->awardPoints();
 
             // Append payment tracking log
             $booking->trackingHistory()->create([
@@ -364,7 +363,6 @@ class POSController extends DashboardController
             }
 
             // ── Award loyalty points ──────────────────────────────────────────
-            $booking->awardPoints();
 
             // ── Tracking log ──────────────────────────────────────────────────
             $booking->trackingHistory()->create([

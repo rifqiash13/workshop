@@ -402,10 +402,10 @@ function posData() {
     {{-- TAB NAVIGATION                                                      --}}
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
     <div class="flex p-1 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl w-full overflow-x-auto no-scrollbar shrink-0">
-        <button @click="activeTab = 'walkin'" :class="activeTab === 'walkin' ? 'bg-[#FF5C1A] text-zinc-900 dark:text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-900 dark:text-white'" class="px-6 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2 shrink-0">
+        <button @click="activeTab = 'walkin'" :class="activeTab === 'walkin' ? 'bg-[#FF5C1A] text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'" class="px-6 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2 shrink-0">
             Transaksi Baru
         </button>
-        <button @click="activeTab = 'queue'" :class="activeTab === 'queue' ? 'bg-orange-500/20 text-orange-400 shadow-lg' : 'text-zinc-500 hover:text-zinc-900 dark:text-white'" class="px-6 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2 shrink-0">
+        <button @click="activeTab = 'queue'" :class="activeTab === 'queue' ? 'bg-orange-500/20 text-orange-500 dark:text-orange-400 shadow-lg' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'" class="px-6 py-2.5 rounded-lg text-sm font-bold transition-all flex items-center gap-2 shrink-0">
             Antrian Pembayaran
             @if($activeBookings->count() > 0)
                 <span class="px-2 py-0.5 rounded-full bg-orange-500 text-white text-[10px]">{{ $activeBookings->count() }}</span>
@@ -474,7 +474,7 @@ function posData() {
                         {{-- ── Section 1: Customer Search ─────────────────── --}}
                         <div class="rounded-2xl p-4 space-y-4 bg-zinc-50 dark:bg-[#111520] border-zinc-200 dark:border-[rgba(255,255,255,0.06)]">
                             <h5 class="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest flex items-center gap-2">
-                                <span class="w-5 h-5 rounded-full text-[9px] font-black flex items-center justify-center" style="background:#FF5C1A">1</span>
+                                <span class="w-5 h-5 rounded-full text-[9px] font-black flex items-center justify-center text-white" style="background:#FF5C1A">1</span>
                                 Data Pelanggan
                             </h5>
 
@@ -601,7 +601,7 @@ function posData() {
                         <div class="rounded-2xl p-4 space-y-3 bg-zinc-50 dark:bg-[#111520] border-zinc-200 dark:border-[rgba(255,255,255,0.06)]">
                             <div class="flex items-center justify-between">
                                 <h5 class="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest flex items-center gap-2">
-                                    <span class="w-5 h-5 rounded-full text-[9px] font-black flex items-center justify-center" style="background:#FF5C1A">2</span>
+                                    <span class="w-5 h-5 rounded-full text-[9px] font-black flex items-center justify-center text-white" style="background:#FF5C1A">2</span>
                                     Pilih Jasa Layanan
                                 </h5>
                                 <input type="text" x-model="wiServiceSearch" placeholder="Cari jasa..."
@@ -612,9 +612,8 @@ function posData() {
                                 <template x-for="svc in allServices" :key="svc.id">
                                     <div x-show="!wiServiceSearch || svc.name.toLowerCase().includes(wiServiceSearch.toLowerCase())"
                                          @click.prevent="addService(svc)"
-                                         class="flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all"
-                                         :class="wiServices.find(s => s.id === svc.id) ? 'border-orange-500/50' : ''"
-                                         :style="wiServices.find(s => s.id === svc.id) ? { backgroundColor: 'rgba(255,92,26,0.08)', border: '1px solid rgba(255,92,26,0.3)' } : { backgroundColor: '#0D1018', border: '1px solid rgba(255,255,255,0.06)' }">
+                                         class="flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all border"
+                                         :class="wiServices.find(s => s.id === svc.id) ? 'bg-[#FF5C1A]/10 border-[#FF5C1A]/30' : 'bg-white dark:bg-[#0D1018] border-zinc-200 dark:border-[rgba(255,255,255,0.06)]'">
                                         <div>
                                             <p class="text-xs font-bold text-zinc-900 dark:text-white" x-text="svc.name"></p>
                                             <p class="text-[10px] text-zinc-500" x-text="svc.category ? svc.category.replace(/_/g,' ') : ''"></p>
@@ -634,7 +633,7 @@ function posData() {
                         <div class="rounded-2xl p-4 space-y-3 bg-zinc-50 dark:bg-[#111520] border-zinc-200 dark:border-[rgba(255,255,255,0.06)]">
                             <div class="flex items-center justify-between">
                                 <h5 class="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest flex items-center gap-2">
-                                    <span class="w-5 h-5 rounded-full text-[9px] font-black flex items-center justify-center" style="background:#FF5C1A">3</span>
+                                    <span class="w-5 h-5 rounded-full text-[9px] font-black flex items-center justify-center text-white" style="background:#FF5C1A">3</span>
                                     Pilih Sparepart
                                 </h5>
                                 <input type="text" x-model="wiSparepartSearch" placeholder="Cari sparepart..."
@@ -645,8 +644,8 @@ function posData() {
                                 <template x-for="sp in allSpareparts" :key="sp.id">
                                     <div x-show="!wiSparepartSearch || sp.name.toLowerCase().includes(wiSparepartSearch.toLowerCase())"
                                          @click.prevent="addSparepart(sp)"
-                                         class="flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all"
-                                         :style="wiSpareparts.find(p => p.id === sp.id) ? { backgroundColor: 'rgba(255,92,26,0.08)', border: '1px solid rgba(255,92,26,0.3)' } : { backgroundColor: '#0D1018', border: '1px solid rgba(255,255,255,0.06)' }" >
+                                         class="flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all border"
+                                         :class="wiSpareparts.find(p => p.id === sp.id) ? 'bg-[#FF5C1A]/10 border-[#FF5C1A]/30' : 'bg-white dark:bg-[#0D1018] border-zinc-200 dark:border-[rgba(255,255,255,0.06)]'">
                                         <div>
                                             <p class="text-xs font-bold text-zinc-900 dark:text-white" x-text="sp.name"></p>
                                             <p class="text-[10px] text-zinc-500" x-text="'Stok: ' + sp.stock + ' unit'"></p>
@@ -664,13 +663,12 @@ function posData() {
                         {{-- ── Section 4: Payment Method ────────────────────── --}}
                         <div class="rounded-2xl p-4 space-y-4 bg-zinc-50 dark:bg-[#111520] border-zinc-200 dark:border-[rgba(255,255,255,0.06)]">
                             <h5 class="text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest flex items-center gap-2">
-                                <span class="w-5 h-5 rounded-full text-[9px] font-black flex items-center justify-center" style="background:#FF5C1A">4</span>
+                                <span class="w-5 h-5 rounded-full text-[9px] font-black flex items-center justify-center text-white" style="background:#FF5C1A">4</span>
                                 Pembayaran
                             </h5>
                             <div class="grid grid-cols-3 gap-2">
                                 <label :class="wiPayMethod === 'cash' ? 'border-orange-500 text-orange-400' : 'text-zinc-500'"
-                                       class="flex flex-col items-center gap-1.5 p-3 rounded-xl border cursor-pointer transition-all"
-                                       style="border-color:rgba(255,255,255,0.08)">
+                                       class="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.08)] cursor-pointer transition-all">
                                     <input type="radio" name="payment_method" value="cash" x-model="wiPayMethod" class="hidden">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5c.621 0 1.125.504 1.125 1.125v12.75c0 .621-.504 1.125-1.125 1.125H3.75A1.125 1.125 0 0 1 2.5 18.25V5.625C2.5 5.004 3.004 4.5 3.75 4.5Z"/>
@@ -678,8 +676,7 @@ function posData() {
                                     <span class="text-[10px] font-bold">Cash</span>
                                 </label>
                                 <label :class="wiPayMethod === 'transfer' ? 'border-blue-500 text-blue-400' : 'text-zinc-500'"
-                                       class="flex flex-col items-center gap-1.5 p-3 rounded-xl border cursor-pointer transition-all"
-                                       style="border-color:rgba(255,255,255,0.08)">
+                                       class="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.08)] cursor-pointer transition-all">
                                     <input type="radio" name="payment_method" value="transfer" x-model="wiPayMethod" class="hidden">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
@@ -687,8 +684,7 @@ function posData() {
                                     <span class="text-[10px] font-bold">Transfer</span>
                                 </label>
                                 <label :class="wiPayMethod === 'qris' ? 'border-purple-500 text-purple-400' : 'text-zinc-500'"
-                                       class="flex flex-col items-center gap-1.5 p-3 rounded-xl border cursor-pointer transition-all"
-                                       style="border-color:rgba(255,255,255,0.08)">
+                                       class="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.08)] cursor-pointer transition-all">
                                     <input type="radio" name="payment_method" value="qris" x-model="wiPayMethod" class="hidden">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z"/>
@@ -728,8 +724,8 @@ function posData() {
                                 <div class="flex flex-wrap gap-1.5">
                                     <template x-for="cash in quickCash(wiTotal)" :key="cash">
                                         <button type="button" @click="wiPaidAmount = cash; wiPaidAmountDisplay = new Intl.NumberFormat('id-ID').format(cash)"
-                                                class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all"
-                                                :style="wiPaidAmount === cash ? 'background:#FF5C1A;border:1px solid #FF5C1A;color:white' : 'background:#0D1018;border:1px solid rgba(255,255,255,0.07);color:#71717a'"
+                                                class="px-2.5 py-1 text-xs font-bold rounded-lg transition-all border"
+                                                :class="wiPaidAmount === cash ? 'bg-[#FF5C1A] border-[#FF5C1A] text-white' : 'bg-white dark:bg-[#0D1018] border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-500'"
                                                 x-text="'Rp ' + cash.toLocaleString('id-ID')"></button>
                                     </template>
                                 </div>
@@ -894,7 +890,7 @@ function posData() {
                         <div class="space-y-2">
                             <button type="submit"
                                     :disabled="(wiServices.length === 0 && wiSpareparts.length === 0) || !wiLicensePlate || !wiVehicleType || !wiVehicleYear || (wiPayMethod === 'cash' && wiPaidAmount < wiTotal)"
-                                    class="w-full py-3 rounded-xl text-sm font-bold text-zinc-900 dark:text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
+                                    class="w-full py-3.5 rounded-xl text-sm font-extrabold text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
                                     style="background:#FF5C1A;box-shadow:0 4px 16px rgba(255,92,26,0.3)">
                                 Proses Transaksi Walk-In
                             </button>
@@ -981,12 +977,12 @@ function posData() {
                     <span class="relative inline-flex rounded-full h-3 w-3 bg-orange-500"></span>
                 </span>
                 <h3 class="font-bold text-zinc-900 dark:text-white text-base">Antrian Pembayaran</h3>
-                <span class="px-2 py-0.5 text-xs rounded-full font-extrabold text-zinc-900 dark:text-white" style="background:#FF5C1A">
+                <span class="px-2 py-0.5 text-xs rounded-full font-extrabold text-white" style="background:#FF5C1A">
                     {{ $activeBookings->count() }}
                 </span>
                 <span class="text-xs text-zinc-500">Booking selesai dikerjakan, menunggu pembayaran</span>
             </div>
-            <button @click="activeTab = 'walkin'" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-zinc-900 dark:text-white transition-all shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-[1.02] shrink-0" style="background:#FF5C1A"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Buat Transaksi Baru</button>
+            <button @click="activeTab = 'walkin'" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-all shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-[1.02] shrink-0" style="background:#FF5C1A"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Buat Transaksi Baru</button>
         </div>
 
         {{-- Booking Cards --}}
@@ -1000,7 +996,7 @@ function posData() {
                 <h4 class="font-bold text-zinc-900 dark:text-white mb-1">Semua Booking Sudah Lunas</h4>
                 <p class="text-sm text-zinc-500">Tidak ada antrian pembayaran saat ini.</p>
                 <button @click="resetWalkIn(); activeTab = 'walkin'"
-                        class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-zinc-900 dark:text-white transition-all"
+                        class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-all"
                         style="background:#FF5C1A">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
@@ -1098,7 +1094,7 @@ function posData() {
     <div class="space-y-4">
 
         {{-- Jam & Tanggal --}}
-        <div style="background:linear-gradient(135deg,#0D1018 0%,#111520 100%);border:1px solid rgba(255,92,26,0.2)" class="rounded-2xl p-5">
+        <div class="rounded-2xl p-5 border border-zinc-200 dark:border-[rgba(255,92,26,0.2)] bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-[#0D1018] dark:to-[#111520]">
             <div class="flex items-center gap-2 mb-2">
                 <div class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></div>
                 <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Kasir AriMotor</span>
@@ -1312,8 +1308,7 @@ function posData() {
                     <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Metode Pembayaran</label>
                     <div class="grid grid-cols-3 gap-2">
                         <label :class="coPayMethod === 'cash' ? 'border-orange-500 bg-orange-500/8 text-orange-400' : 'text-zinc-500'"
-                               class="flex flex-col items-center gap-1.5 p-3 rounded-xl border cursor-pointer transition-all"
-                               style="border-color:rgba(255,255,255,0.08)">
+                               class="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.08)] cursor-pointer transition-all">
                             <input type="radio" name="payment_method" value="cash" x-model="coPayMethod" class="hidden">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5c.621 0 1.125.504 1.125 1.125v12.75c0 .621-.504 1.125-1.125 1.125H3.75A1.125 1.125 0 0 1 2.5 18.25V5.625C2.5 5.004 3.004 4.5 3.75 4.5Z"/>
@@ -1321,8 +1316,7 @@ function posData() {
                             <span class="text-[10px] font-bold uppercase">Cash</span>
                         </label>
                         <label :class="coPayMethod === 'transfer' ? 'border-blue-500 bg-blue-500/8 text-blue-400' : 'text-zinc-500'"
-                               class="flex flex-col items-center gap-1.5 p-3 rounded-xl border cursor-pointer transition-all"
-                               style="border-color:rgba(255,255,255,0.08)">
+                               class="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.08)] cursor-pointer transition-all">
                             <input type="radio" name="payment_method" value="transfer" x-model="coPayMethod" class="hidden">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
@@ -1330,8 +1324,7 @@ function posData() {
                             <span class="text-[10px] font-bold uppercase">Transfer</span>
                         </label>
                         <label :class="coPayMethod === 'qris' ? 'border-purple-500 bg-purple-500/8 text-purple-400' : 'text-zinc-500'"
-                               class="flex flex-col items-center gap-1.5 p-3 rounded-xl border cursor-pointer transition-all"
-                               style="border-color:rgba(255,255,255,0.08)">
+                               class="flex flex-col items-center gap-1.5 p-3 rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.08)] cursor-pointer transition-all">
                             <input type="radio" name="payment_method" value="qris" x-model="coPayMethod" class="hidden">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z"/>

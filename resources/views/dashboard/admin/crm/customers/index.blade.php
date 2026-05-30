@@ -5,7 +5,7 @@
         
         <form method="GET" action="{{ route('admin.crm.customers.index') }}" class="w-full sm:w-auto block md:hidden">
             <div class="relative">
-                <select name="sort" onchange="this.form.submit()" class="w-full sm:w-auto appearance-none px-4 py-2.5 pr-10 bg-white dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl text-sm font-bold text-zinc-700 dark:text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition cursor-pointer">
+                <select name="sort" onchange="this.form.submit()" class="w-full sm:w-auto px-4 py-2.5 bg-white dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl text-sm font-bold text-zinc-700 dark:text-[#F0F2F7] focus:ring-1 focus:ring-[#FF5C1A] focus:border-[#FF5C1A] outline-none transition cursor-pointer">
                     <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Pelanggan Terbaru</option>
                     <option value="oldest" {{ request('sort') == 'oldest' ? 'selected' : '' }}>Member Terlama</option>
                     <option value="highest_spent" {{ request('sort') == 'highest_spent' ? 'selected' : '' }}>Total Transaksi Terbanyak</option>
@@ -15,9 +15,6 @@
                     <option value="most_bookings" {{ request('sort') == 'most_bookings' ? 'selected' : '' }}>Jumlah Kunjungan Terbanyak</option>
                     <option value="least_bookings" {{ request('sort') == 'least_bookings' ? 'selected' : '' }}>Jumlah Kunjungan Terdikit</option>
                 </select>
-                <div class="pointer-events-none absolute right-3 top-0 bottom-0 flex items-center justify-center">
-                    <svg class="h-4 w-4 text-zinc-500 dark:text-zinc-400 dark:text-[#7A8099] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </div>
             </div>
         </form>
     </div>
@@ -82,9 +79,9 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-4 py-4 truncate">
-                                <div class="text-sm font-medium text-zinc-900 dark:text-white break-words">{{ $c->email }}</div>
-                                <div class="text-xs text-zinc-500 dark:text-zinc-400">{{ $c->phone ?? '-' }}</div>
+                            <td class="px-4 py-4 min-w-0">
+                                <div class="text-sm font-medium text-zinc-900 dark:text-white truncate" title="{{ $c->email }}">{{ $c->email }}</div>
+                                <div class="text-xs text-zinc-500 dark:text-zinc-400 truncate">{{ $c->phone ?? '-' }}</div>
                             </td>
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-2">
@@ -94,124 +91,7 @@
                                     <span class="text-xs text-zinc-500 dark:text-zinc-400">Kendaraan</span>
                                 </div>
                             </td>
-                                        <div x-show="previewOpen" x-transition.opacity class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="previewOpen = false"></div>
-                                        
-                                        <div x-show="previewOpen" x-transition.scale.origin.bottom class="relative w-full max-w-md overflow-hidden rounded-[24px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10 max-h-[90vh] flex flex-col">
-                                            
-                                            <div class="flex items-center justify-between p-5 border-b border-zinc-200 dark:border-white/5 shrink-0 bg-zinc-50 dark:bg-[#111520]">
-                                                <div class="flex items-center gap-3">
-                                                    @if($c->avatar_url)
-                                                        <img src="{{ $c->avatar_url }}" alt="{{ $c->name }}" referrerpolicy="no-referrer" class="h-10 w-10 shrink-0 rounded-2xl object-cover border border-zinc-100 dark:border-white/5 shadow-sm">
-                                                    @else
-                                                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-xs font-bold text-zinc-900 dark:text-white shadow-sm">
-                                                            {{ $c->initials() }}
-                                                        </div>
-                                                    @endif
-                                                    <div>
-                                                        <h3 class="text-sm font-bold text-zinc-900 dark:text-[#F0F2F7]">{{ $c->name }}</h3>
-                                                        <div class="text-[11px] text-zinc-500 dark:text-[#7A8099]">{{ $c->email }}</div>
-                                                    </div>
-                                                </div>
-                                                <button @click="previewOpen = false" class="text-zinc-500 dark:text-[#7A8099] hover:text-[#FF5C1A] transition border-none bg-transparent cursor-pointer">
-                                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                                                </button>
-                                            </div>
 
-                                            <div class="flex-1 overflow-y-auto p-5 custom-scrollbar space-y-6">
-                                                
-                                                <div class="grid grid-cols-2 gap-4">
-                                                    <div class="bg-zinc-50 dark:bg-[#111520] rounded-2xl p-4 border border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
-                                                        <div class="text-[10px] text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider font-bold mb-1">Nama Pelanggan</div>
-                                                        <div class="text-sm font-bold text-zinc-900 dark:text-[#F0F2F7]">{{ $c->name }}</div>
-                                                    </div>
-                                                    <div class="bg-zinc-50 dark:bg-[#111520] rounded-2xl p-4 border border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
-                                                        <div class="text-[10px] text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider font-bold mb-1">Tanggal Bergabung</div>
-                                                        <div class="text-sm font-bold text-zinc-900 dark:text-[#F0F2F7]">{{ $c->created_at->format('d M Y') }}</div>
-                                                    </div>
-                                                    <div class="bg-zinc-50 dark:bg-[#111520] rounded-2xl p-4 border border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
-                                                        <div class="text-[10px] text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider font-bold mb-1">Nomor WhatsApp</div>
-                                                        <div class="text-sm font-bold text-zinc-900 dark:text-[#F0F2F7]">{{ $c->phone ?? '-' }}</div>
-                                                    </div>
-                                                    <div class="bg-zinc-50 dark:bg-[#111520] rounded-2xl p-4 border border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
-                                                        <div class="text-[10px] text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider font-bold mb-1">Jumlah Kendaraan</div>
-                                                        <div class="text-sm font-bold text-zinc-900 dark:text-[#F0F2F7]">{{ count($c->vehicles ?? []) }} Motor</div>
-                                                    </div>
-                                                    <div class="bg-zinc-50 dark:bg-[#111520] rounded-2xl p-4 border border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
-                                                        <div class="text-[10px] text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider font-bold mb-1">Total Booking</div>
-                                                        <div class="text-sm font-bold text-zinc-900 dark:text-[#F0F2F7]">{{ $c->bookings_count }}x Kunjungan</div>
-                                                    </div>
-                                                    <div class="bg-zinc-50 dark:bg-[#111520] rounded-2xl p-4 border border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
-                                                        <div class="text-[10px] text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider font-bold mb-1">Transaksi Selesai</div>
-                                                        <div class="text-sm font-bold text-zinc-900 dark:text-[#F0F2F7]">{{ $c->completed_transactions }}x Transaksi</div>
-                                                    </div>
-                                                    <div class="bg-zinc-50 dark:bg-[#111520] rounded-2xl p-4 border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] col-span-2 flex items-center justify-between">
-                                                        <div class="text-[10px] text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider font-bold">Total Nilai Transaksi</div>
-                                                        <div class="text-lg font-black text-[#4ade80]">Rp {{ number_format($c->total_spent, 0, ',', '.') }}</div>
-                                                    </div>
-                                                </div>
-
-                                                {{-- Kelola Poin Section --}}
-                                                <div x-data="{ mode: null }" class="bg-zinc-50 dark:bg-[#111520] rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] p-4">
-                                                    <div class="flex items-center justify-between">
-                                                        <div>
-                                                            <div class="text-[10px] text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider font-bold mb-1">Poin Reward Saat Ini</div>
-                                                            <div class="text-lg font-black text-[#FF5C1A]">{{ number_format($c->points, 0, ',', '.') }} Poin</div>
-                                                        </div>
-                                                        <div class="flex items-center gap-2">
-                                                            <button @click="mode = mode === 'add' ? null : 'add'" class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/20 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors">+ Tambah</button>
-                                                            <button @click="mode = mode === 'deduct' ? null : 'deduct'" class="bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500/20 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors">- Kurangi</button>
-                                                        </div>
-                                                    </div>
-                                                    
-                                                    <div x-show="mode === 'add'" x-collapse class="mt-4 pt-4 border-t border-zinc-100 dark:border-[rgba(255,255,255,0.05)]">
-                                                        <form action="{{ route('admin.crm.customers.points.add', $c->id) }}" method="POST" class="flex items-end gap-2">
-                                                            @csrf
-                                                            <div class="flex-1">
-                                                                <input type="number" name="points" min="1" required placeholder="Jml Poin" class="w-full bg-white dark:bg-[#0D1018] border border-zinc-300 dark:border-[rgba(255,255,255,0.1)] text-zinc-900 dark:text-white text-xs rounded-lg px-3 py-2 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none">
-                                                            </div>
-                                                            <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
-                                                        </form>
-                                                    </div>
-
-                                                    <div x-show="mode === 'deduct'" x-collapse class="mt-4 pt-4 border-t border-zinc-100 dark:border-[rgba(255,255,255,0.05)]">
-                                                        <form action="{{ route('admin.crm.customers.points.deduct', $c->id) }}" method="POST" class="flex items-end gap-2">
-                                                            @csrf
-                                                            <div class="flex-1">
-                                                                <input type="number" name="points" min="1" max="{{ $c->points }}" required placeholder="Jml Poin" class="w-full bg-white dark:bg-[#0D1018] border border-zinc-300 dark:border-[rgba(255,255,255,0.1)] text-zinc-900 dark:text-white text-xs rounded-lg px-3 py-2 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none">
-                                                            </div>
-                                                            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
-                                                        </form>
-                                                    </div>
-                                                </div>
-
-                                                <div>
-                                                    <div class="flex items-center justify-between mb-3">
-                                                        <h4 class="text-[11px] font-bold text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider">Detail Kendaraan Terdaftar</h4>
-                                                    </div>
-                                                    @if(empty($c->vehicles))
-                                                        <div class="bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-2xl p-4 text-center">
-                                                            <div class="text-[11px] text-zinc-500 dark:text-[#7A8099]">Belum ada kendaraan yang didaftarkan</div>
-                                                        </div>
-                                                    @else
-                                                        <div class="space-y-3">
-                                                            @foreach($c->vehicles as $vehicle)
-                                                                <div class="bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-2xl p-4 flex items-center justify-between group hover:border-[#FF5C1A]/30 transition-colors">
-                                                                    <div class="flex items-center gap-3">
-                                                                        <div class="h-10 w-10 rounded-xl bg-[rgba(255,255,255,0.03)] flex items-center justify-center shrink-0 border border-zinc-200 dark:border-white/5">
-                                                                            <svg class="h-5 w-5 text-zinc-500 dark:text-zinc-400 group-hover:text-[#FF5C1A] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
-                                                                        </div>
-                                                                        <div>
-                                                                            <div class="text-sm font-bold text-zinc-900 dark:text-[#F0F2F7]">{{ $vehicle['brand'] }} {{ $vehicle['model'] }}</div>
-                                                                            <div class="text-[10px] font-bold text-orange-400 mt-0.5 px-2 py-0.5 bg-orange-500/10 rounded-md inline-block border border-orange-500/20 tracking-widest">{{ $vehicle['license_plate'] }}</div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            @endforeach
-                                                        </div>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                        </div>
                                     </div>
                             </td>
                             <td class="px-4 py-4 text-center text-sm font-bold text-zinc-900 dark:text-white whitespace-nowrap">
@@ -243,7 +123,7 @@
                                 
                                 {{-- Preview Modal --}}
                                 <template x-teleport="body">
-                                    <div x-show="previewOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 text-left" style="display: none;">
+                                    <div x-show="previewOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 text-left" style="display: none; font-family: 'DM Sans', sans-serif;">
                                         <div x-show="previewOpen" x-transition.opacity class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="previewOpen = false"></div>
                                     
                                     <div x-show="previewOpen" x-transition.scale.origin.bottom class="relative w-full max-w-md overflow-hidden rounded-[24px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10 max-h-[90vh] flex flex-col">
@@ -301,7 +181,16 @@
                                             </div>
 
                                             {{-- Kelola Poin Section --}}
-                                            <div x-data="{ mode: null }" class="bg-zinc-50 dark:bg-[#111520] rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] p-4">
+                                            <div x-data="{
+                                                mode: null,
+                                                rawPoints: '',
+                                                displayPoints: '',
+                                                formatLive(e) {
+                                                    let val = e.target.value.replace(/\D/g, '');
+                                                    this.rawPoints = val;
+                                                    this.displayPoints = val ? Number(val).toLocaleString('id-ID') : '';
+                                                }
+                                            }" class="bg-zinc-50 dark:bg-[#111520] rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] p-4">
                                                 <div class="flex items-center justify-between">
                                                     <div>
                                                         <div class="text-[10px] text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider font-bold mb-1">Poin Reward Saat Ini</div>
@@ -317,7 +206,8 @@
                                                     <form action="{{ route('admin.crm.customers.points.add', $c->id) }}" method="POST" class="flex items-end gap-2">
                                                         @csrf
                                                         <div class="flex-1">
-                                                            <input type="number" name="points" min="1" required placeholder="Jml Poin" class="w-full bg-white dark:bg-[#0D1018] border border-zinc-300 dark:border-[rgba(255,255,255,0.1)] text-zinc-900 dark:text-white text-xs rounded-lg px-3 py-2 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none">
+                                                            <input type="text" :value="displayPoints" @input="formatLive" required placeholder="Jml Poin" class="w-full bg-white dark:bg-[#0D1018] border border-zinc-300 dark:border-[rgba(255,255,255,0.1)] text-zinc-900 dark:text-white text-xs rounded-lg px-3 py-2 focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] outline-none transition-colors">
+                                                            <input type="hidden" name="points" :value="rawPoints">
                                                         </div>
                                                         <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
                                                     </form>
@@ -327,7 +217,8 @@
                                                     <form action="{{ route('admin.crm.customers.points.deduct', $c->id) }}" method="POST" class="flex items-end gap-2">
                                                         @csrf
                                                         <div class="flex-1">
-                                                            <input type="number" name="points" min="1" max="{{ $c->points }}" required placeholder="Jml Poin" class="w-full bg-white dark:bg-[#0D1018] border border-zinc-300 dark:border-[rgba(255,255,255,0.1)] text-zinc-900 dark:text-white text-xs rounded-lg px-3 py-2 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none">
+                                                            <input type="text" :value="displayPoints" @input="formatLive" required placeholder="Jml Poin" class="w-full bg-white dark:bg-[#0D1018] border border-zinc-300 dark:border-[rgba(255,255,255,0.1)] text-zinc-900 dark:text-white text-xs rounded-lg px-3 py-2 focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] outline-none transition-colors">
+                                                            <input type="hidden" name="points" :value="rawPoints">
                                                         </div>
                                                         <button type="submit" class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
                                                     </form>
@@ -404,12 +295,12 @@
                         </div>
                     </div>
                     
-                    <div class="space-y-1 bg-zinc-50 dark:bg-white/[0.02] p-2.5 rounded-xl border border-zinc-100 dark:border-white/5 flex items-center justify-between">
-                        <div>
-                            <div class="text-xs text-zinc-550 dark:text-zinc-400 font-medium">
+                    <div class="space-y-1 bg-zinc-50 dark:bg-white/[0.02] p-2.5 rounded-xl border border-zinc-100 dark:border-white/5 flex items-center justify-between min-w-0">
+                        <div class="min-w-0 flex-1 pr-2">
+                            <div class="text-xs text-zinc-550 dark:text-zinc-400 font-medium truncate" title="{{ $c->email }}">
                                 <span class="font-semibold text-zinc-700 dark:text-zinc-300">Email:</span> {{ $c->email }}
                             </div>
-                            <div class="text-xs text-zinc-550 dark:text-zinc-400 font-medium">
+                            <div class="text-xs text-zinc-550 dark:text-zinc-400 font-medium truncate">
                                 <span class="font-semibold text-zinc-700 dark:text-zinc-300">Telp:</span> {{ $c->phone ?? '-' }}
                             </div>
                         </div>
@@ -420,8 +311,9 @@
                     </div>
 
                     {{-- Mobile Preview Modal --}}
-                    <div x-show="previewOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 text-left" style="display: none;">
-                        <div x-show="previewOpen" x-transition.opacity class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="previewOpen = false"></div>
+                    <template x-teleport="body">
+                        <div x-show="previewOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 text-left" style="display: none; font-family: 'DM Sans', sans-serif;">
+                            <div x-show="previewOpen" x-transition.opacity class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="previewOpen = false"></div>
                         
                         <div x-show="previewOpen" x-transition.scale.origin.bottom class="relative w-full max-w-md overflow-hidden rounded-[24px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10 max-h-[90vh] flex flex-col">
                             
@@ -457,7 +349,16 @@
                                 </div>
 
                                 {{-- Kelola Poin Section --}}
-                                <div x-data="{ mode: null }" class="bg-zinc-50 dark:bg-[#111520] rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] p-4">
+                                <div x-data="{
+                                    mode: null,
+                                    rawPoints: '',
+                                    displayPoints: '',
+                                    formatLive(e) {
+                                        let val = e.target.value.replace(/\D/g, '');
+                                        this.rawPoints = val;
+                                        this.displayPoints = val ? Number(val).toLocaleString('id-ID') : '';
+                                    }
+                                }" class="bg-zinc-50 dark:bg-[#111520] rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] p-4">
                                     <div class="flex items-center justify-between">
                                         <div>
                                             <div class="text-[10px] text-zinc-500 dark:text-[#7A8099] uppercase tracking-wider font-bold mb-1">Poin Saat Ini</div>
@@ -473,7 +374,8 @@
                                         <form action="{{ route('admin.crm.customers.points.add', $c->id) }}" method="POST" class="flex items-end gap-2">
                                             @csrf
                                             <div class="flex-1">
-                                                <input type="number" name="points" min="1" required placeholder="Jml Poin" class="w-full bg-white dark:bg-[#0D1018] border border-zinc-300 dark:border-[rgba(255,255,255,0.1)] text-zinc-900 dark:text-white text-xs rounded-lg px-3 py-2 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none">
+                                                <input type="text" :value="displayPoints" @input="formatLive" required placeholder="Jml Poin" class="w-full bg-white dark:bg-[#0D1018] border border-zinc-300 dark:border-[rgba(255,255,255,0.1)] text-zinc-900 dark:text-white text-xs rounded-lg px-3 py-2 focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] outline-none transition-colors">
+                                                <input type="hidden" name="points" :value="rawPoints">
                                             </div>
                                             <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
                                         </form>
@@ -483,7 +385,8 @@
                                         <form action="{{ route('admin.crm.customers.points.deduct', $c->id) }}" method="POST" class="flex items-end gap-2">
                                             @csrf
                                             <div class="flex-1">
-                                                <input type="number" name="points" min="1" max="{{ $c->points }}" required placeholder="Jml Poin" class="w-full bg-white dark:bg-[#0D1018] border border-zinc-300 dark:border-[rgba(255,255,255,0.1)] text-zinc-900 dark:text-white text-xs rounded-lg px-3 py-2 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none">
+                                                <input type="text" :value="displayPoints" @input="formatLive" required placeholder="Jml Poin" class="w-full bg-white dark:bg-[#0D1018] border border-zinc-300 dark:border-[rgba(255,255,255,0.1)] text-zinc-900 dark:text-white text-xs rounded-lg px-3 py-2 focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] outline-none transition-colors">
+                                                <input type="hidden" name="points" :value="rawPoints">
                                             </div>
                                             <button type="submit" class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors border-none cursor-pointer shadow-sm">Simpan</button>
                                         </form>
@@ -515,9 +418,10 @@
                                             @endforeach
                                         </div>
                                     @endif
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </template>
                     
                     <div class="flex items-center justify-between border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-2.5 mt-0.5">
                         <div class="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Total Belanja</div>

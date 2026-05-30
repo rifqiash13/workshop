@@ -109,7 +109,10 @@
             </div>
 
             <!-- Submit Button -->
-            <div class="mt-8 pt-6 border-t border-zinc-200 dark:border-[rgba(255,255,255,0.07)] flex items-center justify-end">
+            <div class="mt-8 pt-6 border-t border-zinc-200 dark:border-[rgba(255,255,255,0.07)] flex items-center justify-between">
+                <button type="button" onclick="document.getElementById('logout-form').submit();" class="px-6 py-3.5 border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-transparent hover:bg-zinc-100 dark:hover:bg-[rgba(255,255,255,0.05)] text-zinc-600 dark:text-zinc-400 text-sm font-bold rounded-xl transition-all">
+                    Keluar / Logout
+                </button>
                 <button type="submit" class="px-8 py-3.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-zinc-900 dark:text-white text-sm font-extrabold rounded-xl shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all hover:-translate-y-0.5">
                     Simpan & Lanjutkan
                 </button>
@@ -117,5 +120,9 @@
         </form>
 
     </div>
+    
+    <form id="logout-form" action="{{ route('admin.logout') }}" method="POST" class="hidden">
+        @csrf
+    </form>
 </body>
 </html>

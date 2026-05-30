@@ -87,7 +87,7 @@ class MessageController extends Controller
 
         return view('components.dashboard.layouts.app', [
             'current'       => 'messages',
-            'currentView'   => 'dashboard.admin.pages.messages',
+            'currentView'   => 'dashboard.admin.transaksi.pesanMasuk.index',
             'menuConfig'    => $menuMethod->invoke($dashController),
             'pageMeta'      => $metaMethod->invoke($dashController),
             'statCards'     => [],

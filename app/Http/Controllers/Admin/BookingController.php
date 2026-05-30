@@ -176,7 +176,6 @@ class BookingController extends Controller
         $booking->update($data);
 
         if ($newStatus === 'completed') {
-            $booking->awardPoints();
         }
 
         // Insert new status
@@ -318,7 +317,6 @@ class BookingController extends Controller
             'completed_at' => now(),
         ]);
 
-        $booking->awardPoints();
 
         BookingTracking::create([
             'booking_id'  => $booking->id,
@@ -548,9 +546,18 @@ class BookingController extends Controller
         $metaMethod = $reflection->getMethod('getPageMeta');
         $metaMethod->setAccessible(true);
 
+        $viewPath = "dashboard.admin.pages.$page";
+        if ($page === 'bookings') {
+            $viewPath = 'dashboard.admin.transaksi.booking.index';
+        } elseif ($page === 'booking-detail') {
+            $viewPath = 'dashboard.admin.transaksi.booking.detail';
+        } elseif ($page === 'rewards') {
+            $viewPath = 'dashboard.admin.transaksi.klaimReward.index';
+        }
+
         return view('components.dashboard.layouts.app', array_merge($data, [
             'current'     => $page === 'booking-detail' ? 'bookings' : $page,
-            'currentView' => "dashboard.admin.pages.$page",
+            'currentView' => $viewPath,
             'menuConfig'  => $menuMethod->invoke($dashController),
             'pageMeta'    => $metaMethod->invoke($dashController),
             'statCards'   => [],

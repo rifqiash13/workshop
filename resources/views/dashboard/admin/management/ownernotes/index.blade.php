@@ -54,15 +54,15 @@
         
         <div class="flex flex-wrap items-center gap-3">
             {{-- Search & Color Filter Form --}}
-            <form method="GET" action="{{ route('admin.owner-notes.index') }}" class="flex items-center gap-2 w-full sm:w-auto">
+            <form method="GET" action="{{ route('admin.owner-notes.index') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                 <div class="relative w-full sm:w-64">
-                    <input type="text" name="search" value="{{ $search }}" placeholder="Cari catatan..." class="w-full rounded-xl border-zinc-800 bg-zinc-50 dark:bg-[#111520] pl-9 pr-3 py-2 text-xs font-bold text-zinc-600 dark:text-zinc-300 shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-550">
+                    <input type="text" name="search" value="{{ $search }}" placeholder="Cari catatan..." class="w-full rounded-xl border border-zinc-200 bg-zinc-50 dark:border-[rgba(255,255,255,0.07)] dark:bg-[#111520] pl-9 pr-3 py-2.5 text-xs font-bold text-zinc-600 dark:text-zinc-300 shadow-sm focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] outline-none transition">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-400">
                         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </div>
                 </div>
 
-                <select name="color" onchange="this.form.submit()" class="rounded-xl border-zinc-800 bg-zinc-50 dark:bg-[#111520] px-3 py-2 text-xs font-bold text-zinc-600 dark:text-zinc-300 shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]">
+                <select name="color" onchange="this.form.submit()" class="w-full sm:w-auto rounded-xl border border-zinc-200 bg-zinc-50 dark:border-[rgba(255,255,255,0.07)] dark:bg-[#111520] px-3 py-2.5 text-xs font-bold text-zinc-600 dark:text-zinc-300 shadow-sm focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] outline-none transition">
                     <option value="">Semua Warna</option>
                     @foreach($colorLabels as $val => $lbl)
                         <option value="{{ $val }}" {{ $selectedColor == $val ? 'selected' : '' }}>{{ $lbl }}</option>
@@ -70,13 +70,13 @@
                 </select>
 
                 @if($search || $selectedColor)
-                    <a href="{{ route('admin.owner-notes.index') }}" class="p-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-650 rounded-xl dark:bg-zinc-800 dark:hover:bg-zinc-700 transition-colors" title="Clear Filters">
+                    <a href="{{ route('admin.owner-notes.index') }}" class="flex items-center justify-center p-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-600 rounded-xl dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-zinc-300 transition-colors" title="Clear Filters">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     </a>
                 @endif
             </form>
 
-            <button @click="openAddModal = true; if(window.addEditorInstance) window.addEditorInstance.setData('');" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-zinc-900 dark:text-white rounded-2xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
+            <button @click="openAddModal = true; if(window.addEditorInstance) window.addEditorInstance.setData('');" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-2xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
                 Buat Catatan
             </button>
@@ -271,10 +271,10 @@
         <div class="flex min-h-screen items-center justify-center p-4 text-center">
             <div class="fixed inset-0 bg-zinc-50 dark:bg-zinc-950/60 backdrop-blur-sm transition-opacity" @click="openAddModal = false"></div>
 
-            <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-200 dark:border-zinc-850 bg-white dark:bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
-                <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+            <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
+                <div class="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                     <h3 class="text-base font-black text-zinc-900 dark:text-white">Buat Catatan Internal Baru</h3>
-                    <button @click="openAddModal = false" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-600 dark:text-zinc-300 p-1 bg-zinc-50 dark:bg-zinc-850 hover:bg-white dark:bg-zinc-800 rounded-full transition-colors">
+                    <button @click="openAddModal = false" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 rounded-full transition-colors">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
@@ -322,9 +322,9 @@
                     </div>
 
                     {{-- Footer Actions --}}
-                    <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-end gap-2.5">
-                        <button type="button" @click="openAddModal = false" class="px-4 py-2.5 border border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-50 dark:bg-zinc-850 rounded-xl text-xs font-bold transition-all">Batal</button>
-                        <button type="submit" class="px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-zinc-900 dark:text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_12px_rgba(255,92,26,0.2)]">Simpan Catatan</button>
+                    <div class="mt-5 pt-4 border-t border-zinc-200 dark:border-[rgba(255,255,255,0.07)] flex items-center justify-end gap-2.5">
+                        <button type="button" @click="openAddModal = false" class="px-4 py-2.5 border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-500 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-xl text-xs font-bold transition-all">Batal</button>
+                        <button type="submit" class="px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_12px_rgba(255,92,26,0.2)]">Simpan Catatan</button>
                     </div>
                 </form>
             </div>
@@ -336,10 +336,10 @@
         <div class="flex min-h-screen items-center justify-center p-4 text-center">
             <div class="fixed inset-0 bg-zinc-50 dark:bg-zinc-950/60 backdrop-blur-sm transition-opacity" @click="openEditModal = false"></div>
 
-            <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-200 dark:border-zinc-850 bg-white dark:bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
-                <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+            <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
+                <div class="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                     <h3 class="text-base font-black text-zinc-900 dark:text-white">Ubah Catatan Internal</h3>
-                    <button @click="openEditModal = false" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-600 dark:text-zinc-300 p-1 bg-zinc-50 dark:bg-zinc-850 hover:bg-white dark:bg-zinc-800 rounded-full transition-colors">
+                    <button @click="openEditModal = false" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 rounded-full transition-colors">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
@@ -388,9 +388,9 @@
                     </div>
 
                     {{-- Footer Actions --}}
-                    <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-end gap-2.5">
-                        <button type="button" @click="openEditModal = false" class="px-4 py-2.5 border border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-50 dark:bg-zinc-850 rounded-xl text-xs font-bold transition-all">Batal</button>
-                        <button type="submit" class="px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-zinc-900 dark:text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_12px_rgba(255,92,26,0.2)]">Perbarui Catatan</button>
+                    <div class="mt-5 pt-4 border-t border-zinc-200 dark:border-[rgba(255,255,255,0.07)] flex items-center justify-end gap-2.5">
+                        <button type="button" @click="openEditModal = false" class="px-4 py-2.5 border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-500 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-xl text-xs font-bold transition-all">Batal</button>
+                        <button type="submit" class="px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_12px_rgba(255,92,26,0.2)]">Perbarui Catatan</button>
                     </div>
                 </form>
             </div>
@@ -425,8 +425,8 @@
                     </div>
                 </div>
 
-                <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-end">
-                    <button type="button" @click="openPreviewModal = false" class="px-5 py-2.5 bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-zinc-900 dark:text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_12px_rgba(255,92,26,0.2)]">Tutup</button>
+                <div class="mt-5 pt-4 border-t border-zinc-200 dark:border-[rgba(255,255,255,0.07)] flex items-center justify-end">
+                    <button type="button" @click="openPreviewModal = false" class="px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_12px_rgba(255,92,26,0.2)]">Tutup</button>
                 </div>
             </div>
         </div>
@@ -514,11 +514,24 @@
     .ck.ck-toolbar {
         flex-wrap: wrap !important;
     }
+    /* Base/Light Theme Overrides for CKEditor 5 */
+    .ck.ck-editor__main > .ck-editor__editable {
+        border-bottom-left-radius: 1rem !important;
+        border-bottom-right-radius: 1rem !important;
+    }
+    .ck.ck-toolbar {
+        border-top-left-radius: 1rem !important;
+        border-top-right-radius: 1rem !important;
+    }
+    .ck.ck-editor__main > .ck-editor__editable.ck-focused {
+        border-color: #FF5C1A !important;
+        box-shadow: 0 0 0 1px #FF5C1A !important;
+    }
+
+    /* Dark Theme Overrides for CKEditor 5 in Modal */
     .dark .ck.ck-editor__main > .ck-editor__editable {
         background-color: #111520 !important;
         border-color: #27272a !important; /* zinc-800 */
-        border-bottom-left-radius: 1rem !important;
-        border-bottom-right-radius: 1rem !important;
         color: #f4f4f5 !important;
         font-size: 0.875rem !important;
         font-weight: 500 !important;
@@ -554,8 +567,6 @@
     .dark .ck.ck-toolbar {
         background-color: #0D1018 !important;
         border-color: #27272a !important;
-        border-top-left-radius: 1rem !important;
-        border-top-right-radius: 1rem !important;
     }
     .dark .ck.ck-toolbar .ck-button {
         color: #a1a1aa !important;

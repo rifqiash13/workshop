@@ -12,7 +12,7 @@ class EnsureEmployeeProfileComplete
         $user = $request->user();
         // Super admin tidak perlu dipaksa melengkapi profil
         if ($user && in_array($user->role, ['mechanic', 'admin', 'management']) && !$user->is_profile_completed) {
-            if (!$request->routeIs('employee.onboarding*') && !$request->routeIs('admin.logout')) {
+            if (!$request->routeIs('employee.onboarding*') && !$request->routeIs('*logout*')) {
                 return redirect()->route('employee.onboarding');
             }
         }

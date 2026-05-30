@@ -218,4 +218,9 @@ class Booking extends Model
     {
         return $this->belongsTo(RewardClaim::class);
     }
+
+    public function feedback()
+    {
+        return $this->hasOne(CustomerFeedback::class, 'booking_id');
+    }
 }

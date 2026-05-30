@@ -37,6 +37,7 @@
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Pelanggan</th>
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Rating</th>
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Ulasan & Keluhan</th>
+                        <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Rating Montir</th>
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Status Keluhan</th>
                         <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 text-right">Aksi</th>
                     </tr>
@@ -75,6 +76,23 @@
                                         <span class="font-bold text-zinc-700 dark:text-zinc-300 block mb-0.5">Tanggapan Bengkel:</span>
                                         <span class="text-zinc-600 dark:text-zinc-400 italic">"{{ $f->response }}"</span>
                                     </div>
+                                @endif
+                            </td>
+                            <td class="px-6 py-4">
+                                @if($f->mechanic_rating)
+                                    <div class="flex items-center gap-1 mb-1">
+                                        @for($i = 1; $i <= 5; $i++)
+                                            <svg class="h-4 w-4 {{ $i <= $f->mechanic_rating ? 'text-blue-500 fill-blue-500' : 'text-zinc-200 dark:text-zinc-700' }}" viewBox="0 0 20 20" fill="currentColor">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                            </svg>
+                                        @endfor
+                                    </div>
+                                    @if($f->booking && $f->booking->mechanic)
+                                        <div class="text-[10px] font-bold text-blue-600 dark:text-blue-400 mb-1">{{ $f->booking->mechanic->name }}</div>
+                                    @endif
+                                    <div class="text-xs text-zinc-650 dark:text-zinc-400 max-w-[240px] break-words italic">"{{ $f->mechanic_comments }}"</div>
+                                @else
+                                    <span class="text-xs text-zinc-400">Tidak ada ulasan montir</span>
                                 @endif
                             </td>
                             <td class="px-6 py-4">
@@ -119,7 +137,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-8 text-center text-zinc-450 dark:text-zinc-600">
+                            <td colspan="6" class="px-6 py-8 text-center text-zinc-450 dark:text-zinc-600">
                                 <div class="flex flex-col items-center justify-center gap-2">
                                     <svg class="h-8 w-8 text-zinc-600 dark:text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499c-1.072-1.1-2.825-1.139-3.92-.094l-3.3 3.13a2.91 2.91 0 00-.916 2.09c0 1.58.742 3.037 2.016 3.968a3.784 3.784 0 011.084 1.156L8.5 17h5l2.036-3.23a3.784 3.784 0 011.084-1.156c1.274-.93 2.016-2.387 2.016-3.967 0-.8-.329-1.573-.916-2.091l-3.3-3.13a2.909 2.909 0 00-3.92.094L11.48 3.5z" />
@@ -168,6 +186,17 @@
                             <div class="border-t border-dashed border-zinc-200 dark:border-zinc-800/80 pt-2 mt-1">
                                 <span class="font-bold text-zinc-700 dark:text-zinc-300 block mb-0.5">Tanggapan Bengkel:</span>
                                 <span class="text-zinc-600 dark:text-zinc-400 italic">"{{ $f->response }}"</span>
+                            </div>
+                        @endif
+                        @if($f->mechanic_rating)
+                            <div class="border-t border-dashed border-zinc-200 dark:border-zinc-800/80 pt-2 mt-1">
+                                <span class="font-bold text-blue-600 dark:text-blue-400 block mb-0.5">
+                                    Rating Montir: {{ $f->mechanic_rating }} Bintang
+                                    @if($f->booking && $f->booking->mechanic)
+                                        ({{ $f->booking->mechanic->name }})
+                                    @endif
+                                </span>
+                                <span class="text-zinc-600 dark:text-zinc-400 italic">"{{ $f->mechanic_comments }}"</span>
                             </div>
                         @endif
                     </div>

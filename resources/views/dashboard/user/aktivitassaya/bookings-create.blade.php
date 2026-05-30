@@ -161,7 +161,7 @@
             <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Tanggal Booking *</label>
-                    <input type="date" name="booking_date" min="{{ date('Y-m-d') }}" value="{{ old('booking_date') }}" required class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
+                    <input type="date" name="booking_date" min="{{ date('Y-m-d') }}" value="{{ old('booking_date') }}" required x-model="bookingDate" @change="validateDate($event)" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 focus:ring-orange-500/10 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white">
                 </div>
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Jam Booking *</label>
@@ -325,8 +325,20 @@
             selectedModel: '{{ old('vehicle_type') }}',
             selectedYear: '{{ old('vehicle_year') }}',
             selectedPlate: '{{ old('license_plate') }}',
+            bookingDate: '{{ old('booking_date') }}',
+            closedDays: @json($closedDays ?? []),
             allModels: @json($vehicleModels->map(function($m) { return ['id' => $m->id, 'name' => $m->name, 'brand_name' => $m->brand->name ?? '']; })),
             
+            validateDate(e) {
+                if (!this.bookingDate) return;
+                const selected = new Date(this.bookingDate);
+                const day = selected.getDay();
+                if (this.closedDays.includes(day)) {
+                    alert("Maaf, bengkel sedang tutup pada hari tersebut. Silakan pilih hari lain sesuai jadwal operasional kami.");
+                    this.bookingDate = '';
+                    e.target.value = '';
+                }
+            },
             fillVehicleData(vehicle) {
                 if (vehicle) {
                     this.selectedBrand = vehicle.brand;

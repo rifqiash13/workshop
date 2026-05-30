@@ -18,6 +18,8 @@ class CustomerFeedback extends Model
         'rating',
         'comments',
         'complaint',
+        'mechanic_rating',
+        'mechanic_comments',
         'response',
         'status',
     ];

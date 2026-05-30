@@ -22,3 +22,7 @@ Route::post('/dashboard/bookings/{booking}/cancel',   [BookingController::class,
 // Notifications for bookings
 Route::post('/dashboard/notifications/mark-booking-read/{id}', [DashboardController::class, 'markBookingRead'])->name('notifications.mark_booking_read');
 Route::post('/dashboard/notifications/mark-all-read', [DashboardController::class, 'markAllRead'])->name('notifications.mark_all_read');
+
+// Feedback (Ulasan) Routes
+Route::get('/dashboard/bookings/{bookingCode}/feedback', [BookingController::class, 'createFeedback'])->name('booking.feedback.create');
+Route::post('/dashboard/bookings/{bookingCode}/feedback', [BookingController::class, 'storeFeedback'])->name('booking.feedback.store');

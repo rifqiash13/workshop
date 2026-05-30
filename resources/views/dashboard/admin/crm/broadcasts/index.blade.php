@@ -1,7 +1,7 @@
-<div x-data="{ createOpen: false }" class="w-full max-w-full box-border">
-    <div class="flex items-center justify-between mb-5">
+<div x-data="{ createOpen: false, targetType: 'all' }" class="w-full max-w-full box-border">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-5 gap-4">
         <div class="text-sm font-bold text-zinc-550 dark:text-zinc-400">Total Siaran Promo: {{ $broadcasts->count() }}</div>
-        <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-zinc-900 dark:text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
+        <button @click="createOpen = true" class="w-full sm:w-auto flex justify-center items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
@@ -58,8 +58,8 @@
                                 </span>
                             </td>
                             <td class="px-6 py-4">
-                                <div class="text-sm text-zinc-650 dark:text-zinc-350 max-w-[400px] truncate" title="{{ $b->message }}">
-                                    {{ $b->message }}
+                                <div class="text-sm text-zinc-650 dark:text-zinc-350 max-w-[400px] truncate" title="{{ strip_tags($b->message) }}">
+                                    {!! strip_tags($b->message) !!}
                                 </div>
                             </td>
                             <td class="px-6 py-4 text-center text-sm font-bold text-zinc-900 dark:text-white">
@@ -114,7 +114,7 @@
                     </div>
 
                     <div class="text-xs text-zinc-650 dark:text-zinc-350 bg-zinc-50 dark:bg-white/[0.02] p-3 rounded-xl border border-zinc-100 dark:border-white/5 line-clamp-3">
-                        {{ $b->message }}
+                        {!! strip_tags($b->message) !!}
                     </div>
 
                     <div class="flex items-center justify-between border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-2.5 mt-0.5">
@@ -189,17 +189,32 @@
                     <select 
                         name="target_type" 
                         required
+                        x-model="targetType"
                         class="w-full rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white dark:bg-zinc-900"
                     >
-                        <option value="all">Semua Pelanggan (Est. {{ $counts['all'] }} orang)</option>
-                        <option value="active_customers">Pelanggan Aktif - Servis dalam 60 hari terakhir (Est. {{ $counts['active_customers'] }} orang)</option>
-                        <option value="inactive_customers">Pelanggan Inaktif - Belum servis kembali (Est. {{ $counts['inactive_customers'] }} orang)</option>
+                        <option value="all">Semua Pelanggan (Est. {{ $counts['all'] ?? 0 }} orang)</option>
+                        <option value="active_customers">Pelanggan Aktif - Servis dalam 60 hari terakhir (Est. {{ $counts['active_customers'] ?? 0 }} orang)</option>
+                        <option value="inactive_customers">Pelanggan Inaktif - Belum servis kembali (Est. {{ $counts['inactive_customers'] ?? 0 }} orang)</option>
+                        <option value="new_customers">Pelanggan Baru - Terdaftar dalam 30 hari terakhir</option>
+                        <option value="vip_customers">Pelanggan VIP - Riwayat 3x transaksi atau lebih</option>
+                        <option value="custom">Kustom - Masukkan Nomor/Email Manual</option>
                     </select>
                 </div>
 
-                <div>
+                <div x-show="targetType === 'custom'" style="display: none;" x-transition>
+                    <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Nomor Telepon atau Email</label>
+                    <textarea 
+                        name="custom_numbers" 
+                        rows="3" 
+                        placeholder="Pisahkan dengan koma. Contoh: 0812345678, budi@email.com"
+                        class="w-full rounded-2xl border border-zinc-200 bg-transparent p-4 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white"
+                    ></textarea>
+                </div>
+
+                <div wire:ignore>
                     <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Isi Pesan Promosi</label>
                     <textarea 
+                        id="message_editor"
                         name="message" 
                         rows="5" 
                         required 
@@ -216,10 +231,179 @@
                     >Batal</button>
                     <button 
                         type="submit" 
-                        class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-zinc-900 dark:text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]"
+                        class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]"
                     >Kirim & Siarkan</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+<script>
+    (function() {
+        let broadcastEditor = null;
+
+        function initBroadcastCKEditor() {
+            if (typeof ClassicEditor === 'undefined') {
+                setTimeout(initBroadcastCKEditor, 100);
+                return;
+            }
+
+            if (broadcastEditor) {
+                broadcastEditor.destroy().catch(() => {});
+                broadcastEditor = null;
+            }
+
+            const editorEl = document.querySelector('#message_editor');
+            if (editorEl) {
+                ClassicEditor
+                    .create(editorEl, {
+                        toolbar: {
+                            items: [ 'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', '|', 'undo', 'redo' ],
+                            shouldNotGroupWhenFull: true
+                        }
+                    })
+                    .then(editor => {
+                        broadcastEditor = editor;
+                    })
+                    .catch(error => console.error(error));
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initBroadcastCKEditor);
+        } else {
+            initBroadcastCKEditor();
+        }
+        document.addEventListener('livewire:navigated', initBroadcastCKEditor);
+    })();
+</script>
+
+<style>
+    /* Dark Theme Overrides for CKEditor 5 in Modal */
+    .ck-editor__editable_inline {
+        min-height: 200px;
+    }
+    .ck.ck-editor {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .ck.ck-toolbar {
+        flex-wrap: wrap !important;
+    }
+    /* Base/Light Theme Overrides for CKEditor 5 */
+    .ck.ck-editor__main > .ck-editor__editable {
+        border-bottom-left-radius: 1rem !important;
+        border-bottom-right-radius: 1rem !important;
+    }
+    .ck.ck-toolbar {
+        border-top-left-radius: 1rem !important;
+        border-top-right-radius: 1rem !important;
+    }
+    .ck.ck-editor__main > .ck-editor__editable.ck-focused {
+        border-color: #FF5C1A !important;
+        box-shadow: 0 0 0 1px #FF5C1A !important;
+    }
+
+    /* Dark Theme Overrides */
+    .dark .ck.ck-editor__main > .ck-editor__editable {
+        background-color: #111520 !important;
+        border-color: #27272a !important; /* zinc-800 */
+        color: #f4f4f5 !important;
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+        padding: 1.25rem 1.5rem !important;
+        line-height: 1.625 !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable ul {
+        list-style-type: disc !important;
+        padding-left: 1.5rem !important;
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable ol {
+        list-style-type: decimal !important;
+        padding-left: 1.5rem !important;
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable p {
+        margin-bottom: 0.75rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable blockquote {
+        border-left: 3px solid #FF5C1A !important;
+        padding-left: 0.75rem !important;
+        color: #a1a1aa !important;
+        font-style: italic !important;
+        margin-bottom: 0.75rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable.ck-focused {
+        border-color: #FF5C1A !important;
+        box-shadow: 0 0 0 1px #FF5C1A !important;
+    }
+    .dark .ck.ck-toolbar {
+        background-color: #0D1018 !important;
+        border-color: #27272a !important;
+    }
+    .dark .ck.ck-toolbar .ck-button {
+        color: #a1a1aa !important;
+        cursor: pointer;
+    }
+    .dark .ck.ck-toolbar .ck-button:hover,
+    .dark .ck.ck-toolbar .ck-button.ck-on {
+        background-color: #181d2c !important;
+        color: #FF5C1A !important;
+    }
+    .dark .ck.ck-dropdown__panel {
+        background-color: #0D1018 !important;
+        border-color: #27272a !important;
+    }
+    .dark .ck.ck-list {
+        background-color: #0D1018 !important;
+    }
+    .dark .ck.ck-list__item > .ck-button {
+        color: #f4f4f5 !important;
+    }
+    .dark .ck.ck-list__item > .ck-button:hover {
+        background-color: #111520 !important;
+        color: #FF5C1A !important;
+    }
+    .dark .ck.ck-toolbar__separator {
+        background-color: #27272a !important;
+    }
+    
+    /* Rich text note content renderer style inside cards */
+    .rich-note-content p {
+        margin-bottom: 0.5rem;
+    }
+    .rich-note-content p:last-child {
+        margin-bottom: 0;
+    }
+    .rich-note-content ul {
+        list-style-type: disc !important;
+        padding-left: 1.25rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .rich-note-content ol {
+        list-style-type: decimal !important;
+        padding-left: 1.25rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .rich-note-content strong {
+        font-weight: 700 !important;
+    }
+    .rich-note-content em {
+        font-style: italic !important;
+    }
+    .rich-note-content blockquote {
+        border-left: 3px solid #FF5C1A !important;
+        padding-left: 0.75rem !important;
+        color: #a1a1aa !important;
+        font-style: italic !important;
+        margin-bottom: 0.5rem !important;
+    }
+</style>
+@endpush

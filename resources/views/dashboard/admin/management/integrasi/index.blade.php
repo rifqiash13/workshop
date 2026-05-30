@@ -87,12 +87,12 @@
                 </div>
 
                 {{-- Uji Koneksi SMTP Card --}}
-                <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-[#0C1017] p-5 sm:p-6 space-y-4">
+                <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#0C1017] p-5 sm:p-6 space-y-4">
                     <h4 class="text-xs font-bold uppercase tracking-[0.12em] text-zinc-500 dark:text-[#7A8099]">Uji Coba Koneksi SMTP</h4>
                     <p class="text-[12px] text-zinc-500 dark:text-[#7A8099] leading-relaxed">Kirim email pengujian untuk memastikan konfigurasi SMTP Anda bekerja dengan lancar.</p>
                     <div class="flex flex-col sm:flex-row gap-3">
-                        <input type="email" id="test_recipient_email" placeholder="Masukkan email penerima..." class="flex-1 px-4 py-3 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl text-[13px] text-zinc-900 dark:text-[#F0F2F7] placeholder:text-[#4A5068] focus:outline-none focus:ring-2 focus:ring-[#FF5C1A]/20 focus:border-[#FF5C1A] transition-all">
-                        <button type="button" id="btn-test-email" onclick="performEmailTest()" class="px-5 py-3 rounded-xl bg-[rgba(255,92,26,0.1)] text-[#FF5C1A] border border-[rgba(255,92,26,0.2)] font-bold text-[13px] hover:bg-[#FF5C1A] hover:text-zinc-900 dark:text-white transition-all flex items-center justify-center gap-2">
+                        <input type="email" id="test_recipient_email" placeholder="Masukkan email penerima..." class="flex-1 px-4 py-3 bg-white dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl text-[13px] text-zinc-900 dark:text-[#F0F2F7] placeholder:text-zinc-400 dark:placeholder:text-[#4A5068] focus:outline-none focus:ring-2 focus:ring-[#FF5C1A]/20 focus:border-[#FF5C1A] transition-all">
+                        <button type="button" id="btn-test-email" onclick="performEmailTest()" class="px-5 py-3 rounded-xl bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white font-bold text-[13px] transition-all flex items-center justify-center gap-2 shrink-0 shadow-[0_4px_12px_rgba(255,92,26,0.25)]">
                             <svg id="email-loader" class="animate-spin h-4 w-4 text-zinc-900 dark:text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                             <span>Uji Kirim Email</span>
                         </button>
@@ -150,12 +150,12 @@
                 </div>
 
                 {{-- Uji Koneksi WA Card --}}
-                <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-[#0C1017] p-5 sm:p-6 space-y-4">
+                <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#0C1017] p-5 sm:p-6 space-y-4">
                     <h4 class="text-xs font-bold uppercase tracking-[0.12em] text-zinc-500 dark:text-[#7A8099]">Uji Coba WhatsApp Gateway</h4>
                     <p class="text-[12px] text-zinc-500 dark:text-[#7A8099] leading-relaxed">Kirim pesan WhatsApp pengujian untuk memastikan kredensial API Gateway terhubung dengan benar.</p>
                     <div class="flex flex-col sm:flex-row gap-3">
-                        <input type="text" id="test_recipient_phone" placeholder="Format: 62812xxxxxx (Negara + Nomor)..." class="flex-1 px-4 py-3 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl text-[13px] text-zinc-900 dark:text-[#F0F2F7] placeholder:text-[#4A5068] focus:outline-none focus:ring-2 focus:ring-[#FF5C1A]/20 focus:border-[#FF5C1A] transition-all">
-                        <button type="button" id="btn-test-wa" onclick="performWhatsAppTest()" class="px-5 py-3 rounded-xl bg-[rgba(74,222,128,0.1)] text-[#4ade80] border border-[rgba(74,222,128,0.2)] font-bold text-[13px] hover:bg-[#4ade80] hover:text-zinc-900 dark:text-white transition-all flex items-center justify-center gap-2">
+                        <input type="text" id="test_recipient_phone" placeholder="Format: 62812xxxxxx (Negara + Nomor)..." class="flex-1 px-4 py-3 bg-white dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-xl text-[13px] text-zinc-900 dark:text-[#F0F2F7] placeholder:text-zinc-400 dark:placeholder:text-[#4A5068] focus:outline-none focus:ring-2 focus:ring-[#FF5C1A]/20 focus:border-[#FF5C1A] transition-all">
+                        <button type="button" id="btn-test-wa" onclick="performWhatsAppTest()" class="px-5 py-3 rounded-xl bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white font-bold text-[13px] transition-all flex items-center justify-center gap-2 shrink-0 shadow-[0_4px_12px_rgba(255,92,26,0.25)]">
                             <svg id="wa-loader" class="animate-spin h-4 w-4 text-zinc-900 dark:text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                             <span>Uji Kirim WA</span>
                         </button>

@@ -3,10 +3,9 @@
         @csrf
 
         {{-- Section: Profil Bengkel --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+        <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
             <div class="px-5 py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
-                <h3 class="font-bold text-zinc-900 dark:text-[#F0F2F7] text-sm sm:text-base">Profil Bengkel</h3>
-                <p class="text-xs text-zinc-500 dark:text-[#7A8099] mt-0.5">Informasi utama bengkel yang tampil di website</p>
+                <p class="text-xs text-zinc-500 dark:text-[#7A8099]">Informasi utama bengkel yang tampil di website</p>
             </div>
             <div class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <div class="sm:col-span-2">
@@ -24,7 +23,7 @@
                         </div>
                         <div class="flex-1 min-w-0 w-full">
                             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                                <label for="workshop_logo" class="inline-flex items-center justify-center gap-2 px-4.5 py-2.5 bg-[#181d2c] border border-zinc-200 dark:border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,92,26,0.3)] hover:text-[#FF5C1A] text-zinc-900 dark:text-white rounded-xl text-[13px] font-bold cursor-pointer transition-all duration-300 shadow-sm shrink-0">
+                                <label for="workshop_logo" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-200 dark:border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,92,26,0.3)] text-white rounded-xl text-[13px] font-bold cursor-pointer transition-all duration-300 shadow-sm shrink-0">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                                     Pilih File Logo
                                 </label>

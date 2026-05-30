@@ -6,22 +6,22 @@
             <h2 class="text-base sm:text-lg md:text-xl font-black tracking-tight text-zinc-900 dark:text-white">Daftar Transaksi Masuk</h2>
             <p class="text-xs sm:text-sm text-zinc-500">Monitor dan analisis histori transaksi serta rincian omzet bengkel Anda</p>
         </div>
-        <div class="flex items-center gap-2 self-end sm:self-auto flex-wrap">
-            <form method="GET" action="{{ route('admin.finance.transactions.index') }}" class="flex items-center gap-2">
-                <select name="month" onchange="this.form.submit()" class="rounded-xl border-zinc-200 bg-white px-3 py-2 text-xs font-bold text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+            <form method="GET" action="{{ route('admin.finance.transactions.index') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+                <select name="month" onchange="this.form.submit()" class="w-full sm:w-auto rounded-xl border border-zinc-200 bg-white dark:border-[rgba(255,255,255,0.07)] dark:bg-[#111520] px-3 py-2.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 shadow-sm focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] outline-none">
                     @foreach(range(1, 12) as $m)
                         <option value="{{ sprintf('%02d', $m) }}" {{ $filterMonth == sprintf('%02d', $m) ? 'selected' : '' }}>
                             {{ Carbon\Carbon::create(null, $m, 1)->format('F') }}
                         </option>
                     @endforeach
                 </select>
-                <select name="year" onchange="this.form.submit()" class="rounded-xl border-zinc-200 bg-white px-3 py-2 text-xs font-bold text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+                <select name="year" onchange="this.form.submit()" class="w-full sm:w-auto rounded-xl border border-zinc-200 bg-white dark:border-[rgba(255,255,255,0.07)] dark:bg-[#111520] px-3 py-2.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 shadow-sm focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] outline-none">
                     @foreach(range(now()->year - 2, now()->year + 1) as $y)
                         <option value="{{ $y }}" {{ $filterYear == $y ? 'selected' : '' }}>{{ $y }}</option>
                     @endforeach
                 </select>
             </form>
-            <button onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-zinc-50 dark:bg-[#111520] hover:bg-white dark:bg-zinc-800 border border-zinc-700 text-zinc-900 dark:text-white rounded-xl text-xs font-bold transition-all shadow-sm">
+            <button onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-zinc-50 dark:bg-[#111520] hover:bg-zinc-100 dark:hover:bg-[#181d2c] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] text-zinc-700 dark:text-zinc-300 rounded-xl text-xs font-bold transition-all shadow-sm">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                 Cetak
             </button>
@@ -67,10 +67,10 @@
     {{-- ============================================ --}}
     {{-- SECTION 1: KASIR POS / WALK-IN               --}}
     {{-- ============================================ --}}
-    <div class="rounded-[28px] border border-orange-200 bg-white shadow-sm dark:border-orange-900/40 dark:bg-zinc-900 overflow-hidden">
-        <div class="px-6 py-4 border-b border-orange-100 dark:border-orange-900/30 bg-orange-50/50 dark:bg-orange-900/10 flex items-center justify-between">
+    <div class="rounded-[28px] border border-zinc-200 bg-white shadow-sm dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018] overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-orange-100 dark:border-orange-900/30 bg-orange-50/50 dark:bg-orange-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 shrink-0">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                 </div>
                 <div>
@@ -92,8 +92,8 @@
                 <p class="font-bold text-sm text-zinc-600 dark:text-zinc-400">Belum ada transaksi POS bulan ini</p>
             </div>
         @else
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs text-zinc-600 dark:text-zinc-400 table-fixed">
+            <div class="overflow-x-auto -mx-0">
+                <table class="w-full text-left text-xs text-zinc-600 dark:text-zinc-400 min-w-[600px]">
                     <colgroup>
                         <col style="width:14%"><col style="width:16%"><col style="width:24%">
                         <col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:10%">
@@ -154,10 +154,10 @@
     {{-- ============================================ --}}
     {{-- SECTION 2: BOOKING ONLINE                    --}}
     {{-- ============================================ --}}
-    <div class="rounded-[28px] border border-purple-200 bg-white shadow-sm dark:border-purple-900/40 dark:bg-zinc-900 overflow-hidden">
-        <div class="px-6 py-4 border-b border-purple-100 dark:border-purple-900/30 bg-purple-50/50 dark:bg-purple-900/10 flex items-center justify-between">
+    <div class="rounded-[28px] border border-zinc-200 bg-white shadow-sm dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018] overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-purple-100 dark:border-purple-900/30 bg-purple-50/50 dark:bg-purple-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 shrink-0">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 </div>
                 <div>
@@ -179,8 +179,8 @@
                 <p class="font-bold text-sm text-zinc-600 dark:text-zinc-400">Belum ada booking online yang selesai bulan ini</p>
             </div>
         @else
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs text-zinc-600 dark:text-zinc-400 table-fixed">
+            <div class="overflow-x-auto -mx-0">
+                <table class="w-full text-left text-xs text-zinc-600 dark:text-zinc-400 min-w-[600px]">
                     <colgroup>
                         <col style="width:14%"><col style="width:16%"><col style="width:22%">
                         <col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%">

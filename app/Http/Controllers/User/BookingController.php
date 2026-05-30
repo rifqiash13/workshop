@@ -47,6 +47,36 @@ class BookingController extends Controller
         $featureServices = (bool) Setting::get('feature_services', true);
         $featurePickup   = (bool) Setting::get('feature_pickup_dropoff', true);
 
+        $opHours = json_decode(Setting::get('workshop_operational_hours', '{}'), true) ?: [
+            'Senin'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+            'Selasa' => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+            'Rabu'   => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+            'Kamis'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+            'Jumat'  => ['is_closed' => true,  'open' => '08:00', 'close' => '17:00'],
+            'Sabtu'  => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+            'Minggu' => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
+        ];
+
+        $closedDays = [];
+        $daysMap = [
+            'Minggu' => 0,
+            'Senin'  => 1,
+            'Selasa' => 2,
+            'Rabu'   => 3,
+            'Kamis'  => 4,
+            'Jumat'  => 5,
+            'Sabtu'  => 6,
+        ];
+        
+        foreach ($opHours as $dayName => $data) {
+            // is_closed could be string '1' or boolean true
+            if (isset($data['is_closed']) && filter_var($data['is_closed'], FILTER_VALIDATE_BOOLEAN)) {
+                if (isset($daysMap[$dayName])) {
+                    $closedDays[] = $daysMap[$dayName];
+                }
+            }
+        }
+
         return view('components.dashboard.layouts.app', [
             'current'         => 'bookings', // Keep active menu on bookings
             'currentView'     => 'dashboard.user.aktivitassaya.bookings-create',
@@ -62,6 +92,7 @@ class BookingController extends Controller
             'featureServices' => $featureServices,
             'featurePickup'   => $featurePickup,
             'myVehicles'      => $myVehicles,
+            'closedDays'      => $closedDays,
         ]);
     }
 
@@ -92,6 +123,25 @@ class BookingController extends Controller
         }
 
         $validated = $request->validate($rules);
+
+        // Validate operational hours
+        $opHours = json_decode(Setting::get('workshop_operational_hours', '{}'), true) ?: [];
+        $dayOfWeek = date('w', strtotime($validated['booking_date'])); // 0 (Sunday) to 6 (Saturday)
+        
+        $daysMap = [
+            0 => 'Minggu',
+            1 => 'Senin',
+            2 => 'Selasa',
+            3 => 'Rabu',
+            4 => 'Kamis',
+            5 => 'Jumat',
+            6 => 'Sabtu',
+        ];
+        
+        $selectedDayName = $daysMap[$dayOfWeek];
+        if (isset($opHours[$selectedDayName]['is_closed']) && filter_var($opHours[$selectedDayName]['is_closed'], FILTER_VALIDATE_BOOLEAN)) {
+            return back()->withInput()->withErrors(['booking_date' => 'Maaf, bengkel sedang tutup pada hari tersebut. Silakan pilih hari lain.']);
+        }
 
         $pickupCostPerKm = (float) Setting::get('pickup_cost_per_km', 5000);
         $pickupDistance  = (float) ($validated['pickup_distance_km'] ?? 0);
@@ -285,5 +335,88 @@ class BookingController extends Controller
         ]);
 
         return back()->with('success', 'Booking Anda berhasil dibatalkan.');
+    }
+
+    public function createFeedback($bookingCode)
+    {
+        $booking = Booking::with('mechanic')
+            ->where('booking_code', $bookingCode)
+            ->where('user_id', Auth::id())
+            ->where('status', 'completed')
+            ->firstOrFail();
+
+        if ($booking->feedback()->exists()) {
+            return redirect()->route('dashboard.page', 'bookings')->with('success', 'Anda sudah memberikan ulasan untuk transaksi ini.');
+        }
+
+        // Standard dashboard variables
+        $pageController = app(\App\Http\Controllers\User\DashboardController::class);
+        $reflection = new \ReflectionClass($pageController);
+        $methodConfig = $reflection->getMethod('getUserMenuConfig');
+        $methodConfig->setAccessible(true);
+        $menuConfig = $methodConfig->invoke($pageController);
+
+        $methodMeta = $reflection->getMethod('getPageMeta');
+        $methodMeta->setAccessible(true);
+        $pageMeta = $methodMeta->invoke($pageController);
+        
+        $pageMeta['bookings-feedback'] = [
+            'title' => 'Beri Ulasan Layanan',
+            'desc'  => 'Bagikan pengalaman Anda dan dapatkan poin reward!'
+        ];
+
+        return view('components.dashboard.layouts.app', [
+            'current'     => 'bookings',
+            'currentView' => 'dashboard.user.aktivitassaya.bookings-feedback',
+            'menuConfig'  => $menuConfig,
+            'pageMeta'    => $pageMeta,
+            'booking'     => $booking,
+        ]);
+    }
+
+    public function storeFeedback(Request $request, $bookingCode)
+    {
+        $booking = Booking::where('booking_code', $bookingCode)
+            ->where('user_id', Auth::id())
+            ->where('status', 'completed')
+            ->firstOrFail();
+
+        if ($booking->feedback()->exists()) {
+            return redirect()->route('dashboard.page', 'bookings')->with('success', 'Anda sudah memberikan ulasan untuk transaksi ini.');
+        }
+
+        $request->validate([
+            'rating'            => 'required|integer|min:1|max:5',
+            'comments'          => 'required|string',
+            'mechanic_rating'   => 'nullable|integer|min:1|max:5',
+            'mechanic_comments' => 'nullable|string',
+            'complaint'         => 'nullable|string',
+        ]);
+
+        \App\Models\CustomerFeedback::create([
+            'user_id'           => Auth::id(),
+            'booking_id'        => $booking->id,
+            'customer_name'     => Auth::user()->name,
+            'rating'            => $request->rating,
+            'comments'          => $request->comments,
+            'mechanic_rating'   => $request->mechanic_rating,
+            'mechanic_comments' => $request->mechanic_comments,
+            'complaint'         => $request->complaint,
+            'status'            => 'pending',
+        ]);
+
+        // Award points now that feedback is given!
+        if (!$booking->is_points_awarded) {
+            $servicePoints = floor(($booking->service_total ?? 0) / 1000);
+            $sparepartPoints = floor(($booking->sparepart_total ?? 0) / 2000);
+            $pointsToAward = $servicePoints + $sparepartPoints;
+
+            if ($pointsToAward > 0) {
+                Auth::user()->increment('points', $pointsToAward);
+            }
+            $booking->update(['is_points_awarded' => true]);
+        }
+
+        return redirect()->route('dashboard.page', 'bookings')->with('success', 'Terima kasih atas ulasan Anda! Poin reward telah ditambahkan ke akun Anda.');
     }
 }

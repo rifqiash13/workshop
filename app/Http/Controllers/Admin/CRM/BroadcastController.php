@@ -66,31 +66,54 @@ class BroadcastController extends DashboardController
         }
 
         $validated = $request->validate([
-            'title'       => 'required|string|max:255',
-            'message'     => 'required|string',
-            'target_type' => 'required|in:all,active_customers,inactive_customers',
+            'title'          => 'required|string|max:255',
+            'message'        => 'required|string',
+            'target_type'    => 'required|in:all,active_customers,inactive_customers,new_customers,vip_customers,custom',
+            'custom_numbers' => 'nullable|string'
         ]);
 
         // Calculate and fetch target users based on target type
-        $query = User::where('role', 'user');
-        
-        if ($validated['target_type'] === 'active_customers') {
-            $query->whereHas('bookings', function($q) {
-                $q->where('status', 'completed')
-                  ->where('completed_at', '>=', Carbon::now()->subDays(60));
-            });
-        } elseif ($validated['target_type'] === 'inactive_customers') {
-            $query->where(function($query) {
-                $query->whereDoesntHave('bookings')
-                      ->orWhereHas('bookings', function($q) {
-                          $q->where('status', 'completed')
-                            ->where('completed_at', '<', Carbon::now()->subDays(60));
-                      });
-            });
+        $users = collect();
+        $sentCount = 0;
+
+        if ($validated['target_type'] === 'custom') {
+            if (!empty($validated['custom_numbers'])) {
+                $numbers = array_filter(array_map('trim', explode(',', $validated['custom_numbers'])));
+                foreach ($numbers as $num) {
+                    $isEmail = filter_var($num, FILTER_VALIDATE_EMAIL);
+                    $users->push((object)[
+                        'email' => $isEmail ? $num : null,
+                        'phone' => !$isEmail ? $num : null,
+                    ]);
+                }
+            }
+            $sentCount = $users->count();
+        } else {
+            $query = User::where('role', 'user');
+            
+            if ($validated['target_type'] === 'active_customers') {
+                $query->whereHas('bookings', function($q) {
+                    $q->where('status', 'completed')
+                      ->where('completed_at', '>=', Carbon::now()->subDays(60));
+                });
+            } elseif ($validated['target_type'] === 'inactive_customers') {
+                $query->where(function($query) {
+                    $query->whereDoesntHave('bookings')
+                          ->orWhereHas('bookings', function($q) {
+                              $q->where('status', 'completed')
+                                ->where('completed_at', '<', Carbon::now()->subDays(60));
+                          });
+                });
+            } elseif ($validated['target_type'] === 'new_customers') {
+                $query->whereDate('created_at', '>=', Carbon::now()->subDays(30));
+            } elseif ($validated['target_type'] === 'vip_customers') {
+                $query->has('bookings', '>=', 3);
+            }
+
+            $users = $query->get();
+            $sentCount = $users->count();
         }
 
-        $users = $query->get();
-        $sentCount = $users->count();
 
         // Create broadcast campaign record
         CrmBroadcast::create([
