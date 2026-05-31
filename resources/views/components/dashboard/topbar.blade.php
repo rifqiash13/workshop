@@ -73,18 +73,62 @@
                 </svg>
             </button>
 
-            {{-- Search --}}
-            <div class="relative hidden max-w-sm flex-1 sm:block">
-                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-500 dark:text-[#7A8099]">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    </svg>
-                </span>
-                <input
-                    type="text"
-                    placeholder="Cari..."
-                    class="h-10 w-full rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] pl-10 pr-4 text-[14px] text-zinc-900 dark:text-[#F0F2F7] placeholder:text-zinc-400 dark:text-[#4A5068] focus:border-[#FF5C1A] focus:outline-none focus:ring-1 focus:ring-[#FF5C1A] transition-all"
-                >
+            {{-- Global Search --}}
+            <div x-data="globalSearch()" class="relative hidden max-w-sm flex-1 sm:block" @click.outside="isOpen = false">
+                <div class="relative">
+                    <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-500 dark:text-[#7A8099]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        x-model="query"
+                        @input.debounce.300ms="performSearch"
+                        @focus="if(query.length > 0) isOpen = true"
+                        placeholder="Cari sparepart, layanan, pengguna..."
+                        autocomplete="off"
+                        class="h-10 w-full rounded-xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-zinc-50 dark:bg-[#111520] pl-10 pr-10 text-[14px] text-zinc-900 dark:text-[#F0F2F7] placeholder:text-zinc-400 dark:text-[#4A5068] focus:border-[#FF5C1A] focus:outline-none focus:ring-1 focus:ring-[#FF5C1A] transition-all"
+                    >
+                    <div x-show="isLoading" class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+                        <svg class="animate-spin h-4 w-4 text-[#FF5C1A]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    </div>
+                </div>
+
+                {{-- Dropdown Results --}}
+                <div x-show="isOpen" 
+                     x-transition:enter="transition ease-out duration-200"
+                     x-transition:enter-start="opacity-0 translate-y-2"
+                     x-transition:enter-end="opacity-100 translate-y-0"
+                     x-transition:leave="transition ease-in duration-150"
+                     x-transition:leave-start="opacity-100 translate-y-0"
+                     x-transition:leave-end="opacity-0 translate-y-2"
+                     class="absolute top-full left-0 right-0 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-zinc-200 bg-white shadow-[0_20px_40px_rgba(0,0,0,0.5)] dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018] z-50 custom-scrollbar"
+                     style="display: none;">
+                    
+                    <template x-if="results.length > 0">
+                        <div class="py-2">
+                            <template x-for="(group, index) in results" :key="index">
+                                <div class="px-2 mb-2">
+                                    <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#FF5C1A] bg-[rgba(255,92,26,0.08)] rounded-md inline-block mb-1 mx-3" x-text="group.group"></div>
+                                    <template x-for="(item, i) in group.items" :key="i">
+                                        <a :href="item.url" class="block rounded-xl px-3 py-2.5 mx-1 hover:bg-zinc-100 dark:hover:bg-[rgba(255,255,255,0.03)] transition-colors">
+                                            <div class="text-[13px] font-bold text-zinc-900 dark:text-[#F0F2F7]" x-text="item.title"></div>
+                                            <div x-show="item.subtitle" class="text-[11.5px] text-zinc-500 dark:text-[#7A8099] mt-0.5 truncate" x-text="item.subtitle"></div>
+                                        </a>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    
+                    <template x-if="!isLoading && query.length > 0 && results.length === 0">
+                        <div class="px-4 py-8 text-center">
+                            <div class="text-[14px] font-bold text-zinc-900 dark:text-[#F0F2F7]">Tidak ada hasil ditemukan</div>
+                            <div class="text-[13px] text-zinc-500 dark:text-[#7A8099] mt-1">Coba gunakan kata kunci lain.</div>
+                        </div>
+                    </template>
+                </div>
             </div>
         </div>
 
@@ -574,5 +618,37 @@ function markAllAsRead(event, url) {
             element.style.overflow = '';
         });
     });
+}
+
+function globalSearch() {
+    return {
+        query: '',
+        results: [],
+        isOpen: false,
+        isLoading: false,
+        performSearch() {
+            if (this.query.trim().length < 2) {
+                this.results = [];
+                this.isOpen = false;
+                return;
+            }
+            this.isLoading = true;
+            
+            fetch(`{{ route('admin.global_search') }}?q=${encodeURIComponent(this.query)}`, {
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                this.results = data;
+                this.isOpen = true;
+            })
+            .catch(err => console.error('Global search error:', err))
+            .finally(() => {
+                this.isLoading = false;
+            });
+        }
+    }
 }
 </script>

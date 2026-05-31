@@ -1,13 +1,9 @@
 <div class="space-y-6">
 
-    {{-- Header --}}
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-            <h2 class="text-base sm:text-lg md:text-xl font-black tracking-tight text-zinc-900 dark:text-white">Daftar Montir & Teknisi</h2>
-            <p class="text-xs sm:text-sm text-zinc-505">{{ $mechanics->count() }} montir terdaftar dalam tim</p>
-        </div>
-        <a href="{{ route('admin.hrm.mechanics.create') }}" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-zinc-900 dark:text-white rounded-2xl text-xs font-bold transition-all active:scale-95 no-underline w-fit shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+    {{-- Header Actions --}}
+    <div class="flex justify-end">
+        <a href="{{ route('admin.hrm.mechanics.create') }}" class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] hover:shadow-[0_4px_20px_rgba(255,92,26,0.4)] text-white rounded-xl text-xs font-bold transition-all active:scale-95 no-underline w-full sm:w-fit shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
             Tambah Montir
         </a>
     </div>
@@ -24,18 +20,18 @@
     @else
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
             @foreach($mechanics as $mechanic)
-            <div class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 {{ !$mechanic->is_active ? 'opacity-65' : '' }} flex flex-col justify-between">
+            <div class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 {{ !$mechanic->is_active ? 'opacity-65' : '' }} flex flex-col justify-between hover:shadow-md transition-shadow">
                 <div>
-                    <div class="flex items-start justify-between gap-3 mb-3.5">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-zinc-900 dark:text-white flex items-center justify-center font-black text-xl shadow-lg shadow-[#FF5C1A]/20">
+                    <div class="flex items-start justify-between gap-2.5 sm:gap-3 mb-3.5">
+                        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                            <div class="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white flex items-center justify-center font-black text-lg sm:text-xl shadow-lg shadow-[#FF5C1A]/20">
                                 {{ substr($mechanic->name ?: $mechanic->email, 0, 1) }}
                             </div>
-                            <div class="min-w-0">
-                                <h3 class="font-black text-sm sm:text-base text-zinc-900 dark:text-white truncate pr-2">
+                            <div class="min-w-0 flex-1">
+                                <h3 class="font-black text-sm sm:text-base text-zinc-900 dark:text-white truncate">
                                     {{ $mechanic->name ?: $mechanic->email }}
                                 </h3>
-                                <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate">{{ $mechanic->specialization ?? 'Montir Umum' }}</div>
+                                <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">{{ $mechanic->specialization ?? 'Montir Umum' }}</div>
                             </div>
                         </div>
                         <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider shrink-0 {{ $mechanic->is_active ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-450' : 'bg-zinc-150 text-zinc-500 dark:bg-zinc-800' }}">
@@ -55,17 +51,17 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-4 pt-3.5 border-t border-dashed border-zinc-150 dark:border-zinc-800 flex items-center gap-2">
-                    <a href="{{ route('admin.hrm.mechanics.edit', $mechanic->id) }}" class="flex-1 py-2 text-center text-[11px] font-bold border border-zinc-200 dark:border-zinc-700 text-zinc-650 dark:text-zinc-300 hover:border-orange-500 hover:text-orange-655 rounded-xl transition-all no-underline">Edit</a>
-                    <form method="POST" action="{{ route('admin.hrm.mechanics.toggle', $mechanic) }}" class="flex-1">
+                <div class="mt-4 pt-3.5 border-t border-dashed border-zinc-150 dark:border-zinc-800 flex items-center gap-2 w-full">
+                    <a href="{{ route('admin.hrm.mechanics.edit', $mechanic->id) }}" class="flex-1 flex justify-center items-center py-2 text-center text-[11px] font-bold border border-zinc-200 dark:border-zinc-700 text-zinc-650 dark:text-zinc-300 hover:border-orange-500 hover:text-orange-655 rounded-xl transition-all no-underline">Edit</a>
+                    <form method="POST" action="{{ route('admin.hrm.mechanics.toggle', $mechanic) }}" class="flex-1 flex">
                         @csrf
-                        <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $mechanic->is_active ? 'Nonaktifkan' : 'Aktifkan' }} montir ini?', form: $el.closest('form') })" class="w-full py-2 text-[11px] font-bold border {{ $mechanic->is_active ? 'border-amber-200 text-amber-500 hover:bg-amber-50 dark:border-amber-900/30 dark:hover:bg-amber-950/20' : 'border-emerald-200 text-emerald-500 hover:bg-emerald-50 dark:border-emerald-900/30 dark:hover:bg-emerald-950/20' }} rounded-xl transition-all bg-transparent">
+                        <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: '{{ $mechanic->is_active ? 'Nonaktifkan' : 'Aktifkan' }} montir ini?', form: $el.closest('form') })" class="w-full py-2 text-[11px] font-bold border {{ $mechanic->is_active ? 'border-amber-200 text-amber-500 hover:bg-amber-50 dark:border-amber-900/30 dark:hover:bg-amber-950/20' : 'border-emerald-200 text-emerald-500 hover:bg-emerald-50 dark:border-emerald-900/30 dark:hover:bg-emerald-950/20' }} rounded-xl transition-all bg-transparent cursor-pointer">
                             {{ $mechanic->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
                         </button>
                     </form>
-                    <form method="POST" action="{{ route('admin.hrm.mechanics.destroy', $mechanic) }}" class="flex-1">
+                    <form method="POST" action="{{ route('admin.hrm.mechanics.destroy', $mechanic) }}" class="flex-1 flex">
                         @csrf @method('DELETE')
-                        <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: 'Hapus permanen data montir ini?', form: $el.closest('form') })" class="w-full py-2 text-[11px] font-bold border border-red-150 text-red-500 hover:bg-red-50 dark:border-red-900/30 dark:hover:bg-red-950/20 rounded-xl transition-all bg-transparent">Hapus</button>
+                        <button type="submit" x-data @click.prevent="$dispatch('open-confirm', { message: 'Hapus permanen data montir ini?', form: $el.closest('form') })" class="w-full py-2 text-[11px] font-bold border border-red-150 text-red-500 hover:bg-red-50 dark:border-red-900/30 dark:hover:bg-red-950/20 rounded-xl transition-all bg-transparent cursor-pointer">Hapus</button>
                     </form>
                 </div>
             </div>

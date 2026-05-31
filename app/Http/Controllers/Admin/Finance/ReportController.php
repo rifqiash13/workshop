@@ -3,126 +3,129 @@
 namespace App\Http\Controllers\Admin\Finance;
 
 use App\Http\Controllers\Admin\DashboardController;
-use App\Models\Booking;
-use App\Models\FinancialExpense;
-use App\Models\MechanicSalary;
+use App\Services\FinanceService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class ReportController extends DashboardController
 {
-    public function index(Request $request, $page = 'dashboard')
+    public function __construct(private FinanceService $financeService) {}
+
+    public function index(Request $request, $page = 'finance-reports')
     {
         $currentUser = auth()->user();
         if (!$currentUser->hasPermission('finance-reports') && !$currentUser->isSuperAdmin()) {
             abort(403, 'Akses ditolak.');
         }
 
-        // Get filter month and year, defaults to current month
-        $filterMonth = $request->input('month', now()->format('m'));
-        $filterYear = $request->input('year', now()->format('Y'));
+        $period    = $request->input('period', 'month');
+        $startDate = $request->input('start_date');
+        $endDate   = $request->input('end_date');
 
-        // Start and end carbon dates for query filters
-        $startDate = Carbon::create($filterYear, $filterMonth, 1)->startOfMonth();
-        $endDate = Carbon::create($filterYear, $filterMonth, 1)->endOfMonth();
+        // Handle legacy month/year params
+        if ($request->has('month') && $request->has('year')) {
+            $period = 'custom';
+            $startDate = Carbon::create($request->year, $request->month, 1)->startOfMonth()->toDateString();
+            $endDate   = Carbon::create($request->year, $request->month, 1)->endOfMonth()->toDateString();
+        }
 
-        // 1. Calculate Gross Revenue (Omzet Service & Sparepart) from bookings completed in this month
-        $bookings = Booking::where('status', 'completed')
-            ->whereBetween('completed_at', [$startDate, $endDate])
-            ->get();
+        [$start, $end] = $this->financeService->getPeriodRange($period, $startDate, $endDate);
 
-        $revenueService = $bookings->sum('service_total');
-        $revenueSpareparts = $bookings->sum('sparepart_total');
-        $grossRevenue = $revenueService + $revenueSpareparts;
+        // Current period P&L
+        $pl = $this->financeService->getProfitLoss($start, $end);
 
-        // 2. Cost of Goods Sold (COGS/HPP Spareparts)
-        // Calculated based on quantity sold * cost_price of spareparts inside booking_spareparts
-        $cogsSpareparts = DB::table('booking_spareparts')
-            ->join('spareparts', 'booking_spareparts.sparepart_id', '=', 'spareparts.id')
-            ->join('bookings', 'booking_spareparts.booking_id', '=', 'bookings.id')
-            ->where('bookings.status', 'completed')
-            ->whereBetween('bookings.completed_at', [$startDate, $endDate])
-            ->select(DB::raw('SUM(booking_spareparts.quantity * IFNULL(spareparts.cost_price, 0)) as total_cost'))
-            ->first()->total_cost ?? 0;
+        // Previous period P&L for comparison
+        $diff = $end->diffInDays($start);
+        $prevEnd   = $start->copy()->subDay();
+        $prevStart = $prevEnd->copy()->subDays($diff);
+        $prevPl    = $this->financeService->getProfitLoss($prevStart, $prevEnd);
 
-        // 3. Mechanic Costs (Basic Salary & Service Commissions from payroll)
-        $mechanicSalaries = MechanicSalary::where('period', "{$filterYear}-{$filterMonth}")->get();
-        $mechanicBasicPayroll = $mechanicSalaries->sum('base_salary');
-        $mechanicCommissions = $mechanicSalaries->sum('service_commissions');
-        $mechanicBonuses = $mechanicSalaries->sum('bonus');
-        $mechanicDeductions = $mechanicSalaries->sum('deductions');
-        
-        // Total actual payout for mechanics (Net payout)
-        $totalMechanicPayroll = $mechanicSalaries->sum('net_salary');
+        // Top spareparts by revenue
+        $topSpareparts = $this->financeService->getTopSpareparts($start, $end);
 
-        // 4. Operational Cost entries from financial_expenses
-        $customExpenses = FinancialExpense::whereYear('expense_date', $filterYear)
-            ->whereMonth('expense_date', $filterMonth)
-            ->get();
+        // Auto-generated insights
+        $insights = $this->financeService->generateInsights($pl, $prevPl);
 
-        $customFixedCost = $customExpenses->where('type', 'fixed')->sum('amount');
-        $customVariableCost = $customExpenses->where('type', 'variable')->sum('amount');
+        // 6-month trend for charts
+        $trend = $this->financeService->getMonthlyTrend(6);
 
-        // 5. Total Costs calculations
-        // Fixed costs = Custom Fixed Costs
-        $totalFixedCost = $customFixedCost;
-        // Variable costs = HPP Spareparts + Mechanic Commissions & salaries + Custom Variable Costs
-        $totalVariableCost = $cogsSpareparts + $totalMechanicPayroll + $customVariableCost;
-        
-        $totalExpenses = $totalFixedCost + $totalVariableCost;
-
-        // 6. Profit Calculations
-        $grossProfit = $grossRevenue - $cogsSpareparts; // Revenue - COGS
-        $netProfit = $grossRevenue - $totalExpenses; // Revenue - All Costs
-
-        $statCards = [
-            ['label' => 'Total Pendapatan', 'value' => 'Rp ' . number_format($grossRevenue, 0, ',', '.'), 'sub' => 'Omzet kotor bulan ini', 'tone' => 'emerald'],
-            ['label' => 'Laba Bersih', 'value' => 'Rp ' . number_format($netProfit, 0, ',', '.'), 'sub' => 'Keuntungan bersih', 'tone' => $netProfit >= 0 ? 'emerald' : 'red'],
-            ['label' => 'Total Biaya Tetap', 'value' => 'Rp ' . number_format($totalFixedCost, 0, ',', '.'), 'sub' => 'Biaya tetap (Fix)', 'tone' => 'red'],
-            ['label' => 'Total Biaya Variabel', 'value' => 'Rp ' . number_format($totalVariableCost, 0, ',', '.'), 'sub' => 'Termasuk HPP & Gaji Montir', 'tone' => 'blue'],
+        // KPI Cards
+        $kpi = [
+            [
+                'label'   => 'Total Omzet',
+                'value'   => $pl['gross_revenue'],
+                'prev'    => $prevPl['gross_revenue'],
+                'prefix'  => 'Rp ',
+                'icon'    => 'trending-up',
+                'tone'    => 'blue',
+            ],
+            [
+                'label'   => 'HPP Total',
+                'value'   => $pl['total_cogs'],
+                'prev'    => $prevPl['total_cogs'],
+                'prefix'  => 'Rp ',
+                'icon'    => 'package',
+                'tone'    => 'orange',
+            ],
+            [
+                'label'   => 'Laba Kotor',
+                'value'   => $pl['gross_profit'],
+                'prev'    => $prevPl['gross_profit'],
+                'prefix'  => 'Rp ',
+                'icon'    => 'dollar-sign',
+                'tone'    => $pl['gross_profit'] >= 0 ? 'emerald' : 'red',
+            ],
+            [
+                'label'   => 'Gross Margin',
+                'value'   => $pl['gross_margin'],
+                'prev'    => $prevPl['gross_margin'],
+                'prefix'  => '',
+                'suffix'  => '%',
+                'icon'    => 'percent',
+                'tone'    => $pl['gross_margin'] >= 20 ? 'emerald' : 'orange',
+            ],
+            [
+                'label'   => 'Laba Bersih',
+                'value'   => $pl['net_profit'],
+                'prev'    => $prevPl['net_profit'],
+                'prefix'  => 'Rp ',
+                'icon'    => 'award',
+                'tone'    => $pl['net_profit'] >= 0 ? 'emerald' : 'red',
+            ],
+            [
+                'label'   => 'Net Margin',
+                'value'   => $pl['net_margin'],
+                'prev'    => $prevPl['net_margin'],
+                'prefix'  => '',
+                'suffix'  => '%',
+                'icon'    => 'activity',
+                'tone'    => $pl['net_margin'] >= 15 ? 'emerald' : ($pl['net_margin'] >= 5 ? 'orange' : 'red'),
+            ],
+            [
+                'label'   => 'OpEx Ratio',
+                'value'   => $pl['opex_ratio'],
+                'prev'    => $prevPl['opex_ratio'],
+                'prefix'  => '',
+                'suffix'  => '%',
+                'icon'    => 'sliders',
+                'tone'    => $pl['opex_ratio'] <= 50 ? 'emerald' : 'orange',
+            ],
         ];
 
-        // Group custom expenses by category for a nice breakout table
-        $customExpensesByCategory = $customExpenses->groupBy('category')->map(function ($items, $category) {
-            return [
-                'category' => $category,
-                'fixed' => $items->where('type', 'fixed')->sum('amount'),
-                'variable' => $items->where('type', 'variable')->sum('amount'),
-                'total' => $items->sum('amount'),
-            ];
-        })->values()->toArray();
-
-        $commissionRate = \App\Models\Setting::get('mechanic_commission_rate', 20);
-
         return view('components.dashboard.layouts.app', [
-            'current'                  => 'finance-reports',
-            'currentView'              => 'dashboard.admin.finance.reports.index',
-            'menuConfig'               => $this->getAdminMenuConfig(),
-            'pageMeta'                 => $this->getPageMeta(),
-            'statCards'                => $statCards,
-            'filterMonth'              => $filterMonth,
-            'filterYear'               => $filterYear,
-            'grossRevenue'             => $grossRevenue,
-            'revenueService'           => $revenueService,
-            'revenueSpareparts'        => $revenueSpareparts,
-            'cogsSpareparts'           => $cogsSpareparts,
-            'grossProfit'              => $grossProfit,
-            'totalMechanicPayroll'     => $totalMechanicPayroll,
-            'mechanicBasicPayroll'     => $mechanicBasicPayroll,
-            'mechanicCommissions'      => $mechanicCommissions,
-            'mechanicBonuses'          => $mechanicBonuses,
-            'mechanicDeductions'       => $mechanicDeductions,
-            'customFixedCost'          => $customFixedCost,
-            'customVariableCost'       => $customVariableCost,
-            'totalFixedCost'           => $totalFixedCost,
-            'totalVariableCost'        => $totalVariableCost,
-            'totalExpenses'            => $totalExpenses,
-            'netProfit'                => $netProfit,
-            'customExpensesByCategory' => $customExpensesByCategory,
-            'completedBookingsCount'   => $bookings->count(),
-            'completedBookings'        => $bookings->sortByDesc('completed_at')->take(10), // Pass the last 10 completed bookings
-            'commissionRate'           => $commissionRate,
+            'current'       => 'finance-reports',
+            'currentView'   => 'dashboard.admin.finance.reports.index',
+            'menuConfig'    => $this->getAdminMenuConfig(),
+            'pageMeta'      => $this->getPageMeta(),
+            'pl'            => $pl,
+            'prevPl'        => $prevPl,
+            'kpi'           => $kpi,
+            'insights'      => $insights,
+            'topSpareparts' => $topSpareparts,
+            'trend'         => $trend,
+            'period'        => $period,
+            'start'         => $start,
+            'end'           => $end,
         ]);
     }
 }

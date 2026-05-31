@@ -1,5 +1,5 @@
 <div x-data="{
-    searchQuery: '',
+    searchQuery: new URLSearchParams(window.location.search).get('search') || '',
     sortPrice: '',
     deleteTarget: null,
     confirmDelete(id, name) {

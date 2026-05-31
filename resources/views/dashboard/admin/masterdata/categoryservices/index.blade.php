@@ -1,6 +1,6 @@
 <div x-data="{
     deleteTarget: null,
-    searchQuery: '',
+    searchQuery: new URLSearchParams(window.location.search).get('search') || '',
     confirmDelete(id, name) {
         this.deleteTarget = { id, name };
         this.$dispatch('open-modal','category-delete-confirm');

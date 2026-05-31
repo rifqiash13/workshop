@@ -24,10 +24,9 @@
     }
 }" class="w-full max-w-full box-border">
 
-    <div class="flex items-center justify-between mb-5">
-        <div class="text-sm font-bold text-zinc-550 dark:text-zinc-400">Total Penggajian Karyawan: {{ $salaries->count() }}</div>
-        <div class="flex items-center gap-3">
-            <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-zinc-900 dark:text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
+    <div class="flex justify-end mb-6 sm:mb-8 animate-in fade-in duration-500">
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button @click="createOpen = true" class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] hover:shadow-[0_4px_20px_rgba(255,92,26,0.4)] text-white text-xs font-bold transition-all active:scale-95 cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
                 </svg>
@@ -54,9 +53,27 @@
         </div>
     @endif
 
-    <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900 overflow-hidden">
+    <div class="rounded-[28px] border border-zinc-200 bg-white shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018] overflow-hidden animate-in fade-in duration-700 delay-100">
+        <div class="p-5 sm:p-6 pb-0 sm:pb-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-100 dark:border-[rgba(255,255,255,0.05)]">
+                <div class="flex items-center gap-3.5 text-sm font-bold text-zinc-700 dark:text-zinc-300">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF5C1A]/10 text-[#FF5C1A]">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-extrabold uppercase tracking-widest text-zinc-500 mb-0.5">Riwayat Penggajian</div>
+                        <div class="text-zinc-900 dark:text-white text-[14px]">Daftar Pencatatan Gaji</div>
+                    </div>
+                </div>
+                <div class="text-[12px] font-bold text-zinc-500 bg-zinc-50 dark:bg-[#111520] px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
+                    Total: <span class="text-[#FF5C1A]">{{ $salaries->count() }} Data</span>
+                </div>
+            </div>
+        </div>
         {{-- Desktop Table View --}}
-        <div class="hidden lg:block overflow-x-auto">
+        <div class="hidden lg:block overflow-x-auto p-1">
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="border-b border-zinc-100 dark:border-white/5 bg-zinc-50/50 dark:bg-white/[0.02]">
@@ -71,13 +88,20 @@
                 </thead>
                 <tbody class="divide-y divide-zinc-100 dark:divide-white/5">
                     @forelse($salaries as $s)
-                        <tr class="hover:bg-zinc-50/50 dark:hover:bg-white/[0.01] transition-colors">
+                        <tr class="hover:bg-zinc-50/50 dark:hover:bg-white/[0.01] transition-colors group">
                             <td class="px-6 py-4">
-                                <div class="text-sm font-bold text-zinc-900 dark:text-white">{{ $s->user->name }}</div>
-                                <div class="text-xs text-zinc-505 mt-0.5 uppercase">{{ $s->user->role }}</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="h-10 w-10 shrink-0 rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white flex items-center justify-center font-black text-lg shadow-[0_4px_12px_rgba(255,92,26,0.2)]">
+                                        {{ substr($s->user->name, 0, 1) }}
+                                    </div>
+                                    <div>
+                                        <div class="text-[13px] font-black text-zinc-900 dark:text-[#F0F2F7] leading-tight">{{ $s->user->name }}</div>
+                                        <div class="text-[10px] font-bold text-zinc-500 dark:text-zinc-450 mt-0.5 uppercase tracking-wider">{{ $s->user->role }}</div>
+                                    </div>
+                                </div>
                             </td>
                             <td class="px-6 py-4">
-                                <span class="inline-flex items-center rounded-xl bg-zinc-50 dark:bg-white/5 border border-zinc-100 dark:border-white/5 text-zinc-700 dark:text-zinc-300 px-2.5 py-0.5 text-xs font-bold">
+                                <span class="inline-flex items-center rounded-xl bg-zinc-50 dark:bg-white/5 border border-zinc-100 dark:border-white/5 text-zinc-700 dark:text-zinc-300 px-2.5 py-1.5 text-[11px] font-bold shadow-sm">
                                     {{ \Carbon\Carbon::parse($s->period . '-01')->format('F Y') }}
                                 </span>
                             </td>
@@ -122,7 +146,7 @@
                                 @if($s->status === 'pending')
                                     <form action="{{ route('admin.hrm.payroll.pay', $s->id) }}" method="POST">
                                         @csrf
-                                        <button type="submit" class="px-3 py-1.5 rounded-xl bg-[#FF5C1A] hover:bg-[#FF7A3D] text-xs font-bold text-zinc-900 dark:text-white transition-all cursor-pointer border-none shadow-[0_4px_12px_rgba(255,92,26,0.2)]">
+                                        <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white hover:shadow-[0_4px_12px_rgba(255,92,26,0.3)] text-xs font-bold border-none transition-all cursor-pointer">
                                             Bayar Gaji
                                         </button>
                                     </form>
@@ -152,74 +176,95 @@
             </table>
         </div>
 
-        {{-- Mobile View (simplified) --}}
-        <div class="block lg:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
-            @forelse($salaries as $s)
-                <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-50 dark:bg-zinc-850/10 transition-colors">
-                    <div class="flex items-start justify-between gap-3">
-                        <div>
-                            <div class="font-extrabold text-sm text-zinc-900 dark:text-white">{{ $s->user->name }}</div>
-                            <div class="text-[10px] text-zinc-505 mt-0.5 uppercase">{{ $s->user->role }}</div>
-                        </div>
-                        <span class="rounded-xl bg-zinc-50 dark:bg-white/5 border border-zinc-100 dark:border-white/5 text-zinc-700 dark:text-zinc-300 px-2 py-0.5 text-[10px] font-bold">
-                            {{ \Carbon\Carbon::parse($s->period . '-01')->format('F Y') }}
-                        </span>
-                    </div>
-
-                    <div class="space-y-1.5 bg-zinc-50 dark:bg-white/[0.02] p-3 rounded-xl border border-zinc-100 dark:border-white/5 text-xs">
-                        <div class="flex justify-between">
-                            <span class="text-zinc-500 dark:text-zinc-400">Gaji Pokok:</span>
-                            <span class="font-semibold text-zinc-900 dark:text-white">Rp {{ number_format($s->base_salary, 0, ',', '.') }}</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-zinc-500 dark:text-zinc-400">Variable (KPI, Komisi, Tim):</span>
-                            <span class="font-semibold text-emerald-600 dark:text-[#4ade80]">+Rp {{ number_format($s->kpi_bonus + $s->commission + $s->team_bonus, 0, ',', '.') }}</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-zinc-500 dark:text-zinc-400">Potongan:</span>
-                            <span class="font-semibold text-red-500">-Rp {{ number_format($s->deductions, 0, ',', '.') }}</span>
-                        </div>
-                        <div class="border-t border-dashed border-zinc-200 dark:border-zinc-800/80 pt-1.5 mt-1.5 flex justify-between font-bold text-sm">
-                            <span class="text-zinc-700 dark:text-zinc-350">Gaji Bersih:</span>
-                            <span class="text-zinc-900 dark:text-white">Rp {{ number_format($s->net_salary, 0, ',', '.') }}</span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-2.5 mt-0.5">
-                        <div>
-                            @php
-                                $statusClass = $s->status === 'paid' 
-                                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400' 
-                                    : 'border-yellow-200 bg-yellow-50 text-yellow-750 dark:border-yellow-500/20 dark:bg-yellow-500/10 dark:text-yellow-400';
-                            @endphp
-                            <span class="inline-block rounded-lg border px-2 py-0.5 text-[9px] font-black uppercase tracking-wider {{ $statusClass }}">
-                                {{ $s->status === 'paid' ? 'Paid' : 'Unpaid' }}
-                            </span>
-                        </div>
-                        <div>
-                            @if($s->status === 'pending')
-                                <form action="{{ route('admin.hrm.payroll.pay', $s->id) }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="px-3 py-1 rounded-xl bg-[#FF5C1A] text-zinc-900 dark:text-white hover:bg-[#FF7A3D] text-[11px] font-bold border-none">
-                                        Bayar Gaji
-                                    </button>
-                                </form>
-                            @else
-                                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
-                                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    Lunas
+        {{-- Mobile View (simplified & redesigned) --}}
+        <div class="block lg:hidden p-4 sm:p-5">
+            <div class="space-y-4">
+                @forelse($salaries as $s)
+                    <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.05)] bg-zinc-50/30 dark:bg-white/[0.01] overflow-hidden hover:shadow-md transition-all">
+                        <div class="p-4 flex flex-col gap-4">
+                            <!-- Header -->
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-10 w-10 shrink-0 rounded-2xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white flex items-center justify-center font-black text-lg shadow-[0_4px_12px_rgba(255,92,26,0.2)]">
+                                        {{ substr($s->user->name, 0, 1) }}
+                                    </div>
+                                    <div>
+                                        <div class="font-black text-[14px] text-zinc-900 dark:text-white leading-tight">{{ $s->user->name }}</div>
+                                        <div class="text-[10px] font-bold text-zinc-500 mt-0.5 uppercase tracking-wider">{{ $s->user->role }}</div>
+                                    </div>
+                                </div>
+                                <span class="shrink-0 rounded-xl bg-white dark:bg-white/5 border border-zinc-200 dark:border-white/5 text-zinc-700 dark:text-zinc-300 px-2.5 py-1 text-[10px] font-bold shadow-sm">
+                                    {{ \Carbon\Carbon::parse($s->period . '-01')->format('F Y') }}
                                 </span>
-                            @endif
+                            </div>
+
+                            <!-- Detail Gaji -->
+                            <div class="space-y-2 bg-white dark:bg-white/[0.02] p-3.5 rounded-xl border border-zinc-100 dark:border-white/5 text-[12px] shadow-sm">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-zinc-500 dark:text-zinc-400 font-semibold">Gaji Pokok</span>
+                                    <span class="font-bold text-zinc-900 dark:text-white">Rp {{ number_format($s->base_salary, 0, ',', '.') }}</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-zinc-500 dark:text-zinc-400 font-semibold">Variable (KPI, Komisi, Tim)</span>
+                                    <span class="font-bold text-emerald-600 dark:text-[#4ade80]">+Rp {{ number_format($s->kpi_bonus + $s->commission + $s->team_bonus, 0, ',', '.') }}</span>
+                                </div>
+                                @if($s->deductions > 0)
+                                <div class="flex justify-between items-center">
+                                    <span class="text-zinc-500 dark:text-zinc-400 font-semibold">Potongan / Denda</span>
+                                    <span class="font-bold text-red-500">-Rp {{ number_format($s->deductions, 0, ',', '.') }}</span>
+                                </div>
+                                @endif
+                                <div class="border-t border-dashed border-zinc-200 dark:border-zinc-800/80 pt-2.5 mt-2.5 flex justify-between items-center">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-700 dark:text-zinc-350">Gaji Bersih</span>
+                                    <span class="text-[14px] font-black text-emerald-600 dark:text-emerald-400">Rp {{ number_format($s->net_salary, 0, ',', '.') }}</span>
+                                </div>
+                            </div>
+
+                            <!-- Footer / Action -->
+                            <div class="flex items-center justify-between mt-1">
+                                <div>
+                                    @php
+                                        $statusClass = $s->status === 'paid' 
+                                            ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400' 
+                                            : 'border-yellow-200 bg-yellow-50 text-yellow-750 dark:border-yellow-500/20 dark:bg-yellow-500/10 dark:text-yellow-400';
+                                    @endphp
+                                    <span class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[10px] font-black uppercase tracking-wider {{ $statusClass }}">
+                                        @if($s->status === 'paid')
+                                            <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                                        @else
+                                            <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                        @endif
+                                        {{ $s->status === 'paid' ? 'Lunas' : 'Pending' }}
+                                    </span>
+                                </div>
+                                <div>
+                                    @if($s->status === 'pending')
+                                        <form action="{{ route('admin.hrm.payroll.pay', $s->id) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white hover:shadow-[0_4px_12px_rgba(255,92,26,0.3)] text-[11px] font-bold border-none transition-all cursor-pointer flex items-center gap-1.5">
+                                                Bayar Gaji
+                                            </button>
+                                        </form>
+                                    @else
+                                        <div class="text-[10px] font-bold text-zinc-500 text-right">
+                                            Dibayar pada<br>{{ $s->paid_at ? $s->paid_at->format('d M Y') : '-' }}
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            @empty
-                <div class="p-8 text-center text-zinc-450 dark:text-zinc-650">
-                    Belum ada riwayat pencatatan gaji karyawan
-                </div>
-            @endforelse
+                @empty
+                    <div class="p-8 text-center text-zinc-450 dark:text-zinc-650 bg-white dark:bg-white/[0.02] rounded-2xl border border-zinc-100 dark:border-white/5">
+                        <div class="flex flex-col items-center justify-center gap-3">
+                            <svg class="h-10 w-10 text-zinc-300 dark:text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-xs font-bold text-zinc-500">Belum ada riwayat pencatatan gaji karyawan.</span>
+                        </div>
+                    </div>
+                @endforelse
+            </div>
         </div>
     </div>
 
@@ -376,7 +421,7 @@
                     >Batal</button>
                     <button 
                         type="submit" 
-                        class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-zinc-900 dark:text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]"
+                        class="flex-1 px-5 py-3 rounded-2xl bg-[#FF5C1A] text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]"
                     >Simpan Penggajian</button>
                 </div>
             </form>

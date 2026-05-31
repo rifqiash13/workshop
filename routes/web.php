@@ -98,6 +98,9 @@ Route::middleware(['admin'])->prefix('dashboard/admin')->name('admin.')->group(f
     // Profile
     Route::post('/profile/update', [AdminDashboardController::class, 'updateProfile'])->name('profile.update');
 
+    // Global Search
+    Route::get('/global-search', [\App\Http\Controllers\Admin\GlobalSearchController::class, 'search'])->name('global_search');
+
     // ── Manajemen ──────────────────────────────────────────────────
     require __DIR__ . '/admin/manajemen/pengguna.php';
     require __DIR__ . '/admin/manajemen/permissions.php';

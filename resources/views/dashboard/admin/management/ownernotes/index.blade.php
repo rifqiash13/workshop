@@ -285,7 +285,7 @@
                     {{-- Title --}}
                     <div>
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Judul Catatan</label>
-                        <input type="text" name="title" required placeholder="Contoh: Rencana ekspansi cabang Depok" class="w-full rounded-2xl border-zinc-800 bg-zinc-50 dark:bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-zinc-900 dark:text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]">
+                        <input type="text" name="title" required placeholder="Contoh: Rencana ekspansi cabang Depok" class="w-full rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-zinc-900 dark:text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]">
                     </div>
 
                     {{-- Color Selection --}}
@@ -293,7 +293,7 @@
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Pilih Label Warna</label>
                         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
                             @foreach($colorLabels as $val => $lbl)
-                                <label class="relative flex flex-col items-center justify-center p-2.5 rounded-2xl border border-zinc-800 cursor-pointer hover:bg-zinc-50 dark:bg-zinc-850/50 transition-all text-center">
+                                <label class="relative flex flex-col items-center justify-center p-2.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 cursor-pointer hover:bg-zinc-50 dark:bg-zinc-850/50 transition-all text-center">
                                     <input type="radio" name="color" value="{{ $val }}" {{ $val === 'zinc' ? 'checked' : '' }} class="sr-only peer">
                                     <span class="w-4 h-4 rounded-full {{ $dotColorClasses[$val] }} mb-1"></span>
                                     <span class="text-[10px] font-black text-zinc-500 dark:text-zinc-400 peer-checked:text-[#FF5C1A] select-none leading-none">{{ $lbl }}</span>
@@ -306,7 +306,7 @@
                     {{-- Content --}}
                     <div>
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Konten / Isi Catatan</label>
-                        <textarea id="add-note-editor" name="content" rows="6" placeholder="Tuliskan isi memo, to-do list, ide strategi, dll..." class="w-full rounded-2xl border-zinc-800 bg-zinc-50 dark:bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-zinc-900 dark:text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
+                        <textarea id="add-note-editor" name="content" rows="6" placeholder="Tuliskan isi memo, to-do list, ide strategi, dll..." class="w-full rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-zinc-900 dark:text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
                     </div>
 
                     {{-- Pinned Switch --}}
@@ -351,7 +351,7 @@
                     {{-- Title --}}
                     <div>
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Judul Catatan</label>
-                        <input type="text" name="title" required x-model="editTitle" placeholder="Contoh: Rencana ekspansi cabang Depok" class="w-full rounded-2xl border-zinc-800 bg-zinc-50 dark:bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-zinc-900 dark:text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]">
+                        <input type="text" name="title" required x-model="editTitle" placeholder="Contoh: Rencana ekspansi cabang Depok" class="w-full rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-zinc-900 dark:text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]">
                     </div>
 
                     {{-- Color Selection --}}
@@ -359,7 +359,7 @@
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Pilih Label Warna</label>
                         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
                             @foreach($colorLabels as $val => $lbl)
-                                <label class="relative flex flex-col items-center justify-center p-2.5 rounded-2xl border border-zinc-800 cursor-pointer hover:bg-zinc-50 dark:bg-zinc-850/50 transition-all text-center">
+                                <label class="relative flex flex-col items-center justify-center p-2.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 cursor-pointer hover:bg-zinc-50 dark:bg-zinc-850/50 transition-all text-center">
                                     <input type="radio" name="color" value="{{ $val }}" x-model="editColor" class="sr-only peer">
                                     <span class="w-4 h-4 rounded-full {{ $dotColorClasses[$val] }} mb-1"></span>
                                     <span class="text-[10px] font-black text-zinc-500 dark:text-zinc-400 peer-checked:text-[#FF5C1A] select-none leading-none">{{ $lbl }}</span>
@@ -372,7 +372,7 @@
                     {{-- Content --}}
                     <div>
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Konten / Isi Catatan</label>
-                        <textarea id="edit-note-editor" name="content" rows="6" x-model="editContent" placeholder="Tuliskan isi memo, to-do list, ide strategi, dll..." class="w-full rounded-2xl border-zinc-800 bg-zinc-50 dark:bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-zinc-900 dark:text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
+                        <textarea id="edit-note-editor" name="content" rows="6" x-model="editContent" placeholder="Tuliskan isi memo, to-do list, ide strategi, dll..." class="w-full rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111520] px-3.5 py-2.5 text-xs font-bold text-zinc-900 dark:text-white shadow-sm focus:border-[#FF5C1A] focus:ring-[#FF5C1A]"></textarea>
                     </div>
 
                     {{-- Pinned Switch --}}
@@ -403,7 +403,7 @@
             <div class="fixed inset-0 bg-zinc-50 dark:bg-zinc-950/60 backdrop-blur-sm transition-opacity" @click="openPreviewModal = false"></div>
 
             <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-200 dark:border-zinc-850 bg-white dark:bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
-                <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+                <div class="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-zinc-800">
                     <div class="flex items-center gap-2.5">
                         <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: colorMap[previewColor] || '#a1a1aa' }"></span>
                         <h3 class="text-base font-black text-zinc-900 dark:text-white" x-text="previewTitle">Pratinjau Catatan</h3>
@@ -414,7 +414,7 @@
                 </div>
 
                 <div class="mt-4 space-y-4">
-                    <div class="p-5 rounded-2xl bg-zinc-50 dark:bg-[#111520] border border-zinc-800/80 text-sm text-zinc-600 dark:text-zinc-300 overflow-y-auto max-h-[60vh] leading-relaxed rich-note-content" x-html="previewContent"></div>
+                    <div class="p-5 rounded-2xl bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-zinc-800/80 text-sm text-zinc-700 dark:text-zinc-300 overflow-y-auto max-h-[60vh] leading-relaxed rich-note-content" x-html="previewContent"></div>
                     
                     <div class="flex items-center justify-between text-[11px] text-zinc-550 font-bold px-1">
                         <span x-text="`Waktu: ${previewUpdatedAt}`"></span>

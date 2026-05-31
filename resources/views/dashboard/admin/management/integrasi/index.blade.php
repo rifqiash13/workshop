@@ -166,8 +166,8 @@
         </div>
 
         {{-- Save Button --}}
-        <div class="flex justify-end pt-4 border-t border-zinc-100 dark:border-[rgba(255,255,255,0.05)]">
-            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-zinc-900 dark:text-white font-bold rounded-xl hover:shadow-[0_4px_24px_rgba(255,92,26,0.4)] transition-all text-[14px]">
+        <div class="flex justify-end pt-4 sm:pt-6 border-t border-zinc-100 dark:border-[rgba(255,255,255,0.05)] pb-6 sm:pb-0">
+            <button type="submit" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 bg-gradient-to-br from-[#FF5C1A] to-[#FF7A3D] text-white font-bold rounded-xl hover:shadow-[0_4px_24px_rgba(255,92,26,0.4)] transition-all text-[14px] flex justify-center items-center">
                 Simpan Konfigurasi Integrasi
             </button>
         </div>

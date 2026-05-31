@@ -93,9 +93,11 @@ class DashboardController extends Controller
             [
                 'title' => 'Keuangan',
                 'items' => [
-                    ['key' => 'finance-transactions', 'label' => 'Daftar Transaksi Masuk', 'icon' => 'file-text', 'route' => 'admin.finance.transactions.index'],
-                    ['key' => 'finance-expenses', 'label' => 'Biaya Operasional', 'icon' => 'credit-card', 'route' => 'admin.finance.expenses.index'],
-                    ['key' => 'finance-reports',  'label' => 'Laba Rugi & Analisis', 'icon' => 'chart-bar',  'route' => 'admin.finance.reports.index'],
+                    ['key' => 'finance-dashboard',    'label' => 'Dashboard Keuangan',  'icon' => 'trending-up',  'route' => 'admin.finance.dashboard.index'],
+                    ['key' => 'finance-transactions', 'label' => 'Buku Kas & Transaksi', 'icon' => 'book-open',   'route' => 'admin.finance.transactions.index'],
+                    ['key' => 'finance-expenses',     'label' => 'Biaya Operasional',   'icon' => 'credit-card',  'route' => 'admin.finance.expenses.index'],
+                    ['key' => 'finance-reports',      'label' => 'Laba Rugi & Analisis','icon' => 'bar-chart-2',  'route' => 'admin.finance.reports.index'],
+                    ['key' => 'finance-cashflow',     'label' => 'Cash Flow',           'icon' => 'activity',     'route' => 'admin.finance.cashflow.index'],
                 ],
             ],
             [
@@ -211,8 +213,11 @@ class DashboardController extends Controller
             'permissions'=> ['title' => 'Hak Akses',        'desc' => 'Atur hak akses menu dan fitur untuk setiap peran manajemen.'],
             'workshop'   => ['title' => 'Profil Bengkel',   'desc' => 'Atur profil bengkel, jam operasional, kontak, notifikasi, dan preferensi sistem.'],
             'settings'   => ['title' => 'Pengaturan',       'desc' => 'Kelola informasi pribadi, ubah foto profil, dan atur kata sandi akun Anda.'],
-            'finance-expenses'=> ['title' => 'Biaya Operasional',   'desc' => 'Kelola biaya operasional tetap (fixed cost) dan variabel (variable cost) bengkel Anda.'],
-            'finance-reports' => ['title' => 'Laba Rugi & Analisis', 'desc' => 'Monitor ringkasan omzet, HPP, komisi mekanik, biaya operasional, dan laba bersih secara berkala.'],
+            'finance-dashboard'    => ['title' => 'Dashboard Keuangan Owner', 'desc' => 'Ringkasan keuangan bisnis bengkel: omzet, profit, cash flow, dan KPI utama dalam satu layar.'],
+            'finance-transactions' => ['title' => 'Buku Kas & Transaksi', 'desc' => 'Buku kas digital: catat & monitor seluruh uang masuk dan keluar lengkap dengan saldo berjalan.'],
+            'finance-expenses'     => ['title' => 'Biaya Operasional',   'desc' => 'Kelola biaya operasional tetap (fixed cost) dan variabel (variable cost) bengkel Anda.'],
+            'finance-reports'      => ['title' => 'Laba Rugi & Analisis', 'desc' => 'Laporan P&L standar akuntansi UMKM: pendapatan, HPP, beban operasional, laba kotor & bersih.'],
+            'finance-cashflow'     => ['title' => 'Cash Flow', 'desc' => 'Monitor arus kas masuk dan keluar, prediksi saldo 30 hari ke depan, dan grafik tren harian.'],
             'profile'    => ['title' => 'Profil Saya',      'desc' => 'Kelola informasi pribadi, foto profil, dan detail akun administrator Anda.'],
             'security'   => ['title' => 'Keamanan Akun',    'desc' => 'Perbarui kata sandi, aktifkan otentikasi dua faktor, dan pantau sesi aktif.'],
             'help'       => ['title' => 'Pusat Bantuan',    'desc' => 'Temukan jawaban, panduan penggunaan, dan hubungi dukungan teknis kami.'],
