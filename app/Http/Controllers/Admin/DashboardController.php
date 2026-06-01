@@ -126,7 +126,7 @@ class DashboardController extends Controller
                     ['key' => 'owner-notes', 'label' => 'Catatan Owner', 'icon' => 'book-open', 'route' => 'admin.owner-notes.index'],
                     ['key' => 'margin-management', 'label' => 'Manajemen Margin', 'icon' => 'percent', 'route' => 'admin.inventory.margins.index'],
                     ['key' => 'commissions', 'label' => 'Manajemen Komisi', 'icon' => 'dollar-sign', 'route' => 'admin.management.commissions.index'],
-                    ['key' => 'sops',       'label' => 'SOP Perusahaan', 'icon' => 'book',      'route' => 'admin.management.sops.index'],
+                    ['key' => 'sops',       'label' => 'SOP Bengkel', 'icon' => 'book',      'route' => 'admin.management.sops.index'],
                     ['key' => 'users',      'label' => 'Pengguna',       'icon' => 'users',     'route' => 'admin.users.index'],
                     ['key' => 'permissions', 'label' => 'Hak Akses',     'icon' => 'lock',      'route' => 'admin.permissions.index'],
                     ['key' => 'workshop',   'label' => 'Profil Bengkel', 'icon' => 'building',  'route' => 'admin.workshop.index'],

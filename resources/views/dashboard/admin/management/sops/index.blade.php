@@ -9,7 +9,7 @@
     <div class="flex items-center justify-between mb-5">
         <div class="text-sm font-bold text-zinc-550 dark:text-zinc-400">Total SOP: {{ $sops->total() }}</div>
         @if(in_array(auth()->user()->role, ['super_admin', 'owner']))
-            <button @click="createOpen = true" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-zinc-900 dark:text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
+            <button @click="createOpen = true; $nextTick(() => { if(window.addEditorInstance) window.addEditorInstance.setData(''); });" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FF5C1A] text-sm font-bold text-zinc-900 dark:text-white hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.3)] transition-all cursor-pointer border-none">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
                 </svg>
@@ -73,7 +73,11 @@
                                                 is_active: {{ $sop->is_active ? 'true' : 'false' }}
                                             };
                                             editOpen = {{ in_array(auth()->user()->role, ['super_admin', 'owner']) ? 'true' : 'false' }};
-                                            if(!{{ in_array(auth()->user()->role, ['super_admin', 'owner']) ? 'true' : 'false' }}) {
+                                            if({{ in_array(auth()->user()->role, ['super_admin', 'owner']) ? 'true' : 'false' }}) {
+                                                $nextTick(() => {
+                                                    if(window.editEditorInstance) window.editEditorInstance.setData(editData.content);
+                                                });
+                                            } else {
                                                 viewOpen = true;
                                                 viewData = { title: editData.title, content: editData.content };
                                             }
@@ -132,7 +136,7 @@
                 </button>
             </div>
             
-            <div class="overflow-y-auto pr-2 flex-1 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-wrap font-medium" x-text="viewData.content"></div>
+            <div class="overflow-y-auto pr-2 flex-1 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-wrap font-medium rich-note-content" x-html="viewData.content"></div>
 
             <div class="pt-6 mt-6 border-t border-zinc-100 dark:border-white/5 shrink-0 text-center">
                 <button type="button" @click="viewOpen = false" class="w-full sm:w-auto px-8 py-3 rounded-2xl bg-[#FF5C1A] text-zinc-900 dark:text-white hover:bg-[#FF7A3D] text-sm font-bold transition-all cursor-pointer border-none shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
@@ -174,13 +178,18 @@
 
                     <div class="flex-1 flex flex-col h-full min-h-[300px]">
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Konten SOP</label>
-                        <textarea name="content" required class="w-full flex-1 rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white min-h-[200px]" placeholder="Tuliskan prosedur standar operasional di sini..."></textarea>
+                        <textarea id="add-sop-editor" name="content" required class="w-full flex-1 rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white min-h-[200px]" placeholder="Tuliskan prosedur standar operasional di sini..."></textarea>
                     </div>
 
-                    <label class="flex items-center gap-3 cursor-pointer py-2">
-                        <input type="checkbox" name="is_active" value="1" checked class="h-5 w-5 rounded border-zinc-300 text-[#FF5C1A] focus:ring-[#FF5C1A] dark:border-zinc-700 dark:bg-zinc-900 dark:checked:bg-[#FF5C1A]" />
-                        <span class="text-sm font-semibold text-zinc-900 dark:text-white">Aktifkan SOP ini</span>
-                    </label>
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900/50">
+                        <div>
+                            <span class="block text-sm font-semibold text-zinc-900 dark:text-white">Aktifkan SOP ini</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="is_active" value="1" checked class="sr-only peer">
+                            <div class="w-9 h-5 bg-white dark:bg-zinc-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-zinc-900 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#FF5C1A]"></div>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="flex items-center gap-3 pt-4 mt-4 border-t border-zinc-100 dark:border-white/5 shrink-0">
@@ -224,13 +233,18 @@
 
                     <div class="flex-1 flex flex-col h-full min-h-[300px]">
                         <label class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Konten SOP</label>
-                        <textarea name="content" x-model="editData.content" required class="w-full flex-1 rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white min-h-[200px]"></textarea>
+                        <textarea id="edit-sop-editor" name="content" x-model="editData.content" required class="w-full flex-1 rounded-2xl border border-zinc-200 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none focus:border-[#FF5C1A] dark:border-white/10 dark:text-white min-h-[200px]"></textarea>
                     </div>
 
-                    <label class="flex items-center gap-3 cursor-pointer py-2">
-                        <input type="checkbox" name="is_active" value="1" x-model="editData.is_active" class="h-5 w-5 rounded border-zinc-300 text-[#FF5C1A] focus:ring-[#FF5C1A] dark:border-zinc-700 dark:bg-zinc-900 dark:checked:bg-[#FF5C1A]" />
-                        <span class="text-sm font-semibold text-zinc-900 dark:text-white">Aktifkan SOP ini</span>
-                    </label>
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900/50">
+                        <div>
+                            <span class="block text-sm font-semibold text-zinc-900 dark:text-white">Aktifkan SOP ini</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="is_active" value="1" x-model="editData.is_active" class="sr-only peer">
+                            <div class="w-9 h-5 bg-white dark:bg-zinc-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-zinc-900 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#FF5C1A]"></div>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="flex items-center gap-3 pt-4 mt-4 border-t border-zinc-100 dark:border-white/5 shrink-0">
@@ -241,3 +255,168 @@
         </div>
     </div>
 </div>
+
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+<script>
+    (function() {
+        let addEditor = null;
+        let editEditor = null;
+
+        function initNotesCKEditors() {
+            if (typeof ClassicEditor === 'undefined') {
+                setTimeout(initNotesCKEditors, 100);
+                return;
+            }
+
+            if (addEditor) {
+                addEditor.destroy().catch(() => {});
+                addEditor = null;
+            }
+            if (editEditor) {
+                editEditor.destroy().catch(() => {});
+                editEditor = null;
+            }
+
+            const addTextarea = document.querySelector('#add-sop-editor');
+            const editTextarea = document.querySelector('#edit-sop-editor');
+
+            if (addTextarea) {
+                ClassicEditor
+                    .create(addTextarea, {
+                        toolbar: {
+                            items: [ 'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', '|', 'undo', 'redo' ],
+                            shouldNotGroupWhenFull: true
+                        }
+                    })
+                    .then(editor => {
+                        addEditor = editor;
+                        window.addEditorInstance = editor;
+                    })
+                    .catch(error => console.error(error));
+            }
+
+            if (editTextarea) {
+                ClassicEditor
+                    .create(editTextarea, {
+                        toolbar: {
+                            items: [ 'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', '|', 'undo', 'redo' ],
+                            shouldNotGroupWhenFull: true
+                        }
+                    })
+                    .then(editor => {
+                        editEditor = editor;
+                        window.editEditorInstance = editor;
+                    })
+                    .catch(error => console.error(error));
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initNotesCKEditors);
+        } else {
+            initNotesCKEditors();
+        }
+        document.addEventListener('livewire:navigated', initNotesCKEditors);
+    })();
+</script>
+
+<style>
+    /* Dark Theme Overrides for CKEditor 5 in Modal */
+    .ck-editor__editable_inline {
+        min-height: 200px;
+    }
+    .ck.ck-editor {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .ck.ck-toolbar {
+        flex-wrap: wrap !important;
+    }
+    .ck.ck-editor__main > .ck-editor__editable {
+        border-bottom-left-radius: 1rem !important;
+        border-bottom-right-radius: 1rem !important;
+    }
+    .ck.ck-toolbar {
+        border-top-left-radius: 1rem !important;
+        border-top-right-radius: 1rem !important;
+    }
+    .ck.ck-editor__main > .ck-editor__editable.ck-focused {
+        border-color: #FF5C1A !important;
+        box-shadow: 0 0 0 1px #FF5C1A !important;
+    }
+
+    .dark .ck.ck-editor__main > .ck-editor__editable {
+        background-color: #111520 !important;
+        border-color: #27272a !important;
+        color: #f4f4f5 !important;
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+        padding: 1.25rem 1.5rem !important;
+        line-height: 1.625 !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable ul {
+        list-style-type: disc !important;
+        padding-left: 1.5rem !important;
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable ol {
+        list-style-type: decimal !important;
+        padding-left: 1.5rem !important;
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable p {
+        margin-bottom: 0.75rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable blockquote {
+        border-left: 3px solid #FF5C1A !important;
+        padding-left: 0.75rem !important;
+        color: #a1a1aa !important;
+        font-style: italic !important;
+        margin-bottom: 0.75rem !important;
+    }
+    .dark .ck.ck-editor__main > .ck-editor__editable.ck-focused {
+        border-color: #FF5C1A !important;
+        box-shadow: 0 0 0 1px #FF5C1A !important;
+    }
+    .dark .ck.ck-toolbar {
+        background-color: #0D1018 !important;
+        border-color: #27272a !important;
+    }
+    .dark .ck.ck-toolbar .ck-button {
+        color: #a1a1aa !important;
+        cursor: pointer;
+    }
+    .dark .ck.ck-toolbar .ck-button:hover,
+    .dark .ck.ck-toolbar .ck-button.ck-on {
+        background-color: #181d2c !important;
+        color: #FF5C1A !important;
+    }
+    .dark .ck.ck-dropdown__panel {
+        background-color: #0D1018 !important;
+        border-color: #27272a !important;
+    }
+    .dark .ck.ck-list {
+        background-color: #0D1018 !important;
+    }
+    .dark .ck.ck-list__item > .ck-button {
+        color: #f4f4f5 !important;
+    }
+    .dark .ck.ck-list__item > .ck-button:hover {
+        background-color: #111520 !important;
+        color: #FF5C1A !important;
+    }
+    .dark .ck.ck-toolbar__separator {
+        background-color: #27272a !important;
+    }
+    
+    .rich-note-content p { margin-bottom: 0.5rem; }
+    .rich-note-content p:last-child { margin-bottom: 0; }
+    .rich-note-content ul { list-style-type: disc !important; padding-left: 1.25rem !important; margin-bottom: 0.5rem !important; }
+    .rich-note-content ol { list-style-type: decimal !important; padding-left: 1.25rem !important; margin-bottom: 0.5rem !important; }
+    .rich-note-content strong { font-weight: 700 !important; }
+    .rich-note-content em { font-style: italic !important; }
+    .rich-note-content blockquote { border-left: 3px solid #FF5C1A !important; padding-left: 0.75rem !important; color: #a1a1aa !important; font-style: italic !important; margin-bottom: 0.5rem !important; }
+</style>
