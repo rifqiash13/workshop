@@ -1,5 +1,5 @@
 <div x-data="{
-    searchQuery: new URLSearchParams(window.location.search).get('search') || '',
+    searchQuery: new URLSearchParams(window?.location?.search || '').get('search') || '',
     sortPrice: '',
     deleteTarget: null,
     confirmDelete(id, name) {
@@ -15,7 +15,7 @@
 
     {{-- Stats --}}
     <div class="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-        <div class="col-span-2 relative overflow-hidden rounded-2xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card col-span-2 relative overflow-hidden md:rounded-[40px] p-4 sm:p-6 md:p-8">
             <div class="relative z-10 flex h-full flex-col justify-between">
                 <div>
                     <h3 class="flex items-center gap-2 text-sm sm:text-base md:text-xl font-black tracking-tight text-zinc-900 dark:text-white">
@@ -29,7 +29,7 @@
                 <form action="{{ route('admin.spareparts.quick_update') }}" method="POST" class="mt-4 sm:mt-6 flex gap-2.5">
                     @csrf
                     <div class="relative flex-1">
-                        <input type="text" id="part_number_input" name="part_number" placeholder="Scan Barcode / SKU..." class="w-full rounded-xl border border-zinc-150 bg-zinc-50 pl-4 pr-12 py-3 text-xs sm:text-sm font-bold text-zinc-900 outline-none transition-all focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 focus:ring-4 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-white">
+                        <input type="text" id="part_number_input" name="part_number" placeholder="Scan Barcode / SKU..." class="w-full rounded-xl border border-zinc-200 bg-white py-3 pl-4 pr-12 text-xs sm:text-sm font-medium text-zinc-900 placeholder-zinc-400 outline-none transition-all focus:border-orange-500 focus:ring-1 focus:ring-orange-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-500">
                         {{-- Scan Button (Mobile Camera) --}}
                         <button type="button" @click="$dispatch('open-modal', 'camera-scanner-modal')" class="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600 transition hover:bg-orange-600 hover:text-zinc-900 dark:text-white dark:bg-orange-950/40 dark:text-orange-400">
                             <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -39,12 +39,12 @@
                         </button>
                     </div>
                     <input type="hidden" name="quantity" value="1">
-                    <button type="submit" class="rounded-xl bg-zinc-100 dark:bg-zinc-900 px-5 py-3 text-xs sm:text-sm font-black text-zinc-900 dark:text-white transition-all hover:bg-orange-600 active:scale-95 dark:bg-white dark:text-zinc-900">Tambah</button>
+                    <button type="submit" class="rounded-xl bg-zinc-100 dark:bg-zinc-800 px-5 py-3 text-xs sm:text-sm font-black text-zinc-900 dark:text-white transition-all hover:bg-orange-600 active:scale-95 hover:text-white dark:hover:bg-orange-600 dark:hover:text-white">Tambah</button>
                 </form>
             </div>
         </div>
 
-        <div class="col-span-1 rounded-2xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
+        <div class="dashboard-card col-span-1 md:rounded-[40px] p-4 sm:p-6 md:p-8 flex flex-col justify-between">
             <div>
                 <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Total Item</p>
                 <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ count($spareparts) }}</h3>
@@ -54,7 +54,7 @@
             </div>
         </div>
 
-        <div class="col-span-1 rounded-2xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
+        <div class="dashboard-card col-span-1 md:rounded-[40px] p-4 sm:p-6 md:p-8 flex flex-col justify-between">
             <div>
                 <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-red-500">Stok Menipis</p>
                 <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ $spareparts->filter(fn($s) => $s->stock < $s->min_stock)->count() }}</h3>
@@ -67,24 +67,22 @@
     </div>
 
     {{-- Table Section --}}
-    <div class="rounded-3xl md:rounded-[48px] border border-zinc-200 bg-white p-1.5 sm:p-2 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="dashboard-card md:rounded-[48px] p-1.5 sm:p-2">
 
         {{-- Toolbar --}}
         <div class="p-4 sm:p-6 border-b border-zinc-150/70 dark:border-zinc-800/80">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 mb-4">
-                <div class="flex items-center justify-between w-full sm:w-auto gap-3">
-                    <h2 class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">Inventory Sparepart</h2>
-                    <a href="{{ route('admin.spareparts.create') }}" class="rounded-xl bg-orange-600 px-3 py-1.5 text-[11px] font-bold text-zinc-900 dark:text-white transition hover:bg-orange-750 active:scale-95 no-underline flex items-center gap-1">
-                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-                        <span>Daftar</span>
-                    </a>
-                </div>
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-4">
+                <h2 class="text-lg md:text-xl font-bold tracking-tight text-zinc-900 dark:text-white leading-tight">Inventory Sparepart</h2>
+                <a href="{{ route('admin.spareparts.create') }}" class="inline-flex rounded-xl bg-[#FF5C1A] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#FF7A3D] shadow-[0_4px_16px_rgba(255,92,26,0.2)] active:scale-95 no-underline flex items-center justify-center gap-1.5 self-start sm:self-auto border-none">
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    <span>Daftar Sparepart Baru</span>
+                </a>
             </div>
             
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800/40">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/40">
                 {{-- Price Filter --}}
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
-                    <div class="flex rounded-xl border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-700 dark:bg-zinc-800 shrink-0">
+                <div class="flex items-center gap-1.5 flex-wrap w-full sm:w-auto">
+                    <div class="flex rounded-xl border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-700 dark:bg-zinc-800 shrink-0 flex-wrap">
                         <button @click="sortPrice = ''" :class="sortPrice === '' ? 'bg-white shadow-sm dark:bg-zinc-700 text-zinc-900 dark:text-white' : 'text-zinc-500'" class="rounded-lg px-3 py-1 text-[10px] sm:text-xs font-bold transition">Semua</button>
                         <button @click="sortPrice = 'asc'" :class="sortPrice === 'asc' ? 'bg-white shadow-sm dark:bg-zinc-700 text-emerald-600' : 'text-zinc-500'" class="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[10px] sm:text-xs font-bold transition">
                             <svg class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
@@ -98,16 +96,16 @@
                 </div>
 
                 {{-- Search --}}
-                <div class="relative w-full sm:max-w-xs">
-                    <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input type="text" x-model="searchQuery" placeholder="Cari nama, brand, SKU..." class="w-full rounded-xl border border-zinc-200 bg-zinc-100 py-2 pl-9 pr-4 text-xs font-bold outline-none transition focus:border-orange-500 focus:bg-white dark:focus:bg-zinc-100 dark:bg-zinc-900 dark:border-zinc-800 dark:bg-zinc-800/80 dark:text-white">
+                <div class="relative w-full sm:max-w-xs shrink-0">
+                    <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" x-model="searchQuery" placeholder="Cari nama, brand, SKU..." class="w-full rounded-xl border border-zinc-200 bg-white py-2 pl-9 pr-4 text-xs sm:text-sm font-medium text-zinc-900 placeholder-zinc-400 outline-none transition-all focus:border-orange-500 focus:ring-1 focus:ring-orange-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-500">
                 </div>
             </div>
         </div>
 
         {{-- Table --}}
         <div class="overflow-hidden rounded-2xl sm:rounded-[32px] border border-zinc-100 dark:border-zinc-800">
-            <table class="hidden md:table w-full text-left text-sm min-w-[1000px]">
+            <table class="hidden xl:table w-full text-left text-sm min-w-[1000px]">
                 <thead>
                     <tr class="bg-zinc-50/50 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 dark:bg-zinc-800/50">
                         <th class="px-8 py-5">Item & SKU</th>
@@ -130,7 +128,7 @@
                     <tr
                         x-show="matchesSearch('{{ strtolower($item->name) }}', '{{ strtolower($item->sku) }}', '{{ strtolower($item->brand) }}')"
                         data-price="{{ $item->price }}"
-                        class="sp-row group transition-all hover:bg-zinc-50/80 dark:hover:bg-white dark:bg-zinc-800/40">
+                        class="sp-row group transition-all hover:bg-zinc-50/80 dark:hover:bg-white/[0.01] dark:bg-zinc-800/40">
                         <td class="px-8 py-6">
                             <div class="font-black text-zinc-900 dark:text-white flex items-center gap-2">
                                 {{ $item->name }}
@@ -172,7 +170,7 @@
                             </div>
                         </td>
                         <td class="px-8 py-6 text-right">
-                            <div class="flex items-center justify-end gap-2 md:opacity-0 transition-opacity group-hover:opacity-100">
+                            <div class="flex items-center justify-end gap-2">
                                 <a href="{{ route('admin.spareparts.edit', $item->id) }}" class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition hover:bg-blue-600 hover:text-zinc-900 dark:text-white dark:bg-blue-900/20 dark:text-blue-400 no-underline">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </a>
@@ -187,8 +185,8 @@
             </table>
 
             {{-- Mobile Beautiful Grid Cards --}}
-            <div class="block md:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60"
-                x-sort-price="sortPrice"
+            <div class="block xl:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60"
+                 x-sort-price="sortPrice"
                 x-bind:data-sort="sortPrice">
                 @foreach($spareparts as $item)
                     <div x-show="matchesSearch('{{ strtolower($item->name) }}', '{{ strtolower($item->sku) }}', '{{ strtolower($item->brand) }}')"

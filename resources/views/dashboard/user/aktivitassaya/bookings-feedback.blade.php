@@ -1,5 +1,5 @@
 <div class="max-w-3xl mx-auto space-y-6 animate-fade-in-up mt-8 mb-20 px-4">
-    <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-sm">
+    <div class="dashboard-card p-6 sm:p-8">
         <h2 class="text-2xl font-black text-zinc-800 dark:text-white mb-2">Penilaian Pelayanan</h2>
         <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-6">Silakan berikan ulasan Anda terhadap layanan kami untuk mendapatkan poin reward!</p>
 

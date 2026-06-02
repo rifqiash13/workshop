@@ -19,7 +19,7 @@
 
             {{-- Kolom Kiri: Email SMTP --}}
             <div class="space-y-6">
-                <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+                <div class="dashboard-card overflow-hidden">
                     <div class="px-5 py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)] flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[rgba(255,92,26,0.1)] text-[#FF5C1A]">
@@ -102,7 +102,7 @@
 
             {{-- Kolom Kanan: WhatsApp Gateway --}}
             <div class="space-y-6">
-                <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+                <div class="dashboard-card overflow-hidden">
                     <div class="px-5 py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)] flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[rgba(74,222,128,0.1)] text-[#4ade80]">

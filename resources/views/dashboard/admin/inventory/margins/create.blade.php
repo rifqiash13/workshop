@@ -37,7 +37,7 @@
         <div class="lg:col-span-2 space-y-6">
             
             {{-- Search / Scan Input --}}
-            <div class="rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 relative">
+            <div class="dashboard-card md:rounded-[40px] p-4 sm:p-6 md:p-8 relative">
                 <div class="relative flex items-center">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <svg class="h-6 w-6 text-zinc-500 dark:text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -61,7 +61,7 @@
                 </div>
 
                 {{-- Search Results Dropdown --}}
-                <div x-show="showResults && filteredItems.length > 0" @click.away="showResults = false" class="absolute z-50 w-full left-0 mt-2 rounded-2xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-700 dark:bg-zinc-800 max-h-60 overflow-y-auto custom-scrollbar" style="display: none;">
+                <div x-show="showResults && filteredItems.length > 0" @click.away="showResults = false" class="dashboard-card absolute z-50 w-full left-0 mt-2 max-h-60 overflow-y-auto custom-scrollbar" style="display: none;">
                     {{-- Bulk Add Option --}}
                     <div x-show="filteredItems.length > 1" @click="addAllFilteredToCart()" class="cursor-pointer px-6 py-3 bg-orange-50 hover:bg-orange-100 dark:bg-orange-900/20 dark:hover:bg-orange-900/40 transition border-b border-zinc-200 dark:border-zinc-700 flex justify-between items-center">
                         <div>
@@ -84,7 +84,7 @@
             </div>
 
             {{-- Cart Table --}}
-            <div class="rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="dashboard-card md:rounded-[40px] p-4 sm:p-6 md:p-8">
                 <div class="mb-4 flex items-center justify-between">
                     <h3 class="text-sm font-black uppercase tracking-widest text-zinc-500">Daftar Sparepart Terpilih (<span x-text="cart.length"></span>)</h3>
                     <button type="button" @click="clearCart" x-show="cart.length > 0" class="text-xs font-bold text-red-500 hover:text-red-600 transition">Kosongkan Daftar</button>
@@ -157,13 +157,13 @@
 
         {{-- Area Kanan: Form Simpan --}}
         <div class="lg:col-span-1">
-            <div class="sticky top-6 rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="dashboard-card sticky top-6 md:rounded-[40px] p-4 sm:p-6 md:p-8">
                 <h3 class="mb-6 text-sm font-black uppercase tracking-widest text-zinc-500">Global Margin Set</h3>
 
                 <div class="space-y-4">
                     <p class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">Terapkan besaran margin secara serentak ke semua barang yang telah Anda pilih ke daftar.</p>
                     
-                    <div class="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white p-1.5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                    <div class="dashboard-card flex items-center gap-2 p-1.5">
                         <div class="relative flex-1">
                             <input type="number" x-model="globalMargin" placeholder="Nilai Margin" class="w-full rounded-xl border-none bg-zinc-50 pl-4 pr-8 py-2 text-sm font-bold text-zinc-900 outline-none focus:ring-0 dark:bg-zinc-800 dark:text-white" min="0" step="0.01">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-500 dark:text-zinc-400">%</span>

@@ -4,9 +4,9 @@
     {{-- Period Filter --}}
     <form method="GET" action="{{ route('admin.finance.cashflow.index') }}" class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
         @php $periods = ['today' => 'Hari', 'week' => 'Minggu', 'month' => 'Bulan', 'year' => 'Tahun']; @endphp
-        <div class="flex items-center gap-1 bg-zinc-100 dark:bg-white/5 rounded-xl p-1 overflow-x-auto hide-scrollbar w-full sm:w-auto">
+        <div class="flex items-center gap-1 bg-zinc-100/80 border border-zinc-200 dark:border-white/10 dark:bg-white/5 rounded-xl p-1 overflow-x-auto hide-scrollbar w-full sm:w-auto shadow-inner dark:shadow-none">
             @foreach($periods as $key => $label)
-            <button type="submit" name="period" value="{{ $key }}" class="whitespace-nowrap flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all {{ $period === $key ? 'bg-[#FF5C1A] text-white shadow' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-white/10' }}">{{ $label }}</button>
+            <button type="submit" name="period" value="{{ $key }}" class="whitespace-nowrap flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all {{ $period === $key ? 'bg-[#FF5C1A] text-white shadow-md shadow-orange-500/20' : 'text-zinc-600 dark:text-zinc-400 hover:bg-white dark:hover:bg-white/10 hover:shadow-sm' }}">{{ $label }}</button>
             @endforeach
         </div>
         <div class="ml-auto text-xs text-zinc-500 font-medium">{{ $start->format('d M Y') }} — {{ $end->format('d M Y') }}</div>
@@ -14,7 +14,7 @@
 
     {{-- Summary Cards --}}
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-4 sm:p-5">
+        <div class="dashboard-card p-4 sm:p-5">
             <div class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Saldo Awal</div>
             <div class="text-xl font-black text-zinc-900 dark:text-white">Rp {{ number_format($cashFlow['opening_balance'],0,',','.') }}</div>
         </div>
@@ -36,13 +36,13 @@
     <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
 
         {{-- Cash Flow Chart --}}
-        <div class="xl:col-span-2 rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5 sm:p-6">
+        <div class="dashboard-card xl:col-span-2 p-5 sm:p-6">
             <h3 class="font-black text-zinc-900 dark:text-white mb-4">Tren Cash Flow (6 Bulan)</h3>
             <div class="h-64" id="cfTrendChart"></div>
         </div>
 
         {{-- Breakdown --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5 sm:p-6">
+        <div class="dashboard-card p-5 sm:p-6">
             <h3 class="font-black text-zinc-900 dark:text-white mb-4 text-sm">Rincian Periode Ini</h3>
             <div class="space-y-4">
                 {{-- Income breakdown --}}
@@ -77,7 +77,7 @@
     </div>
 
     {{-- Prediksi 30 Hari --}}
-    <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5 sm:p-6">
+    <div class="dashboard-card p-5 sm:p-6">
         <div class="flex items-center gap-3 mb-4">
             <span class="text-lg"></span>
             <div>
@@ -90,7 +90,7 @@
 
     {{-- Daily Table --}}
     @if($cashFlow['daily_data']->count() > 0)
-    <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] overflow-hidden">
+    <div class="dashboard-card overflow-hidden">
         <div class="px-4 sm:px-5 py-4 border-b border-zinc-100 dark:border-white/5">
             <h3 class="font-black text-zinc-900 dark:text-white">Rincian Harian</h3>
         </div>

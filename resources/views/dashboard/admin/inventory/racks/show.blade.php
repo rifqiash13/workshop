@@ -2,7 +2,7 @@
 
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-4">
-            <a href="{{ route('admin.racks.index') }}" class="flex h-10 w-10 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-white dark:bg-zinc-800 no-underline">
+            <a href="{{ route('admin.racks.index') }}" class="flex h-10 w-10 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.01] dark:bg-zinc-800 no-underline">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             </a>
             <div>
@@ -19,15 +19,15 @@
 
     {{-- Rack Info --}}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-6">
             <p class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Kode Rak</p>
             <h3 class="mt-2 text-2xl font-black text-orange-500">{{ $rack->code }}</h3>
         </div>
-        <div class="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-6">
             <p class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Kolom</p>
             <h3 class="mt-2 text-2xl font-black text-zinc-900 dark:text-white">{{ strtoupper($rack->column) }}</h3>
         </div>
-        <div class="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-6">
             <p class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Tingkat</p>
             <h3 class="mt-2 text-2xl font-black text-zinc-900 dark:text-white">{{ $rack->level }}</h3>
         </div>
@@ -68,7 +68,7 @@
     @endif
 
     {{-- Spareparts List --}}
-    <div class="mt-8 overflow-hidden rounded-[32px] border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="dashboard-card mt-8 overflow-hidden">
         <div class="border-b border-zinc-200 bg-zinc-50/50 px-6 py-5 dark:border-zinc-800 dark:bg-zinc-900/50">
             <h3 class="font-bold text-zinc-900 dark:text-white">Daftar Sparepart di Rak Ini</h3>
             <p class="mt-1 text-xs text-zinc-500">Menampilkan {{ $rack->spareparts->count() }} item yang tersimpan.</p>
@@ -87,7 +87,7 @@
                 </thead>
                 <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
                     @forelse($rack->spareparts as $sp)
-                        <tr class="transition hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800/50">
+                        <tr class="transition hover:bg-zinc-50/50 dark:hover:bg-white/[0.01]">
                             <td class="px-6 py-4">
                                 <p class="font-bold text-zinc-900 dark:text-white">{{ $sp->name }}</p>
                                 <p class="text-xs text-zinc-500">{{ $sp->brand }}</p>

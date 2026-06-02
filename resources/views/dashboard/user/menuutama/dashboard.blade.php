@@ -1,6 +1,6 @@
 <div class="grid gap-3.5 md:gap-6 grid-cols-3 sm:grid-cols-2 lg:grid-cols-3">
     {{-- Welcome Card --}}
-    <div class="col-span-full rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="dashboard-card col-span-full p-4 sm:p-5">
         <div class="flex items-center gap-3">
             <div class="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-orange-500 text-white font-bold text-base sm:text-lg">
                 {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
@@ -29,23 +29,23 @@
         $doneBookings = $myBookings->where('status', 'completed')->count();
     @endphp
 
-    <div class="rounded-xl sm:rounded-2xl border border-zinc-200 bg-white p-2.5 sm:p-4 md:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
+    <div class="dashboard-card sm:rounded-2xl p-2.5 sm:p-4 md:p-5 flex flex-col justify-between">
         <div class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-semibold text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1 truncate">Total Booking</div>
         <div class="dash-stat-value text-base sm:text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-white">{{ $totalBookings }}</div>
     </div>
 
-    <div class="rounded-xl sm:rounded-2xl border border-zinc-200 bg-white p-2.5 sm:p-4 md:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
+    <div class="dashboard-card sm:rounded-2xl p-2.5 sm:p-4 md:p-5 flex flex-col justify-between">
         <div class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-semibold text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1 truncate">Sedang Aktif</div>
         <div class="dash-stat-value text-base sm:text-2xl md:text-3xl font-extrabold text-orange-500">{{ $activeBookings }}</div>
     </div>
 
-    <div class="rounded-xl sm:rounded-2xl border border-zinc-200 bg-white p-2.5 sm:p-4 md:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
+    <div class="dashboard-card sm:rounded-2xl p-2.5 sm:p-4 md:p-5 flex flex-col justify-between">
         <div class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-semibold text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1 truncate">Selesai</div>
         <div class="dash-stat-value text-base sm:text-2xl md:text-3xl font-extrabold text-emerald-500 dark:text-emerald-400">{{ $doneBookings }}</div>
     </div>
 
     {{-- Recent Bookings --}}
-    <div class="col-span-full rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden">
+    <div class="dashboard-card col-span-full overflow-hidden">
         <div class="border-b border-zinc-100 px-4 py-3.5 sm:px-5 sm:py-4 dark:border-zinc-800 flex items-center justify-between">
             <h3 class="dash-card-title text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">Booking Terbaru</h3>
             <a href="{{ route('dashboard.page', 'bookings') }}" class="text-[11px] sm:text-xs font-semibold text-orange-500 hover:underline">Lihat semua</a>

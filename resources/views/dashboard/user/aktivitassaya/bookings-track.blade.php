@@ -27,7 +27,7 @@
     </div>
 
     <!-- Progress Card -->
-    <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="dashboard-card p-6">
         <div class="flex items-center justify-between mb-4">
             <h3 class="font-bold text-zinc-900 dark:text-white">Progress Service</h3>
             <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold text-zinc-900 dark:text-white shadow-sm" style="background-color: {{ $booking->status_color }}">
@@ -42,7 +42,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Vehicle Info Card -->
-        <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-6">
             <h3 class="font-bold text-orange-500 mb-4">Informasi Kendaraan</h3>
             <div class="space-y-3 text-sm">
                 <div class="flex justify-between items-center pb-3 border-b border-zinc-100 dark:border-zinc-800">
@@ -65,7 +65,7 @@
         </div>
 
         <!-- Cost Breakdown Card -->
-        <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-6">
             <h3 class="font-bold text-orange-500 mb-4">Rincian Biaya Estimasi</h3>
             <div class="space-y-3 text-sm">
                 <div class="flex justify-between items-center pb-3 border-b border-zinc-100 dark:border-zinc-800">
@@ -111,7 +111,7 @@
     @if($booking->services->count() || $booking->spareparts->count())
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         @if($booking->services->count())
-        <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-6">
             <h3 class="font-bold text-orange-500 mb-4">Layanan</h3>
             <div class="space-y-3">
                 @foreach($booking->services as $service)
@@ -125,7 +125,7 @@
         @endif
 
         @if($booking->spareparts->count())
-        <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-6">
             <h3 class="font-bold text-orange-500 mb-4">Sparepart Diganti</h3>
             <div class="space-y-3">
                 @foreach($booking->spareparts as $sparepart)
@@ -141,7 +141,7 @@
     @endif
 
     <!-- Tracking History Timeline -->
-    <div class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="dashboard-card p-6">
         <h3 class="font-bold text-orange-500 mb-6">Riwayat Status</h3>
         
         <div class="relative pl-3 sm:pl-4">

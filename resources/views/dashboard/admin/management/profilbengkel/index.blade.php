@@ -1,9 +1,9 @@
-<div class="space-y-6 sm:space-y-8 animate-in fade-in duration-700">
+<div class="w-full max-w-full box-border overflow-x-hidden space-y-6 sm:space-y-8 animate-in fade-in duration-700">
     <form method="POST" action="{{ route('admin.workshop.update') }}" enctype="multipart/form-data" class="space-y-6 sm:space-y-8">
         @csrf
 
         {{-- Section: Profil Bengkel --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+        <div class="dashboard-card overflow-hidden">
             <div class="px-5 py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                 <p class="text-xs text-zinc-500 dark:text-[#7A8099]">Informasi utama bengkel yang tampil di website</p>
             </div>
@@ -82,7 +82,7 @@
                 'Minggu' => ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'],
             ];
         @endphp
-        <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+        <div class="dashboard-card overflow-hidden">
             <div class="px-5 py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                 <h3 class="font-bold text-zinc-900 dark:text-[#F0F2F7] text-sm sm:text-base">Jam Operasional Harian</h3>
                 <p class="text-xs text-zinc-500 dark:text-[#7A8099] mt-0.5">Tentukan jam buka, jam tutup, dan hari libur untuk setiap harinya</p>
@@ -93,21 +93,23 @@
                         @php
                             $dayData = $opHours[$day] ?? ['is_closed' => false, 'open' => '08:00', 'close' => '17:00'];
                         @endphp
-                        <div class="p-4 rounded-xl border border-zinc-100 dark:border-[rgba(255,255,255,0.05)] bg-zinc-50 dark:bg-[#111520]/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all hover:border-[rgba(255,92,26,0.15)]">
-                            <div class="flex items-center gap-3">
+                        <div class="p-4 rounded-xl border border-zinc-100 dark:border-[rgba(255,255,255,0.05)] bg-zinc-50 dark:bg-[#111520]/40 grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-y-3 sm:gap-x-4 transition-all hover:border-[rgba(255,92,26,0.15)]">
+                            <div class="flex items-center gap-3 shrink-0">
                                 <div class="w-2.5 h-2.5 rounded-full {{ $dayData['is_closed'] ? 'bg-red-500' : 'bg-green-500' }}"></div>
                                 <span class="font-bold text-zinc-900 dark:text-[#F0F2F7] text-[14px] w-16">{{ $day }}</span>
                             </div>
-                            <div class="flex items-center gap-4 flex-wrap sm:flex-nowrap w-full sm:w-auto justify-between sm:justify-end">
-                                <div class="flex items-center gap-2">
+                            
+                            <div class="contents sm:flex sm:items-center sm:gap-4 sm:justify-end sm:ml-auto">
+                                <div class="flex items-center justify-end sm:justify-start gap-2 shrink-0">
                                     <input type="hidden" name="operational_hours[{{ $day }}][is_closed]" value="0">
                                     <input type="checkbox" name="operational_hours[{{ $day }}][is_closed]" value="1" id="is_closed_{{ $day }}" {{ $dayData['is_closed'] ? 'checked' : '' }} onchange="toggleDay('{{ $day }}')" class="w-4 h-4 rounded text-red-500 bg-zinc-50 dark:bg-[#111520] border-zinc-200 dark:border-[rgba(255,255,255,0.07)] focus:ring-red-500">
-                                    <label for="is_closed_{{ $day }}" class="text-[13px] font-semibold text-red-400 select-none">Tutup / Libur</label>
+                                    <label for="is_closed_{{ $day }}" class="text-[13px] font-semibold text-red-400 select-none cursor-pointer">Tutup / Libur</label>
                                 </div>
-                                <div class="flex items-center gap-2" id="time_inputs_{{ $day }}" style="{{ $dayData['is_closed'] ? 'display: none;' : '' }}">
-                                    <input type="time" name="operational_hours[{{ $day }}][open]" value="{{ substr($dayData['open'], 0, 5) }}" class="px-2.5 py-1.5 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-lg text-[13px] focus:ring-1 focus:ring-[#FF5C1A] text-zinc-900 dark:text-[#F0F2F7]">
-                                    <span class="text-zinc-500 dark:text-[#7A8099] text-xs">s/d</span>
-                                    <input type="time" name="operational_hours[{{ $day }}][close]" value="{{ substr($dayData['close'], 0, 5) }}" class="px-2.5 py-1.5 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-lg text-[13px] focus:ring-1 focus:ring-[#FF5C1A] text-zinc-900 dark:text-[#F0F2F7]">
+
+                                <div class="col-span-2 sm:col-auto flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto" id="time_inputs_{{ $day }}" style="{{ $dayData['is_closed'] ? 'display: none;' : '' }}">
+                                    <input type="time" name="operational_hours[{{ $day }}][open]" value="{{ substr($dayData['open'], 0, 5) }}" class="flex-1 sm:flex-none sm:w-auto w-full px-2.5 py-1.5 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-lg text-[13px] focus:ring-1 focus:ring-[#FF5C1A] text-zinc-900 dark:text-[#F0F2F7] text-center">
+                                    <span class="text-zinc-500 dark:text-[#7A8099] text-xs shrink-0 font-medium">s/d</span>
+                                    <input type="time" name="operational_hours[{{ $day }}][close]" value="{{ substr($dayData['close'], 0, 5) }}" class="flex-1 sm:flex-none sm:w-auto w-full px-2.5 py-1.5 bg-zinc-50 dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-lg text-[13px] focus:ring-1 focus:ring-[#FF5C1A] text-zinc-900 dark:text-[#F0F2F7] text-center">
                                 </div>
                             </div>
                         </div>
@@ -117,7 +119,7 @@
         </div>
 
         {{-- Section: Lokasi & Antar Jemput --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+        <div class="dashboard-card overflow-hidden">
             <div class="px-5 py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                 <h3 class="font-bold text-zinc-900 dark:text-[#F0F2F7] text-sm sm:text-base">Lokasi & Layanan Antar Jemput</h3>
             </div>
@@ -146,7 +148,7 @@
         </div>
 
         {{-- Section: Media Sosial --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+        <div class="dashboard-card overflow-hidden">
             <div class="px-5 py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                 <h3 class="font-bold text-zinc-900 dark:text-[#F0F2F7] text-sm sm:text-base">Media Sosial</h3>
             </div>
@@ -180,7 +182,7 @@
         </div>
 
         {{-- Section: Sistem --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+        <div class="dashboard-card overflow-hidden">
             <div class="px-5 py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                 <h3 class="font-bold text-zinc-900 dark:text-[#F0F2F7] text-sm sm:text-base">Pengaturan Sistem</h3>
             </div>

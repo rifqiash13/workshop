@@ -24,9 +24,10 @@
         </button>
     </div>
 
-    <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900 overflow-hidden">
+    <div class="dashboard-card overflow-hidden">
         {{-- Desktop Table View --}}
-        <div class="hidden md:block overflow-x-auto">
+        {{-- Desktop Table View --}}
+        <div class="hidden xl:block overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="border-b border-zinc-100 dark:border-white/5 bg-zinc-50/50 dark:bg-white/[0.02]">
@@ -102,9 +103,9 @@
         </div>
 
         {{-- Mobile High Density Cards List --}}
-        <div class="block md:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
+        <div class="block xl:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
             @foreach($users as $u)
-                <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-50 dark:bg-zinc-850/10 transition-colors">
+                <div class="p-4 sm:p-5 flex flex-col gap-4 hover:bg-zinc-50/50 dark:hover:bg-zinc-50 dark:bg-zinc-850/10 transition-colors">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
                             @if($u->avatar_url)
@@ -116,6 +117,7 @@
                             @endif
                             <div class="min-w-0">
                                 <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $u->name }}</div>
+                                <div class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-450 truncate mt-0.5">{{ $u->email }}</div>
                             </div>
                         </div>
                         @php
@@ -133,16 +135,13 @@
                         </span>
                     </div>
                     
-                    <div class="flex items-center justify-between border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-2.5 mt-0.5 gap-4">
-                        <div class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-450 truncate">
-                            {{ $u->email }}
-                        </div>
+                    <div class="border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-3">
                         @if($u->id === auth()->id())
-                            <span class="shrink-0 text-xs font-black text-zinc-500 dark:text-zinc-400 dark:text-zinc-650 cursor-not-allowed">-</span>
+                            <div class="text-xs font-black text-zinc-500 dark:text-zinc-400 dark:text-zinc-650 cursor-not-allowed text-right">-</div>
                         @elseif($u->role === 'super_admin')
-                            <span class="shrink-0 text-xs font-black text-zinc-500 dark:text-zinc-400 dark:text-zinc-650 cursor-not-allowed">-</span>
+                            <div class="text-xs font-black text-zinc-500 dark:text-zinc-400 dark:text-zinc-650 cursor-not-allowed text-right">-</div>
                         @else
-                            <div class="flex items-center gap-3">
+                            <div class="flex items-center justify-end gap-4">
                                 <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ route('admin.users.update_role', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-655 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
                                     Edit
                                 </button>
@@ -195,7 +194,7 @@
             x-transition:leave="ease-in duration-200"
             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            class="relative w-full max-w-md overflow-hidden rounded-[24px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] p-6 shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10"
+            class="dashboard-card relative w-full max-w-md overflow-hidden p-6 z-10"
         >
             <div class="flex items-center justify-between mb-5">
                 <h3 class="text-lg font-bold text-zinc-900 dark:text-[#F0F2F7]">Ubah Peran Pengguna</h3>
@@ -270,7 +269,7 @@
             x-transition:leave="ease-in duration-200"
             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            class="relative w-full max-w-xl overflow-hidden rounded-[24px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] p-6 shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10 max-h-[90vh] flex flex-col"
+            class="dashboard-card relative w-full max-w-xl overflow-hidden p-6 z-10 max-h-[90vh] flex flex-col"
         >
             <div class="flex items-center justify-between mb-4 shrink-0">
                 <h3 class="text-lg font-bold text-zinc-900 dark:text-[#F0F2F7]">Tambah Pengguna / Staff</h3>

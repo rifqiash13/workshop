@@ -9,7 +9,7 @@
         }
     }
 </style>
-<div class="chat-container-height flex bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm">
+<div class="dashboard-card chat-container-height flex overflow-hidden">
     
     {{-- Left Sidebar: List of Chats --}}
     <div x-data="{ filter: 'all' }" class="w-full sm:w-1/3 border-r border-zinc-200 dark:border-zinc-800 flex-col {{ (request()->has('booking') || request()->has('contact')) ? 'hidden sm:flex' : 'flex' }}">
@@ -34,7 +34,7 @@
                     @php 
                         $isActive = ($activeType === $chat->type && $activeItem && $activeItem->id === $chat->id); 
                     @endphp
-                    <a x-show="filter === 'all' || filter === '{{ $chat->type }}'" href="{{ route('admin.messages', [$chat->type => $chat->id]) }}" class="block p-3.5 sm:p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
+                    <a x-show="filter === 'all' || filter === '{{ $chat->type }}'" href="{{ route('admin.messages', [$chat->type => $chat->id]) }}" class="block p-3.5 sm:p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50/50 dark:hover:bg-white/[0.01] dark:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
                         <div class="flex items-start justify-between mb-0.5">
                             <span class="font-bold text-xs sm:text-sm text-zinc-900 dark:text-white line-clamp-1">{{ $chat->name }}</span>
                             <span class="text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400 whitespace-nowrap ml-2">{{ $chat->time ? $chat->time->format('H:i') : '' }}</span>
@@ -144,7 +144,7 @@
                     @endforeach
                 @else
                     <div class="flex justify-start">
-                        <div class="max-w-[80%] bg-white dark:bg-zinc-800 text-zinc-800 dark:text-white border border-zinc-200 dark:border-zinc-700 rounded-2xl px-4 py-2.5 text-sm shadow-sm">
+                        <div class="dashboard-card max-w-[80%] text-zinc-800 dark:text-white px-4 py-2.5 text-sm">
                             <p>{{ $activeItem->message }}</p>
                             <p class="text-[10px] mt-1 text-zinc-500 dark:text-zinc-400">{{ $activeItem->created_at->format('H:i') }}</p>
                         </div>

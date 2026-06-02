@@ -18,7 +18,7 @@
         <h2 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white truncate">Edit Layanan: <span class="text-orange-500">{{ $service->name }}</span></h2>
     </div>
 
-    <div class="rounded-2xl md:rounded-[32px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 w-full max-w-full box-border overflow-hidden">
+    <div class="dashboard-card md:rounded-[32px] p-4 sm:p-6 md:p-8 w-full max-w-full box-border overflow-hidden">
         <form action="{{ route('admin.services.update', $service->id) }}" method="POST" class="w-full max-w-full box-border">
             @csrf
             @method('PUT')

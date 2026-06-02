@@ -3,7 +3,7 @@
     viewData: { title: '', content: '' }
 }" class="w-full max-w-full box-border">
 
-    <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900 overflow-hidden">
+    <div class="dashboard-card overflow-hidden">
         <div class="p-6 border-b border-zinc-100 dark:border-white/5">
             <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Daftar SOP Berlaku</h3>
             <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Silakan baca dan pahami Standar Operasional Prosedur berikut dalam melakukan pekerjaan Anda.</p>
@@ -51,7 +51,7 @@
     {{-- View Modal --}}
     <div x-show="viewOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" style="display: none;">
         <div x-show="viewOpen" class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="viewOpen = false"></div>
-        <div x-show="viewOpen" class="relative z-10 w-full max-w-3xl rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-2xl dark:border-white/10 dark:bg-zinc-900 transition-all overflow-hidden flex flex-col max-h-[90vh]">
+        <div x-show="viewOpen" class="dashboard-card relative z-10 w-full max-w-3xl p-6 sm:p-8 overflow-hidden flex flex-col max-h-[90vh]">
             <div class="flex items-center justify-between mb-6 shrink-0 border-b border-zinc-100 dark:border-white/5 pb-4">
                 <h3 class="text-xl font-black text-zinc-900 dark:text-white leading-tight" x-text="viewData.title"></h3>
                 <button @click="viewOpen = false" class="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-700 dark:text-zinc-400 cursor-pointer border-none shrink-0 ml-4">

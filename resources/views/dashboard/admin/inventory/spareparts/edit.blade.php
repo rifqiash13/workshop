@@ -137,7 +137,7 @@
         </div>
     @endif
 
-    <div class="rounded-2xl md:rounded-[32px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 w-full max-w-full box-border overflow-hidden">
+    <div class="dashboard-card md:rounded-[32px] p-4 sm:p-6 md:p-8 w-full max-w-full box-border overflow-hidden">
         <form action="{{ route('admin.spareparts.update', $sparepart->id) }}" method="POST" class="w-full max-w-full box-border">
             @csrf
             @method('PUT')

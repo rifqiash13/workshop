@@ -45,14 +45,10 @@
     }
 }" @keydown.escape.window="openAddModal = false; openEditModal = false; openPreviewModal = false">
 
-    {{-- Header & Action Controls --}}
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-            <h2 class="text-base sm:text-lg md:text-xl font-black tracking-tight text-zinc-900 dark:text-white">Catatan Internal Owner</h2>
-            <p class="text-xs sm:text-sm text-zinc-500">Pencatatan ide, strategi bisnis, to-do list, dan catatan rahasia khusus untuk Anda.</p>
-        </div>
-        
-        <div class="flex flex-wrap items-center gap-3">
+    {{-- Action Controls --}}
+    <div class="flex flex-col md:flex-row md:items-center justify-end gap-4">
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
             {{-- Search & Color Filter Form --}}
             <form method="GET" action="{{ route('admin.owner-notes.index') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                 <div class="relative w-full sm:w-64">
@@ -76,7 +72,7 @@
                 @endif
             </form>
 
-            <button @click="openAddModal = true; if(window.addEditorInstance) window.addEditorInstance.setData('');" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-2xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
+            <button @click="openAddModal = true; if(window.addEditorInstance) window.addEditorInstance.setData('');" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#FF5C1A] hover:bg-[#FF7A3D] text-white rounded-2xl text-xs font-bold transition-all active:scale-95 shadow-[0_4px_16px_rgba(255,92,26,0.3)]">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
                 Buat Catatan
             </button>
@@ -129,7 +125,7 @@
                                 <div class="flex items-center gap-1.5 shrink-0" @click.stop="">
                                     <form method="POST" action="{{ route('admin.owner-notes.toggle-pin', $note->id) }}">
                                         @csrf
-                                        <button type="submit" class="p-1.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white dark:bg-zinc-800/80 text-[#FF5C1A] transition-all" title="Lepas Sematan">
+                                        <button type="submit" class="p-1.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/[0.01] dark:bg-zinc-800/80 text-[#FF5C1A] transition-all" title="Lepas Sematan">
                                             <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg>
                                         </button>
                                     </form>
@@ -271,7 +267,7 @@
         <div class="flex min-h-screen items-center justify-center p-4 text-center">
             <div class="fixed inset-0 bg-zinc-50 dark:bg-zinc-950/60 backdrop-blur-sm transition-opacity" @click="openAddModal = false"></div>
 
-            <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
+            <div class="dashboard-card relative w-full max-w-3xl transform overflow-hidden p-6 text-left align-middle">
                 <div class="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                     <h3 class="text-base font-black text-zinc-900 dark:text-white">Buat Catatan Internal Baru</h3>
                     <button @click="openAddModal = false" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 rounded-full transition-colors">
@@ -336,7 +332,7 @@
         <div class="flex min-h-screen items-center justify-center p-4 text-center">
             <div class="fixed inset-0 bg-zinc-50 dark:bg-zinc-950/60 backdrop-blur-sm transition-opacity" @click="openEditModal = false"></div>
 
-            <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
+            <div class="dashboard-card relative w-full max-w-3xl transform overflow-hidden p-6 text-left align-middle">
                 <div class="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                     <h3 class="text-base font-black text-zinc-900 dark:text-white">Ubah Catatan Internal</h3>
                     <button @click="openEditModal = false" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 rounded-full transition-colors">
@@ -402,7 +398,7 @@
         <div class="flex min-h-screen items-center justify-center p-4 text-center">
             <div class="fixed inset-0 bg-zinc-50 dark:bg-zinc-950/60 backdrop-blur-sm transition-opacity" @click="openPreviewModal = false"></div>
 
-            <div class="relative w-full max-w-3xl transform overflow-hidden rounded-[28px] border border-zinc-200 dark:border-zinc-850 bg-white dark:bg-[#0D1018] p-6 text-left align-middle shadow-2xl transition-all">
+            <div class="dashboard-card relative w-full max-w-3xl transform overflow-hidden p-6 text-left align-middle">
                 <div class="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-zinc-800">
                     <div class="flex items-center gap-2.5">
                         <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: colorMap[previewColor] || '#a1a1aa' }"></span>

@@ -25,7 +25,7 @@
             ['label' => 'Minggu Ini', 'data' => $financialData['stats']['weekly']],
             ['label' => 'Bulan Ini', 'data' => $financialData['stats']['monthly']],
         ] as $period)
-            <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 relative overflow-hidden">
+            <div class="dashboard-card p-5 relative overflow-hidden">
                 <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-gradient-to-br from-emerald-500/10 to-transparent blur-2xl"></div>
                 
                 <h3 class="text-sm font-bold text-zinc-500 dark:text-zinc-400 mb-4 tracking-wider uppercase">{{ $period['label'] }}</h3>
@@ -58,7 +58,7 @@
     {{-- Operational Stats --}}
     <div class="grid grid-cols-2 gap-4 xl:grid-cols-4">
         @foreach($statCards as $stat)
-            <div class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between group hover:border-orange-500/30 transition-colors">
+            <div class="dashboard-card p-4 sm:p-5 flex flex-col justify-between group hover:border-orange-500/30">
                 <div>
                     <div class="mb-3 flex items-start justify-between gap-4">
                         <h2 class="text-xs sm:text-sm font-bold tracking-tight text-zinc-500 dark:text-zinc-400">{{ $stat['label'] }}</h2>
@@ -80,7 +80,7 @@
     {{-- Detailed Views --}}
     <div class="grid gap-6 xl:grid-cols-2">
         {{-- Recent Bookings --}}
-        <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-5">
             <div class="mb-5 flex items-center justify-between">
                 <h2 class="text-lg font-bold text-zinc-950 dark:text-white">Booking Terbaru</h2>
                 <a href="{{ route('admin.bookings') }}" class="text-sm font-bold text-orange-500 hover:text-orange-600">Lihat Semua</a>
@@ -89,7 +89,7 @@
             @if(isset($recentBookings) && $recentBookings->count() > 0)
                 <div class="space-y-3">
                     @foreach($recentBookings as $booking)
-                        <a href="{{ route('admin.bookings.show', $booking) }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800/50 transition-colors border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700">
+                        <a href="{{ route('admin.bookings.show', $booking) }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-zinc-50/50 dark:hover:bg-white/[0.01] transition-colors border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700">
                             <div class="flex items-center gap-3">
                                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -114,7 +114,7 @@
         </div>
 
         {{-- Top Services & Spareparts --}}
-        <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col gap-6">
+        <div class="dashboard-card p-5 flex flex-col gap-6">
             
             {{-- Top Spareparts --}}
             <div>

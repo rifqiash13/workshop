@@ -19,39 +19,12 @@ class VehicleModelController extends DashboardController
             'pageMeta'      => $this->getPageMeta(),
             'statCards'     => [],
             'models'        => VehicleModel::with(['brand', 'type'])->orderBy('name')->get(),
-        ]);
-    }
-
-    public function create()
-    {
-        return view('components.dashboard.layouts.app', [
-            'current'       => 'vehicle-models',
-            'currentView'   => 'dashboard.admin.masterdata.vehicle-models.create',
-            'menuConfig'    => $this->getAdminMenuConfig(),
-            'pageMeta'      => array_merge($this->getPageMeta(), [
-                'vehicle-models' => ['title' => 'Tambah Model Kendaraan', 'desc' => 'Tambahkan varian model motor baru.']
-            ]),
-            'statCards'     => [],
             'vehicleBrands' => VehicleBrand::orderBy('name')->get(),
             'vehicleTypes'  => VehicleType::orderBy('name')->get(),
         ]);
     }
 
-    public function edit(VehicleModel $model)
-    {
-        return view('components.dashboard.layouts.app', [
-            'current'       => 'vehicle-models',
-            'currentView'   => 'dashboard.admin.masterdata.vehicle-models.edit',
-            'menuConfig'    => $this->getAdminMenuConfig(),
-            'pageMeta'      => array_merge($this->getPageMeta(), [
-                'vehicle-models' => ['title' => 'Edit Model Kendaraan', 'desc' => 'Ubah detail varian model motor.']
-            ]),
-            'statCards'     => [],
-            'model'         => $model,
-            'vehicleBrands' => VehicleBrand::orderBy('name')->get(),
-            'vehicleTypes'  => VehicleType::orderBy('name')->get(),
-        ]);
-    }
+
 
     public function store(Request $request)
     {

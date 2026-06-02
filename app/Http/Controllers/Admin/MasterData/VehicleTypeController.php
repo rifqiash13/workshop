@@ -20,32 +20,7 @@ class VehicleTypeController extends DashboardController
         ]);
     }
 
-    public function create()
-    {
-        return view('components.dashboard.layouts.app', [
-            'current'       => 'vehicle-types',
-            'currentView'   => 'dashboard.admin.masterdata.vehicle-types.create',
-            'menuConfig'    => $this->getAdminMenuConfig(),
-            'pageMeta'      => array_merge($this->getPageMeta(), [
-                'vehicle-types' => ['title' => 'Tambah Jenis Kendaraan', 'desc' => 'Tambahkan jenis/tipe motor baru.']
-            ]),
-            'statCards'     => [],
-        ]);
-    }
 
-    public function edit(VehicleType $type)
-    {
-        return view('components.dashboard.layouts.app', [
-            'current'       => 'vehicle-types',
-            'currentView'   => 'dashboard.admin.masterdata.vehicle-types.edit',
-            'menuConfig'    => $this->getAdminMenuConfig(),
-            'pageMeta'      => array_merge($this->getPageMeta(), [
-                'vehicle-types' => ['title' => 'Edit Jenis Kendaraan', 'desc' => 'Ubah detail jenis motor.']
-            ]),
-            'statCards'     => [],
-            'type'          => $type,
-        ]);
-    }
 
     public function store(Request $request)
     {

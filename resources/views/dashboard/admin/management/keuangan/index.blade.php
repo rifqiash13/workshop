@@ -3,7 +3,7 @@
     <!-- Financial Overview (Stats Cards) -->
     <div class="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
         @foreach(['daily' => 'Hari Ini', 'weekly' => 'Minggu Ini', 'monthly' => 'Bulan Ini'] as $key => $title)
-            <div class="relative overflow-hidden rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-5 sm:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="dashboard-card relative overflow-hidden md:rounded-[40px] p-5 sm:p-8">
                 <div class="relative z-10">
                     <div class="flex items-center justify-between">
                         <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{{ $title }}</p>
@@ -42,7 +42,7 @@
     <div class="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
         
         <!-- Top Services -->
-        <div class="rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-1.5 sm:p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card md:rounded-[40px] p-1.5 sm:p-2">
             <div class="p-4 sm:p-6">
                 <h3 class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">Top 5 Performa Layanan</h3>
                 <p class="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Berdasarkan total pendapatan jasa yang masuk.</p>
@@ -74,7 +74,7 @@
         </div>
 
         <!-- Top Spareparts -->
-        <div class="rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-1.5 sm:p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card md:rounded-[40px] p-1.5 sm:p-2">
             <div class="p-4 sm:p-6">
                 <h3 class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">Top 5 Penjualan Sparepart</h3>
                 <p class="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Berdasarkan kuantitas barang yang paling laku.</p>

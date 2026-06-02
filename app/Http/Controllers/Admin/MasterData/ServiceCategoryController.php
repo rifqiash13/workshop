@@ -20,32 +20,7 @@ class ServiceCategoryController extends DashboardController
         ]);
     }
 
-    public function create()
-    {
-        return view('components.dashboard.layouts.app', [
-            'current'       => 'service-categories',
-            'currentView'   => 'dashboard.admin.masterdata.categoryservices.create',
-            'menuConfig'    => $this->getAdminMenuConfig(),
-            'pageMeta'      => array_merge($this->getPageMeta(), [
-                'service-categories' => ['title' => 'Tambah Kategori Layanan', 'desc' => 'Tambahkan kategori baru untuk layanan bengkel.']
-            ]),
-            'statCards'     => [],
-        ]);
-    }
 
-    public function edit(ServiceCategory $category)
-    {
-        return view('components.dashboard.layouts.app', [
-            'current'       => 'service-categories',
-            'currentView'   => 'dashboard.admin.masterdata.categoryservices.edit',
-            'menuConfig'    => $this->getAdminMenuConfig(),
-            'pageMeta'      => array_merge($this->getPageMeta(), [
-                'service-categories' => ['title' => 'Edit Kategori Layanan', 'desc' => 'Ubah detail kategori layanan.']
-            ]),
-            'statCards'     => [],
-            'category'      => $category
-        ]);
-    }
 
     public function store(Request $request)
     {

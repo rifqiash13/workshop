@@ -9,7 +9,7 @@
 
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-3 sm:gap-4">
-            <a href="{{ route('dashboard.page', 'bookings') }}" class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-white dark:bg-zinc-800">
+            <a href="{{ route('dashboard.page', 'bookings') }}" class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.01] dark:bg-zinc-800">
                 <svg class="h-4.5 w-4.5 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             </a>
             <div>
@@ -36,7 +36,7 @@
 
         @if(isset($myVehicles) && $myVehicles->isNotEmpty())
         {{-- 1a. Pilih dari Garasi --}}
-        <div class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-4 sm:p-6">
             <h3 class="mb-3 flex items-center gap-2.5 sm:gap-3 text-base font-bold text-zinc-900 dark:text-white">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                 Pilih Dari Garasi Virtual
@@ -76,7 +76,7 @@
         @endif
 
         {{-- 1. Vehicle Info --}}
-        <div class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-4 sm:p-6">
             <h3 class="mb-4 sm:mb-5 flex items-center gap-2.5 sm:gap-3 text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
                 <span class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-orange-500 text-xs sm:text-sm font-bold text-white">1</span>
                 Informasi Kendaraan
@@ -118,7 +118,7 @@
 
         {{-- 2. Services --}}
         @if($featureServices)
-        <div class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-4 sm:p-6">
             <h3 class="mb-4 sm:mb-5 flex items-center gap-2.5 sm:gap-3 text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
                 <span class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-orange-500 text-xs sm:text-sm font-bold text-white">2</span>
                 Pilih Layanan
@@ -152,7 +152,7 @@
         @endif
 
         {{-- 3. Schedule --}}
-        <div class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-4 sm:p-6">
             <h3 class="mb-4 sm:mb-5 flex items-center gap-2.5 sm:gap-3 text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
                 <span class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-orange-500 text-xs sm:text-sm font-bold text-white">3</span>
                 Jadwal Service
@@ -172,7 +172,7 @@
 
         {{-- 4. Pickup Delivery (Advanced) --}}
         @if($featurePickup)
-        <div class="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-4 sm:p-6">
             <h3 class="mb-4 sm:mb-5 flex items-center gap-2.5 sm:gap-3 text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
                 <span class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-orange-500 text-xs sm:text-sm font-bold text-white">4</span>
                 Layanan Antar Jemput
@@ -187,7 +187,7 @@
                 
                 {{-- Layanan Type Selection --}}
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-                    <label class="relative flex cursor-pointer items-center gap-2.5 sm:gap-3 rounded-xl border border-orange-200 bg-white p-3 sm:p-4 transition hover:bg-orange-50 dark:border-orange-900/50 dark:bg-zinc-900"
+                    <label class="dashboard-card relative flex cursor-pointer items-center gap-2.5 sm:gap-3 border-orange-200 p-3 sm:p-4 hover:bg-orange-50"
                            :class="pickupType === 'jemput_saja' ? 'ring-2 ring-orange-500 bg-orange-50 dark:bg-orange-500/10' : ''">
                         <input type="radio" name="pickup_type" value="jemput_saja" x-model="pickupType" class="h-4 w-4 text-orange-500 focus:ring-orange-500 dark:border-zinc-700 dark:bg-zinc-900 dark:checked:bg-orange-500">
                         <div>
@@ -195,7 +195,7 @@
                             <span class="block text-[10px] sm:text-xs text-zinc-500 mt-0.5 leading-tight">Dari lokasi Anda ke bengkel</span>
                         </div>
                     </label>
-                    <label class="relative flex cursor-pointer items-center gap-2.5 sm:gap-3 rounded-xl border border-orange-200 bg-white p-3 sm:p-4 transition hover:bg-orange-50 dark:border-orange-900/50 dark:bg-zinc-900"
+                    <label class="dashboard-card relative flex cursor-pointer items-center gap-2.5 sm:gap-3 border-orange-200 p-3 sm:p-4 hover:bg-orange-50"
                            :class="pickupType === 'antar_saja' ? 'ring-2 ring-orange-500 bg-orange-50 dark:bg-orange-500/10' : ''">
                         <input type="radio" name="pickup_type" value="antar_saja" x-model="pickupType" class="h-4 w-4 text-orange-500 focus:ring-orange-500 dark:border-zinc-700 dark:bg-zinc-900 dark:checked:bg-orange-500">
                         <div>
@@ -203,7 +203,7 @@
                             <span class="block text-[10px] sm:text-xs text-zinc-500 mt-0.5 leading-tight">Dari bengkel ke lokasi Anda</span>
                         </div>
                     </label>
-                    <label class="relative flex cursor-pointer items-center gap-2.5 sm:gap-3 rounded-xl border border-orange-200 bg-white p-3 sm:p-4 transition hover:bg-orange-50 dark:border-orange-900/50 dark:bg-zinc-900"
+                    <label class="dashboard-card relative flex cursor-pointer items-center gap-2.5 sm:gap-3 border-orange-200 p-3 sm:p-4 hover:bg-orange-50"
                            :class="pickupType === 'antar_jemput' ? 'ring-2 ring-orange-500 bg-orange-50 dark:bg-orange-500/10' : ''">
                         <input type="radio" name="pickup_type" value="antar_jemput" x-model="pickupType" class="h-4 w-4 text-orange-500 focus:ring-orange-500 dark:border-zinc-700 dark:bg-zinc-900 dark:checked:bg-orange-500">
                         <div>
@@ -227,7 +227,7 @@
                 </div>
                 
                 {{-- Calculations display --}}
-                <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3 bg-white dark:bg-zinc-900 p-3 sm:p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                <div class="dashboard-card grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3 p-3 sm:p-4">
                     <div>
                         <label class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Jarak Rute (Motor)</label>
                         <div class="flex items-center gap-1.5 mt-0.5">

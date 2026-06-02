@@ -27,7 +27,7 @@
                         $lastMessage = $b->messages->first();
                         $hasUnread = $b->messages->where('sender_type', 'admin')->whereNull('read_at')->count() > 0;
                     @endphp
-                    <a href="{{ route('dashboard.page', ['page' => 'messages', 'booking' => $b->id]) }}" class="block p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
+                    <a href="{{ route('dashboard.page', ['page' => 'messages', 'booking' => $b->id]) }}" class="block p-4 border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50/50 dark:hover:bg-white/[0.01] dark:bg-zinc-800 transition-colors {{ $isActive ? 'bg-orange-50/50 dark:bg-orange-900/10' : '' }}">
                         <div class="flex items-start justify-between mb-1">
                             <span class="font-bold text-sm text-zinc-900 dark:text-white line-clamp-1">Booking #{{ $b->booking_code }}</span>
                             <span class="text-xs text-zinc-500 dark:text-zinc-400 whitespace-nowrap ml-2">{{ $lastMessage ? $lastMessage->created_at->format('H:i') : '' }}</span>

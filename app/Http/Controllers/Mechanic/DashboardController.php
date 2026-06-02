@@ -67,6 +67,11 @@ class DashboardController extends Controller
 
         $viewPath = $viewMap[$page] ?? 'dashboard.mechanic.dashboard';
 
+        if ($page === 'logs') {
+            $viewPath = 'dashboard.shared.logs.index'; // We will create this view later
+            $logs = \App\Models\ActivityLog::with('user')->where('user_id', $user->id)->latest()->paginate(20);
+        }
+
         return view('components.dashboard.layouts.app', [
             'current'             => $page,
             'currentView'         => $viewPath,
@@ -83,6 +88,7 @@ class DashboardController extends Controller
             'estimatedTotal'      => $estimatedTotal,
             'bookings'            => $bookings,
             'sops'                => $sops ?? collect(),
+            'logs'                => $logs ?? null,
         ]);
     }
 
@@ -106,6 +112,7 @@ class DashboardController extends Controller
                 'title' => 'Informasi',
                 'items' => [
                     ['key' => 'sops', 'label' => 'SOP Perusahaan', 'icon' => 'book'],
+                    ['key' => 'logs', 'label' => 'Log Aktivitas',  'icon' => 'clock'],
                 ],
             ],
             [
@@ -124,6 +131,7 @@ class DashboardController extends Controller
             'attendances' => ['title' => 'Riwayat Kehadiran',   'desc' => 'Daftar riwayat kehadiran Anda pada bulan ini.'],
             'services'    => ['title' => 'Riwayat Servis',      'desc' => 'Daftar kendaraan pelanggan yang selesai Anda perbaiki bulan ini.'],
             'sops'        => ['title' => 'SOP Perusahaan',      'desc' => 'Daftar Standar Operasional Prosedur yang berlaku.'],
+            'logs'        => ['title' => 'Log Aktivitas',       'desc' => 'Riwayat aktivitas Anda di dalam sistem.'],
             'settings'    => ['title' => 'Pengaturan',          'desc' => 'Kelola informasi pribadi dan profil Anda.'],
         ];
     }

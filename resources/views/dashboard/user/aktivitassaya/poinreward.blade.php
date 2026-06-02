@@ -1,6 +1,6 @@
 <div class="space-y-6">
     {{-- Point Balance Banner --}}
-    <div class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-white dark:bg-[#0D1018] p-6 md:p-8">
+    <div class="dashboard-card relative overflow-hidden border-zinc-800 p-6 md:p-8">
         <div class="absolute -right-16 -top-16 h-36 w-36 rounded-full bg-[#FF5C1A] opacity-10 blur-3xl"></div>
 
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
@@ -29,7 +29,7 @@
         <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-4">Pilihan Penukaran Hadiah</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             @forelse($catalogRewards as $reward)
-                <div class="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800 bg-white dark:bg-[#0D1018] p-5 md:p-6 transition-all hover:border-[#FF5C1A]/20">
+                <div class="dashboard-card relative flex flex-col justify-between overflow-hidden border-zinc-800 p-5 md:p-6 hover:border-[#FF5C1A]/20">
                     <div>
                         <div class="flex items-start justify-between gap-4">
                             <span class="inline-flex items-center rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-800 px-3 py-1 text-xs font-bold text-[#FF5C1A]">
@@ -97,7 +97,7 @@
     </div>
 
     {{-- Redemptions History --}}
-    <div class="rounded-2xl border border-zinc-800 bg-white dark:bg-[#0D1018] overflow-hidden">
+    <div class="dashboard-card border-zinc-800 overflow-hidden">
         <div class="border-b border-zinc-800/80 px-5 py-4">
             <h3 class="font-bold text-zinc-900 dark:text-white text-sm">Daftar Voucher dan Riwayat Klaim</h3>
             <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">Gunakan kode klaim di bawah ini saat berkunjung ke bengkel untuk menukarkan hadiah Anda.</p>

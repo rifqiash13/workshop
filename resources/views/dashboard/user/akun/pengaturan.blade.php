@@ -3,7 +3,7 @@
 
         {{-- Left: Profile Picture --}}
         <div class="md:col-span-1">
-            <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+            <div class="dashboard-card overflow-hidden">
                 <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                     <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F0F2F7]">Foto Profil</h3>
                 </div>
@@ -35,7 +35,7 @@
             <form method="POST" action="{{ route(auth()->user()->role === 'mechanic' ? 'mechanic.settings.profile.update' : 'user.settings.profile.update') }}" enctype="multipart/form-data" class="space-y-6 sm:space-y-8">
                 @csrf
 
-                <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+                <div class="dashboard-card overflow-hidden">
                     <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                         <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F0F2F7]">Informasi Akun</h3>
                     </div>

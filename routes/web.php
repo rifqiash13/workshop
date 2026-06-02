@@ -39,7 +39,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\MainDashboardController::class, 'index'])->name('dashboard');
     
     Route::get('/dashboard/{page}', [\App\Http\Controllers\MainDashboardController::class, 'page'])
-        ->where('page', 'profile|security|help|attendances|services|sops|settings|bookings|messages|rewards|vehicles')
+        ->where('page', 'profile|security|help|attendances|services|sops|settings|bookings|messages|rewards|vehicles|logs')
         ->name('dashboard.page');
 });
 

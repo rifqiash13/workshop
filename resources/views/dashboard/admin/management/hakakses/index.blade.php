@@ -18,9 +18,9 @@
     }
 }" class="w-full max-w-full box-border">
 
-    <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900 overflow-hidden">
+    <div class="dashboard-card overflow-hidden">
         {{-- Desktop Table View --}}
-        <div class="hidden md:block overflow-x-auto">
+        <div class="hidden xl:block overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="border-b border-zinc-100 dark:border-white/5 bg-zinc-50/50 dark:bg-white/[0.02]">
@@ -94,9 +94,9 @@
         </div>
 
         {{-- Mobile High Density Cards List --}}
-        <div class="block md:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
+        <div class="block xl:hidden divide-y divide-zinc-150/80 dark:divide-zinc-800/60">
             @forelse($managementUsers as $u)
-                <div class="p-4 flex flex-col gap-3 hover:bg-zinc-50/50 dark:hover:bg-zinc-50 dark:bg-zinc-850/10 transition-colors">
+                <div class="p-4 sm:p-5 flex flex-col gap-4 hover:bg-zinc-50/50 dark:hover:bg-zinc-50 dark:bg-zinc-850/10 transition-colors">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
                             @if($u->avatar_url)
@@ -107,33 +107,24 @@
                                 </div>
                             @endif
                             <div class="min-w-0">
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2">
-                                    <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $u->name }}</div>
-                                    @php
-                                        $roleColorClass = 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400';
-                                        if ($u->role === 'admin') {
-                                            $roleColorClass = 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400';
-                                        } elseif ($u->role === 'management') {
-                                            $roleColorClass = 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400';
-                                        }
-                                    @endphp
-                                    <span class="shrink-0 rounded border px-1.5 py-0.2 text-[8px] font-bold uppercase tracking-wider {{ $roleColorClass }}">
-                                        {{ str_replace('_', ' ', $u->role) }}
-                                    </span>
-                                </div>
+                                <div class="font-extrabold text-sm text-zinc-900 dark:text-white truncate">{{ $u->name }}</div>
+                                <div class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-450 truncate mt-0.5">{{ $u->email }}</div>
                             </div>
                         </div>
-                        <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ json_encode($u->permissions ?: []) }}', '{{ route('admin.permissions.update', $u->id) }}')" class="shrink-0 text-xs font-black text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300">
-                            Atur Akses
-                        </button>
+                        @php
+                            $roleColorClass = 'border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400';
+                            if ($u->role === 'admin') {
+                                $roleColorClass = 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400';
+                            } elseif ($u->role === 'management') {
+                                $roleColorClass = 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400';
+                            }
+                        @endphp
+                        <span class="shrink-0 rounded-lg border px-2 py-0.5 text-[9px] font-black uppercase tracking-wider {{ $roleColorClass }}">
+                            {{ str_replace('_', ' ', $u->role) }}
+                        </span>
                     </div>
 
-                    <div class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
-                        Email: {{ $u->email }}
-                    </div>
-
-                    <div class="flex flex-wrap gap-1 border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-2.5 mt-0.5">
+                    <div class="flex flex-wrap gap-1 border-t border-dashed border-zinc-150/70 dark:border-zinc-800/80 pt-3">
                         @if(empty($u->permissions))
                             <span class="inline-flex items-center rounded-lg border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 text-[9px] font-bold text-blue-400 uppercase tracking-wider">
                                 Akses Standar
@@ -145,6 +136,12 @@
                                 </span>
                             @endforeach
                         @endif
+                    </div>
+                    
+                    <div class="flex justify-end pt-1">
+                        <button @click="openEdit('{{ $u->id }}', '{{ addslashes($u->name) }}', '{{ $u->role }}', '{{ json_encode($u->permissions ?: []) }}', '{{ route('admin.permissions.update', $u->id) }}')" class="shrink-0 rounded-xl bg-orange-600/10 px-4 py-2 text-xs font-black text-orange-600 hover:bg-orange-600 hover:text-white dark:bg-orange-500/10 dark:text-orange-400 dark:hover:bg-orange-600 dark:hover:text-white transition-colors">
+                            Atur Akses
+                        </button>
                     </div>
                 </div>
             @empty
@@ -183,7 +180,7 @@
             x-transition:leave="ease-in duration-200"
             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            class="relative w-full max-w-2xl overflow-hidden rounded-[28px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] p-6 sm:p-8 shadow-[0_24px_50px_rgba(0,0,0,0.6)] z-10 max-h-[90vh] flex flex-col"
+            class="dashboard-card relative w-full max-w-2xl overflow-hidden p-6 sm:p-8 z-10 max-h-[90vh] flex flex-col"
         >
             <div class="flex items-center justify-between mb-5 shrink-0">
                 <h3 class="text-xl font-bold text-zinc-900 dark:text-[#F0F2F7]">Pengaturan Hak Akses</h3>

@@ -44,6 +44,16 @@ class DashboardController extends Controller
             $viewData['recentBookings'] = Booking::latest()->take(5)->get();
         }
 
+        if ($page === 'logs') {
+            $viewData['currentView'] = 'dashboard.shared.logs.index';
+            
+            if ($user->role === 'super_admin' || $user->role === 'owner') {
+                $viewData['logs'] = \App\Models\ActivityLog::with('user')->latest()->paginate(20);
+            } else {
+                $viewData['logs'] = \App\Models\ActivityLog::with('user')->where('user_id', $user->id)->latest()->paginate(20);
+            }
+        }
+
         return view('components.dashboard.layouts.app', $viewData);
     }
 
@@ -131,6 +141,7 @@ class DashboardController extends Controller
                     ['key' => 'permissions', 'label' => 'Hak Akses',     'icon' => 'lock',      'route' => 'admin.permissions.index'],
                     ['key' => 'workshop',   'label' => 'Profil Bengkel', 'icon' => 'building',  'route' => 'admin.workshop.index'],
                     ['key' => 'settings',   'label' => 'Pengaturan',     'icon' => 'user',      'route' => 'admin.settings.index'],
+                    ['key' => 'logs',       'label' => 'Log Sistem',     'icon' => 'clock'],
                 ],
             ],
         ];
@@ -198,6 +209,7 @@ class DashboardController extends Controller
             'bookings'   => ['title' => 'Booking',          'desc' => 'Kelola seluruh booking service, status pengerjaan, jadwal, dan detail pelanggan.'],
             'tracking'   => ['title' => 'Live Tracking',    'desc' => 'Pantau progres pengerjaan kendaraan secara real-time dan update status service.'],
             'messages'   => ['title' => 'Pesan Masuk',      'desc' => 'Lihat pertanyaan pelanggan, follow up leads, dan balas pesan yang belum ditangani.'],
+            'logs'       => ['title' => 'Log Sistem',       'desc' => 'Riwayat aktivitas pengguna dalam sistem untuk keamanan dan pemantauan.'],
             'rewards'    => ['title' => 'Klaim Reward',    'desc' => 'Kelola penukaran poin reward pelanggan dengan ganti oli gratis atau service gratis.'],
             'services'   => ['title' => 'Layanan Bengkel', 'desc' => 'Kelola daftar layanan dan jasa yang ditawarkan bengkel.'],
             'service-categories' => ['title' => 'Kategori Layanan', 'desc' => 'Kelola kategori layanan untuk mengelompokkan jasa bengkel.'],

@@ -20,32 +20,7 @@ class VehicleBrandController extends DashboardController
         ]);
     }
 
-    public function create()
-    {
-        return view('components.dashboard.layouts.app', [
-            'current'       => 'vehicle-brands',
-            'currentView'   => 'dashboard.admin.masterdata.vehicle-brands.create',
-            'menuConfig'    => $this->getAdminMenuConfig(),
-            'pageMeta'      => array_merge($this->getPageMeta(), [
-                'vehicle-brands' => ['title' => 'Tambah Merek Kendaraan', 'desc' => 'Tambahkan merek motor baru.']
-            ]),
-            'statCards'     => [],
-        ]);
-    }
 
-    public function edit(VehicleBrand $brand)
-    {
-        return view('components.dashboard.layouts.app', [
-            'current'       => 'vehicle-brands',
-            'currentView'   => 'dashboard.admin.masterdata.vehicle-brands.edit',
-            'menuConfig'    => $this->getAdminMenuConfig(),
-            'pageMeta'      => array_merge($this->getPageMeta(), [
-                'vehicle-brands' => ['title' => 'Edit Merek Kendaraan', 'desc' => 'Ubah detail merek motor.']
-            ]),
-            'statCards'     => [],
-            'brand'         => $brand,
-        ]);
-    }
 
     public function store(Request $request)
     {

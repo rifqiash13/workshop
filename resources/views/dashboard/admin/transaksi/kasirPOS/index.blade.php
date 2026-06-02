@@ -1449,7 +1449,7 @@ function posData() {
         <h3 class="text-xl font-black text-zinc-900 dark:text-white mb-1">Transaksi Berhasil!</h3>
         <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-6 font-mono font-bold">{{ session('success_transaction')['code'] }}</p>
         
-        <div class="bg-white dark:bg-[#080A0F] rounded-2xl p-4 mb-6 text-left border border-zinc-200 dark:border-[rgba(255,255,255,0.04)] shadow-inner">
+        <div class="dashboard-card p-4 mb-6 text-left">
             <div class="flex justify-between mb-2">
                 <span class="text-[11px] text-zinc-500 font-bold uppercase tracking-wider">Pelanggan</span>
                 <span class="text-[11px] text-zinc-900 dark:text-white font-bold">{{ session('success_transaction')['customer_name'] }}</span>

@@ -1,9 +1,9 @@
-<div class="space-y-6 sm:space-y-8 animate-in fade-in duration-700">
+<div class="w-full max-w-full box-border overflow-x-hidden space-y-6 sm:space-y-8 animate-in fade-in duration-700">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
 
         {{-- Left: Profile Picture --}}
         <div class="md:col-span-1">
-            <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+            <div class="dashboard-card overflow-hidden">
                 <div class="px-5 py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                     <h3 class="font-bold text-zinc-900 dark:text-[#F0F2F7] text-sm sm:text-base">Foto Profil</h3>
                 </div>
@@ -35,7 +35,7 @@
             <form method="POST" action="{{ route('admin.settings.profile.update') }}" enctype="multipart/form-data" class="space-y-6 sm:space-y-8">
                 @csrf
 
-                <div class="rounded-2xl border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
+                <div class="dashboard-card overflow-hidden">
                     <div class="px-5 py-4 bg-zinc-50 dark:bg-[#111520] border-b border-zinc-200 dark:border-[rgba(255,255,255,0.07)]">
                         <h3 class="font-bold text-zinc-900 dark:text-[#F0F2F7] text-sm sm:text-base">Informasi Akun</h3>
                     </div>

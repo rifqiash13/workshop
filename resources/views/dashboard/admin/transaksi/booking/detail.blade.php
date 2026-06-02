@@ -43,7 +43,7 @@
         <div class="xl:col-span-3 space-y-6">
 
             {{-- Status Progress --}}
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-6 shadow-lg">
+            <div class="dashboard-card p-6">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-bold text-zinc-900 dark:text-white">Progress Service</h3>
                     <span class="text-xs font-bold px-3 py-1 rounded-full text-zinc-900 dark:text-white" style="background:{{ $booking->status_color }}">
@@ -98,7 +98,7 @@
             </div>
 
             {{-- Pre-Inspection Checklist Card --}}
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-6 shadow-lg" x-data="{ checklistOpen: false }">
+            <div class="dashboard-card p-6" x-data="{ checklistOpen: false }">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                         <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -205,7 +205,7 @@
 
                 {{-- Modal Pre-Inspection Checklist --}}
                 <div id="checklistModal" x-show="checklistOpen" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" x-transition x-cloak>
-                    <div class="bg-white dark:bg-[#0D1018] rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl border border-zinc-200 dark:border-white/5" @click.away="checklistOpen = false">
+                    <div class="dashboard-card w-full max-w-3xl max-h-[90vh] overflow-y-auto" @click.away="checklistOpen = false">
                         <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-white/5">
                             <h3 class="font-bold text-zinc-900 dark:text-white text-lg">Lembar Inspeksi Awal Kendaraan</h3>
                             <button type="button" @click="checklistOpen = false" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-600 :text-zinc-200">
@@ -320,7 +320,7 @@
             </div>
 
             {{-- Assign Mechanic --}}
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-6 shadow-lg">
+            <div class="dashboard-card p-6">
                 <h3 class="font-bold text-zinc-900 dark:text-white mb-4">Penugasan Montir</h3>
                 @if($booking->mechanic)
                     <div class="flex items-center gap-3 mb-4 p-3 bg-orange-50 /20 rounded-xl">
@@ -354,7 +354,7 @@
 
             {{-- Add Sparepart & Photo (Only when In Progress) --}}
             @if($booking->status === 'in_progress')
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-6 shadow-lg">
+            <div class="dashboard-card p-6">
                 <h3 class="font-bold text-zinc-900 dark:text-white mb-4">Update Pekerjaan, Layanan & Sparepart</h3>
                 <form method="POST" action="{{ route('admin.bookings.add_sparepart', $booking) }}" enctype="multipart/form-data" class="space-y-4">
                     @csrf
@@ -415,7 +415,7 @@
             @endif
 
             {{-- Tracking Timeline --}}
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-6 shadow-lg">
+            <div class="dashboard-card p-6">
                 <h3 class="font-bold text-orange-500 mb-6">Riwayat Status</h3>
                 <div class="relative pl-4">
                     @php
@@ -472,7 +472,7 @@
         <div class="space-y-6">
 
             {{-- Customer & Vehicle Info --}}
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-6 shadow-lg">
+            <div class="dashboard-card p-6">
                 <h3 class="font-bold text-orange-500 mb-4">Info Pelanggan & Kendaraan</h3>
                 <div class="space-y-3 text-sm">
                     <div class="flex justify-between"><span class="text-zinc-500">Nama</span><span class="font-semibold ">{{ $booking->user->name }}</span></div>
@@ -499,7 +499,7 @@
             </div>
 
             {{-- Cost Breakdown --}}
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-6 shadow-lg">
+            <div class="dashboard-card p-6">
                 <h3 class="font-bold text-orange-500 mb-4">Rincian Biaya</h3>
                 <div class="space-y-3 text-sm">
                     <div class="flex justify-between"><span class="text-zinc-500">Layanan</span><span class="font-semibold ">Rp {{ number_format($booking->service_total,0,',','.') }}</span></div>

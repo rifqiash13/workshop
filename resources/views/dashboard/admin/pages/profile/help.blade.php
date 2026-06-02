@@ -1,4 +1,4 @@
-<div class="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:p-8">
+<div class="dashboard-card p-6 md:p-8">
     <div class="max-w-4xl space-y-8">
         <!-- FAQ Section -->
         <section class="space-y-6">

@@ -130,11 +130,11 @@
 
         <div class="flex-1 overflow-y-auto overflow-x-hidden {{ $currentView === 'dashboard.user.aktivitassaya.pesansaya' ? 'p-0 h-full' : 'px-4 py-4 pb-24 md:px-6 md:py-8 lg:px-8 lg:py-8' }} custom-scrollbar">
             @if(isset($pageMeta[$current]) && !in_array($currentView, ['dashboard.admin.pages.dashboard', 'dashboard.user.aktivitassaya.bookings-create', 'dashboard.user.aktivitassaya.bookings-track', 'dashboard.user.aktivitassaya.pesansaya']))
-                <div class="mb-8">
-                    <h1 class="dash-page-title text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-[#F0F2F7]">
+                <div class="mb-6 sm:mb-8">
+                    <h1 class="dash-page-title text-xl sm:text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-[#F0F2F7] leading-tight">
                         {{ $pageMeta[$current]['title'] }}
                     </h1>
-                    <p class="dash-page-desc mt-1.5 text-sm md:text-base text-zinc-500 dark:text-[#7A8099]">
+                    <p class="dash-page-desc mt-1.5 sm:mt-2 text-xs sm:text-sm md:text-base text-zinc-500 dark:text-[#7A8099] leading-relaxed max-w-3xl">
                         {{ $pageMeta[$current]['desc'] }}
                     </p>
                 </div>

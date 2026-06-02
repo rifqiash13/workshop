@@ -23,7 +23,7 @@
         </div>
     @endif
 
-    <div class="rounded-[28px] border border-zinc-200 bg-white p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.02)] dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018]">
+    <div class="dashboard-card p-5 sm:p-6">
         <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-100 dark:border-[rgba(255,255,255,0.05)]">
             <div class="flex items-center gap-3.5 text-sm font-bold text-zinc-700 dark:text-zinc-300">
                 <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF5C1A]/10 text-[#FF5C1A]">

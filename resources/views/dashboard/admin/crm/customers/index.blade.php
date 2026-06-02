@@ -19,9 +19,9 @@
         </form>
     </div>
 
-    <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900 overflow-hidden">
+    <div class="dashboard-card overflow-hidden">
         {{-- Desktop Table View --}}
-        <div class="hidden md:block w-full border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018]/50 backdrop-blur-xl rounded-[24px] overflow-hidden">
+        <div class="dashboard-card hidden md:block w-full backdrop-blur-xl overflow-hidden">
             <table class="w-full text-left table-fixed">
                 <thead>
                     <tr class="border-b border-zinc-100 dark:border-white/5 bg-zinc-50/50 dark:bg-white/[0.02]">
@@ -126,7 +126,7 @@
                                     <div x-show="previewOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 text-left" style="display: none; font-family: 'DM Sans', sans-serif;">
                                         <div x-show="previewOpen" x-transition.opacity class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="previewOpen = false"></div>
                                     
-                                    <div x-show="previewOpen" x-transition.scale.origin.bottom class="relative w-full max-w-md overflow-hidden rounded-[24px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10 max-h-[90vh] flex flex-col">
+                                    <div x-show="previewOpen" x-transition.scale.origin.bottom class="dashboard-card relative w-full max-w-md overflow-hidden z-10 max-h-[90vh] flex flex-col">
                                         
                                         <div class="flex items-center justify-between p-5 border-b border-zinc-200 dark:border-white/5 shrink-0 bg-zinc-50 dark:bg-[#111520]">
                                             <div class="flex items-center gap-3">
@@ -315,7 +315,7 @@
                         <div x-show="previewOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 text-left" style="display: none; font-family: 'DM Sans', sans-serif;">
                             <div x-show="previewOpen" x-transition.opacity class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="previewOpen = false"></div>
                         
-                        <div x-show="previewOpen" x-transition.scale.origin.bottom class="relative w-full max-w-md overflow-hidden rounded-[24px] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] bg-white dark:bg-[#0D1018] shadow-[0_20px_40px_rgba(0,0,0,0.5)] z-10 max-h-[90vh] flex flex-col">
+                        <div x-show="previewOpen" x-transition.scale.origin.bottom class="dashboard-card relative w-full max-w-md overflow-hidden z-10 max-h-[90vh] flex flex-col">
                             
                             <div class="flex items-center justify-between p-5 border-b border-zinc-200 dark:border-white/5 shrink-0 bg-zinc-50 dark:bg-[#111520]">
                                 <div class="flex items-center gap-3">

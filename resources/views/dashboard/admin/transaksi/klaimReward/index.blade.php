@@ -97,7 +97,7 @@
     }
 }">
     {{-- Tab Navigation --}}
-    <div class="flex flex-col sm:flex-row border border-zinc-200 bg-white dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018] rounded-2xl p-1.5 gap-2 shadow-sm">
+    <div class="dashboard-card flex flex-col sm:flex-row p-1.5 gap-2">
         <button type="button"
                 @click="activeTab = 'claims'"
                 :class="activeTab === 'claims' ? 'bg-[#FF5C1A] text-white shadow-lg' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-50 dark:hover:bg-[#111520]'"
@@ -114,7 +114,7 @@
 
     {{-- TAB 1: CLAIMS LIST --}}
     <div x-show="activeTab === 'claims'" class="space-y-6">
-        <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018] p-4 sm:p-5">
+        <div class="dashboard-card p-4 sm:p-5">
             <form action="{{ route('admin.rewards') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
                 <div class="flex-1 relative">
                     <input type="text" name="search" value="{{ request('search') }}"
@@ -136,7 +136,7 @@
             </form>
         </div>
 
-        <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018] overflow-hidden">
+        <div class="dashboard-card overflow-hidden">
             <div class="border-b border-zinc-100 dark:border-[rgba(255,255,255,0.05)] px-4 sm:px-5 py-4">
                 <h3 class="font-bold text-zinc-900 dark:text-white text-sm">Daftar Klaim dan Penukaran Voucher</h3>
                 <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">Voucher dengan status Aktif siap digunakan oleh pelanggan di Kasir POS. Status akan berubah otomatis menjadi Sudah Digunakan setelah diproses di POS.</p>
@@ -176,7 +176,7 @@
                                             -{{ number_format($item->points_redeemed) }} Poin
                                         </td>
                                         <td class="px-5 py-4">
-                                            <span class="inline-flex items-center rounded-lg bg-white dark:bg-[#111520] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] px-3 py-1 text-xs font-bold text-zinc-900 dark:text-white font-mono uppercase shadow-sm">
+                                            <span class="dashboard-card inline-flex items-center px-3 py-1 text-xs font-bold text-zinc-900 dark:text-white font-mono uppercase">
                                                 {{ $item->claim_code }}
                                             </span>
                                         </td>
@@ -241,7 +241,7 @@
                                     </div>
                                     <div class="col-span-2">
                                         <span class="block text-[10px] text-zinc-500 mb-0.5">Kode Klaim</span>
-                                        <span class="inline-flex items-center rounded-lg bg-white dark:bg-[#0D1018] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] px-2 py-1 text-[11px] font-bold text-zinc-900 dark:text-white font-mono uppercase shadow-sm">
+                                        <span class="dashboard-card inline-flex items-center px-2 py-1 text-[11px] font-bold text-zinc-900 dark:text-white font-mono uppercase">
                                             {{ $item->claim_code }}
                                         </span>
                                     </div>
@@ -290,7 +290,7 @@
             <div x-show="showAddForm" class="fixed inset-0 z-[100] overflow-y-auto" style="display: none;">
                 <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
                     <div x-show="showAddForm" x-transition.opacity class="fixed inset-0 transition-opacity bg-zinc-900/40 backdrop-blur-sm dark:bg-black/40" @click="showAddForm = false"></div>
-                    <div x-show="showAddForm" x-transition.scale.origin.bottom.duration.300ms class="relative inline-block w-full max-w-2xl p-5 sm:p-6 my-8 text-left align-middle transition-all transform bg-white dark:bg-[#0D1018] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-3xl shadow-xl">
+                    <div x-show="showAddForm" x-transition.scale.origin.bottom.duration.300ms class="dashboard-card relative inline-block w-full max-w-2xl p-5 sm:p-6 my-8 text-left align-middle transform">
                         <div class="flex items-center justify-between mb-4">
                             <h4 class="text-base font-bold text-zinc-900 dark:text-white">Tambah Hadiah Baru</h4>
                             <button type="button" @click="showAddForm = false" class="text-zinc-400 hover:text-zinc-500 dark:hover:text-zinc-300">
@@ -344,7 +344,7 @@
                                    class="block w-full px-4 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50 dark:border-[rgba(255,255,255,0.07)] dark:bg-[#111520] text-zinc-900 dark:text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
 
                             <div x-show="addShowDropdown && addFilteredItems.length > 0"
-                                 class="absolute z-20 w-full mt-1 rounded-xl border border-zinc-200 bg-white dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018] shadow-2xl max-h-48 overflow-y-auto">
+                                 class="dashboard-card absolute z-20 w-full mt-1 max-h-48 overflow-y-auto">
                                 <template x-for="item in addFilteredItems.slice(0,30)" :key="item.value">
                                     <button type="button" @click="addItemToAdd(item)"
                                             class="w-full text-left px-4 py-2.5 text-xs hover:bg-zinc-100 dark:bg-zinc-900/60 transition-colors flex items-center justify-between gap-2"
@@ -377,7 +377,7 @@
             <div x-show="editingRewardId !== null" class="fixed inset-0 z-[100] overflow-y-auto" style="display: none;">
                 <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
                     <div x-show="editingRewardId !== null" x-transition.opacity class="fixed inset-0 transition-opacity bg-zinc-900/40 backdrop-blur-sm dark:bg-black/40" @click="closeEdit()"></div>
-                    <div x-show="editingRewardId !== null" x-transition.scale.origin.bottom.duration.300ms class="relative inline-block w-full max-w-2xl p-5 sm:p-6 my-8 text-left align-middle transition-all transform bg-white dark:bg-[#0D1018] border border-zinc-200 dark:border-[rgba(255,255,255,0.07)] rounded-3xl shadow-xl">
+                    <div x-show="editingRewardId !== null" x-transition.scale.origin.bottom.duration.300ms class="dashboard-card relative inline-block w-full max-w-2xl p-5 sm:p-6 my-8 text-left align-middle transform">
                         <div class="flex items-center justify-between mb-4">
                             <h4 class="text-base font-bold text-zinc-900 dark:text-white">Edit Detail Hadiah</h4>
                             <button type="button" @click="closeEdit()" class="text-zinc-400 hover:text-zinc-500 dark:hover:text-zinc-300">
@@ -429,7 +429,7 @@
                                    class="block w-full px-4 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50 dark:border-[rgba(255,255,255,0.07)] dark:bg-[#111520] text-zinc-900 dark:text-white text-xs focus:border-[#FF5C1A] focus:ring-1 focus:ring-[#FF5C1A] transition-colors">
 
                             <div x-show="editShowDropdown && editFilteredItems.length > 0"
-                                 class="absolute z-20 w-full mt-1 rounded-xl border border-zinc-200 bg-white dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018] shadow-2xl max-h-48 overflow-y-auto">
+                                 class="dashboard-card absolute z-20 w-full mt-1 max-h-48 overflow-y-auto">
                                 <template x-for="item in editFilteredItems.slice(0,30)" :key="item.value">
                                     <button type="button" @click="addItemToEdit(item)"
                                             class="w-full text-left px-4 py-2.5 text-xs hover:bg-zinc-100 dark:bg-zinc-900/60 transition-colors flex items-center justify-between gap-2"
@@ -483,7 +483,7 @@
                         ];
                     })->filter()->values()->toArray();
                 @endphp
-                <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-[rgba(255,255,255,0.07)] dark:bg-[#0D1018] p-5 flex flex-col justify-between hover:border-[#FF5C1A]/20 transition-all duration-300">
+                <div class="dashboard-card p-5 flex flex-col justify-between hover:border-[#FF5C1A]/20">
                     <div>
                         <div class="flex justify-between items-start gap-4">
                             <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider

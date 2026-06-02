@@ -1,5 +1,5 @@
 <div x-data="{ 
-    searchQuery: new URLSearchParams(window.location.search).get('search') || '',
+    searchQuery: new URLSearchParams(window?.location?.search || '').get('search') || '',
     categoryFilter: 'all',
     deleteTarget: null,
     confirmDelete(id, name) {
@@ -11,7 +11,7 @@
     <!-- Top Stats Section -->
     <div class="grid grid-cols-2 gap-3.5 md:gap-5 xl:grid-cols-4">
         {{-- Card 1: Total --}}
-        <div class="relative overflow-hidden rounded-2xl md:rounded-[32px] border border-zinc-200 bg-white p-3.5 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:p-6 flex flex-col justify-between">
+        <div class="dashboard-card relative overflow-hidden md:rounded-[32px] p-3.5 sm:p-5 md:p-6 flex flex-col justify-between">
             <div class="relative z-10">
                 <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Total Layanan</p>
                 <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ count($services) }}</h3>
@@ -22,7 +22,7 @@
         </div>
 
         {{-- Card 2: Active --}}
-        <div class="relative overflow-hidden rounded-2xl md:rounded-[32px] border border-zinc-200 bg-white p-3.5 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:p-6 flex flex-col justify-between">
+        <div class="dashboard-card relative overflow-hidden md:rounded-[32px] p-3.5 sm:p-5 md:p-6 flex flex-col justify-between">
             <div class="relative z-10">
                 <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-emerald-500">Status Aktif</p>
                 <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ $services->where('is_active', true)->count() }}</h3>
@@ -34,7 +34,7 @@
         </div>
 
         {{-- Card 3: Featured --}}
-        <div class="relative overflow-hidden rounded-2xl md:rounded-[32px] border border-zinc-200 bg-white p-3.5 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:p-6 flex flex-col justify-between">
+        <div class="dashboard-card relative overflow-hidden md:rounded-[32px] p-3.5 sm:p-5 md:p-6 flex flex-col justify-between">
             <div class="relative z-10">
                 <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-orange-500">Homepage</p>
                 <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ $services->where('show_on_homepage', true)->count() }}</h3>
@@ -46,19 +46,19 @@
         </div>
 
         {{-- Card 4: Action Button Card --}}
-        <a href="{{ route('admin.services.create') }}" class="group relative flex flex-col justify-between rounded-2xl md:rounded-[32px] bg-zinc-50 dark:bg-zinc-950 p-3.5 sm:p-5 shadow-sm transition-all hover:bg-orange-600 active:scale-95 dark:bg-white no-underline">
-            <div class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-white/10 dark:bg-zinc-150 text-zinc-900 dark:text-white group-hover:text-white transition-colors group-hover:bg-white/20">
-                <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+        <a href="{{ route('admin.services.create') }}" class="group relative flex flex-col justify-center items-center rounded-2xl md:rounded-[32px] border-2 border-dashed border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/30 p-3.5 sm:p-5 transition-all hover:border-orange-500 hover:bg-orange-50 dark:hover:border-orange-500/50 dark:hover:bg-orange-500/10 active:scale-95 no-underline">
+            <div class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 group-hover:bg-orange-100 group-hover:text-orange-600 dark:group-hover:bg-orange-500/20 dark:group-hover:text-orange-400 transition-colors">
+                <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
             </div>
-            <div class="mt-4 sm:mt-6 transition-colors">
-                <span class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-500 group-hover:text-white/80 dark:group-hover:text-white/80">Layanan Baru</span>
-                <div class="text-xs sm:text-sm font-extrabold text-zinc-900 dark:text-zinc-900 group-hover:text-white dark:group-hover:text-white mt-0.5">Tambah Layanan</div>
+            <div class="mt-3 sm:mt-4 text-center">
+                <div class="text-xs sm:text-sm font-extrabold text-zinc-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">Layanan Baru</div>
+                <div class="mt-0.5 text-[9px] min-[360px]:text-[10px] sm:text-xs font-bold text-zinc-500 dark:text-zinc-400">Tambah Layanan</div>
             </div>
         </a>
     </div>
 
     <!-- Main Content Area -->
-    <div class="rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-1.5 sm:p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="dashboard-card md:rounded-[40px] p-1.5 sm:p-2">
         
         <!-- Filter Bar -->
         <div class="p-4 sm:p-6 border-b border-zinc-100 dark:border-zinc-800">
@@ -66,8 +66,8 @@
                 <h2 class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-zinc-900 dark:text-white">Semua Layanan</h2>
                 
                 <div class="relative w-full max-w-xs md:w-72">
-                    <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input type="text" x-model="searchQuery" placeholder="Cari layanan..." class="w-full rounded-xl border border-zinc-150 bg-zinc-50 py-2 pl-9 pr-4 text-xs font-medium outline-none focus:border-orange-500 dark:border-zinc-800 dark:bg-zinc-850">
+                    <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" x-model="searchQuery" placeholder="Cari layanan..." class="w-full rounded-xl border border-zinc-200 bg-white py-2 pl-9 pr-4 text-xs sm:text-sm font-medium text-zinc-900 placeholder-zinc-400 outline-none transition-all focus:border-orange-500 focus:ring-1 focus:ring-orange-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-500">
                 </div>
             </div>
             
@@ -96,7 +96,7 @@
                 <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
                     @foreach($services as $service)
                         <tr x-show="(categoryFilter === 'all' || categoryFilter === '{{ $service->category }}') && ('{{ strtolower($service->name) }}'.includes(searchQuery.toLowerCase()))" 
-                            class="group transition-all hover:bg-zinc-50/80 dark:hover:bg-white dark:bg-zinc-800/40">
+                            class="group transition-all hover:bg-zinc-50/80 dark:hover:bg-white/[0.01] dark:bg-zinc-800/40">
                             <td class="px-8 py-6">
                                 <div class="flex items-center gap-4">
                                     <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-600 transition-colors group-hover:bg-orange-100 group-hover:text-orange-600 dark:bg-zinc-800 dark:text-zinc-400 shrink-0">

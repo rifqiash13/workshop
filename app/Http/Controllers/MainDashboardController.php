@@ -17,19 +17,19 @@ class MainDashboardController extends Controller
 
         // 1. Validate if page is valid for the user's role
         if ($user->isAdmin()) {
-            $allowed = ['dashboard', 'profile', 'security', 'help'];
+            $allowed = ['dashboard', 'profile', 'security', 'help', 'logs'];
             if (!in_array($page, $allowed)) {
                 abort(404);
             }
             return app(\App\Http\Controllers\Admin\DashboardController::class)->index($request, $page);
         } elseif ($user->role === 'mechanic') {
-            $allowed = ['dashboard', 'attendances', 'services', 'sops', 'settings'];
+            $allowed = ['dashboard', 'attendances', 'services', 'sops', 'settings', 'logs'];
             if (!in_array($page, $allowed)) {
                 abort(404);
             }
             return app(\App\Http\Controllers\Mechanic\DashboardController::class)->index($request, $page);
         } else {
-            $allowed = ['dashboard', 'bookings', 'messages', 'settings', 'rewards', 'vehicles'];
+            $allowed = ['dashboard', 'bookings', 'messages', 'settings', 'rewards', 'vehicles', 'logs'];
             if (!in_array($page, $allowed)) {
                 abort(404);
             }

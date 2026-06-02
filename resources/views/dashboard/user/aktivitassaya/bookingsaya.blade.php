@@ -13,7 +13,7 @@
 
 
     @if($myBookings->isEmpty())
-        <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card p-5">
             <div class="rounded-xl border border-dashed border-zinc-300 p-8 text-center dark:border-zinc-700">
                 <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500 dark:bg-orange-500/10">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -23,7 +23,7 @@
             </div>
         </div>
     @else
-        <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="dashboard-card overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm text-zinc-600 dark:text-zinc-400">
                     <thead class="bg-zinc-50 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:bg-zinc-800/50">
@@ -38,7 +38,7 @@
                     </thead>
                     <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
                         @foreach($myBookings as $booking)
-                            <tr class="transition hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800/50">
+                            <tr class="transition hover:bg-zinc-50/50 dark:hover:bg-white/[0.01]">
                                 <td class="px-6 py-4">
                                     <div class="font-bold text-zinc-900 dark:text-white">{{ $booking->booking_code }}</div>
                                     <div class="text-xs text-zinc-500">{{ $booking->created_at->diffForHumans() }}</div>

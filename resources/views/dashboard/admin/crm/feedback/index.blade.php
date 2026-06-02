@@ -28,7 +28,7 @@
         </div>
     @endif
 
-    <div class="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900 overflow-hidden">
+    <div class="dashboard-card overflow-hidden">
         {{-- Desktop Table View --}}
         <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -277,7 +277,7 @@
             x-transition:leave="ease-in duration-200"
             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-            class="relative z-10 w-full max-w-lg rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-zinc-900 transition-all overflow-hidden"
+            class="dashboard-card relative z-10 w-full max-w-lg p-6 overflow-hidden"
         >
             <div class="flex items-center justify-between mb-5">
                 <h3 class="text-lg font-bold text-zinc-900 dark:text-white leading-none">Berikan Tanggapan CRM</h3>
@@ -342,7 +342,7 @@
                     <button 
                         type="button" 
                         @click="replyOpen = false"
-                        class="flex-1 px-5 py-3 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white dark:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent"
+                        class="flex-1 px-5 py-3 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/[0.01] dark:bg-zinc-800 text-sm font-bold transition-all cursor-pointer bg-transparent"
                     >Batal</button>
                     <button 
                         type="submit" 

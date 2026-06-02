@@ -10,7 +10,7 @@
     {{-- Stats --}}
     <div class="grid grid-cols-2 gap-3.5 md:gap-5 lg:grid-cols-4">
         {{-- Card 1: Total Rak --}}
-        <div class="relative overflow-hidden rounded-2xl md:rounded-[28px] border border-zinc-200 bg-white p-3.5 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
+        <div class="dashboard-card relative overflow-hidden md:rounded-[28px] p-3.5 sm:p-5 flex flex-col justify-between">
             <div>
                 <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Total Rak</p>
                 <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ $racks->count() }}</h3>
@@ -19,7 +19,7 @@
         </div>
 
         {{-- Card 2: Rak Aktif --}}
-        <div class="relative overflow-hidden rounded-2xl md:rounded-[28px] border border-zinc-200 bg-white p-3.5 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
+        <div class="dashboard-card relative overflow-hidden md:rounded-[28px] p-3.5 sm:p-5 flex flex-col justify-between">
             <div>
                 <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-emerald-500">Rak Aktif</p>
                 <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ $racks->where('is_active', true)->count() }}</h3>
@@ -28,7 +28,7 @@
         </div>
 
         {{-- Card 3: Total Item --}}
-        <div class="relative overflow-hidden rounded-2xl md:rounded-[28px] border border-zinc-200 bg-white p-3.5 sm:p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 flex flex-col justify-between">
+        <div class="dashboard-card relative overflow-hidden md:rounded-[28px] p-3.5 sm:p-5 flex flex-col justify-between">
             <div>
                 <p class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-orange-500">Total Item</p>
                 <h3 class="mt-1 text-xl sm:text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white">{{ $racks->sum('spareparts_count') }}</h3>
@@ -37,13 +37,13 @@
         </div>
 
         {{-- Card 4: Tambah Rak --}}
-        <a href="{{ route('admin.racks.create') }}" class="group relative flex flex-col justify-between rounded-2xl md:rounded-[28px] bg-zinc-50 dark:bg-zinc-950 p-3.5 sm:p-5 shadow-sm transition-all hover:bg-orange-600 active:scale-95 dark:bg-white no-underline">
-            <div class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-white/10 dark:bg-zinc-150 text-zinc-900 dark:text-white dark:text-zinc-900 group-hover:bg-white/20">
-                <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+        <a href="{{ route('admin.racks.create') }}" class="group relative flex flex-col justify-center items-center rounded-2xl md:rounded-[28px] border-2 border-dashed border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800/30 p-3.5 sm:p-5 transition-all hover:border-orange-500 hover:bg-orange-50 dark:hover:border-orange-500/50 dark:hover:bg-orange-500/10 active:scale-95 no-underline">
+            <div class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 group-hover:bg-orange-100 group-hover:text-orange-600 dark:group-hover:bg-orange-500/20 dark:group-hover:text-orange-400 transition-colors">
+                <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
             </div>
-            <div class="mt-4 sm:mt-6">
-                <span class="text-[9px] min-[360px]:text-[10px] sm:text-xs font-black uppercase tracking-wider text-zinc-900 dark:text-white/50 dark:text-zinc-500 group-hover:text-zinc-900 dark:text-white/80">Tata Letak Baru</span>
-                <div class="text-xs sm:text-sm font-extrabold text-zinc-900 dark:text-white dark:text-zinc-900 group-hover:text-zinc-900 dark:text-white mt-0.5">Tambah Rak</div>
+            <div class="mt-3 sm:mt-4 text-center">
+                <div class="text-xs sm:text-sm font-extrabold text-zinc-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">Tambah Rak</div>
+                <div class="mt-0.5 text-[9px] min-[360px]:text-[10px] sm:text-xs font-bold text-zinc-500 dark:text-zinc-400">Tata Letak Baru</div>
             </div>
         </a>
     </div>
@@ -51,10 +51,10 @@
     {{-- Search --}}
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="relative w-full sm:max-w-xs">
-            <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <input type="text" x-model="searchQuery" placeholder="Cari rak..." class="w-full rounded-xl border border-zinc-200 bg-white py-2 pl-9 pr-4 text-xs sm:text-sm font-medium outline-none focus:border-orange-500 dark:border-zinc-700 dark:bg-zinc-900">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" x-model="searchQuery" placeholder="Cari rak..." class="w-full rounded-xl border border-zinc-200 bg-white py-2 pl-9 pr-4 text-xs sm:text-sm font-medium text-zinc-900 placeholder-zinc-400 outline-none transition-all focus:border-orange-500 focus:ring-1 focus:ring-orange-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-500">
         </div>
-        <span class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">{{ $racks->count() }} rak terdaftar</span>
+        <span class="text-xs sm:text-sm font-medium text-zinc-500 dark:text-zinc-400">{{ $racks->count() }} rak terdaftar</span>
     </div>
 
     {{-- Racks Grid --}}
@@ -71,7 +71,7 @@
         <div class="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
             @foreach($racks as $rack)
                 <div x-show="searchQuery === '' || '{{ strtolower($rack->name . ' ' . $rack->code) }}'.includes(searchQuery.toLowerCase())"
-                    class="group relative overflow-hidden rounded-2xl sm:rounded-[32px] border border-zinc-200 bg-white shadow-sm transition hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+                    class="dashboard-card group relative overflow-hidden sm:rounded-[32px] hover:shadow-lg">
 
                     {{-- Accent bar --}}
                     <div class="h-1 w-full {{ $rack->is_active ? 'bg-gradient-to-r from-orange-500 to-orange-400' : 'bg-zinc-200 dark:bg-zinc-700' }}"></div>

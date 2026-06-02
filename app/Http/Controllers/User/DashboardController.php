@@ -66,6 +66,11 @@ class DashboardController extends Controller
 
         $viewPath = $viewMap[$page] ?? 'dashboard.user.menuutama.dashboard';
 
+        if ($page === 'logs') {
+            $viewPath = 'dashboard.shared.logs.index'; // We will create this view later
+            $logs = \App\Models\ActivityLog::with('user')->where('user_id', $user->id)->latest()->paginate(20);
+        }
+
         return view('components.dashboard.layouts.app', [
             'current'       => $page,
             'currentView'   => $viewPath,
@@ -76,6 +81,7 @@ class DashboardController extends Controller
             'myVehicles'    => $myVehicles,
             'redemptions'   => $redemptions,
             'catalogRewards'=> $catalogRewards,
+            'logs'          => $logs ?? null,
         ]);
     }
 
@@ -95,6 +101,7 @@ class DashboardController extends Controller
                     ['key' => 'bookings', 'label' => 'Riwayat Servis', 'icon' => 'calendar'],
                     ['key' => 'messages', 'label' => 'Pesan Saya',   'icon' => 'mail'],
                     ['key' => 'rewards',  'label' => 'Poin Reward',  'icon' => 'gift'],
+                    ['key' => 'logs',     'label' => 'Riwayat Aktivitas', 'icon' => 'clock'],
                 ],
             ],
             [
@@ -114,6 +121,7 @@ class DashboardController extends Controller
             'bookings'  => ['title' => 'Riwayat Servis', 'desc' => 'Daftar riwayat servis dan perbaikan kendaraan Anda.'],
             'messages'  => ['title' => 'Pesan Saya',   'desc' => 'Kelola pesan dan notifikasi yang berkaitan dengan akun Anda.'],
             'rewards'   => ['title' => 'Poin Reward',  'desc' => 'Tukarkan poin reward Anda dengan layanan service gratis atau ganti oli gratis.'],
+            'logs'      => ['title' => 'Riwayat Aktivitas', 'desc' => 'Riwayat aktivitas Anda di dalam sistem AriMotor.'],
             'settings'  => ['title' => 'Pengaturan',   'desc' => 'Kelola informasi pribadi, ubah foto profil, dan atur kata sandi akun Anda.'],
         ];
     }

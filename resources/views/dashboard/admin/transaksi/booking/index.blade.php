@@ -1,7 +1,7 @@
 <div class="space-y-4 sm:space-y-6">
 
     {{-- Filter & Search Bar --}}
-    <div class="rounded-2xl border border-zinc-200 bg-white p-3.5 sm:p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="dashboard-card p-3.5 sm:p-4">
         <form method="GET" action="{{ route('admin.bookings') }}" class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
             <div class="relative flex-1">
                 <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -49,7 +49,7 @@
     </div>
 
     {{-- Bookings Container --}}
-    <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="dashboard-card overflow-hidden">
         @if($bookings->isEmpty())
             <div class="p-16 text-center">
                 <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-50 text-orange-500 dark:bg-orange-950/20">
@@ -76,7 +76,7 @@
                 </thead>
                 <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
                     @foreach($bookings as $booking)
-                    <tr class="hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800/50 transition-colors">
+                    <tr class="hover:bg-zinc-50/50 dark:hover:bg-white/[0.01] transition-colors">
                         <td class="px-6 py-4">
                             <div class="font-bold text-zinc-900 dark:text-white font-mono text-xs">{{ $booking->booking_code }}</div>
                             <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">{{ $booking->created_at->diffForHumans() }}</div>
@@ -130,7 +130,7 @@
         {{-- Mobile Beautiful List Card View --}}
         <div class="block xl:hidden divide-y divide-zinc-100 dark:divide-zinc-800/60">
             @foreach($bookings as $booking)
-            <a href="{{ route('admin.bookings.show', $booking) }}" class="block p-4 hover:bg-zinc-50 dark:hover:bg-white dark:bg-zinc-800/10 transition-colors relative">
+            <a href="{{ route('admin.bookings.show', $booking) }}" class="block p-4 hover:bg-zinc-50/50 dark:hover:bg-white/[0.01] transition-colors relative">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="font-mono font-bold text-xs text-zinc-900 dark:text-white bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-lg border border-zinc-200 dark:border-zinc-700">

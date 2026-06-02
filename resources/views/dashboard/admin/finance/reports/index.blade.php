@@ -4,9 +4,9 @@
     {{-- Period Filter --}}
     <form method="GET" action="{{ route('admin.finance.reports.index') }}" class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
         @php $periods = ['today' => 'Hari', 'week' => 'Minggu', 'month' => 'Bulan', 'year' => 'Tahun', 'custom' => 'Custom']; @endphp
-        <div class="flex items-center gap-1 bg-zinc-100 dark:bg-white/5 rounded-xl p-1 overflow-x-auto hide-scrollbar w-full sm:w-auto">
+        <div class="flex items-center gap-1 bg-zinc-100/80 border border-zinc-200 dark:border-white/10 dark:bg-white/5 rounded-xl p-1 overflow-x-auto hide-scrollbar w-full sm:w-auto shadow-inner dark:shadow-none">
             @foreach($periods as $key => $label)
-            <button type="submit" name="period" value="{{ $key }}" class="whitespace-nowrap flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all {{ $period === $key ? 'bg-[#FF5C1A] text-white shadow' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-white/10' }}">{{ $label }}</button>
+            <button type="submit" name="period" value="{{ $key }}" class="whitespace-nowrap flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all {{ $period === $key ? 'bg-[#FF5C1A] text-white shadow-md shadow-orange-500/20' : 'text-zinc-600 dark:text-zinc-400 hover:bg-white dark:hover:bg-white/10 hover:shadow-sm' }}">{{ $label }}</button>
             @endforeach
         </div>
         @if($period === 'custom')
@@ -29,7 +29,7 @@
         $up = $diff >= 0;
         $colors = ['blue' => 'text-blue-600 dark:text-blue-400 border-blue-100 dark:border-blue-900/30', 'orange' => 'text-[#FF5C1A] border-orange-100 dark:border-orange-900/30', 'emerald' => 'text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30', 'red' => 'text-red-500 border-red-100 dark:border-red-900/30', 'zinc' => 'text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/5'];
         @endphp
-        <div class="rounded-2xl border bg-white dark:bg-[#0D1018] p-4 {{ $colors[$k['tone']] ?? $colors['zinc'] }}">
+        <div class="dashboard-card p-4 {{ $colors[$k['tone']] ?? $colors['zinc'] }}">
             <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-2">{{ $k['label'] }}</div>
             <div class="text-base sm:text-lg font-black {{ explode(' ', $colors[$k['tone']] ?? $colors['zinc'])[0] }}">{{ $displayVal }}</div>
             @if($pct > 0)
@@ -45,7 +45,7 @@
     <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
 
         {{-- P&L Statement --}}
-        <div class="xl:col-span-2 rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] overflow-hidden">
+        <div class="dashboard-card xl:col-span-2 overflow-hidden">
             <div class="px-6 py-4 border-b border-zinc-100 dark:border-white/5 bg-zinc-50 dark:bg-white/[0.02]">
                 <h3 class="font-black text-zinc-900 dark:text-white">Laporan Laba Rugi</h3>
                 <p class="text-xs text-zinc-500 mt-0.5">Periode: {{ $start->format('d M Y') }} — {{ $end->format('d M Y') }}</p>
@@ -128,7 +128,7 @@
         {{-- Insights + Top Spareparts --}}
         <div class="space-y-4">
             {{-- AI Insights --}}
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5">
+            <div class="dashboard-card p-5">
                 <div class="flex items-center gap-2 mb-4">
                     <span class="text-lg"></span>
                     <h3 class="font-black text-zinc-900 dark:text-white text-sm">Analisis Otomatis</h3>
@@ -151,7 +151,7 @@
             </div>
 
             {{-- Top Spareparts --}}
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5">
+            <div class="dashboard-card p-5">
                 <h3 class="font-black text-zinc-900 dark:text-white text-sm mb-4">Sparepart Terlaris</h3>
                 <div class="space-y-3">
                     @foreach($topSpareparts as $i => $sp)
@@ -172,7 +172,7 @@
             </div>
 
             {{-- 6-Month Trend Chart --}}
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5">
+            <div class="dashboard-card p-5">
                 <h3 class="font-black text-zinc-900 dark:text-white text-sm mb-4">Tren 6 Bulan</h3>
                 <div class="h-40" id="trendChart"></div>
             </div>

@@ -4,9 +4,9 @@
     {{-- Filters --}}
     <form method="GET" action="{{ route('admin.finance.expenses.index') }}" class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3">
         @php $periods = ['today' => 'Hari', 'week' => 'Minggu', 'month' => 'Bulan', 'year' => 'Tahun']; @endphp
-        <div class="flex items-center gap-1 bg-zinc-100 dark:bg-white/5 rounded-xl p-1 overflow-x-auto hide-scrollbar w-full sm:w-auto">
+        <div class="flex items-center gap-1 bg-zinc-100/80 border border-zinc-200 dark:border-white/10 dark:bg-white/5 rounded-xl p-1 overflow-x-auto hide-scrollbar w-full sm:w-auto shadow-inner dark:shadow-none">
             @foreach($periods as $key => $label)
-            <button type="submit" name="period" value="{{ $key }}" class="whitespace-nowrap flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all {{ $period === $key ? 'bg-[#FF5C1A] text-white shadow' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-white/10' }}">{{ $label }}</button>
+            <button type="submit" name="period" value="{{ $key }}" class="whitespace-nowrap flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all {{ $period === $key ? 'bg-[#FF5C1A] text-white shadow-md shadow-orange-500/20' : 'text-zinc-600 dark:text-zinc-400 hover:bg-white dark:hover:bg-white/10 hover:shadow-sm' }}">{{ $label }}</button>
             @endforeach
         </div>
         <div class="flex gap-2 w-full sm:w-auto">
@@ -24,7 +24,7 @@
         </div>
         <div class="flex gap-2 w-full sm:w-auto flex-1">
             <input type="text" name="search" value="{{ $search }}" placeholder="Cari..." class="flex-1 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#111520] px-3 py-2 text-xs text-zinc-700 dark:text-zinc-300 focus:border-[#FF5C1A] outline-none">
-            <button type="submit" class="px-4 py-2 rounded-xl bg-zinc-900 dark:bg-white/10 text-xs font-bold text-white shrink-0">Filter</button>
+            <button type="submit" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-xs font-bold text-zinc-700 dark:text-zinc-300 shrink-0 transition-colors shadow-sm">Filter</button>
         </div>
         <button type="button" @click="addModal = true" class="w-full sm:w-auto mt-2 sm:mt-0 sm:ml-auto inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5C1A] text-white text-xs font-bold hover:bg-orange-600 transition-all shadow-[0_4px_14px_rgba(255,92,26,0.35)]">
             <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
@@ -35,7 +35,7 @@
     {{-- Summary Dashboard --}}
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {{-- Fixed Cost --}}
-        <div class="rounded-2xl border border-blue-100 dark:border-blue-900/30 bg-white dark:bg-[#0D1018] p-5">
+        <div class="dashboard-card p-5">
             <div class="flex items-center justify-between mb-3">
                 <div class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">BIAYA TETAP (Fixed)</div>
                 <div class="text-[10px] font-bold px-2 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full">Bulanan</div>
@@ -57,7 +57,7 @@
         </div>
 
         {{-- Variable Cost --}}
-        <div class="rounded-2xl border border-orange-100 dark:border-orange-900/30 bg-white dark:bg-[#0D1018] p-5">
+        <div class="dashboard-card p-5">
             <div class="flex items-center justify-between mb-3">
                 <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#FF5C1A]">BIAYA VARIABEL</div>
                 <div class="text-[10px] font-bold px-2 py-0.5 bg-orange-100 dark:bg-orange-900/30 text-[#FF5C1A] rounded-full">Fluktuatif</div>
@@ -79,21 +79,21 @@
         </div>
 
         {{-- Ringkasan --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-gradient-to-br from-zinc-900 to-zinc-800 dark:from-[#0D1018] dark:to-[#111520] p-5">
-            <div class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-400 mb-4">RINGKASAN BIAYA</div>
+        <div class="dashboard-card p-5">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4">RINGKASAN BIAYA</div>
             <div class="space-y-3">
                 <div>
-                    <div class="text-xs text-zinc-400">Total Biaya Operasional</div>
-                    <div class="text-2xl font-black text-white">Rp {{ number_format($opex['total'],0,',','.') }}</div>
+                    <div class="text-xs text-zinc-500 dark:text-zinc-400">Total Biaya Operasional</div>
+                    <div class="text-2xl font-black text-zinc-900 dark:text-white">Rp {{ number_format($opex['total'],0,',','.') }}</div>
                 </div>
                 <div class="flex gap-4">
                     <div>
                         <div class="text-[10px] text-zinc-500">% dari Omzet</div>
-                        <div class="text-base font-black {{ $opexRatio <= 50 ? 'text-emerald-400' : 'text-orange-400' }}">{{ $opexRatio }}%</div>
+                        <div class="text-base font-black {{ $opexRatio <= 50 ? 'text-emerald-500 dark:text-emerald-400' : 'text-orange-500 dark:text-orange-400' }}">{{ $opexRatio }}%</div>
                     </div>
                     <div>
                         <div class="text-[10px] text-zinc-500">vs Bulan Lalu</div>
-                        <div class="text-base font-black {{ $changeVsPrev <= 0 ? 'text-emerald-400' : 'text-red-400' }}">
+                        <div class="text-base font-black {{ $changeVsPrev <= 0 ? 'text-emerald-500 dark:text-emerald-400' : 'text-red-500 dark:text-red-400' }}">
                             {{ $changeVsPrev >= 0 ? '+' : '' }}{{ $changeVsPrev }}%
                         </div>
                     </div>
@@ -103,7 +103,7 @@
     </div>
 
     {{-- Table --}}
-    <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] overflow-hidden">
+    <div class="dashboard-card overflow-hidden">
         <div class="px-4 sm:px-5 py-4 border-b border-zinc-100 dark:border-white/5 flex items-center justify-between">
             <h3 class="font-black text-zinc-900 dark:text-white">Rincian Pengeluaran</h3>
             <span class="text-xs text-zinc-500">{{ $expenses->total() }} data</span>
@@ -240,7 +240,7 @@
 
     {{-- Add Expense Modal --}}
     <div x-show="addModal" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" style="display:none">
-        <div @click.outside="addModal = false" class="w-full max-w-lg rounded-2xl bg-white dark:bg-[#0D1018] border border-zinc-200 dark:border-white/10 shadow-2xl p-6 max-h-[90vh] overflow-y-auto">
+        <div @click.outside="addModal = false" class="dashboard-card w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
             <h3 class="font-black text-zinc-900 dark:text-white mb-4">Catat Pengeluaran Baru</h3>
             <form method="POST" action="{{ route('admin.finance.expenses.store') }}" enctype="multipart/form-data" class="space-y-3">
                 @csrf

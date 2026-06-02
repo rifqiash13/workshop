@@ -1,4 +1,4 @@
-<form action="{{ route('admin.profile.update') }}" method="POST" class="rounded-[28px] border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 md:p-8">
+<form action="{{ route('admin.profile.update') }}" method="POST" class="dashboard-card p-6 md:p-8">
     @csrf
     <div class="grid gap-8 lg:grid-cols-[1fr_2.5fr]">
         <!-- Avatar Section -->

@@ -37,7 +37,7 @@
         <div class="lg:col-span-2 space-y-6">
             
             {{-- Search / Scan Input --}}
-            <div class="rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 relative">
+            <div class="dashboard-card md:rounded-[40px] p-4 sm:p-6 md:p-8 relative">
                 <div class="relative flex items-center">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <svg class="h-6 w-6 text-zinc-500 dark:text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -61,7 +61,7 @@
                 </div>
 
                 {{-- Search Results Dropdown --}}
-                <div x-show="showResults && filteredItems.length > 0" @click.away="showResults = false" class="absolute z-50 w-full left-0 mt-2 rounded-2xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-700 dark:bg-zinc-800 max-h-60 overflow-y-auto custom-scrollbar" style="display: none;">
+                <div x-show="showResults && filteredItems.length > 0" @click.away="showResults = false" class="dashboard-card absolute z-50 w-full left-0 mt-2 max-h-60 overflow-y-auto custom-scrollbar" style="display: none;">
                     <template x-for="item in filteredItems" :key="item.id">
                         <div @click="addToCart(item)" class="cursor-pointer px-6 py-3 hover:bg-orange-50 dark:hover:bg-zinc-700 transition border-b border-zinc-100 dark:border-zinc-700/50 last:border-0 flex justify-between items-center">
                             <div>
@@ -75,7 +75,7 @@
             </div>
 
             {{-- Cart Table --}}
-            <div class="rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="dashboard-card md:rounded-[40px] p-4 sm:p-6 md:p-8">
                 <div class="mb-4 flex items-center justify-between">
                     <h3 class="text-sm font-black uppercase tracking-widest text-zinc-500">Daftar Restock (<span x-text="cart.length"></span> Item)</h3>
                     <button type="button" @click="clearCart" x-show="cart.length > 0" class="text-xs font-bold text-red-500 hover:text-red-600 transition">Kosongkan Keranjang</button>
@@ -135,7 +135,7 @@
 
         {{-- Area Kanan: Form Simpan --}}
         <div class="lg:col-span-1">
-            <div class="sticky top-6 rounded-3xl md:rounded-[40px] border border-zinc-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="dashboard-card sticky top-6 md:rounded-[40px] p-4 sm:p-6 md:p-8">
                 <form action="{{ route('admin.inventory.restock.store') }}" method="POST">
                     @csrf
                     

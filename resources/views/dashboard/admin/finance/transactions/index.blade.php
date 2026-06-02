@@ -4,9 +4,9 @@
     {{-- Filters --}}
     <form method="GET" action="{{ route('admin.finance.transactions.index') }}" class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
         @php $periods = ['today' => 'Hari', 'week' => 'Minggu', 'month' => 'Bulan', 'year' => 'Tahun', 'custom' => 'Custom']; @endphp
-        <div class="flex items-center gap-1 bg-zinc-100 dark:bg-white/5 rounded-xl p-1 overflow-x-auto hide-scrollbar w-full sm:w-auto">
+        <div class="flex items-center gap-1 bg-zinc-100/80 border border-zinc-200 dark:border-white/10 dark:bg-white/5 rounded-xl p-1 overflow-x-auto hide-scrollbar w-full sm:w-auto shadow-inner dark:shadow-none">
             @foreach($periods as $key => $label)
-            <button type="submit" name="period" value="{{ $key }}" class="whitespace-nowrap flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all {{ $period === $key ? 'bg-[#FF5C1A] text-white shadow' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-white/10' }}">{{ $label }}</button>
+            <button type="submit" name="period" value="{{ $key }}" class="whitespace-nowrap flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all {{ $period === $key ? 'bg-[#FF5C1A] text-white shadow-md shadow-orange-500/20' : 'text-zinc-600 dark:text-zinc-400 hover:bg-white dark:hover:bg-white/10 hover:shadow-sm' }}">{{ $label }}</button>
             @endforeach
         </div>
         @if($period === 'custom')
@@ -21,7 +21,7 @@
                 <option value="in" {{ $selectedType === 'in' ? 'selected' : '' }}>Uang Masuk</option>
                 <option value="out" {{ $selectedType === 'out' ? 'selected' : '' }}>Uang Keluar</option>
             </select>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-zinc-900 dark:bg-white/10 text-xs font-bold text-white">Filter</button>
+            <button type="submit" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-xs font-bold text-zinc-700 dark:text-zinc-300 transition-colors shadow-sm">Filter</button>
         </div>
     </form>
 
@@ -38,7 +38,7 @@
         ];
         @endphp
         @foreach($cards as $card)
-        <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-3 sm:p-4">
+        <div class="dashboard-card p-3 sm:p-4">
             <div class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">{{ $card['label'] }}</div>
             <div class="text-sm sm:text-base font-black {{ $card['color'] === 'emerald' ? 'text-emerald-600 dark:text-emerald-400' : ($card['color'] === 'red' ? 'text-red-500' : ($card['color'] === 'blue' ? 'text-blue-600 dark:text-blue-400' : ($card['color'] === 'orange' ? 'text-[#FF5C1A]' : 'text-zinc-900 dark:text-white'))) }}">
                 {{ $card['prefix'] }}{{ number_format($card['value'],0,',','.') }}
@@ -60,7 +60,7 @@
     </div>
 
     {{-- Ledger Table --}}
-    <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] overflow-hidden">
+    <div class="dashboard-card overflow-hidden">
         {{-- Desktop Table --}}
         <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-xs">
@@ -180,7 +180,7 @@
 
     {{-- Add Manual Transaction Modal --}}
     <div x-show="addModal" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" style="display:none">
-        <div @click.outside="addModal = false" class="w-full max-w-lg rounded-2xl bg-white dark:bg-[#0D1018] border border-zinc-200 dark:border-white/10 shadow-2xl p-6">
+        <div @click.outside="addModal = false" class="dashboard-card w-full max-w-lg p-6">
             <h3 class="font-black text-zinc-900 dark:text-white mb-4">Catat Transaksi Manual</h3>
             <form method="POST" action="{{ route('admin.finance.transactions.store') }}" class="space-y-3">
                 @csrf
@@ -234,7 +234,7 @@
 
     {{-- Void Modal --}}
     <div x-show="voidModal" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" style="display:none">
-        <div @click.outside="voidModal = false" class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#0D1018] border border-zinc-200 dark:border-white/10 shadow-2xl p-6">
+        <div @click.outside="voidModal = false" class="dashboard-card w-full max-w-sm p-6">
             <h3 class="font-black text-zinc-900 dark:text-white mb-2">Void Transaksi?</h3>
             <p class="text-sm text-zinc-500 mb-4">Transaksi akan ditandai sebagai void dan tidak akan mempengaruhi laporan.</p>
             <form method="POST" :action="'{{ route('admin.finance.transactions.void', 'DUMMY_ID') }}'.replace('DUMMY_ID', voidId)" class="space-y-3">

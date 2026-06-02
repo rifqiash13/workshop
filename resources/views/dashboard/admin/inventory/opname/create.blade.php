@@ -79,7 +79,7 @@
                         <svg class="h-4 w-4 text-zinc-500 dark:text-zinc-400 transition-transform" :class="showDropdown ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </button>
 
-                    <div x-show="showDropdown" x-transition class="absolute z-50 w-full mt-2 bg-white rounded-xl shadow-lg border border-zinc-200 overflow-hidden dark:bg-zinc-800 dark:border-zinc-700" style="display: none;">
+                    <div x-show="showDropdown" x-transition class="dashboard-card absolute z-50 w-full mt-2 overflow-hidden" style="display: none;">
                         <div class="p-2 border-b border-zinc-100 dark:border-zinc-700">
                             <input type="text" x-model="searchQuery" x-ref="searchInput" placeholder="Ketik nama atau scan barcode SKU..." class="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-orange-500 dark:bg-zinc-900 dark:border-zinc-700 dark:text-white">
                         </div>

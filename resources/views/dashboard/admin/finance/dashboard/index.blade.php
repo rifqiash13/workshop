@@ -28,7 +28,7 @@
             ];
             @endphp
             @foreach($todayCards as $card)
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-3 sm:p-5">
+            <div class="dashboard-card p-3 sm:p-5">
                 <div class="text-[10px] sm:text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">{{ $card['label'] }}</div>
                 <div class="text-base sm:text-xl font-black text-zinc-900 dark:text-white mt-1">{{ $card['value'] }}</div>
             </div>
@@ -55,7 +55,7 @@
                 <div class="text-lg sm:text-2xl font-black text-zinc-900 dark:text-white mt-1">Rp {{ number_format($month['cash_flow'],0,',','.') }}</div>
                 <div class="text-[10px] sm:text-xs mt-1 font-bold {{ $cfHealth === 'sehat' ? 'text-emerald-500' : 'text-red-500' }}">Kas {{ $cfHealth }}</div>
             </div>
-            <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-3 sm:p-5">
+            <div class="dashboard-card p-3 sm:p-5">
                 <div class="text-[10px] sm:text-[11px] font-bold text-zinc-500 uppercase tracking-wider">Margin</div>
                 <div class="text-lg sm:text-2xl font-black text-zinc-900 dark:text-white mt-1">{{ $month['margin'] }}%</div>
                 <div class="text-[10px] sm:text-xs text-zinc-500 mt-1 truncate">{{ $month['margin'] >= 15 ? 'Sehat' : ($month['margin'] > 0 ? 'Perlu ditingkatkan' : 'Rugi') }}</div>
@@ -65,7 +65,7 @@
 
     {{-- P&L Quick Summary --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-        <div class="lg:col-span-2 rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5 sm:p-6">
+        <div class="dashboard-card lg:col-span-2 p-5 sm:p-6">
             <div class="flex items-center justify-between mb-5">
                 <h3 class="font-black text-zinc-900 dark:text-white">Laporan Laba Rugi Bulan Ini</h3>
                 <a href="{{ route('admin.finance.reports.index') }}" class="text-xs font-bold text-[#FF5C1A] hover:underline no-underline">Detail →</a>
@@ -95,7 +95,7 @@
         </div>
 
         {{-- Cash Flow Health --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5 sm:p-6">
+        <div class="dashboard-card p-5 sm:p-6">
             <h3 class="font-black text-zinc-900 dark:text-white mb-4">Status Kas</h3>
             <div class="space-y-4">
                 <div class="rounded-xl p-4 {{ $cfHealth === 'sehat' ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-900' : 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900' }}">
@@ -122,7 +122,7 @@
     </div>
 
     {{-- 12-Month Revenue Chart --}}
-    <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5 sm:p-6">
+    <div class="dashboard-card p-5 sm:p-6">
         <div class="flex items-center justify-between mb-5">
             <h3 class="font-black text-zinc-900 dark:text-white">Tren Omzet & Profit (12 Bulan)</h3>
         </div>
@@ -132,7 +132,7 @@
     {{-- Top Tables --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {{-- Top Spareparts --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5 sm:p-6">
+        <div class="dashboard-card p-5 sm:p-6">
             <h3 class="font-black text-zinc-900 dark:text-white mb-4 text-sm">Top Sparepart</h3>
             <div class="space-y-3">
                 @forelse($topSpareparts as $i => $sp)
@@ -151,7 +151,7 @@
         </div>
 
         {{-- Top Services --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5 sm:p-6">
+        <div class="dashboard-card p-5 sm:p-6">
             <h3 class="font-black text-zinc-900 dark:text-white mb-4 text-sm">Top Layanan</h3>
             <div class="space-y-3">
                 @forelse($topServices as $i => $svc)
@@ -170,7 +170,7 @@
         </div>
 
         {{-- Top Mechanics --}}
-        <div class="rounded-2xl border border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D1018] p-5 sm:p-6">
+        <div class="dashboard-card p-5 sm:p-6">
             <h3 class="font-black text-zinc-900 dark:text-white mb-4 text-sm">Top Montir</h3>
             <div class="space-y-3">
                 @forelse($topMechanics as $i => $mech)

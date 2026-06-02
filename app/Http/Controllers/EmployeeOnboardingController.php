@@ -12,7 +12,7 @@ class EmployeeOnboardingController extends Controller
     {
         $user = auth()->user();
         if ($user->is_profile_completed) {
-            return redirect()->route($user->role === 'mechanic' ? 'mechanic.dashboard' : 'admin.dashboard');
+            return redirect()->route('dashboard');
         }
 
         return view('dashboard.onboarding.employee', compact('user'));
@@ -22,7 +22,7 @@ class EmployeeOnboardingController extends Controller
     {
         $user = auth()->user();
         if ($user->is_profile_completed) {
-            return redirect()->route($user->role === 'mechanic' ? 'mechanic.dashboard' : 'admin.dashboard');
+            return redirect()->route('dashboard');
         }
 
         $validated = $request->validate([
@@ -59,6 +59,6 @@ class EmployeeOnboardingController extends Controller
             );
         }
 
-        return redirect()->route($user->role === 'mechanic' ? 'mechanic.dashboard' : 'admin.dashboard')->with('success', 'Profil berhasil dilengkapi!');
+        return redirect()->route('dashboard')->with('success', 'Profil berhasil dilengkapi!');
     }
 }
